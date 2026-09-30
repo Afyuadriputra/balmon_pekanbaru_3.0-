@@ -4,32 +4,26 @@
 		ArrowRight,
 		BarChart3,
 		FileCheck2,
+		FileText,
+		Landmark,
 		RadioTower,
+		ScrollText,
 		TriangleAlert
 	} from '@lucide/svelte';
+	import type { PerformanceData } from '../../data/05-performance';
 
-	const statistics = [
-		{
-			value: '—',
-			label: 'Kegiatan Monitoring',
-			icon: RadioTower
-		},
-		{
-			value: '—',
-			label: 'Pengukuran & Validasi',
-			icon: BarChart3
-		},
-		{
-			value: '—',
-			label: 'Penanganan Gangguan',
-			icon: TriangleAlert
-		},
-		{
-			value: '—',
-			label: 'Layanan Publik',
-			icon: FileCheck2
-		}
-	] as const;
+	let { data }: { data: PerformanceData['statistics'] } = $props();
+
+	const icons = {
+		activity: Activity,
+		'bar-chart-3': BarChart3,
+		'file-check-2': FileCheck2,
+		'file-text': FileText,
+		landmark: Landmark,
+		'radio-tower': RadioTower,
+		'scroll-text': ScrollText,
+		'triangle-alert': TriangleAlert
+	} as const;
 </script>
 
 <div class="space-y-5 sm:space-y-6 lg:space-y-7">
@@ -42,29 +36,28 @@
 			<p
 				class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]"
 			>
-				Data & Kinerja
+				{data.eyebrow}
 			</p>
 
 			<h2
 				id="statistics-title"
 				class="mt-2.5 max-w-[420px] text-[clamp(2.35rem,4.4vw,4.2rem)] leading-[0.91] font-bold tracking-[-0.065em] text-[#102F46]"
 			>
-				Transparan
-				<span class="block text-[#1761A0]">untuk Publik.</span>
+				{data.title.first}
+				<span class="block text-[#1761A0]">{data.title.second}</span>
 			</h2>
 
 			<p
 				class="mt-4 max-w-[340px] text-[11px] leading-[1.6] text-[#526775] sm:text-[12px]"
 			>
-				Data kegiatan, pengukuran, gangguan, dan layanan disajikan
-				secara terbuka untuk masyarakat.
+				{data.description}
 			</p>
 
 			<a
-				href="/informasi-publik"
+				href={data.action.href}
 				class="group mt-4 inline-flex min-h-9 items-center gap-2 rounded-lg border border-[#B5C9D6] bg-white px-3.5 text-[10px] font-semibold text-[#174F82] shadow-[0_2px_8px_rgba(16,47,70,.03)] transition duration-200 hover:border-[#174F82] hover:bg-[#174F82] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174F82]/20"
 			>
-				<span>Lihat Semua Data</span>
+				<span>{data.action.label}</span>
 
 				<ArrowRight
 					size={13}
@@ -76,8 +69,8 @@
 
 		<!-- KPI grid -->
 		<div class="grid grid-cols-2 gap-2 sm:gap-3">
-			{#each statistics as stat}
-				{@const Icon = stat.icon}
+			{#each data.metrics as stat}
+				{@const Icon = icons[stat.icon]}
 
 				<div
 					class="group relative min-h-[92px] overflow-hidden rounded-[14px] bg-white p-3.5 shadow-[0_4px_18px_rgba(16,47,70,.045)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,47,70,.07)] sm:min-h-[105px] sm:p-4"
@@ -92,7 +85,7 @@
 						<span
 							class="text-[8px] font-semibold tracking-[0.08em] text-[#526775] uppercase"
 						>
-							Data
+							{data.metricMetaLabel}
 						</span>
 					</div>
 
@@ -130,14 +123,14 @@
 						<p
 							class="text-[8px] font-bold tracking-[0.13em] text-[#174F82] uppercase"
 						>
-							Aktivitas Monitoring
+							{data.chart.eyebrow}
 						</p>
 					</div>
 
 					<p
 						class="mt-1 text-[13px] font-bold tracking-[-0.02em] text-[#102F46] sm:text-[15px]"
 					>
-						Tren aktivitas sepanjang tahun
+						{data.chart.title}
 					</p>
 				</div>
 
@@ -145,7 +138,7 @@
 					type="button"
 					class="shrink-0 rounded-md bg-[#F3F7FA] px-2.5 py-1.5 text-[8px] font-semibold text-[#536C7E] transition hover:bg-[#EAF2F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0874D1]/20"
 				>
-					2026
+					{data.chart.year}
 				</button>
 			</div>
 
@@ -169,34 +162,12 @@
 					</defs>
 
 					<path
-						d="M0 128
-						C35 112 42 132 72 108
-						S110 118 140 88
-						S180 116 210 76
-						S250 104 280 70
-						S320 98 350 82
-						S390 110 420 62
-						S460 92 490 70
-						S530 105 560 58
-						S610 90 640 52
-						S675 70 700 38
-						L700 180
-						L0 180 Z"
+						d={data.chart.areaPath}
 						fill="url(#areaFill)"
 					/>
 
 					<path
-						d="M0 128
-						C35 112 42 132 72 108
-						S110 118 140 88
-						S180 116 210 76
-						S250 104 280 70
-						S320 98 350 82
-						S390 110 420 62
-						S460 92 490 70
-						S530 105 560 58
-						S610 90 640 52
-						S675 70 700 38"
+						d={data.chart.linePath}
 						fill="none"
 						stroke="#0874D1"
 						stroke-linecap="round"
@@ -207,18 +178,9 @@
 				<div
 					class="absolute inset-x-0 bottom-0 grid grid-cols-6 text-[7px] font-medium text-[#94A3AC] sm:grid-cols-12"
 				>
-					<span>Jan</span>
-					<span>Feb</span>
-					<span>Mar</span>
-					<span>Apr</span>
-					<span>May</span>
-					<span>Jun</span>
-					<span class="hidden sm:block">Jul</span>
-					<span class="hidden sm:block">Aug</span>
-					<span class="hidden sm:block">Sep</span>
-					<span class="hidden sm:block">Okt</span>
-					<span class="hidden sm:block">Nov</span>
-					<span class="hidden sm:block">Des</span>
+					{#each data.chart.months as month, index}
+						<span class={index >= 6 ? 'hidden sm:block' : ''}>{month}</span>
+					{/each}
 				</div>
 
 				<div
@@ -227,7 +189,7 @@
 					<span
 						class="rounded-full bg-white/85 px-2.5 py-1 text-[7px] font-semibold tracking-[0.08em] text-[#526775] uppercase backdrop-blur-sm"
 					>
-						Data chart
+						{data.chart.placeholder}
 					</span>
 				</div>
 			</div>
@@ -242,13 +204,13 @@
 					<p
 						class="text-[8px] font-bold tracking-[0.13em] text-[#174F82] uppercase"
 					>
-						Jenis Layanan
+						{data.distribution.eyebrow}
 					</p>
 
 					<p
 						class="mt-1 text-[13px] font-bold tracking-[-0.02em] text-[#102F46] sm:text-[15px]"
 					>
-						Distribusi layanan
+						{data.distribution.title}
 					</p>
 				</div>
 
@@ -256,7 +218,7 @@
 					type="button"
 					class="shrink-0 rounded-md bg-[#F3F7FA] px-2.5 py-1.5 text-[8px] font-semibold text-[#536C7E] transition hover:bg-[#EAF2F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0874D1]/20"
 				>
-					2026
+					{data.distribution.year}
 				</button>
 			</div>
 
@@ -264,7 +226,7 @@
 				<!-- Donut placeholder -->
 				<div
 					class="relative size-[104px] shrink-0 rounded-full"
-					style="background: conic-gradient(#0874D1 0 40%, #1761A0 40% 68%, #67C6D2 68% 86%, #C7942F 86% 100%);"
+					style={`background: ${data.distribution.gradient};`}
 					aria-hidden="true"
 				>
 					<div
@@ -272,46 +234,25 @@
 					>
 						<div class="text-center">
 							<p class="text-[17px] leading-none font-bold text-[#123F69]">
-								—
+								{data.distribution.totalValue}
 							</p>
 
 							<p
 								class="mt-1 text-[6px] font-bold tracking-[0.08em] text-[#526775] uppercase"
 							>
-								Total
+								{data.distribution.totalLabel}
 							</p>
 						</div>
 					</div>
 				</div>
 
 				<div class="min-w-0 space-y-2">
-					<div class="flex items-center gap-2">
-						<span class="size-1.5 rounded-full bg-[#0874D1]"></span>
-						<span class="text-[8px] font-medium text-[#627783]">
-							Pengukuran
-						</span>
-					</div>
-
-					<div class="flex items-center gap-2">
-						<span class="size-1.5 rounded-full bg-[#1761A0]"></span>
-						<span class="text-[8px] font-medium text-[#627783]">
-							Monitoring
-						</span>
-					</div>
-
-					<div class="flex items-center gap-2">
-						<span class="size-1.5 rounded-full bg-[#67C6D2]"></span>
-						<span class="text-[8px] font-medium text-[#627783]">
-							Penanganan Gangguan
-						</span>
-					</div>
-
-					<div class="flex items-center gap-2">
-						<span class="size-1.5 rounded-full bg-[#C7942F]"></span>
-						<span class="text-[8px] font-medium text-[#627783]">
-							Layanan Lainnya
-						</span>
-					</div>
+					{#each data.distribution.items as item}
+						<div class="flex items-center gap-2">
+							<span class="size-1.5 rounded-full" style={`background-color:${item.color}`}></span>
+							<span class="text-[8px] font-medium text-[#627783]">{item.label}</span>
+						</div>
+					{/each}
 				</div>
 			</div>
 		</div>

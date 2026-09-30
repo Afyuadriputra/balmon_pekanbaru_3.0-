@@ -1,32 +1,15 @@
 <script lang="ts">
 	import { ArrowUpRight, FileCheck2, FileText, Landmark, ScrollText } from '@lucide/svelte';
+	import type { PerformanceData } from '../../data/05-performance';
 
-	const information = [
-		{
-			label: 'PPID',
-			description: 'Informasi publik',
-			href: '/informasi-publik/ppid',
-			icon: Landmark
-		},
-		{
-			label: 'Regulasi',
-			description: 'Dasar hukum',
-			href: '/informasi-publik/regulasi',
-			icon: ScrollText
-		},
-		{
-			label: 'SOP',
-			description: 'Standar layanan',
-			href: '/informasi-publik/sop',
-			icon: FileCheck2
-		},
-		{
-			label: 'Laporan',
-			description: 'Dokumen kinerja',
-			href: '/informasi-publik/laporan',
-			icon: FileText
-		}
-	] as const;
+	let { data }: { data: PerformanceData['publicInformation'] } = $props();
+
+	const icons = {
+		'file-check-2': FileCheck2,
+		'file-text': FileText,
+		landmark: Landmark,
+		'scroll-text': ScrollText
+	} as const;
 </script>
 
 <div
@@ -37,18 +20,18 @@
 			<p
 				class="text-[8px] font-bold tracking-[0.14em] text-[#174F82] uppercase"
 			>
-				Informasi Publik
+				{data.eyebrow}
 			</p>
 
 			<p class="mt-0.5 text-[10px] font-semibold text-[#637987]">
-				Akses dokumen dan informasi resmi.
+				{data.description}
 			</p>
 		</div>
 	</div>
 
 	<div class="grid grid-cols-2 border-t border-[#E9EFF3] sm:grid-cols-4">
-		{#each information as item, index}
-			{@const Icon = item.icon}
+		{#each data.items as item, index}
+			{@const Icon = icons[item.icon]}
 
 			<a
 				href={item.href}
