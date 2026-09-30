@@ -3,6 +3,8 @@
 
 	import { navigation } from './data/navigation';
 	import komdigiLogo from './static/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).svg';
+	import footerImage from './static/footer.1.webp';
+
 
 	const socials = [
 		{
@@ -36,115 +38,20 @@
 		RATIO BACKGROUND: ± 6.4 : 1
 	===================================================== -->
 
-	<section
-		class="relative aspect-[6.4/1] min-h-[150px] w-full overflow-hidden sm:min-h-[165px] lg:min-h-[175px]"
-		aria-label="Ajakan layanan publik"
-	>
-		<!--
-			IMAGE PLACEHOLDER
-
-			Ganti bagian ini dengan background asli.
-
-			Rasio gambar:
-			± 6.4 : 1
-
-			Contoh:
-			1920 × 300 px
-			2560 × 400 px
-		-->
-		<div
-			class="absolute inset-0 bg-[#0B3154]"
-			aria-hidden="true"
-		>
-			<div
-				class="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_70%_45%,rgba(40,126,201,.32),transparent_45%)]"
-			>
-				<div class="text-center">
-					<p
-						class="text-[8px] font-bold tracking-[0.16em] text-white/75 uppercase sm:text-[9px]"
-					>
-						Background Image Placeholder
-					</p>
-
-					<p class="mt-1 text-[9px] text-white/25 sm:text-[10px]">
-						Rasio 6.4 : 1
-					</p>
-				</div>
-			</div>
-		</div>
-
-		<!-- Image scrim -->
-		<div
-			class="absolute inset-0 bg-gradient-to-r from-[#052847]/95 via-[#07345C]/55 to-[#07345C]/45"
-			aria-hidden="true"
-		></div>
-
-		<!-- Atmospheric glow -->
-		<div
-			class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(25,123,201,.28),transparent_38%)]"
-			aria-hidden="true"
-		></div>
-
-		<!-- CTA CONTENT -->
-		<div
-			class="relative mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-7 lg:px-10 xl:px-14"
-		>
-			<!-- BRAND -->
-			<div class="flex min-w-0 items-center gap-3 sm:gap-4">
-				<div
-					class="grid size-9 shrink-0 place-items-center rounded-lg bg-white/10 backdrop-blur-sm sm:size-11"
-				>
-					<img
-						src={komdigiLogo}
-						alt="Komdigi"
-						loading="lazy"
-						decoding="async"
-						class="size-8 object-contain brightness-0 invert sm:size-9"
-					/>
-				</div>
-
-				<div class="min-w-0">
-					<p
-						class="text-[7px] font-semibold tracking-[0.08em] text-white/70 sm:text-[8px]"
-					>
-						BALAI MONITOR SPEKTRUM
-					</p>
-
-					<p
-						class="mt-0.5 max-w-[170px] text-[8px] leading-[1.25] font-semibold text-white sm:max-w-[220px] sm:text-[9px]"
-					>
-						Frekuensi Radio Kelas I Pekanbaru
-					</p>
-				</div>
-			</div>
-
-			<!-- MAIN MESSAGE -->
-			<div class="hidden flex-1 text-center md:block">
-				<h2
-					class="text-[clamp(1.15rem,2vw,1.7rem)] leading-[1.05] font-bold tracking-[-0.035em] text-white"
-				>
-					Mari Jaga Spektrum
-					<span class="block text-[#B8E6FF]">
-						untuk Indonesia yang Lebih Terhubung
-					</span>
-				</h2>
-			</div>
-
-			<!-- CTA -->
-			<a
-				href="/#services"
-				class="group inline-flex min-h-9 shrink-0 items-center gap-2 rounded-md bg-white px-3.5 text-[9px] font-bold text-[#174F82] shadow-[0_6px_20px_rgba(0,0,0,.12)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F2F9FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07345C] sm:min-h-10 sm:px-4 sm:text-[10px]"
-			>
-				<span>Akses Layanan Publik</span>
-
-				<ArrowRight
-					size={13}
-					strokeWidth={1.9}
-					class="transition-transform duration-200 group-hover:translate-x-0.5"
-				/>
-			</a>
-		</div>
-	</section>
+<!-- Footer banner -->
+<!-- Footer banner -->
+<section
+	class="relative aspect-[6.4/1] w-full overflow-hidden bg-[#07345C]"
+	aria-label="Banner Balmon Pekanbaru"
+>
+	<img
+		src={footerImage}
+		alt="Banner Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru"
+		loading="lazy"
+		decoding="async"
+		class="absolute inset-0 size-full object-contain"
+	/>
+</section>
 
 	<!-- =====================================================
 		MAIN FOOTER

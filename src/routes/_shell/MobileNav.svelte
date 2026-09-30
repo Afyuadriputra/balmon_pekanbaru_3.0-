@@ -6,6 +6,7 @@
 	import { navigation } from './data/navigation';
 	import komdigiLogo from './static/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).svg';
 
+
 	let { heroMode = false } = $props<{ heroMode?: boolean }>();
 
 	let menuOpen = $state(false);
