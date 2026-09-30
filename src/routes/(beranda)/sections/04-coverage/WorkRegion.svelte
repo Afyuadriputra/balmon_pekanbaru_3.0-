@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
 	import type { CoverageData } from '../../data/04-coverage';
+	import { reveal } from '$lib/actions/reveal';
+	import { stagger } from '$lib/actions/stagger';
 
 	let { data }: { data: CoverageData } = $props();
-
 </script>
 
 <div class="flex flex-col gap-4 sm:gap-5 lg:gap-6">
@@ -16,16 +17,11 @@
 		<!-- =================================================
 			EDITORIAL INTRO
 		================================================= -->
-		<div class="flex flex-col justify-center">
+		<div use:reveal class="flex flex-col justify-center">
 			<div class="flex items-center gap-2">
-				<span
-					class="size-1.5 rounded-full bg-[#C7942F]"
-					aria-hidden="true"
-				></span>
+				<span class="size-1.5 rounded-full bg-[#C7942F]" aria-hidden="true"></span>
 
-				<p
-					class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]"
-				>
+				<p class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]">
 					{data.workRegion.eyebrow}
 				</p>
 			</div>
@@ -64,12 +60,11 @@
 			MAP COMPOSITION
 		================================================= -->
 		<div
+			use:reveal
 			class="grid grid-cols-[minmax(0,1fr)_92px] gap-2.5 sm:grid-cols-[minmax(0,1fr)_112px] sm:gap-3 lg:grid-cols-[minmax(0,1fr)_128px] xl:grid-cols-[minmax(0,1fr)_145px]"
 		>
 			<!-- MAP -->
-			<div
-				class="group relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E7F0F5]"
-			>
+			<div class="group relative aspect-[4/3] overflow-hidden rounded-[18px] bg-[#E7F0F5]">
 				<!-- Placeholder background -->
 				<div
 					class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(35,126,190,.15),transparent_58%)]"
@@ -111,9 +106,10 @@
 			</div>
 
 			<!-- STATISTICS -->
-			<div class="grid grid-rows-3 gap-2.5">
+			<div use:stagger class="grid grid-rows-3 gap-2.5">
 				{#each data.workRegion.statistics as stat, index}
 					<div
+						data-motion-item
 						class="group flex min-w-0 flex-col justify-center rounded-[14px] bg-white px-3 shadow-[0_5px_18px_rgba(16,47,70,.045)] transition duration-200 hover:-translate-y-px"
 					>
 						<span
@@ -153,9 +149,7 @@
 			<!-- Header -->
 			<div class="flex items-end justify-between gap-4">
 				<div>
-					<p
-						class="text-[8px] font-bold tracking-[0.17em] text-[#67CFF7] uppercase sm:text-[9px]"
-					>
+					<p class="text-[8px] font-bold tracking-[0.17em] text-[#67CFF7] uppercase sm:text-[9px]">
 						{data.spectrumContext.eyebrow}
 					</p>
 
@@ -167,9 +161,7 @@
 					</h3>
 				</div>
 
-				<p
-					class="hidden max-w-[270px] text-right text-[8px] leading-4 text-white/75 md:block"
-				>
+				<p class="hidden max-w-[270px] text-right text-[8px] leading-4 text-white/75 md:block">
 					{data.spectrumContext.summary}
 				</p>
 			</div>
@@ -177,31 +169,30 @@
 			<!-- =================================================
 				BENTO VISUAL GRID
 			================================================= -->
-			<div
-				class="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-2.5 lg:grid-cols-6"
-			>
+			<div use:stagger class="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-2.5 lg:grid-cols-6">
 				{#each data.spectrumContext.items as item, index}
 					<a
+						data-motion-item
 						href={data.spectrumContext.href}
 						class="group relative aspect-[16/9] overflow-hidden rounded-[11px] bg-[#174968] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#062D4A]"
 						aria-label={item.label}
 					>
-<!-- IMAGE -->
-<div class="absolute inset-0 bg-gradient-to-br from-[#205777] to-[#0B3856]">
-	<img
-		src={item.image.src}
-		alt={item.image.alt}
-		loading="lazy"
-		decoding="async"
-		class="size-full object-cover"
-	/>
+						<!-- IMAGE -->
+						<div class="absolute inset-0 bg-gradient-to-br from-[#205777] to-[#0B3856]">
+							<img
+								src={item.image.src}
+								alt={item.image.alt}
+								loading="lazy"
+								decoding="async"
+								class="size-full object-cover"
+							/>
 
-	<div
-		class="absolute inset-0 opacity-[0.10]"
-		style="background-image:radial-gradient(circle at 30% 30%,white 1px,transparent 1px);background-size:18px 18px;"
-		aria-hidden="true"
-	></div>
-</div>
+							<div
+								class="absolute inset-0 opacity-[0.10]"
+								style="background-image:radial-gradient(circle at 30% 30%,white 1px,transparent 1px);background-size:18px 18px;"
+								aria-hidden="true"
+							></div>
+						</div>
 
 						<!-- image scrim -->
 						<div
@@ -209,9 +200,7 @@
 						></div>
 
 						<!-- index -->
-						<span
-							class="absolute top-2 left-2 text-[7px] font-semibold text-white/75"
-						>
+						<span class="absolute top-2 left-2 text-[7px] font-semibold text-white/75">
 							0{index + 1}
 						</span>
 

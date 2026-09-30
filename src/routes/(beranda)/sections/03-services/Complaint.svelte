@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { ArrowUpRight, Headphones } from '@lucide/svelte';
 	import type { ServicesData } from '../../data/03-services';
+	import { reveal } from '$lib/actions/reveal';
 
 	let { data }: { data: ServicesData['complaint'] } = $props();
 </script>
 
 <a
+	use:reveal
 	href={data.href}
 	class="group relative block aspect-[5/2] min-h-0 overflow-hidden rounded-[12px] bg-[#0755B5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0755B5]/30 focus-visible:ring-offset-2 sm:rounded-[14px]"
 	aria-label={data.ariaLabel}
@@ -31,11 +33,7 @@
 			<div
 				class="grid size-7 shrink-0 place-items-center rounded-full bg-white/15 backdrop-blur-sm sm:size-9"
 			>
-				<Headphones
-					size={14}
-					strokeWidth={1.7}
-					class="text-white sm:size-[17px]"
-				/>
+				<Headphones size={14} strokeWidth={1.7} class="text-white sm:size-[17px]" />
 			</div>
 
 			<div class="min-w-0">
@@ -43,9 +41,7 @@
 					{data.eyebrow}
 				</p>
 
-				<h3
-					class="mt-0.5 truncate text-[9px] leading-tight font-bold text-white sm:text-[13px]"
-				>
+				<h3 class="mt-0.5 truncate text-[9px] leading-tight font-bold text-white sm:text-[13px]">
 					{data.label}
 				</h3>
 			</div>
@@ -54,11 +50,7 @@
 		<span
 			class="grid size-6 shrink-0 place-items-center rounded-full bg-white text-[#0755B5] shadow-sm sm:size-8"
 		>
-			<ArrowUpRight
-				size={12}
-				strokeWidth={1.8}
-				class="sm:size-[15px]"
-			/>
+			<ArrowUpRight size={12} strokeWidth={1.8} class="sm:size-[15px]" />
 		</span>
 	</div>
 </a>

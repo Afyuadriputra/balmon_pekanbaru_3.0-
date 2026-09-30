@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
 	import type { ServicesData } from '../../data/03-services';
+	import { reveal } from '$lib/actions/reveal';
 
 	import Complaint from './Complaint.svelte';
 	import Services from './Services.svelte';
@@ -22,6 +23,7 @@
 		<div class="flex min-w-0 flex-col justify-center">
 			<!-- Heading -->
 			<h2
+				use:reveal
 				id="services-title"
 				class="max-w-[430px] text-[clamp(2rem,9vw,2.8rem)] leading-[0.91] font-bold tracking-[-0.065em] text-[#102F46] sm:text-[clamp(2.4rem,4.3vw,4.35rem)] lg:max-w-[430px]"
 			>
@@ -85,11 +87,7 @@
 							<div
 								class="grid size-7 shrink-0 place-items-center rounded-full bg-[#0874D1] text-white shadow-sm sm:size-10"
 							>
-								<ArrowRight
-									size={12}
-									strokeWidth={1.8}
-									class="-rotate-45 sm:size-[17px]"
-								/>
+								<ArrowRight size={12} strokeWidth={1.8} class="-rotate-45 sm:size-[17px]" />
 							</div>
 
 							<div class="min-w-0">
