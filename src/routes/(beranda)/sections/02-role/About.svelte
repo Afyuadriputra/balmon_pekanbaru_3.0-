@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { ArrowUpRight } from '@lucide/svelte';
 	import type { RoleData } from '../../data/02-role';
+	import { reveal } from '$lib/actions/reveal';
 
 	let { data }: { data: RoleData['about'] } = $props();
 </script>
 
-<div class="flex h-full flex-col justify-center">
+<div use:reveal class="flex h-full flex-col justify-center">
 	<p class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]">
 		{data.eyebrow}
 	</p>
@@ -20,9 +21,7 @@
 		</span>
 	</h2>
 
-	<p
-		class="mt-5 max-w-[390px] text-[12px] leading-[1.65] text-[#526775] sm:text-[13px]"
-	>
+	<p class="mt-5 max-w-[390px] text-[12px] leading-[1.65] text-[#526775] sm:text-[13px]">
 		{data.description}
 	</p>
 
