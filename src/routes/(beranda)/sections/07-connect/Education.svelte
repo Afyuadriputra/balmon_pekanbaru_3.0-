@@ -1,17 +1,14 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
 	import type { ConnectData } from '../../data/07-connect';
+	import { reveal } from '$lib/actions/reveal';
 
 	let { data }: { data: ConnectData['education'] } = $props();
 </script>
 
-<div
-	class="flex min-h-full flex-col justify-center px-1 py-2 sm:px-2 lg:py-4"
->
+<div use:reveal class="flex min-h-full flex-col justify-center px-1 py-2 sm:px-2 lg:py-4">
 	<!-- Eyebrow -->
-	<p
-		class="text-[8px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[9px]"
-	>
+	<p class="text-[8px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[9px]">
 		{data.eyebrow}
 	</p>
 

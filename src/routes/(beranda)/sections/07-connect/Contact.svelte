@@ -13,6 +13,7 @@
 		TriangleAlert
 	} from '@lucide/svelte';
 	import type { ConnectData } from '../../data/07-connect';
+	import { reveal } from '$lib/actions/reveal';
 
 	let { data }: { data: ConnectData['contact'] } = $props();
 
@@ -26,8 +27,7 @@
 	} as const;
 </script>
 
-<div class="grid gap-2.5 sm:gap-3">
-
+<div use:reveal class="grid gap-2.5 sm:gap-3">
 	<!-- =====================================================
 		TOP ACTION ROW
 	===================================================== -->
@@ -59,15 +59,11 @@
 					</span>
 
 					<div class="mt-2">
-						<h3
-							class="text-[9px] leading-tight font-bold text-[#173B53] sm:text-[10px]"
-						>
+						<h3 class="text-[9px] leading-tight font-bold text-[#173B53] sm:text-[10px]">
 							{action.label}
 						</h3>
 
-						<p
-							class="mt-0.5 max-w-[130px] text-[7px] leading-[1.35] text-[#526775] sm:text-[8px]"
-						>
+						<p class="mt-0.5 max-w-[130px] text-[7px] leading-[1.35] text-[#526775] sm:text-[8px]">
 							{action.description}
 						</p>
 					</div>
@@ -88,15 +84,12 @@
 	===================================================== -->
 
 	<div class="grid grid-cols-1 gap-2 sm:grid-cols-4 sm:gap-2.5">
-
 		<!-- ADDRESS -->
 		<div
 			class="rounded-[12px] border border-[#E1EAF0] bg-white p-3 shadow-[0_4px_16px_rgba(16,47,70,.035)] sm:p-3.5"
 		>
 			<div class="flex items-start justify-between">
-				<div
-					class="grid size-7 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
-				>
+				<div class="grid size-7 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
 					<MapPinned size={13} strokeWidth={1.8} />
 				</div>
 
@@ -111,15 +104,11 @@
 				</a>
 			</div>
 
-			<p
-				class="mt-3 text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase"
-			>
+			<p class="mt-3 text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase">
 				{data.address.eyebrow}
 			</p>
 
-			<p
-				class="mt-1 text-[8px] leading-[1.5] text-[#526775] sm:text-[9px]"
-			>
+			<p class="mt-1 text-[8px] leading-[1.5] text-[#526775] sm:text-[9px]">
 				{data.address.text}
 			</p>
 
@@ -162,11 +151,7 @@
 				class="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-white/95 px-2.5 py-1.5 shadow-[0_3px_12px_rgba(0,0,0,.12)] backdrop-blur-sm"
 			>
 				<div class="flex items-center gap-1.5">
-					<MapPinned
-						size={10}
-						strokeWidth={1.9}
-						class="text-[#1761A0]"
-					/>
+					<MapPinned size={10} strokeWidth={1.9} class="text-[#1761A0]" />
 
 					<span class="text-[8px] font-bold text-[#173B53]">
 						{data.mapBadge}
@@ -190,20 +175,16 @@
 		<div
 			class="rounded-[12px] border border-[#E1EAF0] bg-white p-3 shadow-[0_4px_16px_rgba(16,47,70,.035)] sm:p-3.5"
 		>
-			<p
-				class="text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase"
-			>
+			<p class="text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase">
 				{data.contactHeading}
 			</p>
 
 			<div class="mt-3 space-y-2.5">
-
 				<!-- Phone -->
-				<a
-					href={data.phone.href}
-					class="group flex items-center gap-2"
-				>
-					<div class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+				<a href={data.phone.href} class="group flex items-center gap-2">
+					<div
+						class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
+					>
 						<Phone size={11} strokeWidth={1.8} />
 					</div>
 
@@ -213,11 +194,10 @@
 				</a>
 
 				<!-- Email -->
-				<a
-					href={data.email.href}
-					class="group flex min-w-0 items-center gap-2"
-				>
-					<div class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+				<a href={data.email.href} class="group flex min-w-0 items-center gap-2">
+					<div
+						class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
+					>
 						<Mail size={11} strokeWidth={1.8} />
 					</div>
 
@@ -233,7 +213,9 @@
 					rel="noopener noreferrer"
 					class="group flex items-center gap-2"
 				>
-					<div class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+					<div
+						class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
+					>
 						<AtSign size={11} strokeWidth={1.8} />
 					</div>
 
@@ -241,16 +223,14 @@
 						{data.instagram.label}
 					</span>
 
-					<ArrowUpRight
-						size={9}
-						strokeWidth={1.8}
-						class="ml-auto text-[#9AAAB4]"
-					/>
+					<ArrowUpRight size={9} strokeWidth={1.8} class="ml-auto text-[#9AAAB4]" />
 				</a>
 
 				<!-- Hours -->
 				<div class="flex items-start gap-2">
-					<div class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+					<div
+						class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
+					>
 						<Clock3 size={11} strokeWidth={1.8} />
 					</div>
 

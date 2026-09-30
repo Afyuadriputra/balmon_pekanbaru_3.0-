@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
 	import type { UpdatesData } from '../../data/06-updates';
+	import { reveal } from '$lib/actions/reveal';
 
 	let { data }: { data: UpdatesData['organization'] } = $props();
 </script>
 
 <section
+	use:reveal
 	class="flex h-full flex-col justify-center"
 	aria-labelledby="organization-title"
 >
 	<!-- Eyebrow -->
-	<p
-		class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]"
-	>
+	<p class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]">
 		{data.eyebrow}
 	</p>
 
@@ -26,9 +26,7 @@
 	</h2>
 
 	<!-- Description -->
-	<p
-		class="mt-4 max-w-[350px] text-[11px] leading-[1.6] text-[#526775] sm:text-[12px]"
-	>
+	<p class="mt-4 max-w-[350px] text-[11px] leading-[1.6] text-[#526775] sm:text-[12px]">
 		{data.description}
 	</p>
 

@@ -11,6 +11,8 @@
 		TriangleAlert
 	} from '@lucide/svelte';
 	import type { PerformanceData } from '../../data/05-performance';
+	import { reveal } from '$lib/actions/reveal';
+	import { stagger } from '$lib/actions/stagger';
 
 	let { data }: { data: PerformanceData['statistics'] } = $props();
 
@@ -32,10 +34,8 @@
 	===================================================== -->
 	<div class="grid items-end gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
 		<!-- Editorial intro -->
-		<div>
-			<p
-				class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]"
-			>
+		<div use:reveal>
+			<p class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]">
 				{data.eyebrow}
 			</p>
 
@@ -47,9 +47,7 @@
 				<span class="block text-[#1761A0]">{data.title.second}</span>
 			</h2>
 
-			<p
-				class="mt-4 max-w-[340px] text-[11px] leading-[1.6] text-[#526775] sm:text-[12px]"
-			>
+			<p class="mt-4 max-w-[340px] text-[11px] leading-[1.6] text-[#526775] sm:text-[12px]">
 				{data.description}
 			</p>
 
@@ -68,23 +66,20 @@
 		</div>
 
 		<!-- KPI grid -->
-		<div class="grid grid-cols-2 gap-2 sm:gap-3">
+		<div use:stagger class="grid grid-cols-2 gap-2 sm:gap-3">
 			{#each data.metrics as stat}
 				{@const Icon = icons[stat.icon]}
 
 				<div
+					data-motion-item
 					class="group relative min-h-[92px] overflow-hidden rounded-[14px] bg-white p-3.5 shadow-[0_4px_18px_rgba(16,47,70,.045)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,47,70,.07)] sm:min-h-[105px] sm:p-4"
 				>
 					<div class="flex items-start justify-between gap-2">
-						<span
-							class="grid size-7 place-items-center rounded-lg bg-[#EDF5FA] text-[#1761A0]"
-						>
+						<span class="grid size-7 place-items-center rounded-lg bg-[#EDF5FA] text-[#1761A0]">
 							<Icon size={14} strokeWidth={1.8} />
 						</span>
 
-						<span
-							class="text-[8px] font-semibold tracking-[0.08em] text-[#526775] uppercase"
-						>
+						<span class="text-[8px] font-semibold tracking-[0.08em] text-[#526775] uppercase">
 							{data.metricMetaLabel}
 						</span>
 					</div>
@@ -96,9 +91,7 @@
 							{stat.value}
 						</p>
 
-						<p
-							class="mt-1.5 text-[8px] leading-3 font-semibold text-[#526775] sm:text-[9px]"
-						>
+						<p class="mt-1.5 text-[8px] leading-3 font-semibold text-[#526775] sm:text-[9px]">
 							{stat.label}
 						</p>
 					</div>
@@ -110,7 +103,7 @@
 	<!-- =====================================================
 		ANALYTICS
 	===================================================== -->
-	<div class="grid gap-2.5 sm:gap-3 lg:grid-cols-[1.55fr_0.85fr]">
+	<div use:reveal class="grid gap-2.5 sm:gap-3 lg:grid-cols-[1.55fr_0.85fr]">
 		<!-- Monitoring chart -->
 		<div
 			class="overflow-hidden rounded-[16px] bg-white p-4 shadow-[0_4px_18px_rgba(16,47,70,.045)] sm:p-5"
@@ -120,16 +113,12 @@
 					<div class="flex items-center gap-2">
 						<span class="size-1.5 rounded-full bg-[#0874D1]"></span>
 
-						<p
-							class="text-[8px] font-bold tracking-[0.13em] text-[#174F82] uppercase"
-						>
+						<p class="text-[8px] font-bold tracking-[0.13em] text-[#174F82] uppercase">
 							{data.chart.eyebrow}
 						</p>
 					</div>
 
-					<p
-						class="mt-1 text-[13px] font-bold tracking-[-0.02em] text-[#102F46] sm:text-[15px]"
-					>
+					<p class="mt-1 text-[13px] font-bold tracking-[-0.02em] text-[#102F46] sm:text-[15px]">
 						{data.chart.title}
 					</p>
 				</div>
@@ -161,10 +150,7 @@
 						</linearGradient>
 					</defs>
 
-					<path
-						d={data.chart.areaPath}
-						fill="url(#areaFill)"
-					/>
+					<path d={data.chart.areaPath} fill="url(#areaFill)" />
 
 					<path
 						d={data.chart.linePath}
@@ -183,9 +169,7 @@
 					{/each}
 				</div>
 
-				<div
-					class="absolute inset-0 grid place-items-center pointer-events-none"
-				>
+				<div class="absolute inset-0 grid place-items-center pointer-events-none">
 					<span
 						class="rounded-full bg-white/85 px-2.5 py-1 text-[7px] font-semibold tracking-[0.08em] text-[#526775] uppercase backdrop-blur-sm"
 					>
@@ -196,20 +180,14 @@
 		</div>
 
 		<!-- Service distribution -->
-		<div
-			class="rounded-[16px] bg-white p-4 shadow-[0_4px_18px_rgba(16,47,70,.045)] sm:p-5"
-		>
+		<div class="rounded-[16px] bg-white p-4 shadow-[0_4px_18px_rgba(16,47,70,.045)] sm:p-5">
 			<div class="flex items-start justify-between gap-3">
 				<div>
-					<p
-						class="text-[8px] font-bold tracking-[0.13em] text-[#174F82] uppercase"
-					>
+					<p class="text-[8px] font-bold tracking-[0.13em] text-[#174F82] uppercase">
 						{data.distribution.eyebrow}
 					</p>
 
-					<p
-						class="mt-1 text-[13px] font-bold tracking-[-0.02em] text-[#102F46] sm:text-[15px]"
-					>
+					<p class="mt-1 text-[13px] font-bold tracking-[-0.02em] text-[#102F46] sm:text-[15px]">
 						{data.distribution.title}
 					</p>
 				</div>
@@ -229,17 +207,13 @@
 					style={`background: ${data.distribution.gradient};`}
 					aria-hidden="true"
 				>
-					<div
-						class="absolute inset-[22px] grid place-items-center rounded-full bg-white"
-					>
+					<div class="absolute inset-[22px] grid place-items-center rounded-full bg-white">
 						<div class="text-center">
 							<p class="text-[17px] leading-none font-bold text-[#123F69]">
 								{data.distribution.totalValue}
 							</p>
 
-							<p
-								class="mt-1 text-[6px] font-bold tracking-[0.08em] text-[#526775] uppercase"
-							>
+							<p class="mt-1 text-[6px] font-bold tracking-[0.08em] text-[#526775] uppercase">
 								{data.distribution.totalLabel}
 							</p>
 						</div>
