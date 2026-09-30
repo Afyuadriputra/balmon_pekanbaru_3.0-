@@ -1,52 +1,31 @@
 <script lang="ts">
 	import { ArrowUpRight, FileText, MessageCircle, Radio } from '@lucide/svelte';
+	import type { ServicesData } from '../../data/03-services';
 
-	const services = [
-		{
-			label: 'Sertifikasi Perangkat',
-			description: 'Informasi sertifikasi perangkat.',
-			href: '/layanan/sertifikasi',
-			icon: Radio
-		},
-		{
-			label: 'Konsultasi Spektrum',
-			description: 'Konsultasi penggunaan spektrum.',
-			href: '/layanan/konsultasi',
-			icon: MessageCircle
-		},
-		{
-			label: 'Informasi Perizinan',
-			description: 'Panduan dan informasi perizinan.',
-			href: '/layanan/perizinan',
-			icon: FileText
-		}
-	] as const;
+	let { data }: { data: ServicesData['services']['items'] } = $props();
+
+	const icons = {
+		'file-text': FileText,
+		'message-circle': MessageCircle,
+		radio: Radio
+	} as const;
 </script>
 
 <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
-	{#each services as service}
-		{@const Icon = service.icon}
+	{#each data as service}
+		{@const Icon = icons[service.icon]}
 
 		<a
 			href={service.href}
 			class="group relative aspect-[4/3] overflow-hidden rounded-[10px] bg-[#EAF1F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0755B5]/25 focus-visible:ring-offset-2 sm:rounded-[13px]"
 		>
-			<!-- IMAGE PLACEHOLDER -->
-			<div
-				class="absolute inset-0 grid place-items-center bg-gradient-to-br from-[#EEF4F7] to-[#DCE8EE]"
-			>
-				<div class="text-center">
-					<p
-						class="text-[6px] font-bold tracking-[0.1em] text-[#526775] uppercase sm:text-[8px]"
-					>
-						Image
-					</p>
-
-					<p class="mt-0.5 text-[7px] text-[#9AA9B2] sm:text-[9px]">
-						4 : 3
-					</p>
-				</div>
-			</div>
+			<img
+				src={service.image.src}
+				alt={service.image.alt}
+				loading="lazy"
+				decoding="async"
+				class="absolute inset-0 size-full object-cover"
+			/>
 
 			<!-- Overlay -->
 			<div

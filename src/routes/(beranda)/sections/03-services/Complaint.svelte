@@ -1,26 +1,22 @@
 <script lang="ts">
 	import { ArrowUpRight, Headphones } from '@lucide/svelte';
+	import type { ServicesData } from '../../data/03-services';
+
+	let { data }: { data: ServicesData['complaint'] } = $props();
 </script>
 
 <a
-	href="/layanan/pengaduan-gangguan"
+	href={data.href}
 	class="group relative block aspect-[5/2] min-h-0 overflow-hidden rounded-[12px] bg-[#0755B5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0755B5]/30 focus-visible:ring-offset-2 sm:rounded-[14px]"
-	aria-label="Pengaduan Gangguan Frekuensi"
+	aria-label={data.ariaLabel}
 >
-	<!-- IMAGE PLACEHOLDER -->
-	<div
-		class="absolute inset-0 grid place-items-center bg-gradient-to-br from-[#0874D1] to-[#06458F]"
-	>
-		<div class="text-center">
-			<p class="text-[7px] font-bold tracking-[0.12em] text-white/85 uppercase sm:text-[8px]">
-				Image Placeholder
-			</p>
-
-			<p class="mt-0.5 text-[8px] text-white/80 sm:text-[9px]">
-				5 : 2
-			</p>
-		</div>
-	</div>
+	<img
+		src={data.image.src}
+		alt={data.image.alt}
+		loading="lazy"
+		decoding="async"
+		class="absolute inset-0 size-full object-cover"
+	/>
 
 	<!-- Scrim -->
 	<div
@@ -44,13 +40,13 @@
 
 			<div class="min-w-0">
 				<p class="text-[6.5px] font-bold tracking-[0.1em] text-white/60 uppercase sm:text-[8px]">
-					Layanan prioritas
+					{data.eyebrow}
 				</p>
 
 				<h3
 					class="mt-0.5 truncate text-[9px] leading-tight font-bold text-white sm:text-[13px]"
 				>
-					Pengaduan Gangguan Frekuensi
+					{data.label}
 				</h3>
 			</div>
 		</div>
