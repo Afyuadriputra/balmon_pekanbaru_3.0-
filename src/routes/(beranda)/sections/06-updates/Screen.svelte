@@ -1,6 +1,9 @@
 <script lang="ts">
+	import type { UpdatesData } from '../../data/06-updates';
 	import News from './News.svelte';
 	import Organization from './Organization.svelte';
+
+	let { data }: { data: UpdatesData } = $props();
 </script>
 
 <section
@@ -15,14 +18,14 @@
 			LEFT — ORGANIZATION
 		================================================= -->
 		<div>
-			<Organization />
+			<Organization data={data.organization} />
 		</div>
 
 		<!-- =================================================
 			RIGHT — VIDEO + NEWS
 		================================================= -->
 		<div class="min-w-0">
-			<News />
+			<News data={data.news} />
 		</div>
 	</div>
 </section>
