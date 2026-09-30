@@ -39,7 +39,7 @@
 					class="group relative aspect-[16/9] overflow-hidden rounded-[12px] bg-[#E9F0F4]"
 				>
 					<img
-						src={item.image.src}
+						src={item.image.source.src}
 						alt={item.image.alt}
 						loading="lazy"
 						decoding="async"
