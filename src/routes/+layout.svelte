@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { onMount } from 'svelte';
+	import Lenis from 'lenis';
 	import '../app.css';
 
 	import Navbar from './_shell/Navbar.svelte';
@@ -10,6 +12,18 @@
 
 	let heroMode = $state(page.url.pathname === '/');
 	const isErrorPage = $derived(page.status >= 400);
+
+	onMount(() => {
+		const lenis = new Lenis({
+			autoRaf: true,
+			anchors: true,
+			smoothWheel: true,
+			wheelMultiplier: 0.9,
+			respectReducedMotion: true
+		});
+
+		return () => lenis.destroy();
+	});
 
 	$effect(() => {
 		const pathname = page.url.pathname;
