@@ -1,76 +1,103 @@
+import type { ImageMedia, LinkSource } from "$lib/content/media";
+
 export const services = {
-	services: {
-		heading: ['Mudah,', 'Cepat,', 'dan Transparan.'],
-		description: 'Layanan masyarakat dalam pengelolaan spektrum frekuensi radio.',
-		action: { label: 'Lihat Semua Layanan', href: '/layanan' },
-measurement: {
-	eyebrow: 'Layanan',
-	title: 'Permohonan Pengukuran',
-	href: '/layanan/pengukuran',
+  services: {
+    heading: ["Mudah,", "Cepat,", "dan Transparan."],
+    description:
+      "Layanan masyarakat dalam pengelolaan spektrum frekuensi radio.",
+    action: {
+      label: "Lihat Semua Layanan",
+      target: { type: "internal", href: "/layanan" } as LinkSource,
+    },
+    measurement: {
+      eyebrow: "Layanan",
+      title: "Permohonan Pengukuran",
+      target: { type: "internal", href: "/layanan/pengukuran" } as LinkSource,
 
-	image: {
-		src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqBs4n5AfFyZPB64QSLrWLeztjTR1SHdrNSYeag8-AlUe_mF8yPrLnBu4&s=10',
-		alt: 'Peralatan teknis untuk pengukuran dan monitoring'
-	},
+      image: {
+        source: {
+          type: "url",
+          src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqBs4n5AfFyZPB64QSLrWLeztjTR1SHdrNSYeag8-AlUe_mF8yPrLnBu4&s=10",
+        },
+        alt: "Peralatan teknis untuk pengukuran dan monitoring",
+      } as ImageMedia,
 
-	ratio: '5 : 2'
-},
-items: [
-	{
-		label: 'Sertifikasi Perangkat',
-		description: 'Informasi sertifikasi perangkat.',
-		href: '/layanan/sertifikasi',
-		icon: 'radio',
+      ratio: "5 : 2",
+    },
+    items: [
+      {
+        label: "Sertifikasi Perangkat",
+        description: "Informasi sertifikasi perangkat.",
+        target: {
+          type: "internal",
+          href: "/layanan/sertifikasi",
+        } as LinkSource,
+        icon: "radio",
 
-		image: {
-			src: 'https://radiokomunikasi.com/wp-content/uploads/2025/12/Jenis-Jenis-HT-Digital.webp',
-			alt: 'Perangkat elektronik dan komunikasi radio'
-		},
+        image: {
+          source: {
+            type: "url",
+            src: "https://radiokomunikasi.com/wp-content/uploads/2025/12/Jenis-Jenis-HT-Digital.webp",
+          },
+          alt: "Perangkat elektronik dan komunikasi radio",
+        } as ImageMedia,
 
-		ratio: '4 : 3'
-	},
-	{
-		label: 'Konsultasi Spektrum',
-		description: 'Konsultasi penggunaan spektrum.',
-		href: '/layanan/konsultasi',
-		icon: 'message-circle',
+        ratio: "4 : 3",
+      },
+      {
+        label: "Konsultasi Spektrum",
+        description: "Konsultasi penggunaan spektrum.",
+        target: { type: "internal", href: "/layanan/konsultasi" } as LinkSource,
+        icon: "message-circle",
 
-		image: {
-			src: 'https://balmonaceh.id/my_content/uploads/2025/08/WhatsApp-Image-2025-08-11-at-10.16.18_11549928-768x432.jpg',
-			alt: 'Diskusi dan konsultasi teknis'
-		},
+        image: {
+          source: {
+            type: "url",
+            src: "https://balmonaceh.id/my_content/uploads/2025/08/WhatsApp-Image-2025-08-11-at-10.16.18_11549928-768x432.jpg",
+          },
+          alt: "Diskusi dan konsultasi teknis",
+        } as ImageMedia,
 
-		ratio: '4 : 3'
-	},
-	{
-		label: 'Informasi Perizinan',
-		description: 'Panduan dan informasi perizinan.',
-		href: '/layanan/perizinan',
-		icon: 'file-text',
+        ratio: "4 : 3",
+      },
+      {
+        label: "Informasi Perizinan",
+        description: "Panduan dan informasi perizinan.",
+        target: { type: "internal", href: "/layanan/perizinan" } as LinkSource,
+        icon: "file-text",
 
-		image: {
-			src: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Hx12jd4pLBEXwkRgt4cuQ4dwADa7C0Xi92SE9XkSwqCgvehCFJssAZIM&s=10',
-			alt: 'Dokumen dan administrasi layanan'
-		},
+        image: {
+          source: {
+            type: "url",
+            src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Hx12jd4pLBEXwkRgt4cuQ4dwADa7C0Xi92SE9XkSwqCgvehCFJssAZIM&s=10",
+          },
+          alt: "Dokumen dan administrasi layanan",
+        } as ImageMedia,
 
-		ratio: '4 : 3'
-	}
-]
-	},
-complaint: {
-	label: 'Pengaduan Gangguan Frekuensi',
-	ariaLabel: 'Pengaduan Gangguan Frekuensi',
-	eyebrow: 'Layanan prioritas',
-	href: '/layanan/pengaduan-gangguan',
+        ratio: "4 : 3",
+      },
+    ],
+  },
+  complaint: {
+    label: "Pengaduan Gangguan Frekuensi",
+    ariaLabel: "Pengaduan Gangguan Frekuensi",
+    eyebrow: "Layanan prioritas",
+    target: {
+      type: "internal",
+      href: "/layanan/pengaduan-gangguan",
+    } as LinkSource,
 
-	image: {
-		src: 'https://postel.go.id/uploads/pages/20241218003332-Picture1.png',
-		alt: 'Infrastruktur radio dan komunikasi'
-	},
+    image: {
+      source: {
+        type: "url",
+        src: "https://postel.go.id/uploads/pages/20241218003332-Picture1.png",
+      },
+      alt: "Infrastruktur radio dan komunikasi",
+    } as ImageMedia,
 
-	ratio: '5 : 2',
-	icon: 'headphones'
-}
+    ratio: "5 : 2",
+    icon: "headphones",
+  },
 } as const;
 
 export type ServicesData = typeof services;
