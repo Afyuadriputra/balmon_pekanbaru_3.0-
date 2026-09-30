@@ -1,14 +1,10 @@
 <script lang="ts">
+	import type { RoleData } from '../../data/02-role';
+
 	import About from './About.svelte';
 	import Functions from './Functions.svelte';
 
-	const monitoredObjects = [
-		'Stasiun Radio & TV',
-		'Seluler & BTS',
-		'Link Microwave',
-		'Satelit',
-		'Perangkat IoT & Radio Lainnya'
-	] as const;
+	let { data }: { data: RoleData } = $props();
 </script>
 
 <section
@@ -25,12 +21,12 @@
 		>
 			<!-- LEFT : ABOUT -->
 			<div class="min-w-0">
-				<About />
+				<About data={data.about} />
 			</div>
 
 			<!-- RIGHT : IMAGE + FUNCTIONS -->
 			<div class="min-w-0">
-				<Functions />
+				<Functions data={data.functions} />
 			</div>
 		</div>
 
@@ -38,18 +34,17 @@
 			BOTTOM VISUAL STRIP
 		===================================================== -->
 		<div class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-5">
-			{#each monitoredObjects as item}
+			{#each data.monitoredObjects as item}
 				<div
 					class="group relative aspect-[16/9] overflow-hidden rounded-[12px] bg-[#E9F0F4]"
 				>
-					<!-- IMAGE PLACEHOLDER -->
-					<div class="absolute inset-0 grid place-items-center">
-						<span
-							class="text-[8px] font-bold tracking-[0.12em] text-[#526775] uppercase"
-						>
-							16 : 9
-						</span>
-					</div>
+					<img
+						src={item.image.src}
+						alt={item.image.alt}
+						loading="lazy"
+						decoding="async"
+						class="absolute inset-0 size-full object-cover"
+					/>
 
 					<!-- Label -->
 					<div
@@ -58,7 +53,7 @@
 						<p
 							class="text-[8px] leading-3 font-semibold text-white sm:text-[9px]"
 						>
-							{item}
+							{item.label}
 						</p>
 					</div>
 				</div>
