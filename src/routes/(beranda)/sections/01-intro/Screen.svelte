@@ -1,25 +1,21 @@
 <script lang="ts">
+	import type {
+		HeroData,
+		QuickAccessData
+	} from '../../data/01-intro';
+
 	import Hero from './Hero.svelte';
 	import QuickAccess from './QuickAccess.svelte';
 
-	type HeroData = {
-		eyebrow: string;
-		title: string;
-		description: string;
-		primaryAction: {
-			label: string;
-			href: string;
-		};
-		secondaryAction: {
-			label: string;
-			href: string;
-		};
+	type IntroData = {
+		hero: HeroData;
+		quickAccess: QuickAccessData;
 	};
 
-	let { hero }: { hero: HeroData } = $props();
+	let { data }: { data: IntroData } = $props();
 </script>
 
 <div>
-	<Hero data={hero} />
-	<QuickAccess />
+	<Hero data={data.hero} />
+	<QuickAccess data={data.quickAccess} />
 </div>

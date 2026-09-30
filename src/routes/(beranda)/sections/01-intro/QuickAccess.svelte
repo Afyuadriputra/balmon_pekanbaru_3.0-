@@ -1,19 +1,33 @@
 <script lang="ts">
-	import { ArrowUpRight, CircleHelp, RadioTower, ShieldCheck, Waves } from '@lucide/svelte';
+	import {
+		ArrowUpRight,
+		CircleHelp,
+		RadioTower,
+		ShieldCheck,
+		Waves
+	} from '@lucide/svelte';
 
-	const items = [
-		{ label: 'Monitoring Spektrum', desc: 'Pantau penggunaan frekuensi', href: '/profil/tugas-fungsi', icon: Waves, priority: false },
-		{ label: 'Pengawasan Frekuensi', desc: 'Jaga spektrum tetap tertib', href: '/layanan/layanan-frekuensi', icon: ShieldCheck, priority: false },
-		{ label: 'Pengaduan Gangguan', desc: 'Laporkan interferensi radio', href: '/layanan/pengaduan-gangguan', icon: RadioTower, priority: true },
-		{ label: 'Informasi & FAQ', desc: 'Temukan informasi Balmon', href: '/layanan/faq', icon: CircleHelp, priority: false }
-	] as const;
+	import type { QuickAccessData } from '../../data/01-intro';
+
+	let { data }: { data: QuickAccessData } = $props();
+
+	const icons = {
+		waves: Waves,
+		'shield-check': ShieldCheck,
+		'radio-tower': RadioTower,
+		'circle-help': CircleHelp
+	} as const;
 </script>
 
-<nav aria-label="Akses cepat" data-sveltekit-preload-data="hover" class="relative z-20 -mt-10 px-4 sm:-mt-12 sm:px-6 lg:-mt-14">
+<nav
+	aria-label="Akses cepat"
+	data-sveltekit-preload-data="hover"
+	class="relative z-20 -mt-10 px-4 sm:-mt-12 sm:px-6 lg:-mt-14"
+>
 	<div class="mx-auto max-w-[1280px]">
 		<div class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-			{#each items as item}
-				{@const Icon = item.icon}
+			{#each data as item}
+				{@const Icon = icons[item.icon]}
 
 				<a
 					href={item.href}
@@ -23,7 +37,9 @@
 						<span
 							class={[
 								'grid size-10 shrink-0 place-items-center rounded-xl transition-transform duration-200 group-hover:scale-105 sm:size-11',
-								item.priority ? 'bg-[#9B0010]/[.07] text-[#9B0010]' : 'bg-[#EEF6FA] text-[#174F82]'
+								item.priority
+									? 'bg-[#9B0010]/[.07] text-[#9B0010]'
+									: 'bg-[#EEF6FA] text-[#174F82]'
 							]}
 						>
 							<Icon size={19} strokeWidth={1.8} />
@@ -33,14 +49,18 @@
 							<span
 								class={[
 									'block text-[11.5px] leading-4.5 font-bold sm:text-[13px]',
-									item.priority ? 'text-[#7E1720]' : 'text-[#17344A]'
+									item.priority
+										? 'text-[#7E1720]'
+										: 'text-[#17344A]'
 								]}
 							>
 								{item.label}
 							</span>
 
-							<span class="mt-1 block text-[9.5px] leading-4 text-[#526775] sm:text-[10.5px]">
-								{item.desc}
+							<span
+								class="mt-1 block text-[9.5px] leading-4 text-[#526775] sm:text-[10.5px]"
+							>
+								{item.description}
 							</span>
 						</span>
 					</div>
@@ -50,7 +70,9 @@
 						strokeWidth={1.8}
 						class={[
 							'shrink-0 transition duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5',
-							item.priority ? 'text-[#9B0010]/50 group-hover:text-[#9B0010]' : 'text-[#78909E]/50 group-hover:text-[#174F82]'
+							item.priority
+								? 'text-[#9B0010]/50 group-hover:text-[#9B0010]'
+								: 'text-[#78909E]/50 group-hover:text-[#174F82]'
 						]}
 					/>
 				</a>
