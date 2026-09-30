@@ -14,13 +14,17 @@
 
 <svelte:head>
 	<title>{data.meta.title}</title>
-	<meta name="description" content={data.meta.description} />
+	<meta
+		name="description"
+		content={data.meta.description}
+	/>
 </svelte:head>
 
-<IntroScreen hero={data.hero} />
-<RoleScreen />
-<ServicesScreen />
-<CoverageScreen />
-<PerformanceScreen />
-<UpdatesScreen />
-<ConnectScreen />
+<IntroScreen data={data.intro} />
+
+<RoleScreen data={data.role} />
+<ServicesScreen data={data.services} />
+<CoverageScreen data={data.coverage} />
+<PerformanceScreen data={data.performance} />
+<UpdatesScreen data={data.updates} />
+<ConnectScreen data={data.connect} />
