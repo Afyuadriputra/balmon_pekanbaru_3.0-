@@ -1,6 +1,9 @@
 <script lang="ts">
+	import type { ConnectData } from '../../data/07-connect';
 	import Education from './Education.svelte';
 	import Contact from './Contact.svelte';
+
+	let { data }: { data: ConnectData } = $props();
 </script>
 
 <section
@@ -13,10 +16,10 @@
 			class="grid items-stretch gap-3 lg:grid-cols-[0.88fr_2.12fr] lg:gap-4 xl:grid-cols-[0.82fr_2.18fr] xl:gap-5"
 		>
 			<!-- LEFT EDITORIAL -->
-			<Education />
+			<Education data={data.education} />
 
 			<!-- RIGHT BENTO -->
-			<Contact />
+			<Contact data={data.contact} />
 		</div>
 	</div>
 </section>

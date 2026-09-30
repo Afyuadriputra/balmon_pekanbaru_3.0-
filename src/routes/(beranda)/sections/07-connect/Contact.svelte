@@ -12,48 +12,18 @@
 		Phone,
 		TriangleAlert
 	} from '@lucide/svelte';
+	import type { ConnectData } from '../../data/07-connect';
 
-	const latitude = 0.4410711688313704;
-	const longitude = 101.42136007621846;
-
-	const googleMapsUrl =
-		`https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
-
-	const googleMapsEmbedUrl =
-		`https://www.google.com/maps?q=${latitude},${longitude}&z=17&hl=id&output=embed`;
+	let { data }: { data: ConnectData['contact'] } = $props();
 
 	let mapLoaded = $state(false);
 
-	const actions = [
-		{
-			label: 'Edukasi Spektrum',
-			description: 'Materi, video, dan pembelajaran',
-			href: '/edukasi',
-			icon: BookOpen,
-			tone: 'blue'
-		},
-		{
-			label: 'FAQ',
-			description: 'Pertanyaan yang sering ditanyakan',
-			href: '/layanan/faq',
-			icon: CircleHelp,
-			tone: 'blue'
-		},
-		{
-			label: 'Kontak Kami',
-			description: 'Pertanyaan atau konsultasi',
-			href: '/kontak',
-			icon: MessageCircle,
-			tone: 'blue'
-		},
-		{
-			label: 'Pengaduan',
-			description: 'Laporkan gangguan frekuensi',
-			href: '/layanan/pengaduan-gangguan',
-			icon: TriangleAlert,
-			tone: 'danger'
-		}
-	] as const;
+	const icons = {
+		'book-open': BookOpen,
+		'circle-help': CircleHelp,
+		'message-circle': MessageCircle,
+		'triangle-alert': TriangleAlert
+	} as const;
 </script>
 
 <div class="grid gap-2.5 sm:gap-3">
@@ -63,8 +33,8 @@
 	===================================================== -->
 
 	<div class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
-		{#each actions as action}
-			{@const Icon = action.icon}
+		{#each data.actions as action}
+			{@const Icon = icons[action.icon]}
 
 			<a
 				href={action.href}
@@ -131,10 +101,10 @@
 				</div>
 
 				<a
-					href={googleMapsUrl}
+					href={data.googleMapsUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="Buka lokasi Balmon Pekanbaru di Google Maps"
+					aria-label={data.address.ariaLabel}
 					class="grid size-6 place-items-center rounded-full bg-[#F3F7FA] text-[#1761A0]"
 				>
 					<ArrowUpRight size={11} strokeWidth={1.8} />
@@ -144,24 +114,22 @@
 			<p
 				class="mt-3 text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase"
 			>
-				Alamat Kantor
+				{data.address.eyebrow}
 			</p>
 
 			<p
 				class="mt-1 text-[8px] leading-[1.5] text-[#526775] sm:text-[9px]"
 			>
-				Jl. Soekarno - Hatta No. 244,
-				Arengka Atas, Pekanbaru,
-				Riau 28125
+				{data.address.text}
 			</p>
 
 			<a
-				href={googleMapsUrl}
+				href={data.googleMapsUrl}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="mt-3 inline-flex min-h-7 items-center gap-1.5 rounded-md border border-[#BFD5E2] px-2.5 text-[8px] font-semibold text-[#1761A0] transition hover:bg-[#1761A0] hover:text-white"
 			>
-				<span>Petunjuk Lokasi</span>
+				<span>{data.address.directions}</span>
 				<ArrowRight size={10} strokeWidth={1.8} />
 			</a>
 		</div>
@@ -172,8 +140,8 @@
 		>
 			{#if mapLoaded}
 				<iframe
-					src={googleMapsEmbedUrl}
-					title="Lokasi Balmon Pekanbaru di Google Maps"
+					src={data.googleMapsEmbedUrl}
+					title={data.mapTitle}
 					class="absolute inset-0 size-full border-0"
 					referrerpolicy="no-referrer-when-downgrade"
 					allowfullscreen
@@ -185,7 +153,7 @@
 					class="absolute inset-0 flex min-h-[190px] w-full flex-col items-center justify-center gap-2 bg-[#EAF1F5] text-sm font-semibold text-[#174F82] transition-colors hover:bg-[#E1EDF3] focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0874D1]"
 				>
 					<MapPinned size={22} strokeWidth={1.8} aria-hidden="true" />
-					<span>Muat peta interaktif</span>
+					<span>{data.mapAction}</span>
 				</button>
 			{/if}
 
@@ -201,19 +169,19 @@
 					/>
 
 					<span class="text-[8px] font-bold text-[#173B53]">
-						Balmon Pekanbaru
+						{data.mapBadge}
 					</span>
 				</div>
 			</div>
 
 			<!-- Google Maps CTA -->
 			<a
-				href={googleMapsUrl}
+				href={data.googleMapsUrl}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="absolute right-2.5 bottom-2.5 inline-flex min-h-7 items-center gap-1.5 rounded-md bg-[#174F82] px-2.5 text-[8px] font-semibold text-white shadow-md transition hover:bg-[#123F69]"
 			>
-				<span>Buka Google Maps</span>
+				<span>{data.openMapLabel}</span>
 				<ArrowUpRight size={10} strokeWidth={1.8} />
 			</a>
 		</div>
@@ -225,14 +193,14 @@
 			<p
 				class="text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase"
 			>
-				Hubungi Kami
+				{data.contactHeading}
 			</p>
 
 			<div class="mt-3 space-y-2.5">
 
 				<!-- Phone -->
 				<a
-					href="tel:+6276165735"
+					href={data.phone.href}
 					class="group flex items-center gap-2"
 				>
 					<div class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
@@ -240,13 +208,13 @@
 					</div>
 
 					<span class="text-[8px] font-medium text-[#647984]">
-						(0761) 65735
+						{data.phone.label}
 					</span>
 				</a>
 
 				<!-- Email -->
 				<a
-					href="mailto:upt_pekanbaru@postel.go.id"
+					href={data.email.href}
 					class="group flex min-w-0 items-center gap-2"
 				>
 					<div class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
@@ -254,13 +222,13 @@
 					</div>
 
 					<span class="truncate text-[8px] font-medium text-[#647984]">
-						upt_pekanbaru@postel.go.id
+						{data.email.label}
 					</span>
 				</a>
 
 				<!-- Instagram -->
 				<a
-					href="https://www.instagram.com/balmon_pekanbaru/"
+					href={data.instagram.href}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="group flex items-center gap-2"
@@ -270,7 +238,7 @@
 					</div>
 
 					<span class="text-[8px] font-medium text-[#647984]">
-						@balmon_pekanbaru
+						{data.instagram.label}
 					</span>
 
 					<ArrowUpRight
@@ -287,8 +255,8 @@
 					</div>
 
 					<span class="text-[8px] leading-[1.4] text-[#647984]">
-						Senin – Jumat<br />
-						08.00 – 16.00 WIB
+						{data.hours.days}<br />
+						{data.hours.time}
 					</span>
 				</div>
 			</div>
