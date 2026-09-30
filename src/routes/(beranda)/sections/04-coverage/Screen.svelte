@@ -1,5 +1,8 @@
 <script lang="ts">
+	import type { CoverageData } from '../../data/04-coverage';
 	import WorkRegion from './WorkRegion.svelte';
+
+	let { data }: { data: CoverageData } = $props();
 </script>
 
 <section
@@ -8,6 +11,6 @@
 	aria-labelledby="work-region-title"
 >
 	<div class="mx-auto w-full max-w-[1320px]">
-		<WorkRegion />
+		<WorkRegion data={data} />
 	</div>
 </section>

@@ -1,41 +1,9 @@
 <script lang="ts">
-	import { ArrowRight, MapPinned } from '@lucide/svelte';
+	import { ArrowRight } from '@lucide/svelte';
+	import type { CoverageData } from '../../data/04-coverage';
 
-	const statistics = [
-		{
-			value: '9',
-			label: 'Kabupaten'
-		},
-		{
-			value: '2',
-			label: 'Kota'
-		},
-		{
-			value: '12',
-			label: 'Titik Monitor'
-		}
-	] as const;
+	let { data }: { data: CoverageData } = $props();
 
-	const spectrumItems = [
-		{
-			label: 'Komunikasi Seluler'
-		},
-		{
-			label: 'Penyiaran Radio & TV'
-		},
-		{
-			label: 'Transportasi'
-		},
-		{
-			label: 'Maritim'
-		},
-		{
-			label: 'Penerbangan'
-		},
-		{
-			label: 'Layanan Darurat'
-		}
-	] as const;
 </script>
 
 <div class="flex flex-col gap-4 sm:gap-5 lg:gap-6">
@@ -58,7 +26,7 @@
 				<p
 					class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]"
 				>
-					Wilayah Kerja
+					{data.workRegion.eyebrow}
 				</p>
 			</div>
 
@@ -66,24 +34,23 @@
 				id="work-region-title"
 				class="mt-2.5 max-w-[470px] text-[clamp(2.3rem,4.6vw,4.45rem)] leading-[0.89] font-bold tracking-[-0.068em] text-[#102F46]"
 			>
-				Provinsi Riau
+				{data.workRegion.heading.first}
 				<span class="block text-[#1761A0]">
-					dan Sekitarnya.
+					{data.workRegion.heading.second}
 				</span>
 			</h2>
 
 			<p
 				class="mt-4 max-w-[350px] text-[11px] leading-[1.6] text-[#526775] sm:text-[12px] sm:leading-[1.65]"
 			>
-				Pemantauan spektrum dilakukan di seluruh wilayah Riau untuk
-				memastikan komunikasi tetap tertib dan andal.
+				{data.workRegion.description}
 			</p>
 
 			<a
-				href="/profil/wilayah-kerja"
+				href={data.workRegion.action.href}
 				class="group mt-4 inline-flex min-h-9 w-fit items-center gap-2 rounded-lg bg-[#123F69] px-3.5 text-[10px] font-semibold text-white shadow-[0_7px_18px_rgba(18,63,105,.12)] transition duration-200 hover:-translate-y-px hover:bg-[#0B3154] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174F82]/25 focus-visible:ring-offset-2 sm:mt-5"
 			>
-				<span>Lihat Peta Interaktif</span>
+				<span>{data.workRegion.action.label}</span>
 
 				<ArrowRight
 					size={13}
@@ -115,29 +82,14 @@
 				></div>
 
 				<!-- Placeholder -->
-				<div
-					class="absolute inset-0 flex items-center justify-center"
-				>
-					<div class="text-center">
-						<div
-							class="mx-auto grid size-11 place-items-center rounded-full bg-white/75 text-[#1761A0] shadow-[0_6px_20px_rgba(18,63,105,.08)] backdrop-blur-sm"
-						>
-							<MapPinned
-								size={21}
-								strokeWidth={1.6}
-							/>
-						</div>
-
-						<p
-							class="mt-2 text-[8px] font-bold tracking-[0.14em] text-[#496B7D] uppercase sm:text-[9px]"
-						>
-							Map Placeholder
-						</p>
-
-						<p class="mt-0.5 text-[8px] text-[#8296A2]">
-							Rasio 4 : 3
-						</p>
-					</div>
+				<div class="absolute inset-0 flex items-center justify-center">
+					<img
+						src={data.spectrumContext.image.src}
+						alt={data.spectrumContext.image.alt}
+						loading="lazy"
+						decoding="async"
+						class="size-full object-cover"
+					/>
 				</div>
 
 				<!-- Location marker -->
@@ -153,14 +105,14 @@
 					class="absolute bottom-3 left-3 rounded-lg bg-white/85 px-2.5 py-1.5 shadow-sm backdrop-blur-md"
 				>
 					<p class="text-[8px] font-bold tracking-[0.1em] text-[#123F69] uppercase">
-						Riau
+						{data.workRegion.map.regionLabel}
 					</p>
 				</div>
 			</div>
 
 			<!-- STATISTICS -->
 			<div class="grid grid-rows-3 gap-2.5">
-				{#each statistics as stat, index}
+				{#each data.workRegion.statistics as stat, index}
 					<div
 						class="group flex min-w-0 flex-col justify-center rounded-[14px] bg-white px-3 shadow-[0_5px_18px_rgba(16,47,70,.045)] transition duration-200 hover:-translate-y-px"
 					>
@@ -204,21 +156,21 @@
 					<p
 						class="text-[8px] font-bold tracking-[0.17em] text-[#67CFF7] uppercase sm:text-[9px]"
 					>
-						Spectrum Context
+						{data.spectrumContext.eyebrow}
 					</p>
 
 					<h3
 						id="spectrum-context-title"
 						class="mt-1 text-[17px] leading-[1.05] font-bold tracking-[-0.04em] text-white sm:text-[20px] lg:text-[22px]"
 					>
-						Spektrum dalam kehidupan sehari-hari.
+						{data.spectrumContext.title}
 					</h3>
 				</div>
 
 				<p
 					class="hidden max-w-[270px] text-right text-[8px] leading-4 text-white/75 md:block"
 				>
-					Satu spektrum, banyak aktivitas.
+					{data.spectrumContext.summary}
 				</p>
 			</div>
 
@@ -228,35 +180,28 @@
 			<div
 				class="mt-3 grid grid-cols-3 gap-2 sm:mt-4 sm:gap-2.5 lg:grid-cols-6"
 			>
-				{#each spectrumItems as item, index}
+				{#each data.spectrumContext.items as item, index}
 					<a
-						href="/profil/tugas-fungsi"
+						href={data.spectrumContext.href}
 						class="group relative aspect-[16/9] overflow-hidden rounded-[11px] bg-[#174968] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#062D4A]"
 						aria-label={item.label}
 					>
-						<!-- IMAGE PLACEHOLDER -->
-						<div
-							class="absolute inset-0 bg-gradient-to-br from-[#205777] to-[#0B3856]"
-						>
-							<div
-								class="absolute inset-0 opacity-[0.10]"
-								style="background-image:radial-gradient(circle at 30% 30%,white 1px,transparent 1px);background-size:18px 18px;"
-							></div>
+<!-- IMAGE -->
+<div class="absolute inset-0 bg-gradient-to-br from-[#205777] to-[#0B3856]">
+	<img
+		src={item.image.src}
+		alt={item.image.alt}
+		loading="lazy"
+		decoding="async"
+		class="size-full object-cover"
+	/>
 
-							<div class="absolute inset-0 grid place-items-center">
-								<div class="text-center">
-									<p
-										class="text-[6px] font-bold tracking-[0.12em] text-white/75 uppercase sm:text-[7px]"
-									>
-										Image
-									</p>
-
-									<p class="mt-0.5 text-[7px] text-white/25">
-										16 : 9
-									</p>
-								</div>
-							</div>
-						</div>
+	<div
+		class="absolute inset-0 opacity-[0.10]"
+		style="background-image:radial-gradient(circle at 30% 30%,white 1px,transparent 1px);background-size:18px 18px;"
+		aria-hidden="true"
+	></div>
+</div>
 
 						<!-- image scrim -->
 						<div
