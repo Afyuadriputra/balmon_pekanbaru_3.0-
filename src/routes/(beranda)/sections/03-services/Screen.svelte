@@ -1,145 +1,257 @@
 <script lang="ts">
-  import { ArrowRight } from "@lucide/svelte";
-  import type { ServicesData } from "../../data/03-services";
-  import { reveal } from "$lib/actions/reveal";
+	import { ArrowRight, ArrowUpRight } from '@lucide/svelte';
+	import type { ServicesData } from '../../data/03-services';
+	import { reveal } from '$lib/actions/reveal';
 
-  import Complaint from "./Complaint.svelte";
-  import Services from "./Services.svelte";
+	import sectionBackground from '../03-services/asset/section3.webp';
 
-  let { data }: { data: ServicesData } = $props();
+	import Complaint from './Complaint.svelte';
+	import ServiceCard from './ServiceCard.svelte';
+
+	let { data }: { data: ServicesData } = $props();
 </script>
 
 <section
-  id="services"
-  class="flex min-h-[100svh] items-center overflow-hidden bg-[#F8FBFD] px-4 py-5 sm:px-7 sm:py-8 lg:px-10 lg:py-12 [content-visibility:auto] [contain-intrinsic-size:100svh]"
-  aria-labelledby="services-title"
+	id="services"
+	class="relative overflow-hidden bg-[#F8FBFD] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 xl:px-10"
+	aria-labelledby="services-title"
 >
-  <div
-    class="mx-auto grid w-full max-w-[1280px] items-center gap-4 sm:gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-8 xl:grid-cols-[0.7fr_1.3fr] xl:gap-10"
-  >
-    <!-- =====================================================
-			INTRO
-		===================================================== -->
-    <div class="flex min-w-0 flex-col justify-center">
-      <!-- Heading -->
-      <h2
-        use:reveal
-        id="services-title"
-        class="max-w-[430px] text-[clamp(2rem,9vw,2.8rem)] leading-[0.91] font-bold tracking-[-0.065em] text-[#102F46] sm:text-[clamp(2.4rem,4.3vw,4.35rem)] lg:max-w-[430px]"
-      >
-        <span class="sm:block">{data.services.heading[0]}</span>
-        <span class="sm:block text-[#1761A0]">{data.services.heading[1]}</span>
-        <span class="sm:block">{data.services.heading[2]}</span>
-      </h2>
+	<!-- Background -->
+	<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+		<img
+			src={sectionBackground}
+			alt=""
+			loading="lazy"
+			decoding="async"
+			class="size-full object-cover opacity-[0.16]"
+		/>
 
-      <!-- Description -->
-      <p
-        class="mt-3 max-w-[330px] text-[9px] leading-[1.5] text-[#526775] sm:mt-5 sm:text-[12px] sm:leading-[1.65]"
-      >
-        {data.services.description}
-      </p>
+		<div class="absolute inset-0 bg-[#F8FBFD]/86"></div>
+	</div>
 
-      <!-- CTA -->
-      <a
-        href={data.services.action.target.href}
-        target={data.services.action.target.type === "external"
-          ? "_blank"
-          : undefined}
-        rel={data.services.action.target.type === "external"
-          ? "noopener noreferrer"
-          : undefined}
-        download={data.services.action.target.type === "file" &&
-        data.services.action.target.download
-          ? true
-          : undefined}
-        class="group mt-3 inline-flex min-h-8 w-fit items-center gap-1.5 rounded-lg border border-[#AFC7D6] bg-white px-3 text-[8px] font-semibold text-[#174F82] shadow-[0_2px_8px_rgba(16,47,70,.03)] transition-all duration-200 hover:border-[#174F82] hover:bg-[#174F82] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174F82]/20 sm:mt-5 sm:min-h-9 sm:gap-2 sm:px-3.5 sm:text-[10px]"
-      >
-        <span>{data.services.action.label}</span>
+	<div
+		class="
+			relative mx-auto grid w-full max-w-[1720px]
 
-        <ArrowRight
-          size={11}
-          strokeWidth={1.8}
-          class="transition-transform duration-200 group-hover:translate-x-0.5 sm:size-[13px]"
-        />
-      </a>
-    </div>
+			grid-cols-4
+			auto-rows-[68px]
+			gap-3
 
-    <!-- =====================================================
-			BENTO
-		===================================================== -->
-    <div class="grid min-w-0 gap-1.5 sm:gap-3">
-      <!-- TOP FEATURED SERVICES -->
-      <div class="grid grid-cols-2 gap-1.5 sm:gap-3">
-        <Complaint data={data.complaint} />
+			lg:grid-cols-7
+			lg:grid-rows-[repeat(12,64px)]
+			lg:auto-rows-auto
+			lg:gap-4
 
-        <a
-          href={data.services.measurement.target.href}
-          target={data.services.measurement.target.type === "external"
-            ? "_blank"
-            : undefined}
-          rel={data.services.measurement.target.type === "external"
-            ? "noopener noreferrer"
-            : undefined}
-          download={data.services.measurement.target.type === "file" &&
-          data.services.measurement.target.download
-            ? true
-            : undefined}
-          class="group relative block aspect-[5/2] overflow-hidden rounded-[12px] bg-[#E7EFF4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0755B5]/25 focus-visible:ring-offset-2 sm:rounded-[14px]"
-        >
-          <img
-            src={data.services.measurement.image.source.src}
-            alt={data.services.measurement.image.alt}
-            loading="lazy"
-            decoding="async"
-            class="absolute inset-0 size-full object-cover"
-          />
+			xl:grid-rows-[repeat(12,72px)]
+			xl:gap-5
+		"
+	>
+		<!-- 1 Intro -->
+		<div
+			class="
+				col-span-4 row-span-4 row-start-1
 
-          <!-- Scrim -->
-          <div
-            class="absolute inset-0 bg-gradient-to-r from-white/85 via-white/20 to-transparent"
-          ></div>
+				lg:col-span-2
+				lg:row-span-8
+				lg:row-start-3
+			"
+		>
+			<div
+				use:reveal
+				class="flex size-full flex-col justify-center lg:pr-8 xl:pr-12"
+			>
+				<div class="flex items-center gap-3">
+					<span
+						class="h-6 w-[2px] rounded-full bg-[#0874D1]"
+						aria-hidden="true"
+					></span>
 
-          <!-- Content -->
-          <div
-            class="absolute inset-0 flex items-center justify-between gap-1 px-2 py-1.5 sm:gap-3 sm:p-4"
-          >
-            <div class="flex min-w-0 items-center gap-1.5 sm:gap-3">
-              <div
-                class="grid size-7 shrink-0 place-items-center rounded-full bg-[#0874D1] text-white shadow-sm sm:size-10"
-              >
-                <ArrowRight
-                  size={12}
-                  strokeWidth={1.8}
-                  class="-rotate-45 sm:size-[17px]"
-                />
-              </div>
+					<p
+						class="text-[9px] font-bold tracking-[0.28em] text-[#1761A0] uppercase"
+					>
+						Layanan Publik
+					</p>
+				</div>
 
-              <div class="min-w-0">
-                <p
-                  class="hidden text-[8px] font-bold tracking-[0.12em] text-[#6D8290] uppercase sm:block"
-                >
-                  Layanan
-                </p>
+				<h2
+					id="services-title"
+					class="mt-5 max-w-[430px] text-[clamp(2.55rem,4.2vw,4.8rem)] leading-[0.87] font-bold tracking-[-0.07em] text-[#102F46]"
+				>
+					<span class="block">
+						{data.services.heading[0]}
+					</span>
 
-                <h3
-                  class="truncate text-[8px] leading-tight font-bold text-[#12395B] sm:mt-1 sm:text-[14px]"
-                >
-                  {data.services.measurement.title}
-                </h3>
-              </div>
-            </div>
+					<span class="block text-[#1761A0]">
+						{data.services.heading[1]}
+					</span>
 
-            <span
-              class="hidden size-8 shrink-0 place-items-center rounded-full bg-white/90 text-[#0755B5] shadow-sm sm:grid"
-            >
-              <ArrowRight size={14} strokeWidth={1.8} />
-            </span>
-          </div>
-        </a>
-      </div>
+					<span class="block">
+						{data.services.heading[2]}
+					</span>
+				</h2>
 
-      <!-- THREE COMPACT SERVICE CARDS -->
-      <Services data={data.services.items} />
-    </div>
-  </div>
+				<p
+					class="mt-5 max-w-[355px] text-[12px] leading-[1.7] text-[#607482] sm:text-[13px]"
+				>
+					{data.services.description}
+				</p>
+
+				<a
+					href={data.services.action.target.href}
+					target={data.services.action.target.type === 'external'
+						? '_blank'
+						: undefined}
+					rel={data.services.action.target.type === 'external'
+						? 'noopener noreferrer'
+						: undefined}
+					download={data.services.action.target.type === 'file' &&
+					data.services.action.target.download
+						? true
+						: undefined}
+					class="group mt-6 inline-flex min-h-11 w-fit items-center gap-4 rounded-full bg-[#0874D1] px-5 text-[10px] font-semibold text-white shadow-[0_10px_28px_rgba(8,116,209,.15)] transition duration-200 hover:-translate-y-px hover:bg-[#075FAF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0874D1]/30 focus-visible:ring-offset-2"
+				>
+					<span>{data.services.action.label}</span>
+
+					<ArrowRight
+						size={13}
+						strokeWidth={1.8}
+						class="transition-transform duration-200 group-hover:translate-x-0.5"
+					/>
+				</a>
+			</div>
+		</div>
+
+		<!-- 2 Complaint -->
+		<div
+			class="
+				col-span-4 row-span-3 row-start-5
+
+				lg:col-span-3
+				lg:row-span-2
+				lg:col-start-4
+				lg:row-start-3
+			"
+		>
+			<Complaint data={data.complaint} />
+		</div>
+
+		<!-- 3 Measurement -->
+		<div
+			class="
+				col-span-2 row-span-3
+				col-start-1 row-start-8
+
+				lg:col-span-2
+				lg:row-span-2
+				lg:col-start-3
+				lg:row-start-5
+			"
+		>
+			<a
+				href={data.services.measurement.target.href}
+				target={data.services.measurement.target.type === 'external'
+					? '_blank'
+					: undefined}
+				rel={data.services.measurement.target.type === 'external'
+					? 'noopener noreferrer'
+					: undefined}
+				download={data.services.measurement.target.type === 'file' &&
+				data.services.measurement.target.download
+					? true
+					: undefined}
+				class="group relative block size-full overflow-hidden rounded-[20px] bg-[#E6EFF4] shadow-[0_10px_32px_rgba(16,47,70,.07)] ring-1 ring-[#DCE7EE]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0874D1]/25 lg:rounded-[24px]"
+			>
+				<img
+					src={data.services.measurement.image.source.src}
+					alt={data.services.measurement.image.alt}
+					loading="lazy"
+					decoding="async"
+					class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+				/>
+
+				<div
+					class="absolute inset-0 bg-gradient-to-t from-[#082D47]/80 via-[#082D47]/5 to-transparent"
+				></div>
+
+				<div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+					<div class="min-w-0">
+						<p
+							class="text-[8px] font-bold tracking-[0.17em] text-white/65 uppercase"
+						>
+							Layanan
+						</p>
+
+						<h3
+							class="mt-1 text-[13px] leading-[1.05] font-bold tracking-[-0.025em] text-white xl:text-[16px]"
+						>
+							{data.services.measurement.title}
+						</h3>
+					</div>
+
+					<span
+						class="grid size-8 shrink-0 place-items-center rounded-full border border-white/35 bg-white/12 text-white backdrop-blur-sm transition-colors duration-200 group-hover:bg-[#0874D1]"
+						aria-hidden="true"
+					>
+						<ArrowUpRight size={14} strokeWidth={1.7} />
+					</span>
+				</div>
+			</a>
+		</div>
+
+		<!-- 4 Service -->
+		<div
+			class="
+				col-span-2 row-span-3
+				col-start-3 row-start-8
+
+				lg:col-span-2
+				lg:row-span-2
+				lg:col-start-6
+				lg:row-start-5
+			"
+		>
+			<ServiceCard
+				service={data.services.items[0]}
+				number="03"
+			/>
+		</div>
+
+		<!-- 5 Service -->
+		<div
+			class="
+				col-span-4 row-span-3
+				col-start-1 row-start-11
+
+				lg:col-span-5
+				lg:row-span-2
+				lg:col-start-3
+				lg:row-start-7
+			"
+		>
+			<ServiceCard
+				service={data.services.items[1]}
+				number="04"
+				wide
+			/>
+		</div>
+
+		<!-- 7 Service -->
+		<div
+			class="
+				col-span-4 row-span-3
+				col-start-1 row-start-14
+
+				lg:col-span-3
+				lg:row-span-2
+				lg:col-start-4
+				lg:row-start-9
+			"
+		>
+			<ServiceCard
+				service={data.services.items[2]}
+				number="05"
+				wide
+			/>
+		</div>
+	</div>
 </section>
