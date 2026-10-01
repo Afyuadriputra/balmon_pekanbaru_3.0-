@@ -91,6 +91,14 @@ export const role = {
       } as ImageMedia,
     },
   ],
+
+
+  quote: {
+	eyebrow: 'Spektrum untuk Negeri',
+	text: 'Spektrum yang tertib menjadi fondasi komunikasi yang andal.',
+	accent: 'Menghubungkan Riau, mendukung Indonesia.'
+},
+
 } as const;
 
 export type RoleData = typeof role;
