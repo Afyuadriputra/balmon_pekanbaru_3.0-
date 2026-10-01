@@ -3,7 +3,7 @@
 	import type { ServicesData } from '../../data/03-services';
 	import { reveal } from '$lib/actions/reveal';
 
-	import sectionBackground from '../03-services/asset/section3.webp';
+	import sectionBackground from './asset/section3.webp';
 
 	import Complaint from './Complaint.svelte';
 	import ServiceCard from './ServiceCard.svelte';
@@ -17,16 +17,22 @@
 	aria-labelledby="services-title"
 >
 	<!-- Background -->
-	<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+	<div
+		class="pointer-events-none absolute inset-0 overflow-hidden"
+		aria-hidden="true"
+	>
 		<img
 			src={sectionBackground}
 			alt=""
-			loading="lazy"
+			loading="eager"
 			decoding="async"
-			class="size-full object-cover opacity-[0.16]"
+			class="absolute top-0 right-0 h-[480px] w-full object-cover object-right-top sm:h-[580px] lg:h-full lg:w-full lg:object-right"
 		/>
 
-		<div class="absolute inset-0 bg-[#F8FBFD]/86"></div>
+		<!-- Mobile smooth fade to prevent card background collision -->
+		<div
+			class="absolute inset-x-0 top-0 h-[480px] bg-gradient-to-b from-transparent via-transparent to-[#F8FBFD] sm:h-[580px] lg:hidden"
+		></div>
 	</div>
 
 	<div
