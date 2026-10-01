@@ -22,7 +22,7 @@
   aria-labelledby="hero-title"
 >
   <!-- Responsive background -->
-  <picture class="absolute inset-0 -z-10 block size-full">
+  <picture class="pointer-events-none absolute inset-0 z-0 block size-full">
     <source media="(min-width: 1024px)" srcset={heroImage} />
 
     <img
@@ -40,7 +40,7 @@
 
   <!-- Content safe area -->
   <div
-    class="flex h-full w-full items-start px-5 pt-[11svh] sm:px-7 sm:pt-[12svh] lg:absolute lg:inset-y-0 lg:left-[6%] lg:w-[31%] lg:max-w-[500px] lg:items-center lg:px-0 lg:pt-0 2xl:left-[7%]"
+    class="relative z-10 flex h-full w-full items-start px-5 pt-[11svh] sm:px-7 sm:pt-[12svh] lg:absolute lg:inset-y-0 lg:left-[6%] lg:w-[31%] lg:max-w-[500px] lg:items-center lg:px-0 lg:pt-0 2xl:left-[7%]"
   >
     <div
       class="w-full max-w-[390px] sm:max-w-[430px] lg:max-w-none lg:-translate-y-[3%]"
