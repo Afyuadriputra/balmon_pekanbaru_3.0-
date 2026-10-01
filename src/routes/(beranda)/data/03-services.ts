@@ -1,4 +1,5 @@
 import type { ImageMedia, LinkSource } from "$lib/content/media";
+import complaintImage from "../assets/postel-complaint.webp";
 
 export const services = {
   services: {
@@ -89,10 +90,12 @@ export const services = {
 
     image: {
       source: {
-        type: "url",
-        src: "https://postel.go.id/uploads/pages/20241218003332-Picture1.png",
+        type: "file",
+        src: complaintImage,
       },
       alt: "Infrastruktur radio dan komunikasi",
+      width: 943,
+      height: 570,
     } as ImageMedia,
 
     ratio: "5 : 2",

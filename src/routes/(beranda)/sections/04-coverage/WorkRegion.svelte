@@ -118,6 +118,8 @@
 			<img
 				src={data.workRegion.map.image.source.src}
 				alt={data.workRegion.map.image.alt}
+				width={data.workRegion.map.dimensions.width}
+				height={data.workRegion.map.dimensions.height}
 				loading="lazy"
 				decoding="async"
 				class="h-auto max-h-full w-full object-contain object-center"

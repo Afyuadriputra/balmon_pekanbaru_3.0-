@@ -52,7 +52,6 @@
 		<a
 			href="/"
 			class="group flex min-w-0 flex-1 items-center"
-			aria-label="Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru - Beranda"
 		>
 			<div class="flex size-10 shrink-0 items-center justify-center">
 				<img

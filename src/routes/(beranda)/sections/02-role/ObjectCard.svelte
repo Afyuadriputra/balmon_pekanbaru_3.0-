@@ -19,6 +19,8 @@
 	<img
 		src={item.image.source.src}
 		alt={item.image.alt}
+		width={item.image.width}
+		height={item.image.height}
 		loading="lazy"
 		decoding="async"
 		class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"

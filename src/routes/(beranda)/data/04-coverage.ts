@@ -21,8 +21,8 @@ export const coverage = {
 map: {
     image: {
       source: {
-        type: "url",
-        src: mapImage, // Vite akan meresolve ini menjadi URL aset yang valid saat dev & build
+        type: "file",
+        src: mapImage
       },
       alt: "Peta infografis wilayah kerja Provinsi Riau",
     } as ImageMedia,
@@ -31,8 +31,8 @@ map: {
     ratio: "12:5",
     aspectDecimal: "2.4:1",
     dimensions: {
-      width: 1920,
-      height: 800,
+      width: 1942,
+      height: 809,
     },
     regionLabel: "Provinsi Riau",
   },

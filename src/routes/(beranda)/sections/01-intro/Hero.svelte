@@ -2,7 +2,7 @@
   import { ArrowRight, MapPinned, RadioTower } from "@lucide/svelte";
 
   import heroImage from "../../assets/hero.webp";
-  import mobileHeroImage from "../../assets/mobile_hero.webp";
+  import mobileHeroImage from "../../assets/mobile_hero.optimized.webp";
   import type { LinkSource } from "$lib/content/media";
 
   type HeroData = {
@@ -33,7 +33,7 @@
       height="1672"
       loading="eager"
       fetchpriority="high"
-      decoding="async"
+      decoding="sync"
       class="size-full object-cover object-center"
     />
   </picture>

@@ -1,4 +1,5 @@
 import type { ImageMedia, LinkSource } from "$lib/content/media";
+import microwaveImage from "../assets/pexels-microwave.webp";
 
 export const role = {
   about: {
@@ -62,10 +63,12 @@ export const role = {
       ratio: "16 : 9",
       image: {
         source: {
-          type: "url",
-          src: "https://images.pexels.com/photos/18379732/pexels-photo-18379732/free-photo-of-teknologi-tiang-kapal-komunikasi-telekomunikasi.jpeg",
+          type: "file",
+          src: microwaveImage,
         },
         alt: "Antena komunikasi pada menara telekomunikasi",
+        width: 900,
+        height: 1350,
       } as ImageMedia,
     },
     {

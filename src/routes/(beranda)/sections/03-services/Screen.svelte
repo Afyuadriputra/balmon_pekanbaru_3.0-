@@ -3,8 +3,6 @@
 	import type { ServicesData } from '../../data/03-services';
 	import { reveal } from '$lib/actions/reveal';
 
-	import sectionBackground from './asset/section3.webp';
-
 	import Complaint from './Complaint.svelte';
 	import ServiceCard from './ServiceCard.svelte';
 
@@ -16,24 +14,6 @@
 	class="relative overflow-hidden bg-[#F8FBFD] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 xl:px-10"
 	aria-labelledby="services-title"
 >
-	<!-- Background -->
-	<div
-		class="pointer-events-none absolute inset-0 overflow-hidden"
-		aria-hidden="true"
-	>
-		<img
-			src={sectionBackground}
-			alt=""
-			loading="eager"
-			decoding="async"
-			class="absolute top-0 right-0 h-[480px] w-full object-cover object-right-top sm:h-[580px] lg:h-full lg:w-full lg:object-right"
-		/>
-
-		<!-- Mobile smooth fade to prevent card background collision -->
-		<div
-			class="absolute inset-x-0 top-0 h-[480px] bg-gradient-to-b from-transparent via-transparent to-[#F8FBFD] sm:h-[580px] lg:hidden"
-		></div>
-	</div>
 
 	<div
 		class="

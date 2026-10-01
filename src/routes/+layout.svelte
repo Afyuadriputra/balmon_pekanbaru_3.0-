@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import Lenis from 'lenis';
+	import type Lenis from 'lenis';
 	import '../app.css';
 
 	import Navbar from './_shell/Navbar.svelte';
@@ -14,15 +14,44 @@
 	const isErrorPage = $derived(page.status >= 400);
 
 	onMount(() => {
-		const lenis = new Lenis({
-			autoRaf: true,
-			anchors: true,
-			smoothWheel: true,
-			wheelMultiplier: 0.9,
-			respectReducedMotion: true
-		});
+		const desktop = window.matchMedia('(min-width: 1024px)');
+		let lenis: Lenis | undefined;
+		let loading = false;
+		let disposed = false;
 
-		return () => lenis.destroy();
+		async function updateScroll() {
+			if (!desktop.matches) {
+				lenis?.destroy();
+				lenis = undefined;
+				return;
+			}
+
+			if (lenis || loading) return;
+			loading = true;
+			try {
+				const { default: Lenis } = await import('lenis');
+				if (disposed || !desktop.matches) return;
+				lenis = new Lenis({
+					autoRaf: true,
+					anchors: true,
+					smoothWheel: true,
+					wheelMultiplier: 0.9,
+					respectReducedMotion: true
+				});
+			} finally {
+				loading = false;
+			}
+		}
+
+		const onChange = () => void updateScroll();
+		desktop.addEventListener('change', onChange);
+		void updateScroll();
+
+		return () => {
+			disposed = true;
+			desktop.removeEventListener('change', onChange);
+			lenis?.destroy();
+		};
 	});
 
 	$effect(() => {

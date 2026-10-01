@@ -20,6 +20,8 @@
 	<img
 		src={data.image.source.src}
 		alt={data.image.alt}
+		width={data.image.width}
+		height={data.image.height}
 		loading="lazy"
 		decoding="async"
 		class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"

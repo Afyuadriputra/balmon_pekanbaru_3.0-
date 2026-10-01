@@ -62,7 +62,6 @@
 		<a
 			href="/"
 			class="group flex max-w-[345px] shrink-0 items-center"
-			aria-label="Balmon Pekanbaru - Beranda"
 		>
 			<div class="flex size-[52px] shrink-0 items-center justify-center">
 				<img

@@ -11,6 +11,8 @@ export type ImageSource =
 export type ImageMedia = {
   source: ImageSource;
   alt: string;
+  width?: number;
+  height?: number;
 };
 
 export type VideoSource =
