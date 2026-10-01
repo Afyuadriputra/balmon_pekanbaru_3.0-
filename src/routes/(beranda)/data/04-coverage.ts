@@ -1,4 +1,5 @@
 import type { ImageMedia, LinkSource } from "$lib/content/media";
+import mapImage from '../assets/Peta Infografis Provinsi Riau.webp';
 
 export const coverage = {
   workRegion: {
@@ -17,18 +18,24 @@ export const coverage = {
       target: { type: "internal", href: "/profil/wilayah-kerja" } as LinkSource,
     },
 
-    map: {
-      image: {
-        source: {
-          type: "url",
-          src: "https://img.magnific.com/vektor-premium/templat-peta-provinsi-riau-untuk-aset-vektor_502996-70.jpg",
-        },
-        alt: "Peta wilayah Provinsi Riau",
-      } as ImageMedia,
+map: {
+    image: {
+      source: {
+        type: "url",
+        src: mapImage, // Vite akan meresolve ini menjadi URL aset yang valid saat dev & build
+      },
+      alt: "Peta infografis wilayah kerja Provinsi Riau",
+    } as ImageMedia,
 
-      ratio: "Rasio 4 : 3",
-      regionLabel: "Riau",
+    // Sesuaikan rasio & rekomendasi resolusi asli gambar
+    ratio: "12:5",
+    aspectDecimal: "2.4:1",
+    dimensions: {
+      width: 1920,
+      height: 800,
     },
+    regionLabel: "Provinsi Riau",
+  },
 
     statistics: [
       {
