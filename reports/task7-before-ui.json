@@ -1,0 +1,1340 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "reducedMotion": "no-preference",
+    "initial": {
+      "lcp": [
+        {
+          "time": 1536,
+          "size": 55727,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp"
+        }
+      ],
+      "cls": 0.0008883501723356503,
+      "overflow": false,
+      "h1": {
+        "text": "Spektrum Tertib. Riau Terhubung.",
+        "opacity": "1",
+        "font": "\"Noto Sans Variable\", sans-serif"
+      },
+      "heroBox": {
+        "x": 0,
+        "y": -0.20000000298023224,
+        "width": 375.20001220703125,
+        "height": 1354.050048828125,
+        "top": -0.20000000298023224,
+        "right": 375.20001220703125,
+        "bottom": 1353.8500488251448,
+        "left": 0
+      },
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "attrWidth": 166,
+          "attrHeight": 207,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 193.60000610351562,
+            "y": 447.4250183105469,
+            "width": 165.60000610351562,
+            "height": 206.9250030517578,
+            "top": 447.4250183105469,
+            "right": 359.20001220703125,
+            "bottom": 654.3500213623047,
+            "left": 193.60000610351562
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "attrWidth": 343,
+          "attrHeight": 193,
+          "loading": "eager",
+          "priority": "high",
+          "decoding": "sync",
+          "rect": {
+            "x": 16,
+            "y": 666.3500366210938,
+            "width": 343.20001220703125,
+            "height": 193.0500030517578,
+            "top": 666.3500366210938,
+            "right": 359.20001220703125,
+            "bottom": 859.4000396728516,
+            "left": 16
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "attrWidth": 343,
+          "attrHeight": 257,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 16,
+            "y": 871.4000244140625,
+            "width": 343.20001220703125,
+            "height": 257.3999938964844,
+            "top": 871.4000244140625,
+            "right": 359.20001220703125,
+            "bottom": 1128.8000183105469,
+            "left": 16
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "attrWidth": 343,
+          "attrHeight": 193,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 16,
+            "y": 1140.800048828125,
+            "width": 343.20001220703125,
+            "height": 193.0500030517578,
+            "top": 1140.800048828125,
+            "right": 359.20001220703125,
+            "bottom": 1333.8500518798828,
+            "left": 16
+          }
+        }
+      ],
+      "quickTargets": [
+        {
+          "width": 171.60000610351562,
+          "height": 104,
+          "text": "Monitoring Spektrum Pantau penggunaan frekuensi"
+        },
+        {
+          "width": 171.60000610351562,
+          "height": 104,
+          "text": "Pengawasan Frekuensi Jaga spektrum tetap tertib"
+        },
+        {
+          "width": 171.60000610351562,
+          "height": 104,
+          "text": "Pengaduan Gangguan Laporkan interferensi radio"
+        },
+        {
+          "width": 171.60000610351562,
+          "height": 104,
+          "text": "Informasi & FAQ Temukan informasi Balmon"
+        }
+      ],
+      "lenis": false
+    },
+    "scroll": {
+      "frames": 306,
+      "maxFrameMs": 187.80000000000018,
+      "framesOver50": 7,
+      "longTasks": [],
+      "scrollY": 1105.5999755859375,
+      "trace": {
+        "Layout": {
+          "count": 9,
+          "totalMs": 4.6899999999999995,
+          "maxMs": 1.981
+        },
+        "Paint": {
+          "count": 320,
+          "totalMs": 104.2280000000001,
+          "maxMs": 1.888
+        },
+        "Decode Image": {
+          "count": 7,
+          "totalMs": 63.01,
+          "maxMs": 21.76
+        },
+        "DecodeImage": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "FireAnimationFrame": {
+          "count": 318,
+          "totalMs": 45.922000000000025,
+          "maxMs": 10.604
+        },
+        "UpdateLayoutTree": {
+          "count": 161,
+          "totalMs": 87.247,
+          "maxMs": 8.114
+        }
+      }
+    },
+    "final": {
+      "cls": 0.0008883501723356503,
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "renderedWidth": 173.1999969482422,
+          "renderedHeight": 216.41250610351562
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "renderedWidth": 358.3999938964844,
+          "renderedHeight": 201.60000610351562
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "renderedWidth": 358.3999938964844,
+          "renderedHeight": 268.8000183105469
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "renderedWidth": 358.3999938964844,
+          "renderedHeight": 201.60000610351562
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).C3ngjJAx.svg",
+          "bytes": 7387,
+          "duration": 112.39999997615814
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "bytes": 95936,
+          "duration": 110.80000001192093
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/noto-sans-latin-wght-normal.BYSzYMf3.woff2",
+          "bytes": 36120,
+          "duration": 195.39999997615814
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "bytes": 25302,
+          "duration": 9.399999976158142
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "bytes": 825100,
+          "duration": 23.900000035762787
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "bytes": 2855806,
+          "duration": 40.59999996423721
+        },
+        {
+          "name": "https://postel.go.id/uploads/pages/20201104095050-Balmon_Banjarmasin.jpg",
+          "bytes": 0,
+          "duration": 239.19999998807907
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm27tM5T1xKZQ962DOcU9F9QZZe6UcYS519PpLUBFK6g&s=10",
+          "bytes": 0,
+          "duration": 88.20000004768372
+        },
+        {
+          "name": "https://i0.wp.com/bisaioti.com/wp-content/uploads/2025/06/PERANGKAT-KERAS-IOT.jpg?resize=611%2C470&ssl=1",
+          "bytes": 30088,
+          "duration": 123.09999996423721
+        },
+        {
+          "name": "https://asset.kompas.com/crops/GTLoW4k5TG7dkLACfKS48FGNkBM=/7x0:971x643/1200x800/data/photo/2020/10/08/5f7ecf64a28ef.jpg",
+          "bytes": 0,
+          "duration": 934.8000000119209
+        },
+        {
+          "name": "https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Entikong/o/1746364617321-Tower/d807ah4sli4ef3z.avif",
+          "bytes": 0,
+          "duration": 242
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/pexels-microwave.B2bO_ZBJ.webp",
+          "bytes": 37352,
+          "duration": 8
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/postel-complaint.nIwbewUo.webp",
+          "bytes": 43026,
+          "duration": 13
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqBs4n5AfFyZPB64QSLrWLeztjTR1SHdrNSYeag8-AlUe_mF8yPrLnBu4&s=10",
+          "bytes": 0,
+          "duration": 94.19999998807907
+        },
+        {
+          "name": "https://radiokomunikasi.com/wp-content/uploads/2025/12/Jenis-Jenis-HT-Digital.webp",
+          "bytes": 0,
+          "duration": 179
+        },
+        {
+          "name": "https://balmonaceh.id/my_content/uploads/2025/08/WhatsApp-Image-2025-08-11-at-10.16.18_11549928-768x432.jpg",
+          "bytes": 0,
+          "duration": 226.80000001192093
+        }
+      ],
+      "lenis": false
+    }
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "reducedMotion": "no-preference",
+    "initial": {
+      "lcp": [
+        {
+          "time": 480,
+          "size": 82464,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp"
+        }
+      ],
+      "cls": 0.012825718401528451,
+      "overflow": false,
+      "h1": {
+        "text": "Spektrum Tertib. Riau Terhubung.",
+        "opacity": "1",
+        "font": "\"Noto Sans Variable\", sans-serif"
+      },
+      "heroBox": {
+        "x": 0,
+        "y": -0.20000000298023224,
+        "width": 415.20001220703125,
+        "height": 1462.6624755859375,
+        "top": -0.20000000298023224,
+        "right": 415.20001220703125,
+        "bottom": 1462.4624755829573,
+        "left": 0
+      },
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "attrWidth": 186,
+          "attrHeight": 232,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 213.60000610351562,
+            "y": 456.0500183105469,
+            "width": 185.60000610351562,
+            "height": 231.91250610351562,
+            "top": 456.0500183105469,
+            "right": 399.20001220703125,
+            "bottom": 687.9625244140625,
+            "left": 213.60000610351562
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "attrWidth": 383,
+          "attrHeight": 216,
+          "loading": "eager",
+          "priority": "high",
+          "decoding": "sync",
+          "rect": {
+            "x": 16,
+            "y": 699.9625244140625,
+            "width": 383.20001220703125,
+            "height": 215.5500030517578,
+            "top": 699.9625244140625,
+            "right": 399.20001220703125,
+            "bottom": 915.5125274658203,
+            "left": 16
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "attrWidth": 383,
+          "attrHeight": 287,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 16,
+            "y": 927.5125122070312,
+            "width": 383.20001220703125,
+            "height": 287.3999938964844,
+            "top": 927.5125122070312,
+            "right": 399.20001220703125,
+            "bottom": 1214.9125061035156,
+            "left": 16
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "attrWidth": 383,
+          "attrHeight": 216,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 16,
+            "y": 1226.9124755859375,
+            "width": 383.20001220703125,
+            "height": 215.5500030517578,
+            "top": 1226.9124755859375,
+            "right": 399.20001220703125,
+            "bottom": 1442.4624786376953,
+            "left": 16
+          }
+        }
+      ],
+      "quickTargets": [
+        {
+          "width": 191.60000610351562,
+          "height": 104,
+          "text": "Monitoring Spektrum Pantau penggunaan frekuensi"
+        },
+        {
+          "width": 191.60000610351562,
+          "height": 104,
+          "text": "Pengawasan Frekuensi Jaga spektrum tetap tertib"
+        },
+        {
+          "width": 191.60000610351562,
+          "height": 104,
+          "text": "Pengaduan Gangguan Laporkan interferensi radio"
+        },
+        {
+          "width": 191.60000610351562,
+          "height": 104,
+          "text": "Informasi & FAQ Temukan informasi Balmon"
+        }
+      ],
+      "lenis": false
+    },
+    "scroll": {},
+    "final": {
+      "cls": 0.012825718401528451,
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "renderedWidth": 185.60000610351562,
+          "renderedHeight": 231.91250610351562
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "renderedWidth": 383.20001220703125,
+          "renderedHeight": 215.5500030517578
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "renderedWidth": 383.20001220703125,
+          "renderedHeight": 287.3999938964844
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "renderedWidth": 383.20001220703125,
+          "renderedHeight": 215.5500030517578
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).C3ngjJAx.svg",
+          "bytes": 7387,
+          "duration": 76.69999998807907
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "bytes": 95936,
+          "duration": 73.80000001192093
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/noto-sans-latin-wght-normal.BYSzYMf3.woff2",
+          "bytes": 36120,
+          "duration": 175
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "bytes": 25302,
+          "duration": 12.899999976158142
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "bytes": 825100,
+          "duration": 23.30000001192093
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "bytes": 2855806,
+          "duration": 54.200000047683716
+        },
+        {
+          "name": "https://postel.go.id/uploads/pages/20201104095050-Balmon_Banjarmasin.jpg",
+          "bytes": 0,
+          "duration": 195.5999999642372
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm27tM5T1xKZQ962DOcU9F9QZZe6UcYS519PpLUBFK6g&s=10",
+          "bytes": 0,
+          "duration": 111.89999997615814
+        },
+        {
+          "name": "https://i0.wp.com/bisaioti.com/wp-content/uploads/2025/06/PERANGKAT-KERAS-IOT.jpg?resize=611%2C470&ssl=1",
+          "bytes": 30088,
+          "duration": 113.30000001192093
+        },
+        {
+          "name": "https://asset.kompas.com/crops/GTLoW4k5TG7dkLACfKS48FGNkBM=/7x0:971x643/1200x800/data/photo/2020/10/08/5f7ecf64a28ef.jpg",
+          "bytes": 0,
+          "duration": 124.39999997615814
+        },
+        {
+          "name": "https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Entikong/o/1746364617321-Tower/d807ah4sli4ef3z.avif",
+          "bytes": 0,
+          "duration": 247.9000000357628
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/pexels-microwave.B2bO_ZBJ.webp",
+          "bytes": 37352,
+          "duration": 13.599999964237213
+        }
+      ],
+      "lenis": false
+    }
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "reducedMotion": "no-preference",
+    "initial": {
+      "lcp": [
+        {
+          "time": 440,
+          "size": 79909,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp"
+        },
+        {
+          "time": 1080,
+          "size": 156539,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp"
+        },
+        {
+          "time": 1484,
+          "size": 221452,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp"
+        }
+      ],
+      "cls": 0.0027888732700288603,
+      "overflow": false,
+      "h1": {
+        "text": "Spektrum Tertib. Riau Terhubung.",
+        "opacity": "1",
+        "font": "\"Noto Sans Variable\", sans-serif"
+      },
+      "heroBox": {
+        "x": 0,
+        "y": -0.20000000298023224,
+        "width": 1351.2000732421875,
+        "height": 768,
+        "top": -0.20000000298023224,
+        "right": 1351.2000732421875,
+        "bottom": 767.7999999970198,
+        "left": 0
+      },
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "attrWidth": 303,
+          "attrHeight": 303,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 1008.4000244140625,
+            "y": 114.80000305175781,
+            "width": 302.8000183105469,
+            "height": 302.5,
+            "top": 114.80000305175781,
+            "right": 1311.2000427246094,
+            "bottom": 417.3000030517578,
+            "left": 1008.4000244140625
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "attrWidth": 410,
+          "attrHeight": 195,
+          "loading": "eager",
+          "priority": "high",
+          "decoding": "sync",
+          "rect": {
+            "x": 578,
+            "y": 222.3000030517578,
+            "width": 410.3999938964844,
+            "height": 195,
+            "top": 222.3000030517578,
+            "right": 988.3999938964844,
+            "bottom": 417.3000030517578,
+            "left": 578
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "attrWidth": 518,
+          "attrHeight": 303,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 40,
+            "y": 437.3000183105469,
+            "width": 518,
+            "height": 302.5,
+            "top": 437.3000183105469,
+            "right": 558,
+            "bottom": 739.8000183105469,
+            "left": 40
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "attrWidth": 733,
+          "attrHeight": 303,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 571.4011840820312,
+            "y": 434.5774841308594,
+            "width": 746.3976440429688,
+            "height": 307.9450378417969,
+            "top": 434.5774841308594,
+            "right": 1317.798828125,
+            "bottom": 742.5225219726562,
+            "left": 571.4011840820312
+          }
+        }
+      ],
+      "quickTargets": [
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Monitoring Spektrum Pantau penggunaan frekuensi"
+        },
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Pengawasan Frekuensi Jaga spektrum tetap tertib"
+        },
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Pengaduan Gangguan Laporkan interferensi radio"
+        },
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Informasi & FAQ Temukan informasi Balmon"
+        }
+      ],
+      "lenis": true
+    },
+    "scroll": {
+      "frames": 338,
+      "maxFrameMs": 69.90000000000009,
+      "framesOver50": 2,
+      "longTasks": [],
+      "scrollY": 1086.4000244140625,
+      "trace": {
+        "Layout": {
+          "count": 51,
+          "totalMs": 15.861000000000002,
+          "maxMs": 0.527
+        },
+        "Paint": {
+          "count": 534,
+          "totalMs": 241.7780000000001,
+          "maxMs": 2.21
+        },
+        "Decode Image": {
+          "count": 5,
+          "totalMs": 35.938,
+          "maxMs": 15.87
+        },
+        "DecodeImage": {
+          "count": 0,
+          "totalMs": 0,
+          "maxMs": 0
+        },
+        "FireAnimationFrame": {
+          "count": 688,
+          "totalMs": 365.334,
+          "maxMs": 3.842
+        },
+        "UpdateLayoutTree": {
+          "count": 350,
+          "totalMs": 274.8710000000002,
+          "maxMs": 3.507
+        }
+      }
+    },
+    "final": {
+      "cls": 0.0027888732700288603,
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "renderedWidth": 302.8000183105469,
+          "renderedHeight": 302.5
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "renderedWidth": 410.3999938964844,
+          "renderedHeight": 195
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "renderedWidth": 518,
+          "renderedHeight": 302.5
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "renderedWidth": 737.3939819335938,
+          "renderedHeight": 304.2303771972656
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).C3ngjJAx.svg",
+          "bytes": 7387,
+          "duration": 52.69999998807907
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "bytes": 95936,
+          "duration": 50.89999997615814
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/noto-sans-latin-wght-normal.BYSzYMf3.woff2",
+          "bytes": 36120,
+          "duration": 235.0999999642372
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "bytes": 25302,
+          "duration": 13.400000035762787
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "bytes": 825100,
+          "duration": 22.80000001192093
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "bytes": 2855806,
+          "duration": 45.09999996423721
+        },
+        {
+          "name": "https://postel.go.id/uploads/pages/20201104095050-Balmon_Banjarmasin.jpg",
+          "bytes": 0,
+          "duration": 177.10000002384186
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm27tM5T1xKZQ962DOcU9F9QZZe6UcYS519PpLUBFK6g&s=10",
+          "bytes": 0,
+          "duration": 101.09999996423721
+        },
+        {
+          "name": "https://i0.wp.com/bisaioti.com/wp-content/uploads/2025/06/PERANGKAT-KERAS-IOT.jpg?resize=611%2C470&ssl=1",
+          "bytes": 30088,
+          "duration": 119.80000001192093
+        },
+        {
+          "name": "https://asset.kompas.com/crops/GTLoW4k5TG7dkLACfKS48FGNkBM=/7x0:971x643/1200x800/data/photo/2020/10/08/5f7ecf64a28ef.jpg",
+          "bytes": 0,
+          "duration": 132
+        },
+        {
+          "name": "https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Entikong/o/1746364617321-Tower/d807ah4sli4ef3z.avif",
+          "bytes": 0,
+          "duration": 482
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/pexels-microwave.B2bO_ZBJ.webp",
+          "bytes": 37352,
+          "duration": 18.400000035762787
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/postel-complaint.nIwbewUo.webp",
+          "bytes": 43026,
+          "duration": 7.5
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqBs4n5AfFyZPB64QSLrWLeztjTR1SHdrNSYeag8-AlUe_mF8yPrLnBu4&s=10",
+          "bytes": 0,
+          "duration": 31.80000001192093
+        },
+        {
+          "name": "https://radiokomunikasi.com/wp-content/uploads/2025/12/Jenis-Jenis-HT-Digital.webp",
+          "bytes": 0,
+          "duration": 93.40000003576279
+        },
+        {
+          "name": "https://balmonaceh.id/my_content/uploads/2025/08/WhatsApp-Image-2025-08-11-at-10.16.18_11549928-768x432.jpg",
+          "bytes": 0,
+          "duration": 211.69999998807907
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6Hx12jd4pLBEXwkRgt4cuQ4dwADa7C0Xi92SE9XkSwqCgvehCFJssAZIM&s=10",
+          "bytes": 0,
+          "duration": 30.200000047683716
+        }
+      ],
+      "lenis": true
+    }
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "reducedMotion": "no-preference",
+    "initial": {
+      "lcp": [
+        {
+          "time": 512,
+          "size": 155368,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp"
+        },
+        {
+          "time": 1228,
+          "size": 299846,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp"
+        },
+        {
+          "time": 1384,
+          "size": 423835,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp"
+        }
+      ],
+      "cls": 0.000535650271233224,
+      "overflow": false,
+      "h1": {
+        "text": "Spektrum Tertib. Riau Terhubung.",
+        "opacity": "1",
+        "font": "\"Noto Sans Variable\", sans-serif"
+      },
+      "heroBox": {
+        "x": 0,
+        "y": -0.20000000298023224,
+        "width": 1904.800048828125,
+        "height": 1080,
+        "top": -0.20000000298023224,
+        "right": 1904.800048828125,
+        "bottom": 1079.7999999970198,
+        "left": 0
+      },
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "attrWidth": 385,
+          "attrHeight": 459,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 1367.4000244140625,
+            "y": 114.80000305175781,
+            "width": 385,
+            "height": 458.5,
+            "top": 114.80000305175781,
+            "right": 1752.4000244140625,
+            "bottom": 573.3000030517578,
+            "left": 1367.4000244140625
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "attrWidth": 520,
+          "attrHeight": 299,
+          "loading": "eager",
+          "priority": "high",
+          "decoding": "sync",
+          "rect": {
+            "x": 822.7200317382812,
+            "y": 271.6089782714844,
+            "width": 529.3599853515625,
+            "height": 304.3820495605469,
+            "top": 271.6089782714844,
+            "right": 1352.0800170898438,
+            "bottom": 575.9910278320312,
+            "left": 822.7200317382812
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "attrWidth": 655,
+          "attrHeight": 459,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 152.40000915527344,
+            "y": 593.2999877929688,
+            "width": 655,
+            "height": 458.5,
+            "top": 593.2999877929688,
+            "right": 807.4000091552734,
+            "bottom": 1051.7999877929688,
+            "left": 152.40000915527344
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "attrWidth": 925,
+          "attrHeight": 459,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 827.4000244140625,
+            "y": 593.2999877929688,
+            "width": 925,
+            "height": 458.5,
+            "top": 593.2999877929688,
+            "right": 1752.4000244140625,
+            "bottom": 1051.7999877929688,
+            "left": 827.4000244140625
+          }
+        }
+      ],
+      "quickTargets": [
+        {
+          "width": 420,
+          "height": 108,
+          "text": "Monitoring Spektrum Pantau penggunaan frekuensi"
+        },
+        {
+          "width": 420,
+          "height": 108,
+          "text": "Pengawasan Frekuensi Jaga spektrum tetap tertib"
+        },
+        {
+          "width": 420,
+          "height": 108,
+          "text": "Pengaduan Gangguan Laporkan interferensi radio"
+        },
+        {
+          "width": 420,
+          "height": 108,
+          "text": "Informasi & FAQ Temukan informasi Balmon"
+        }
+      ],
+      "lenis": true
+    },
+    "scroll": {},
+    "final": {
+      "cls": 0.000535650271233224,
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "renderedWidth": 385,
+          "renderedHeight": 458.5
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "renderedWidth": 527.4716796875,
+          "renderedHeight": 303.29620361328125
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "renderedWidth": 655,
+          "renderedHeight": 458.5
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "renderedWidth": 925.7015991210938,
+          "renderedHeight": 458.84771728515625
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).C3ngjJAx.svg",
+          "bytes": 7387,
+          "duration": 88.5
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "bytes": 95936,
+          "duration": 84.19999998807907
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/noto-sans-latin-wght-normal.BYSzYMf3.woff2",
+          "bytes": 36120,
+          "duration": 305.10000002384186
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "bytes": 25302,
+          "duration": 7.699999988079071
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "bytes": 825100,
+          "duration": 14.200000047683716
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "bytes": 2855806,
+          "duration": 193.5
+        },
+        {
+          "name": "https://postel.go.id/uploads/pages/20201104095050-Balmon_Banjarmasin.jpg",
+          "bytes": 0,
+          "duration": 174.4000000357628
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm27tM5T1xKZQ962DOcU9F9QZZe6UcYS519PpLUBFK6g&s=10",
+          "bytes": 0,
+          "duration": 157.9000000357628
+        },
+        {
+          "name": "https://i0.wp.com/bisaioti.com/wp-content/uploads/2025/06/PERANGKAT-KERAS-IOT.jpg?resize=611%2C470&ssl=1",
+          "bytes": 30088,
+          "duration": 117.89999997615814
+        },
+        {
+          "name": "https://asset.kompas.com/crops/GTLoW4k5TG7dkLACfKS48FGNkBM=/7x0:971x643/1200x800/data/photo/2020/10/08/5f7ecf64a28ef.jpg",
+          "bytes": 0,
+          "duration": 159.30000001192093
+        },
+        {
+          "name": "https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Entikong/o/1746364617321-Tower/d807ah4sli4ef3z.avif",
+          "bytes": 0,
+          "duration": 210.10000002384186
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/pexels-microwave.B2bO_ZBJ.webp",
+          "bytes": 37352,
+          "duration": 126.69999998807907
+        }
+      ],
+      "lenis": true
+    }
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "reducedMotion": "reduce",
+    "initial": {
+      "lcp": [
+        {
+          "time": 328,
+          "size": 79909,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp"
+        },
+        {
+          "time": 920,
+          "size": 156539,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp"
+        },
+        {
+          "time": 1240,
+          "size": 221452,
+          "tag": "IMG",
+          "id": "",
+          "url": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp"
+        }
+      ],
+      "cls": 0.0027888732700288603,
+      "overflow": false,
+      "h1": {
+        "text": "Spektrum Tertib. Riau Terhubung.",
+        "opacity": "1",
+        "font": "\"Noto Sans Variable\", sans-serif"
+      },
+      "heroBox": {
+        "x": 0,
+        "y": -0.20000000298023224,
+        "width": 1351.2000732421875,
+        "height": 768,
+        "top": -0.20000000298023224,
+        "right": 1351.2000732421875,
+        "bottom": 767.7999999970198,
+        "left": 0
+      },
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "attrWidth": 303,
+          "attrHeight": 303,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 1008.4000244140625,
+            "y": 114.80000305175781,
+            "width": 302.8000183105469,
+            "height": 302.5,
+            "top": 114.80000305175781,
+            "right": 1311.2000427246094,
+            "bottom": 417.3000030517578,
+            "left": 1008.4000244140625
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "attrWidth": 410,
+          "attrHeight": 195,
+          "loading": "eager",
+          "priority": "high",
+          "decoding": "sync",
+          "rect": {
+            "x": 578,
+            "y": 222.3000030517578,
+            "width": 410.3999938964844,
+            "height": 195,
+            "top": 222.3000030517578,
+            "right": 988.3999938964844,
+            "bottom": 417.3000030517578,
+            "left": 578
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "attrWidth": 518,
+          "attrHeight": 303,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 40,
+            "y": 437.3000183105469,
+            "width": 518,
+            "height": 302.5,
+            "top": 437.3000183105469,
+            "right": 558,
+            "bottom": 739.8000183105469,
+            "left": 40
+          }
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "attrWidth": 733,
+          "attrHeight": 303,
+          "loading": "lazy",
+          "priority": "auto",
+          "decoding": "async",
+          "rect": {
+            "x": 571.4011840820312,
+            "y": 434.5774841308594,
+            "width": 746.3976440429688,
+            "height": 307.9450378417969,
+            "top": 434.5774841308594,
+            "right": 1317.798828125,
+            "bottom": 742.5225219726562,
+            "left": 571.4011840820312
+          }
+        }
+      ],
+      "quickTargets": [
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Monitoring Spektrum Pantau penggunaan frekuensi"
+        },
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Pengawasan Frekuensi Jaga spektrum tetap tertib"
+        },
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Pengaduan Gangguan Laporkan interferensi radio"
+        },
+        {
+          "width": 317.8000183105469,
+          "height": 108,
+          "text": "Informasi & FAQ Temukan informasi Balmon"
+        }
+      ],
+      "lenis": true
+    },
+    "scroll": {},
+    "final": {
+      "cls": 0.0027888732700288603,
+      "images": [
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "naturalWidth": 1122,
+          "naturalHeight": 1402,
+          "renderedWidth": 302.8000183105469,
+          "renderedHeight": 302.5
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "naturalWidth": 1672,
+          "naturalHeight": 941,
+          "renderedWidth": 410.3999938964844,
+          "renderedHeight": 195
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "naturalWidth": 1157,
+          "naturalHeight": 701,
+          "renderedWidth": 518,
+          "renderedHeight": 302.5
+        },
+        {
+          "src": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "naturalWidth": 6720,
+          "naturalHeight": 4480,
+          "renderedWidth": 739.6058349609375,
+          "renderedHeight": 305.14288330078125
+        }
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).C3ngjJAx.svg",
+          "bytes": 7387,
+          "duration": 38.60000002384186
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2002.Wk3uiG9U.webp",
+          "bytes": 95936,
+          "duration": 34.69999998807907
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/noto-sans-latin-wght-normal.BYSzYMf3.woff2",
+          "bytes": 36120,
+          "duration": 198.69999998807907
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Portrait%2003.BpJRPn7E.webp",
+          "bytes": 25302,
+          "duration": 9.199999988079071
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2004.DF2MPtRM.webp",
+          "bytes": 825100,
+          "duration": 15.699999988079071
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/Photo%2005.BAoPDy3w.webp",
+          "bytes": 2855806,
+          "duration": 43.80000001192093
+        },
+        {
+          "name": "https://postel.go.id/uploads/pages/20201104095050-Balmon_Banjarmasin.jpg",
+          "bytes": 0,
+          "duration": 827.1000000238419
+        },
+        {
+          "name": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm27tM5T1xKZQ962DOcU9F9QZZe6UcYS519PpLUBFK6g&s=10",
+          "bytes": 0,
+          "duration": 255.0999999642372
+        },
+        {
+          "name": "https://asset.kompas.com/crops/GTLoW4k5TG7dkLACfKS48FGNkBM=/7x0:971x643/1200x800/data/photo/2020/10/08/5f7ecf64a28ef.jpg",
+          "bytes": 0,
+          "duration": 282.5
+        },
+        {
+          "name": "https://i0.wp.com/bisaioti.com/wp-content/uploads/2025/06/PERANGKAT-KERAS-IOT.jpg?resize=611%2C470&ssl=1",
+          "bytes": 30088,
+          "duration": 285.0999999642372
+        },
+        {
+          "name": "https://rricoid-assets.obs.ap-southeast-4.myhuaweicloud.com/berita/Entikong/o/1746364617321-Tower/d807ah4sli4ef3z.avif",
+          "bytes": 0,
+          "duration": 686.5
+        },
+        {
+          "name": "http://127.0.0.1:4173/_app/immutable/assets/pexels-microwave.B2bO_ZBJ.webp",
+          "bytes": 37352,
+          "duration": 29.69999998807907
+        }
+      ],
+      "lenis": true
+    }
+  }
+]

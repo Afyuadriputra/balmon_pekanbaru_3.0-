@@ -1,24 +1,47 @@
 import type { ImageMedia, LinkSource } from '$lib/content/media';
 
+// 01. Assets
+import photo02 from '../sections/01-intro/asset/Photo 02.webp';
+import photo04 from '../sections/01-intro/asset/Photo 04.webp';
+import photo05 from '../sections/01-intro/asset/Photo 05.webp';
+import portrait03 from '../sections/01-intro/asset/Portrait 03.webp';
+
+// 02. Helpers
 const internal = (href: string): LinkSource => ({
 	type: 'internal',
 	href
 });
 
+const image = (
+	src: string,
+	alt: string,
+	width: number,
+	height: number
+): ImageMedia => ({
+	source: {
+		type: 'file',
+		src
+	},
+	alt,
+	width,
+	height
+});
+
+// 03. Metadata
 export const homeMeta = {
 	title: 'Balmon Pekanbaru | Monitoring Spektrum Frekuensi Radio',
 	description:
-		'Website Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru untuk informasi layanan, monitoring spektrum, informasi publik dan pengaduan gangguan.'
+		'Informasi layanan, monitoring spektrum, wilayah kerja, dan pengaduan gangguan Balmon Pekanbaru.'
 } as const;
 
-// Hero
+// 04. Hero
 export const hero = {
 	eyebrow: 'Balmon Pekanbaru · KOMDIGI',
 
-	title: 'Menjaga Spektrum. Menghubungkan Riau.',
+	title: 'Spektrum Tertib. Riau Terhubung.',
 
 	description:
-		'Memantau dan menjaga penggunaan spektrum frekuensi radio untuk mendukung komunikasi yang tertib dan andal.',
+		'Menjaga spektrum frekuensi radio tetap tertib, aman, dan andal di Riau.',
 
 	primaryAction: {
 		label: 'Lihat Layanan',
@@ -30,11 +53,11 @@ export const hero = {
 		target: internal('/#work-region')
 	},
 
-	identity: 'Spektrum tertib · komunikasi andal',
+	identity: 'Monitoring · Pengawasan · Pelayanan',
 
 	slogan: {
-		eyebrow: 'Spektrum untuk Negeri',
-		text: 'Tertib frekuensi. Andal komunikasi.'
+		eyebrow: 'Semangat 3T KOMDIGI',
+		text: 'Terhubung. Tumbuh. Terjaga.'
 	},
 
 	media: {
@@ -43,7 +66,12 @@ export const hero = {
 			ratio: '16 : 9',
 			width: 1600,
 			height: 900,
-			image: null
+			image: image(
+				photo02,
+				'Kegiatan Balmon Pekanbaru',
+				1600,
+				900
+			)
 		},
 
 		portrait03: {
@@ -51,7 +79,12 @@ export const hero = {
 			ratio: '4 : 5',
 			width: 1200,
 			height: 1500,
-			image: null
+			image: image(
+				portrait03,
+				'Logo Balmon Pekanbaru',
+				1200,
+				1500
+			)
 		},
 
 		photo04: {
@@ -59,7 +92,12 @@ export const hero = {
 			ratio: '4 : 3',
 			width: 1600,
 			height: 1200,
-			image: null
+			image: image(
+				photo04,
+				'Pegawai Balmon Pekanbaru',
+				1600,
+				1200
+			)
 		},
 
 		photo05: {
@@ -67,12 +105,17 @@ export const hero = {
 			ratio: '16 : 9',
 			width: 1920,
 			height: 1080,
-			image: null
+			image: image(
+				photo05,
+				'Kegiatan bersama Balmon Pekanbaru',
+				1920,
+				1080
+			)
 		}
 	}
 } satisfies HeroData;
 
-// Quick access
+// 05. Quick Access
 export const quickAccess = [
 	{
 		label: 'Monitoring Spektrum',
@@ -104,7 +147,7 @@ export const quickAccess = [
 	}
 ] as const satisfies readonly QuickAccessItem[];
 
-// Types
+// 06. Types
 export type HeroMediaSlot = {
 	label: string;
 	ratio: string;
