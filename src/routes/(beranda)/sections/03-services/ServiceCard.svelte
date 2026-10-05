@@ -1,24 +1,13 @@
 <script lang="ts">
-	import {
-		ArrowUpRight,
-		FileText,
-		MessageCircle,
-		Radio
-	} from '@lucide/svelte';
-
+	import { ArrowRight, FileText, MessageCircle, Radio } from '@lucide/svelte';
+	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Card from '$lib/components/ui/card/index.js';
 	import type { ServicesData } from '../../data/03-services';
+	import ServiceMedia from './ServiceMedia.svelte';
 
 	type Service = ServicesData['services']['items'][number];
 
-	let {
-		service,
-		number,
-		wide = false
-	}: {
-		service: Service;
-		number: string;
-		wide?: boolean;
-	} = $props();
+	let { service }: { service: Service } = $props();
 
 	const icons = {
 		'file-text': FileText,
@@ -29,72 +18,29 @@
 	const Icon = $derived(icons[service.icon]);
 </script>
 
-<a
-	href={service.target.href}
-	target={service.target.type === 'external' ? '_blank' : undefined}
-	rel={service.target.type === 'external'
-		? 'noopener noreferrer'
-		: undefined}
-	download={service.target.type === 'file' && service.target.download
-		? true
-		: undefined}
-	class="group relative block size-full overflow-hidden rounded-[20px] bg-[#E5EEF3] shadow-[0_10px_30px_rgba(16,47,70,.07)] ring-1 ring-[#DCE7EE]/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0874D1]/25 lg:rounded-[24px]"
->
-	<img
-		src={service.image.source.src}
-		alt={service.image.alt}
-		loading="lazy"
-		decoding="async"
-		class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-	/>
-
-	<div
-		class="absolute inset-0 bg-gradient-to-t from-[#082D47]/88 via-[#082D47]/12 to-transparent"
-	></div>
-
-	<div class="absolute top-4 left-4 flex items-center gap-2.5">
-		<span class="text-[8px] font-bold text-white/80">
-			{number}
-		</span>
-
-		<span class="h-px w-6 bg-white/35"></span>
+<Card.Root class="group h-full gap-0 overflow-hidden rounded-[20px] border-[#E2EAF0] bg-white py-0 shadow-none lg:rounded-[22px]">
+	<div class="h-[145px] sm:h-[155px] xl:h-[170px]">
+		<ServiceMedia image={service.image} ratio={service.ratio} label={service.label} />
 	</div>
 
-	<div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 xl:p-5">
-		<div class="flex min-w-0 items-end gap-3">
-			<div
-				class="grid size-8 shrink-0 place-items-center rounded-full bg-white/92 text-[#0755B5]"
-			>
-				<Icon size={14} strokeWidth={1.7} />
-			</div>
+	<Card.Content class="grid min-h-[82px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-3 sm:p-4">
+		<span class="grid size-10 place-items-center rounded-[12px] bg-[#EEF5F9] text-[#174F82]">
+			<Icon size={17} strokeWidth={1.7} />
+		</span>
 
-			<div class="min-w-0">
-				<h3
-					class={[
-						'font-bold tracking-[-0.025em] text-white',
-						wide
-							? 'text-[15px] leading-[1.05] xl:text-[18px]'
-							: 'text-[12px] leading-[1.05] xl:text-[15px]'
-					]}
-				>
-					{service.label}
-				</h3>
-
-				{#if wide}
-					<p
-						class="mt-1 hidden max-w-[430px] text-[9px] leading-[1.45] text-white/65 sm:block xl:text-[10px]"
-					>
-						{service.description}
-					</p>
-				{/if}
-			</div>
+		<div class="min-w-0">
+			<h3 class="text-[11px] leading-[1.2] font-semibold tracking-[-.02em] text-[#102F46] sm:text-[13px]">
+				{service.label}
+			</h3>
+			<p class="mt-1 line-clamp-1 text-[9px] leading-[1.4] text-[#687D8A] sm:text-[10px]">
+				{service.description}
+			</p>
 		</div>
 
-		<span
-			class="grid size-8 shrink-0 place-items-center rounded-full border border-white/35 bg-[#123F69]/25 text-white backdrop-blur-sm transition-colors duration-200 group-hover:bg-[#0874D1]"
-			aria-hidden="true"
-		>
-			<ArrowUpRight size={14} strokeWidth={1.7} />
-		</span>
-	</div>
-</a>
+		<Button href={service.target.href} size="icon" variant="ghost"
+			class="size-9 rounded-full bg-[#F7F9FA] text-[#526775] shadow-none hover:bg-[#123F69] hover:text-white"
+			aria-label={`Buka ${service.label}`}>
+			<ArrowRight size={14} />
+		</Button>
+	</Card.Content>
+</Card.Root>
