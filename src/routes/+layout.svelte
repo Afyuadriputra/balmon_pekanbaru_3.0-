@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import type Lenis from 'lenis';
+	import '@fontsource-variable/noto-sans';
 	import '../app.css';
 
 	import Navbar from './_shell/Navbar.svelte';

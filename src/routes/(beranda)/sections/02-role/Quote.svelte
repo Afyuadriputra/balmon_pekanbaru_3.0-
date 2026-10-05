@@ -1,42 +1,22 @@
 <script lang="ts">
-    import type { RoleData } from '../../data/02-role';
-    import { reveal } from '$lib/actions/reveal';
+	import { reveal } from '$lib/actions/reveal';
+	import type { RoleData } from '../../data/02-role';
 
-    let { data }: { data: RoleData['quote'] } = $props();
+	let { data }: { data: RoleData['quote'] } = $props();
 </script>
 
-<div
-    use:reveal
-    class="relative flex size-full min-h-[130px] items-center justify-center py-5 lg:min-h-0 lg:px-5 xl:px-8"
->
-    <div class="relative z-10 flex max-w-[900px] flex-col items-center text-center">
-        <!-- Watermark kutip besar di tengah persis di belakang teks -->
-        <span
-            class="pointer-events-none absolute -top-8 left-1/2 -z-10 -translate-x-1/2 select-none text-[110px] leading-none font-black tracking-[-0.08em] text-[#0874D1]/12 sm:-top-12 sm:text-[140px] xl:text-[160px]"
-            aria-hidden="true"
-        >
-            “
-        </span>
+<div use:reveal class="flex size-full min-h-0 items-center py-4">
+	<div class="grid w-full min-w-0 gap-3 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-6">
+		<p class="whitespace-nowrap text-[8px] font-bold tracking-[.17em] text-[#1761A0] uppercase">
+			{data.eyebrow}
+		</p>
 
-        <p class="text-[8px] font-bold tracking-[0.26em] text-[#1761A0] uppercase sm:text-[9px]">
-            {data.eyebrow}
-        </p>
+		<blockquote class="min-w-0 text-[clamp(1.15rem,1.55vw,1.75rem)] leading-[1.05] font-semibold tracking-[-.035em] text-[#102F46]">
+			“{data.text}”
+		</blockquote>
 
-        <p
-            class="mt-3 text-[clamp(1.6rem,2.55vw,3rem)] leading-[0.92] font-black tracking-[-0.06em] text-[#102F46] uppercase italic"
-        >
-            {data.text}
-        </p>
-
-        <!-- Garis aksen simetris kiri-kanan -->
-        <div class="mt-4 flex items-center justify-center gap-3">
-            <span class="h-px w-9 bg-[#0874D1]/45"></span>
-
-            <p class="text-[9px] font-semibold tracking-[0.02em] text-[#607482] sm:text-[10px]">
-                {data.accent}
-            </p>
-
-            <span class="h-px w-9 bg-[#0874D1]/45"></span>
-        </div>
-    </div>
+		<p class="max-w-[240px] text-[9px] leading-[1.4] font-medium text-[#687D8A] lg:text-right">
+			{data.accent}
+		</p>
+	</div>
 </div>
