@@ -15,7 +15,7 @@
 	let { data }: { data: IntroData } = $props();
 </script>
 
-<div>
+<div class="bg-white">
 	<Hero data={data.hero} />
 	<QuickAccess data={data.quickAccess} />
 </div>
