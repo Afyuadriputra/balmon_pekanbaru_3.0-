@@ -17,23 +17,27 @@ export const navigation = [
 
 	{
 		label: 'Profil',
-		href: '/#about',
+		href: '/profil',
 		children: [
 			{
+				label: 'Profil Balmon',
+				href: '/profil'
+			},
+			{
 				label: 'Tentang Balmon',
-				href: '/profil/tentang'
+				href: '/profil#tentang'
 			},
 			{
 				label: 'Visi & Misi',
-				href: '/profil/visi-misi'
+				href: '/profil#visi-misi'
 			},
 			{
 				label: 'Tugas & Fungsi',
-				href: '/profil/tugas-fungsi'
+				href: '/profil#tugas-fungsi'
 			},
 			{
 				label: 'Struktur Organisasi',
-				href: '/profil/struktur-organisasi'
+				href: '/profil#struktur-organisasi'
 			},
 			{
 				label: 'Wilayah Kerja',
@@ -44,72 +48,76 @@ export const navigation = [
 
 	{
 		label: 'Layanan',
-		href: '/#services',
+		href: '/layanan',
 		children: [
 			{
-				label: 'Pengaduan Gangguan',
-				href: '/layanan/pengaduan-gangguan'
+				label: 'Semua Layanan',
+				href: '/layanan'
 			},
 			{
-				label: 'Informasi Spektrum',
-				href: '/layanan/informasi-spektrum'
+				label: 'Pengukuran Spektrum',
+				href: '/layanan#pengukuran'
 			},
 			{
-				label: 'Layanan Frekuensi',
-				href: '/layanan/layanan-frekuensi'
+				label: 'Konsultasi & Perizinan',
+				href: '/layanan#konsultasi'
+			},
+			{
+				label: 'Sertifikasi',
+				href: '/layanan#sertifikasi'
 			},
 			{
 				label: 'FAQ',
-				href: '/layanan/faq'
+				href: '/layanan#faq'
+			},
+			{
+				label: 'Pengaduan Gangguan',
+				href: '/layanan/pengaduan-gangguan'
 			}
 		]
 	},
 
 	{
 		label: 'Informasi Publik',
-		href: '/#performance',
+		href: '/informasi-publik',
 		children: [
+			{
+				label: 'Informasi Publik',
+				href: '/informasi-publik'
+			},
 			{
 				label: 'PPID',
 				href: '/informasi-publik/ppid'
 			},
 			{
 				label: 'Regulasi',
-				href: '/informasi-publik/regulasi'
+				href: '/informasi-publik?kategori=regulasi'
 			},
 			{
 				label: 'SOP',
-				href: '/informasi-publik/sop'
+				href: '/informasi-publik?kategori=sop'
 			},
 			{
 				label: 'Laporan',
-				href: '/informasi-publik/laporan'
-			},
-			{
-				label: 'Dokumen',
-				href: '/informasi-publik/dokumen'
+				href: '/informasi-publik?kategori=laporan'
 			}
 		]
 	},
 
 	{
 		label: 'Publikasi',
-		href: '/#organization-news',
+		href: '/publikasi',
 		children: [
+			{
+				label: 'Portal Publikasi',
+				href: '/publikasi'
+			},
 			{
 				label: 'Berita & Kegiatan',
 				href: '/publikasi/berita'
 			},
 			{
-				label: 'Pengumuman',
-				href: '/publikasi/pengumuman'
-			},
-			{
-				label: 'Galeri',
-				href: '/publikasi/galeri'
-			},
-			{
-				label: 'Edukasi',
+				label: 'Edukasi Spektrum',
 				href: '/edukasi'
 			}
 		]
@@ -117,6 +125,6 @@ export const navigation = [
 
 	{
 		label: 'Kontak',
-		href: '/#education-contact'
+		href: '/kontak'
 	}
 ] satisfies readonly NavigationItem[];

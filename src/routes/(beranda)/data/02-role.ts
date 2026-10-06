@@ -45,7 +45,7 @@ export const role = {
 			'Balmon Pekanbaru memantau, mengukur, mengawasi, dan mengendalikan penggunaan spektrum frekuensi radio di Riau.',
 		action: {
 			label: 'Profil Balmon',
-			target: internal('/profil/tentang')
+			target: internal('/profil#tentang')
 		}
 	},
 

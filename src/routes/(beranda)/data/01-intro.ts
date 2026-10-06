@@ -58,14 +58,14 @@ export const quickAccess = [
 	{
 		label: 'Monitoring Spektrum',
 		description: 'Pantau penggunaan frekuensi',
-		target: internal('/profil/tugas-fungsi'),
+		target: internal('/profil#tugas-fungsi'),
 		icon: 'waves',
 		priority: false
 	},
 	{
 		label: 'Pengawasan Frekuensi',
 		description: 'Jaga spektrum tetap tertib',
-		target: internal('/layanan/layanan-frekuensi'),
+		target: internal('/layanan#konsultasi'),
 		icon: 'shield-check',
 		priority: false
 	},
@@ -79,7 +79,7 @@ export const quickAccess = [
 	{
 		label: 'Informasi & FAQ',
 		description: 'Temukan informasi Balmon',
-		target: internal('/layanan/faq'),
+		target: internal('/layanan#faq'),
 		icon: 'circle-help',
 		priority: false
 	}

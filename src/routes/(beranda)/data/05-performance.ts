@@ -75,7 +75,7 @@ export const performance = {
         description: "Dasar hukum",
         target: {
           type: "internal",
-          href: "/informasi-publik/regulasi",
+          href: "/informasi-publik?kategori=regulasi",
         } as LinkSource,
         icon: "scroll-text",
       },
@@ -84,7 +84,7 @@ export const performance = {
         description: "Standar layanan",
         target: {
           type: "internal",
-          href: "/informasi-publik/sop",
+          href: "/informasi-publik?kategori=sop",
         } as LinkSource,
         icon: "file-check-2",
       },
@@ -93,7 +93,7 @@ export const performance = {
         description: "Dokumen kinerja",
         target: {
           type: "internal",
-          href: "/informasi-publik/laporan",
+          href: "/informasi-publik?kategori=laporan",
         } as LinkSource,
         icon: "file-text",
       },

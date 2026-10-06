@@ -43,7 +43,7 @@ export const connect = {
       {
         label: "FAQ",
         description: "Pertanyaan yang sering ditanyakan",
-        target: { type: "internal", href: "/layanan/faq" } as LinkSource,
+        target: { type: "internal", href: "/layanan#faq" } as LinkSource,
         icon: "circle-help",
         tone: "blue",
       },

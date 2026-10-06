@@ -15,7 +15,7 @@ export const coverage = {
 
     action: {
       label: "Lihat Peta Interaktif",
-      target: { type: "internal", href: "/profil/wilayah-kerja" } as LinkSource,
+      target: { type: "internal", href: "/#work-region" } as LinkSource,
     },
 
 map: {
@@ -57,7 +57,7 @@ map: {
     eyebrow: "Spectrum Context",
     title: "Spektrum dalam kehidupan sehari-hari.",
     summary: "Satu spektrum, banyak aktivitas.",
-    target: { type: "internal", href: "/profil/tugas-fungsi" } as LinkSource,
+    target: { type: "internal", href: "/profil#tugas-fungsi" } as LinkSource,
 
     image: {
       source: {

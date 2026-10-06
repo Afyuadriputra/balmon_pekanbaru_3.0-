@@ -20,7 +20,7 @@ export const updates = {
       label: "Lihat Struktur Organisasi",
       target: {
         type: "internal",
-        href: "/profil/struktur-organisasi",
+        href: "/profil#struktur-organisasi",
       } as LinkSource,
     },
   },
