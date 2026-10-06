@@ -12,9 +12,9 @@
 
 <a
 	href="/"
-	aria-label="Balmon Pekanbaru — Beranda"
+	title="Beranda"
 	class={[
-		'group flex min-w-0 items-center gap-3 rounded-lg',
+		'group flex min-h-11 min-w-0 items-center gap-3 rounded-lg',
 		'focus-visible:outline-none focus-visible:ring-2',
 		heroMode
 			? 'focus-visible:ring-white/35'
@@ -75,7 +75,7 @@
 				<span
 					class={[
 						'block transition-colors duration-300',
-						heroMode ? 'text-white/60' : 'text-[#687D8A]'
+						heroMode ? 'text-white/60' : 'text-[#607482]'
 					]}
 				>
 					Kelas I Pekanbaru

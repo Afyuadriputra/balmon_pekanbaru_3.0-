@@ -1,0 +1,846 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "route": "/profil",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Profil Balmon Pekanbaru | KOMDIGI",
+      "description": true,
+      "active": [
+        "Profil"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/layanan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Layanan Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/layanan/pengaduan-gangguan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengaduan Gangguan Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/informasi-publik",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Informasi Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/informasi-publik/ppid",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "PPID Balmon Pekanbaru | Keterbukaan Informasi Publik",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/publikasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Publikasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/publikasi/berita",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Berita & Kegiatan | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/publikasi/berita/pengukuran-frekuensi-radio-dumai",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengukuran Frekuensi Radio di Kota Dumai | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/edukasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Edukasi Spektrum Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 320,
+      "route": "/kontak",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Kontak & Lokasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Kontak"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/profil",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Profil Balmon Pekanbaru | KOMDIGI",
+      "description": true,
+      "active": [
+        "Profil"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/layanan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Layanan Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/layanan/pengaduan-gangguan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengaduan Gangguan Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/informasi-publik",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Informasi Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/informasi-publik/ppid",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "PPID Balmon Pekanbaru | Keterbukaan Informasi Publik",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/publikasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Publikasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/publikasi/berita",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Berita & Kegiatan | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/publikasi/berita/pengukuran-frekuensi-radio-dumai",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengukuran Frekuensi Radio di Kota Dumai | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/edukasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Edukasi Spektrum Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 375,
+      "route": "/kontak",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Kontak & Lokasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Kontak"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/profil",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Profil Balmon Pekanbaru | KOMDIGI",
+      "description": true,
+      "active": [
+        "Profil"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/layanan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Layanan Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/layanan/pengaduan-gangguan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengaduan Gangguan Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/informasi-publik",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Informasi Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/informasi-publik/ppid",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "PPID Balmon Pekanbaru | Keterbukaan Informasi Publik",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/publikasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Publikasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/publikasi/berita",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Berita & Kegiatan | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/publikasi/berita/pengukuran-frekuensi-radio-dumai",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengukuran Frekuensi Radio di Kota Dumai | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/edukasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Edukasi Spektrum Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 390,
+      "route": "/kontak",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Kontak & Lokasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Kontak"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/profil",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Profil Balmon Pekanbaru | KOMDIGI",
+      "description": true,
+      "active": [
+        "Profil"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/layanan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Layanan Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/layanan/pengaduan-gangguan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengaduan Gangguan Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/informasi-publik",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Informasi Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/informasi-publik/ppid",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "PPID Balmon Pekanbaru | Keterbukaan Informasi Publik",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/publikasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Publikasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/publikasi/berita",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Berita & Kegiatan | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/publikasi/berita/pengukuran-frekuensi-radio-dumai",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengukuran Frekuensi Radio di Kota Dumai | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/edukasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Edukasi Spektrum Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 430,
+      "route": "/kontak",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Kontak & Lokasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Kontak"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/profil",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Profil Balmon Pekanbaru | KOMDIGI",
+      "description": true,
+      "active": [
+        "Profil"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/layanan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Layanan Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/layanan/pengaduan-gangguan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengaduan Gangguan Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/informasi-publik",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Informasi Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/informasi-publik/ppid",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "PPID Balmon Pekanbaru | Keterbukaan Informasi Publik",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/publikasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Publikasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/publikasi/berita",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Berita & Kegiatan | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/publikasi/berita/pengukuran-frekuensi-radio-dumai",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengukuran Frekuensi Radio di Kota Dumai | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/edukasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Edukasi Spektrum Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 768,
+      "route": "/kontak",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Kontak & Lokasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Kontak"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/profil",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Profil Balmon Pekanbaru | KOMDIGI",
+      "description": true,
+      "active": [
+        "Profil"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/layanan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Layanan Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/layanan/pengaduan-gangguan",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengaduan Gangguan Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Layanan"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/informasi-publik",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Informasi Publik | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/informasi-publik/ppid",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "PPID Balmon Pekanbaru | Keterbukaan Informasi Publik",
+      "description": true,
+      "active": [
+        "Informasi Publik"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/publikasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Publikasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/publikasi/berita",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Berita & Kegiatan | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/publikasi/berita/pengukuran-frekuensi-radio-dumai",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Pengukuran Frekuensi Radio di Kota Dumai | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/edukasi",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Edukasi Spektrum Frekuensi Radio | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Publikasi"
+      ]
+    },
+    {
+      "width": 1440,
+      "route": "/kontak",
+      "status": 200,
+      "h1": 1,
+      "overflow": [],
+      "small": [],
+      "iframe": false,
+      "title": "Kontak & Lokasi | Balmon Pekanbaru",
+      "description": true,
+      "active": [
+        "Kontak"
+      ]
+    }
+  ],
+  "errors": [],
+  "interactions": "PASS"
+}

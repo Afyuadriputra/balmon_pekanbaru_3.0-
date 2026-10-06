@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { browser } from '$app/environment';
 	import { NavigationMenu } from 'bits-ui';
 	import { ChevronDown } from '@lucide/svelte';
 
@@ -15,20 +16,19 @@
 
 	function isActive(href: string) {
 		const target = new URL(href, page.url);
-
 		if (target.pathname !== page.url.pathname) return false;
-
-		return target.hash
-			? page.url.hash === target.hash
-			: target.pathname === '/' && !page.url.hash;
+		if (target.hash) return target.hash === page.url.hash;
+		if (target.search) return browser && [...target.searchParams].every(([key, value]) => page.url.searchParams.get(key) === value);
+		return !page.url.hash && (!browser || !page.url.searchParams.has('kategori'));
 	}
 
 	function isItemActive(item: (typeof navigation)[number]) {
-		return (
-			isActive(item.href) ||
-			item.children?.some((child) => isActive(child.href)) === true
-		);
+		const path = page.url.pathname;
+		if (item.href === '/') return path === '/';
+		return path === item.href || path.startsWith(item.href + '/') ||
+			(item.href === '/publikasi' && path === '/edukasi');
 	}
+
 </script>
 
 <header
@@ -61,6 +61,7 @@
 						<NavigationMenu.Item value={item.label}>
 							{#if item.children}
 								<NavigationMenu.Trigger
+									aria-current={isItemActive(item) ? 'page' : undefined}
 									class={[
 										trigger,
 

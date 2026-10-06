@@ -1,0 +1,77 @@
+[
+  {
+    "width": 320,
+    "route": "/profil",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44,
+    "lenis": false
+  },
+  {
+    "width": 320,
+    "route": "/publikasi",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44,
+    "lenis": false
+  },
+  {
+    "width": 320,
+    "route": "/kontak",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44,
+    "lenis": false,
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=0.4410711688313704,101.42136007621846"
+  },
+  {
+    "width": 390,
+    "route": "/profil",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44,
+    "lenis": false
+  },
+  {
+    "width": 390,
+    "route": "/publikasi",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44,
+    "lenis": false
+  },
+  {
+    "width": 390,
+    "route": "/kontak",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44,
+    "lenis": false,
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=0.4410711688313704,101.42136007621846"
+  },
+  {
+    "width": 1440,
+    "route": "/profil",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44.35000228881836,
+    "lenis": false
+  },
+  {
+    "width": 1440,
+    "route": "/publikasi",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44.35000228881836,
+    "lenis": false
+  },
+  {
+    "width": 1440,
+    "route": "/kontak",
+    "overflow": false,
+    "brandLabel": "KOMDIGI Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+    "brandHeight": 44.35000228881836,
+    "lenis": false,
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=0.4410711688313704,101.42136007621846"
+  }
+]

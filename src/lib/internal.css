@@ -1,0 +1,236 @@
+/* Shared editorial rhythm, scoped to internal routes. */
+.internal-page {
+	background: #f8fbfd;
+	color: #415763;
+	padding: 2.5rem 1rem 4rem;
+	font-size: 1rem;
+	line-height: 1.75;
+}
+.internal-page .page-width {
+	width: 100%;
+	max-width: 1200px;
+	margin-inline: auto;
+	min-width: 0;
+}
+.internal-page .page-header {
+	padding-bottom: 2rem;
+	border-bottom: 1px solid #dce7ee;
+}
+.internal-page .eyebrow {
+	color: #174f82;
+	font-size: 0.75rem;
+	font-weight: 650;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.internal-page h1 {
+	max-width: 24ch;
+	margin-top: 0.75rem;
+	color: #102f46;
+	font-size: clamp(1.875rem, 4vw, 3.25rem);
+	font-weight: 650;
+	line-height: 1.15;
+	letter-spacing: -0.04em;
+	overflow-wrap: break-word;
+}
+.internal-page h2 {
+	color: #102f46;
+	font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: -0.025em;
+}
+.internal-page h3 {
+	color: #102f46;
+	font-size: 1.0625rem;
+	font-weight: 600;
+	line-height: 1.45;
+}
+.internal-page .intro {
+	max-width: 65ch;
+	margin-top: 1rem;
+	color: #526977;
+}
+.internal-page .editorial-section {
+	border-bottom: 1px solid #dce7ee;
+	padding-block: 2.5rem;
+	scroll-margin-top: 7rem;
+}
+.internal-page .split {
+	display: grid;
+	gap: 1.5rem;
+	min-width: 0;
+}
+.internal-page .measure {
+	max-width: 65ch;
+	min-width: 0;
+}
+.internal-page .section-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1.5rem;
+}
+.internal-page .section-link {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	padding: 0.5rem 0.875rem;
+	border: 1px solid #dce7ee;
+	border-radius: 0.5rem;
+	background: white;
+	color: #174f82;
+	font-size: 0.875rem;
+	font-weight: 550;
+	transition:
+		background-color 180ms,
+		border-color 180ms;
+}
+.internal-page .section-link:hover {
+	background: #edf4f8;
+	border-color: #174f82;
+}
+.internal-page .section-link[aria-current] {
+	background: #174f82;
+	border-color: #174f82;
+	color: white;
+}
+.internal-page .action-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 44px;
+	color: #174f82;
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.internal-page .action-link:hover {
+	color: #006fb4;
+}
+.internal-page .primary-action {
+	cursor: pointer;
+	min-height: 44px;
+	height: auto;
+	white-space: normal;
+	padding: 0.75rem 1rem;
+	background: #123f69;
+	color: white;
+	border-radius: 0.5rem;
+	font-size: 0.875rem;
+	text-transform: none;
+	letter-spacing: normal;
+	transition: background-color 180ms;
+}
+.internal-page .primary-action:hover {
+	background: #174f82;
+}
+.internal-page .complaint-action {
+	background: #9b0010;
+}
+.internal-page .complaint-action:hover {
+	background: #7d000d;
+}
+.internal-page .next-action {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-top: 2rem;
+}
+.internal-page .meta {
+	font-size: 0.8125rem;
+	color: #526977;
+}
+.internal-page .numbered-list {
+	list-style: decimal;
+	padding-left: 1.5rem;
+}
+.internal-page .numbered-list li {
+	padding-left: 0.5rem;
+	padding-block: 0.875rem;
+	border-bottom: 1px solid #e3ebf0;
+}
+.internal-page .numbered-list li::marker {
+	color: #174f82;
+	font-weight: 600;
+}
+.internal-page details {
+	border-bottom: 1px solid #dce7ee;
+}
+.internal-page summary {
+	min-height: 44px;
+	padding-block: 1rem;
+	cursor: pointer;
+	color: #102f46;
+	font-weight: 600;
+}
+.internal-page details > div {
+	padding-bottom: 1.25rem;
+}
+.internal-page :is(a, button, input, select, summary):focus-visible {
+	outline: 2px solid #006fb4;
+	outline-offset: 4px;
+}
+.internal-page :is(p, li, dd, a) {
+	overflow-wrap: anywhere;
+}
+.internal-page .news-image {
+	aspect-ratio: 16/9;
+	width: 100%;
+	object-fit: cover;
+	background: #edf4f8;
+	border-radius: 0.5rem;
+}
+.internal-page .news-row {
+	display: grid;
+	gap: 1.25rem;
+	padding-block: 1.75rem;
+	border-bottom: 1px solid #dce7ee;
+}
+.internal-page .search-input {
+	width: 100%;
+	min-height: 44px;
+	border: 1px solid #dce7ee;
+	border-radius: 0.5rem;
+	background: white;
+	padding: 0.625rem 0.875rem;
+	color: #102f46;
+	font-size: 1rem;
+}
+@media (min-width: 640px) {
+	.internal-page {
+		padding-inline: 1.5rem;
+		padding-top: 3rem;
+	}
+	.internal-page .news-row {
+		grid-template-columns: 3fr 5fr;
+		align-items: start;
+	}
+}
+@media (min-width: 1024px) {
+	.internal-page {
+		padding-inline: 2rem;
+		padding-top: 3.5rem;
+		padding-bottom: 5rem;
+	}
+	.internal-page .split {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+		gap: 3rem;
+	}
+	.internal-page .editorial-section {
+		padding-block: 3.5rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.internal-page *,
+	.internal-page *::before,
+	.internal-page *::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+.internal-page :is(h2, h3) > a { display: inline-flex; align-items: center; min-height: 44px; }

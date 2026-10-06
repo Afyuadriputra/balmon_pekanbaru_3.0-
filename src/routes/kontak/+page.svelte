@@ -1,137 +1,80 @@
 <script lang="ts">
+	import '$lib/internal.css';
+	import { Button } from '$lib/components/ui/button';
 	import type { PageProps } from './$types';
-	import { ArrowUpRight, Clock, Mail, MapPin, Navigation, Phone } from '@lucide/svelte';
-
 	let { data }: PageProps = $props();
 	const contact = $derived(data.contact);
+	const directionsUrl = $derived(`https://www.google.com/maps/dir/?api=1&destination=${contact.map.latitude},${contact.map.longitude}`);
+	let showMap = $state(false);
 </script>
 
-<svelte:head>
-	<title>Kontak Balmon Pekanbaru | KOMDIGI</title>
-	<meta
+<svelte:head
+	><title>Kontak & Lokasi | Balmon Pekanbaru</title><meta
 		name="description"
-		content="Informasi alamat kantor, nomor telepon, email resmi, jam operasional, dan lokasi Google Maps Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru."
-	/>
-</svelte:head>
+		content="Alamat, petunjuk arah, telepon, email, dan jam layanan kantor Balmon Pekanbaru."
+	/></svelte:head
+>
 
-<div class="bg-[#F8FBFD] py-10 sm:py-14 lg:py-16">
-	<div class="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
-		<!-- Header -->
-		<header class="border-b border-[#E3EBF0] pb-8 sm:pb-10">
-			<div class="flex items-center gap-2.5">
-				<span class="h-4 w-1 rounded-full bg-[#C7942F]" aria-hidden="true"></span>
-				<p class="text-[10px] font-bold tracking-[.16em] text-[#174F82] uppercase sm:text-[11px]">
-					HUBUNGI KAMI
-				</p>
-			</div>
-
-			<h1
-				class="mt-3 text-[clamp(1.85rem,4vw,2.85rem)] leading-[1.1] font-semibold tracking-[-.04em] text-[#102F46]"
-			>
-				Kontak & Lokasi Kantor
-			</h1>
-
-			<p class="mt-3 max-w-[760px] text-[13px] leading-[1.7] text-[#526977] sm:text-[14px]">
-				Layanan konsultasi, koordinasi teknis, dan administrasi spektrum frekuensi radio di wilayah Provinsi Riau.
-			</p>
+<div class="internal-page">
+	<div class="page-width">
+		<header class="page-header">
+			<p class="eyebrow">Hubungi kami</p>
+			<h1>Kontak & Lokasi Kantor</h1>
+			<p class="intro">{contact.officeName}</p>
 		</header>
-
-		<div class="mt-10 grid gap-8 lg:grid-cols-12 lg:gap-10">
-			<!-- Contact Information (5 cols) -->
-			<div class="space-y-6 lg:col-span-5">
-				<!-- Address Card -->
-				<div class="rounded-2xl border border-[#E3EBF0] bg-white p-6 shadow-xs">
-					<div class="flex items-center gap-2.5 text-[#174F82]">
-						<MapPin size={20} />
-						<h2 class="text-[13px] font-bold tracking-wider uppercase">Alamat Kantor</h2>
-					</div>
-
-					<p class="mt-3 text-[14.5px] font-semibold text-[#102F46]">
-						{contact.officeName}
-					</p>
-
-					<p class="mt-1 text-[13px] leading-[1.6] text-[#526977]">
-						{contact.address.text}, {contact.address.city} {contact.address.postalCode}
-					</p>
-
-					<p class="mt-2 text-[11.5px] text-[#7A8B95]">
-						{contact.address.directions}
-					</p>
-
-					<div class="mt-4 pt-3 border-t border-[#F0F4F7]">
-						<a
-							href={contact.map.googleMapsTarget}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#174F82] hover:underline"
-						>
-							<Navigation size={13} />
-							Buka Petunjuk Arah Google Maps
-							<ArrowUpRight size={13} />
-						</a>
-					</div>
-				</div>
-
-				<!-- Telepon & Email -->
-				<div class="rounded-2xl border border-[#E3EBF0] bg-white p-6 shadow-xs space-y-4">
-					<div>
-						<div class="flex items-center gap-2 text-[#174F82]">
-							<Phone size={17} />
-							<h3 class="text-[11.5px] font-bold tracking-wider uppercase">Telepon Kantor</h3>
-						</div>
-						<p class="mt-1.5 text-[15px] font-semibold text-[#102F46]">
-							<a href={contact.phone.href} class="hover:underline">{contact.phone.label}</a>
-						</p>
-					</div>
-
-					<div class="border-t border-[#F0F4F7] pt-3">
-						<div class="flex items-center gap-2 text-[#174F82]">
-							<Mail size={17} />
-							<h3 class="text-[11.5px] font-bold tracking-wider uppercase">Email Resmi</h3>
-						</div>
-						<p class="mt-1.5 text-[14px] font-semibold text-[#102F46]">
-							<a href={contact.email.href} class="hover:underline">{contact.email.label}</a>
-						</p>
-					</div>
-				</div>
-
-				<!-- Hours Card -->
-				<div class="rounded-2xl border border-[#E3EBF0] bg-white p-6 shadow-xs">
-					<div class="flex items-center gap-2 text-[#174F82]">
-						<Clock size={17} />
-						<h3 class="text-[11.5px] font-bold tracking-wider uppercase">Jam Layanan Kantor</h3>
-					</div>
-
-					<p class="mt-2 text-[14px] font-semibold text-[#102F46]">
-						{contact.serviceHours.days}
-					</p>
-					<p class="text-[13px] font-medium text-[#174F82]">
-						{contact.serviceHours.time}
-					</p>
-
-					<p class="mt-2 text-[11.5px] leading-[1.6] text-[#7A8B95]">
-						{contact.serviceHours.note}
-					</p>
-				</div>
+		<section class="editorial-section split" aria-labelledby="lokasi-title">
+			<div>
+				<h2 id="lokasi-title">Alamat kantor</h2>
+				<address class="mt-4 not-italic">{contact.address.text} {contact.address.postalCode}</address>
+				<p class="mt-3">{contact.address.directions}</p>
+				<Button href={directionsUrl} target="_blank" rel="noopener noreferrer" class="primary-action mt-5"
+					>Buka petunjuk arah<span class="sr-only"> di Google Maps (tab baru)</span></Button
+				>
 			</div>
-
-			<!-- Google Maps Embed (7 cols) -->
-			<div class="lg:col-span-7">
-				<div class="overflow-hidden rounded-2xl border border-[#E3EBF0] bg-white shadow-xs">
-					<div class="p-4 border-b border-[#E3EBF0] bg-[#FAFDFE]">
-						<p class="text-[12px] font-semibold text-[#102F46]">{contact.map.title}</p>
-					</div>
-					<div class="aspect-[4/3] w-full sm:aspect-[16/10]">
-						<iframe
+			<div class="min-w-0">
+				<h3 class="mb-4">{contact.map.title}</h3>
+				<div class="aspect-[4/3] overflow-hidden rounded-lg border border-[#DCE7EE] bg-[#EDF4F8]">
+					{#if showMap}<iframe
 							src={contact.map.googleMapsEmbedUrl}
 							title={contact.map.title}
 							class="size-full border-0"
 							loading="lazy"
 							referrerpolicy="no-referrer-when-downgrade"
-						></iframe>
-					</div>
+						></iframe>{:else}<div class="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
+							<p>Peta interaktif Google Maps</p>
+							<Button class="primary-action" onclick={() => (showMap = true)}>Tampilkan peta</Button>
+							<p class="meta">Memuat peta dari Google setelah ditekan.</p>
+						</div>{/if}
 				</div>
 			</div>
+		</section>
+		<section class="editorial-section split" aria-labelledby="hubungi-title">
+			<div>
+				<h2 id="hubungi-title">Telepon & email</h2>
+				<p class="mt-4">{contact.parentAgency}</p>
+			</div>
+			<dl class="measure divide-y divide-[#DCE7EE]">
+				<div class="pb-5">
+					<dt class="meta">Telepon kantor</dt>
+					<dd><a class="action-link !text-lg" href={contact.phone.href}>{contact.phone.label}</a></dd>
+				</div>
+				<div class="py-5">
+					<dt class="meta">Email resmi</dt>
+					<dd><a class="action-link !text-base" href={contact.email.href}>{contact.email.label}</a></dd>
+				</div>
+			</dl>
+		</section>
+		<section class="editorial-section split" aria-labelledby="jam-title">
+			<div><h2 id="jam-title">Jam layanan</h2></div>
+			<div class="measure">
+				<p class="font-semibold text-[#102F46]">{contact.serviceHours.days}</p>
+				<p>{contact.serviceHours.time}</p>
+				<p class="mt-4">{contact.serviceHours.note}</p>
+			</div>
+		</section>
+		<div class="next-action">
+			<h2>Gangguan frekuensi radio?</h2>
+			<Button class="primary-action complaint-action" href="/layanan/pengaduan-gangguan">Lihat kanal pengaduan</Button>
 		</div>
 	</div>
 </div>

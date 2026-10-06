@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { browser } from '$app/environment';
 	import { Dialog } from 'bits-ui';
 	import { ArrowRight, ChevronDown, Menu, X } from '@lucide/svelte';
 	import { Separator } from '$lib/components/ui/separator/index.js';
@@ -15,19 +16,17 @@
 
 	function isActive(href: string) {
 		const target = new URL(href, page.url);
-
 		if (target.pathname !== page.url.pathname) return false;
-
-		return target.hash
-			? page.url.hash === target.hash
-			: target.pathname === '/' && !page.url.hash;
+		if (target.hash) return target.hash === page.url.hash;
+		if (target.search) return browser && [...target.searchParams].every(([key, value]) => page.url.searchParams.get(key) === value);
+		return !page.url.hash && (!browser || !page.url.searchParams.has('kategori'));
 	}
 
 	function isItemActive(item: (typeof navigation)[number]) {
-		return (
-			isActive(item.href) ||
-			item.children?.some((child) => isActive(child.href)) === true
-		);
+		const path = page.url.pathname;
+		if (item.href === '/') return path === '/';
+		return path === item.href || path.startsWith(item.href + '/') ||
+			(item.href === '/publikasi' && path === '/edukasi');
 	}
 
 	function toggleSection(label: string) {
@@ -127,6 +126,8 @@
 												type="button"
 												onclick={() => toggleSection(item.label)}
 												aria-expanded={openSection === item.label}
+												aria-current={isItemActive(item) ? 'page' : undefined}
+												aria-controls={'mobile-section-' + item.label.replaceAll(' ', '-')}
 												class={[
 													'flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-[13px] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20',
 
@@ -166,6 +167,8 @@
 
 											<!-- Children -->
 											<div
+												id={'mobile-section-' + item.label.replaceAll(' ', '-')}
+												inert={openSection !== item.label}
 												class={[
 													'grid overflow-hidden transition-[grid-template-rows,opacity] duration-200 ease-out',
 
@@ -206,7 +209,7 @@
 														<a
 															href={item.href}
 															onclick={closeNavigation}
-															class="mt-1 flex min-h-10 items-center justify-between rounded-lg px-3 text-[10px] font-semibold text-[#1761A0] transition-colors hover:bg-[#F4F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20"
+															class="mt-1 flex min-h-11 items-center justify-between rounded-lg px-3 text-[12px] font-semibold text-[#1761A0] transition-colors hover:bg-[#F4F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20"
 														>
 															<span>Lihat Semua</span>
 
