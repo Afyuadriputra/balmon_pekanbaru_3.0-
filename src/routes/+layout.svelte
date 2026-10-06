@@ -10,15 +10,12 @@
 	import Footer from './_shell/Footer.svelte';
 
 	let { children } = $props();
-
 	let heroMode = $state(page.url.pathname === '/');
 	const isErrorPage = $derived(page.status >= 400);
 
 	onMount(() => {
 		const desktop = window.matchMedia('(min-width: 1024px)');
-		let lenis: Lenis | undefined;
-		let loading = false;
-		let disposed = false;
+		let lenis: Lenis | undefined, loading = false, disposed = false;
 
 		async function updateScroll() {
 			if (!desktop.matches) {
@@ -29,15 +26,16 @@
 
 			if (lenis || loading) return;
 			loading = true;
+
 			try {
 				const { default: Lenis } = await import('lenis');
 				if (disposed || !desktop.matches) return;
+
 				lenis = new Lenis({
 					autoRaf: true,
 					anchors: true,
 					smoothWheel: true,
-					wheelMultiplier: 0.9,
-					respectReducedMotion: true
+					wheelMultiplier: 0.9
 				});
 			} finally {
 				loading = false;
@@ -72,9 +70,7 @@
 			}
 
 			observer = new IntersectionObserver(
-				([entry]) => {
-					heroMode = entry.isIntersecting && entry.intersectionRatio > 0.08;
-				},
+				([entry]) => heroMode = entry.isIntersecting && entry.intersectionRatio > 0.08,
 				{ threshold: [0, 0.08, 1] }
 			);
 
@@ -91,7 +87,7 @@
 <Navbar {heroMode} />
 <MobileNav {heroMode} />
 
-<main>
+<main class="min-w-0 overflow-x-clip">
 	{@render children()}
 </main>
 

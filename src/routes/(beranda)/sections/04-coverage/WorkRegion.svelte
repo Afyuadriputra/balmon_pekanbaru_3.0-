@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
-	import type { CoverageData } from '../../data/04-coverage';
+	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Card from '$lib/components/ui/card/index.js';
 	import { reveal } from '$lib/actions/reveal';
+	import type { CoverageData } from '../../data/04-coverage';
 
 	import StatCard from './StatCard.svelte';
 	import SpectrumCard from './SpectrumCard.svelte';
@@ -9,295 +11,114 @@
 	let { data }: { data: CoverageData } = $props();
 </script>
 
-<div
-	class="
-		grid w-full
-		grid-cols-4
-		auto-rows-[68px]
-		gap-3
+<div class="min-w-0 space-y-12 lg:space-y-16">
 
-		sm:auto-rows-[76px]
-		sm:gap-4
+	<!-- Region -->
+	<div class="grid min-w-0 gap-6 lg:grid-cols-[minmax(300px,.618fr)_minmax(0,1fr)] lg:items-stretch lg:gap-8 xl:gap-10">
 
-		lg:grid-cols-7
-		lg:grid-rows-[repeat(11,72px)]
-		lg:auto-rows-auto
-		lg:gap-5
-
-		xl:grid-rows-[repeat(11,78px)]
-		xl:gap-6
-	"
->
-	<!-- 01 Intro -->
-	<div
-		class="
-			col-span-4 row-span-4
-			col-start-1 row-start-1
-
-			lg:col-span-2
-			lg:row-span-4
-			lg:col-start-1
-			lg:row-start-3
-		"
-	>
-		<div
-			use:reveal
-			class="flex size-full min-h-0 flex-col justify-center lg:pr-7 xl:pr-10"
-		>
-			<div class="flex items-center gap-3">
-				<span
-					class="h-6 w-[2px] rounded-full bg-[#0874D1]"
-					aria-hidden="true"
-				></span>
-
-				<p
-					class="text-[8px] font-bold tracking-[0.25em] text-[#1761A0] uppercase sm:text-[9px]"
-				>
-					{data.workRegion.eyebrow}
-				</p>
-			</div>
+		<!-- Intro -->
+		<div use:reveal class="flex min-h-0 min-w-0 flex-col justify-center lg:pr-2 xl:pr-6">
+			<p class="text-[8px] font-bold tracking-[.2em] text-[#1761A0] uppercase">
+				{data.workRegion.eyebrow}
+			</p>
 
 			<h2
 				id="work-region-title"
-				class="mt-5 max-w-[450px] text-[clamp(2.6rem,10vw,4rem)] leading-[0.86] font-bold tracking-[-0.07em] text-[#102F46] lg:text-[clamp(2.5rem,3.5vw,4rem)]"
+				class="mt-3 max-w-[480px] text-[clamp(2.4rem,10vw,4.35rem)] leading-[.92] font-semibold tracking-[-.055em] text-[#102F46] lg:text-[clamp(2.8rem,3.8vw,4.35rem)]"
 			>
 				{data.workRegion.heading.first}
 
-				<span class="block text-[#1761A0]">
+				<span class="block font-normal text-[#8294A2]">
 					{data.workRegion.heading.second}
 				</span>
 			</h2>
 
-			<p
-				class="mt-5 max-w-[360px] text-[11px] leading-[1.7] text-[#607482] sm:text-[12px]"
-			>
+			<p class="mt-4 max-w-[380px] text-[11px] leading-[1.65] text-[#607482] sm:text-[12px]">
 				{data.workRegion.description}
 			</p>
 
-			<a
+			<Button
 				href={data.workRegion.action.target.href}
-				target={data.workRegion.action.target.type === 'external'
-					? '_blank'
-					: undefined}
-				rel={data.workRegion.action.target.type === 'external'
-					? 'noopener noreferrer'
-					: undefined}
-				download={data.workRegion.action.target.type === 'file' &&
-				data.workRegion.action.target.download
-					? true
-					: undefined}
-				class="group mt-6 inline-flex min-h-11 w-fit items-center gap-4 rounded-full bg-[#123F69] px-5 text-[9px] font-semibold text-white transition-colors duration-200 hover:bg-[#1761A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/30 focus-visible:ring-offset-2"
+				class="mt-5 min-h-10 w-fit max-w-full rounded-full bg-[#101D27] px-4 text-[10px] font-semibold text-white shadow-none hover:bg-[#123F69]"
 			>
-				<span>{data.workRegion.action.label}</span>
+				<span class="truncate">{data.workRegion.action.label}</span>
+				<ArrowRight size={13} class="shrink-0" />
+			</Button>
 
-				<ArrowRight
-					size={13}
-					strokeWidth={1.8}
-					class="transition-transform duration-200 group-hover:translate-x-0.5"
+			<!-- Stats -->
+			<Card.Root class="mt-6 max-w-[430px] overflow-hidden rounded-[16px] border-[#DFE8EE] bg-white py-0 shadow-none">
+				<Card.Content class="grid grid-cols-3 divide-x divide-[#DCE7EE] p-0">
+					{#each data.workRegion.statistics as stat}
+						<StatCard {stat} />
+					{/each}
+				</Card.Content>
+			</Card.Root>
+		</div>
+
+		<!-- Map -->
+		<div use:reveal class="min-h-0 min-w-0">
+			<Card.Root
+				class="
+					relative size-full min-h-[260px] overflow-hidden
+					rounded-[20px] border-[#DCE7EE] bg-[#E7EFF3] py-0 shadow-none
+					aspect-[4/3]
+					sm:min-h-[320px] sm:aspect-[16/10]
+					lg:min-h-[380px] lg:aspect-[12/5] lg:rounded-[24px]
+				"
+			>
+				<img
+					src={data.workRegion.map.image.source.src}
+					alt={data.workRegion.map.image.alt}
+					width={data.workRegion.map.dimensions.width}
+					height={data.workRegion.map.dimensions.height}
+					loading="lazy"
+					decoding="async"
+					class="size-full object-contain object-center"
 				/>
-			</a>
+			</Card.Root>
 		</div>
 	</div>
 
-	<!-- 02 Map -->
-	<div
-		class="
-			col-span-4 row-span-3
-			col-start-1 row-start-5
+	<!-- Context -->
+	<div class="grid min-w-0 gap-7 lg:grid-cols-[minmax(300px,.618fr)_minmax(0,1fr)] lg:items-center lg:gap-8 xl:gap-10">
 
-			lg:col-span-4
-			lg:row-span-4
-			lg:col-start-3
-			lg:row-start-3
-		"
-	>
-		<div
-			use:reveal
-			class="flex size-full min-h-0 items-center justify-center"
-		>
-			<img
-				src={data.workRegion.map.image.source.src}
-				alt={data.workRegion.map.image.alt}
-				width={data.workRegion.map.dimensions.width}
-				height={data.workRegion.map.dimensions.height}
-				loading="lazy"
-				decoding="async"
-				class="h-auto max-h-full w-full object-contain object-center"
-			/>
+		<!-- Intro -->
+		<div use:reveal class="flex min-h-0 min-w-0 flex-col justify-center lg:pr-6 xl:pr-10">
+			<p class="text-[8px] font-bold tracking-[.2em] text-[#1761A0] uppercase">
+				{data.spectrumContext.eyebrow}
+			</p>
+
+			<h3 class="mt-3 max-w-[460px] text-[clamp(2rem,8vw,3.4rem)] leading-[.95] font-semibold tracking-[-.045em] text-[#102F46] lg:text-[clamp(2.2rem,3vw,3.4rem)]">
+				{data.spectrumContext.title}
+			</h3>
+
+			<p class="mt-3 text-[11px] font-semibold text-[#526B7A] sm:text-[12px]">
+				{data.spectrumContext.summary}
+			</p>
+
+			<p class="mt-4 max-w-[390px] text-[10px] leading-[1.65] text-[#71838E] sm:text-[11px]">
+				Spektrum frekuensi radio mendukung komunikasi, transportasi, penyiaran, maritim, penerbangan, dan layanan darurat.
+			</p>
+
+			<Button
+				href={data.spectrumContext.target.href}
+				variant="outline"
+				class="mt-5 min-h-10 w-fit max-w-full rounded-full border-[#B8C9D4] bg-transparent px-4 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-white"
+			>
+				<span class="truncate">Pelajari Selengkapnya</span>
+				<ArrowRight size={13} class="shrink-0" />
+			</Button>
 		</div>
-	</div>
 
-	<!-- 03 Kabupaten -->
-	<div
-		class="
-			col-span-2 row-span-2
-			col-start-1 row-start-8
-
-			lg:col-span-1
-			lg:row-span-1
-			lg:col-start-7
-			lg:row-start-3
-		"
-	>
-		<StatCard
-			stat={data.workRegion.statistics[0]}
-			number="03"
-			compact
-		/>
-	</div>
-
-	<!-- 04 Kota -->
-	<div
-		class="
-			col-span-2 row-span-2
-			col-start-3 row-start-8
-
-			lg:col-span-1
-			lg:row-span-2
-			lg:col-start-7
-			lg:row-start-4
-		"
-	>
-		<StatCard
-			stat={data.workRegion.statistics[1]}
-			number="04"
-		/>
-	</div>
-
-	<!-- 05 Titik Monitor -->
-	<div
-		class="
-			col-span-4 row-span-2
-			col-start-1 row-start-10
-
-			lg:col-span-1
-			lg:row-span-1
-			lg:col-start-7
-			lg:row-start-6
-		"
-	>
-		<StatCard
-			stat={data.workRegion.statistics[2]}
-			number="05"
-			compact
-			accent
-		/>
-	</div>
-
-	<!-- 06 Komunikasi Seluler -->
-	<div
-		class="
-			col-span-2 row-span-4
-			col-start-1 row-start-12
-
-			lg:col-span-1
-			lg:row-span-3
-			lg:col-start-7
-			lg:row-start-7
-		"
-	>
-		<SpectrumCard
-			item={data.spectrumContext.items[0]}
-			target={data.spectrumContext.target}
-			number="06"
-			tall
-		/>
-	</div>
-
-	<!-- 07 Radio & TV -->
-	<div
-		class="
-			col-span-2 row-span-3
-			col-start-3 row-start-12
-
-			lg:col-span-2
-			lg:row-span-1
-			lg:col-start-5
-			lg:row-start-7
-		"
-	>
-		<SpectrumCard
-			item={data.spectrumContext.items[1]}
-			target={data.spectrumContext.target}
-			number="07"
-		/>
-	</div>
-
-	<!-- 08 Transportasi -->
-	<div
-		class="
-			col-span-2 row-span-3
-			col-start-3 row-start-15
-
-			lg:col-span-2
-			lg:row-span-2
-			lg:col-start-5
-			lg:row-start-8
-		"
-	>
-		<SpectrumCard
-			item={data.spectrumContext.items[2]}
-			target={data.spectrumContext.target}
-			number="08"
-		/>
-	</div>
-
-	<!-- 09 Maritim -->
-	<div
-		class="
-			col-span-2 row-span-4
-			col-start-1 row-start-16
-
-			lg:col-span-2
-			lg:row-span-3
-			lg:col-start-3
-			lg:row-start-7
-		"
-	>
-		<SpectrumCard
-			item={data.spectrumContext.items[3]}
-			target={data.spectrumContext.target}
-			number="09"
-			tall
-		/>
-	</div>
-
-	<!-- 10 Penerbangan -->
-	<div
-		class="
-			col-span-2 row-span-4
-			col-start-3 row-start-18
-
-			lg:col-span-1
-			lg:row-span-3
-			lg:col-start-2
-			lg:row-start-7
-		"
-	>
-		<SpectrumCard
-			item={data.spectrumContext.items[4]}
-			target={data.spectrumContext.target}
-			number="10"
-			tall
-		/>
-	</div>
-
-	<!-- 11 Layanan Darurat -->
-	<div
-		class="
-			col-span-2 row-span-3
-			col-start-1 row-start-20
-
-			lg:col-span-2
-			lg:row-span-2
-			lg:col-start-4
-			lg:row-start-10
-		"
-	>
-		<SpectrumCard
-			item={data.spectrumContext.items[5]}
-			target={data.spectrumContext.target}
-			number="11"
-		/>
+		<!-- Cards -->
+		<div class="grid min-h-0 min-w-0 grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3 lg:gap-3.5">
+			{#each data.spectrumContext.items as item, index}
+				<SpectrumCard
+					{item}
+					target={data.spectrumContext.target}
+					number={String(index + 1).padStart(2, '0')}
+				/>
+			{/each}
+		</div>
 	</div>
 </div>
