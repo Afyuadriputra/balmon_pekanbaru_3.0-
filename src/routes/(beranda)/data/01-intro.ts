@@ -1,7 +1,7 @@
 import type { ImageMedia, LinkSource } from '$lib/content/media';
 
-import backgroundDesktop from '../sections/01-intro/asset/backround.png';
-import backgroundMobile from '../sections/01-intro/asset/backroundmobile1.png';
+import backgroundDesktop from '../sections/01-intro/asset/backround-1.webp';
+import backgroundMobile from '../sections/01-intro/asset/backroundmobile-1.webp';
 
 type HeroBackground = {
 	desktop: ImageMedia;
