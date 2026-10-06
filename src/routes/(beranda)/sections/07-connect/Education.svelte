@@ -1,56 +1,35 @@
 <script lang="ts">
-  import { ArrowRight } from "@lucide/svelte";
-  import type { ConnectData } from "../../data/07-connect";
-  import { reveal } from "$lib/actions/reveal";
+	import { ArrowRight } from '@lucide/svelte';
+	import { Button } from '$lib/components/ui/button/index.js';
+	import { reveal } from '$lib/actions/reveal';
+	import type { ConnectData } from '../../data/07-connect';
 
-  let { data }: { data: ConnectData["education"] } = $props();
+	let { data }: { data: ConnectData['education'] } = $props();
 </script>
 
-<div
-  use:reveal
-  class="flex min-h-full flex-col justify-center px-1 py-2 sm:px-2 lg:py-4"
->
-  <!-- Eyebrow -->
-  <p
-    class="text-[8px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[9px]"
-  >
-    {data.eyebrow}
-  </p>
+<div use:reveal class="flex min-h-0 min-w-0 flex-col justify-center lg:pr-6 xl:pr-10">
+	<!-- Label -->
+	<div class="flex items-center gap-3">
+		<span class="h-px w-6 bg-[#C7942F]" aria-hidden="true"></span>
+		<p class="text-[8px] font-bold tracking-[.2em] text-[#1761A0] uppercase sm:text-[9px]">{data.eyebrow}</p>
+	</div>
 
-  <!-- Heading -->
-  <h2
-    id="education-contact-title"
-    class="mt-2.5 max-w-[390px] text-[clamp(2rem,4vw,3.6rem)] leading-[0.9] font-bold tracking-[-0.065em] text-[#102F46]"
-  >
-    {data.title.first}
-    <span class="block text-[#1761A0]">{data.title.second}</span>
-  </h2>
+	<!-- Title -->
+	<h2 id="education-contact-title"
+		class="mt-5 max-w-[520px] text-[clamp(2.7rem,11vw,4.8rem)] leading-[.9] font-semibold tracking-[-.06em] text-[#102F46] lg:text-[clamp(3rem,4.2vw,4.8rem)]">
+		{data.title.first}
+		<span class="block text-[#1761A0]">{data.title.second}</span>
+	</h2>
 
-  <!-- Description -->
-  <p
-    class="mt-3 max-w-[320px] text-[9px] leading-[1.55] text-[#526775] sm:text-[10px] sm:leading-[1.6]"
-  >
-    {data.description}
-  </p>
+	<!-- Copy -->
+	<p class="mt-5 max-w-[390px] text-[11px] leading-[1.7] text-[#607482] sm:text-[12px] lg:text-[13px]">
+		{data.description}
+	</p>
 
-  <!-- CTA -->
-  <a
-    href={data.action.target.href}
-    target={data.action.target.type === "external" ? "_blank" : undefined}
-    rel={data.action.target.type === "external"
-      ? "noopener noreferrer"
-      : undefined}
-    download={data.action.target.type === "file" && data.action.target.download
-      ? true
-      : undefined}
-    class="group mt-4 inline-flex min-h-8 w-fit items-center gap-2 rounded-md border border-[#AFC7D6] bg-white px-3.5 text-[9px] font-semibold text-[#1761A0] shadow-[0_2px_8px_rgba(16,47,70,.035)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1761A0] hover:bg-[#1761A0] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/25 sm:min-h-9 sm:text-[10px]"
-  >
-    <span>{data.action.label}</span>
-
-    <ArrowRight
-      size={12}
-      strokeWidth={1.8}
-      class="transition-transform duration-200 group-hover:translate-x-0.5"
-    />
-  </a>
+	<!-- CTA -->
+	<Button href={data.action.target.href} variant="outline"
+		class="mt-6 min-h-11 w-fit rounded-full border-[#B8C9D4] bg-white px-5 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-[#123F69] hover:text-white">
+		{data.action.label}
+		<ArrowRight size={13} />
+	</Button>
 </div>

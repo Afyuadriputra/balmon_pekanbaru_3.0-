@@ -1,0 +1,86 @@
+<script lang="ts">
+	import komdigiLogo from './static/Logo_Kementerian_Komunikasi_dan_Digital_Republik_Indonesia_(2024).svg';
+
+	let {
+		compact = false,
+		heroMode = false
+	}: {
+		compact?: boolean;
+		heroMode?: boolean;
+	} = $props();
+</script>
+
+<a
+	href="/"
+	aria-label="Balmon Pekanbaru — Beranda"
+	class={[
+		'group flex min-w-0 items-center gap-3 rounded-lg',
+		'focus-visible:outline-none focus-visible:ring-2',
+		heroMode
+			? 'focus-visible:ring-white/35'
+			: 'focus-visible:ring-[#1761A0]/25'
+	]}
+>
+	<!-- Logo -->
+	<img
+		src={komdigiLogo}
+		alt=""
+		width="48"
+		height="48"
+		class={[
+			'shrink-0 object-contain transition-transform duration-150',
+			compact ? 'size-9' : 'size-11',
+			'group-active:scale-[.98]'
+		]}
+	/>
+
+	<!-- Divider -->
+	<span
+		aria-hidden="true"
+		class={[
+			'h-8 w-px shrink-0 transition-colors duration-300',
+			heroMode ? 'bg-white/25' : 'bg-[#DCE7EE]'
+		]}
+	></span>
+
+	<!-- Identity -->
+	<span class="min-w-0">
+		<span
+			class={[
+				'block text-[8px] font-bold tracking-[.16em] uppercase transition-colors duration-300',
+				heroMode ? 'text-[#6DD2FA]' : 'text-[#1761A0]'
+			]}
+		>
+			KOMDIGI
+		</span>
+
+		{#if compact}
+			<span
+				class={[
+					'mt-1 block truncate text-[11px] font-semibold tracking-[-.015em] transition-colors duration-300',
+					heroMode ? 'text-white' : 'text-[#17344A]'
+				]}
+			>
+				Balmon Pekanbaru
+			</span>
+		{:else}
+			<span
+				class={[
+					'mt-1 block text-[10.5px] leading-[1.35] font-semibold tracking-[-.015em] transition-colors duration-300',
+					heroMode ? 'text-white' : 'text-[#17344A]'
+				]}
+			>
+				Balai Monitor Spektrum Frekuensi Radio
+
+				<span
+					class={[
+						'block transition-colors duration-300',
+						heroMode ? 'text-white/60' : 'text-[#687D8A]'
+					]}
+				>
+					Kelas I Pekanbaru
+				</span>
+			</span>
+		{/if}
+	</span>
+</a>

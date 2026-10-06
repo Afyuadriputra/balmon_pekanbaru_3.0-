@@ -1,5 +1,9 @@
 import type { ImageMedia, VideoMedia, LinkSource } from "$lib/content/media";
 
+import pisahSambutImage from '../sections/06-updates/asset/pisah sambut.webp';
+import postelImage from '../sections/06-updates/asset/postel.webp';
+import seminarImage from '../sections/06-updates/asset/seminar.webp';
+
 export const updates = {
   organization: {
     eyebrow: "Organisasi & Berita",
@@ -58,8 +62,8 @@ export const updates = {
 
         image: {
           source: {
-            type: "url",
-            src: "https://www.postel.go.id/uploads/pages/20180725234015-pelatihan-smfr.jpg",
+            type: "file",
+            src: postelImage,
           },
           alt: "Kegiatan teknis pengukuran komunikasi radio",
         } as ImageMedia,
@@ -72,8 +76,8 @@ export const updates = {
 
         image: {
           source: {
-            type: "url",
-            src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEeegqHTpmgco2EGfS6EM4Hw7BowR1URuZYAj2WrU8dw6NC7UZM5P5ZUU&s=10",
+            type: "file",
+            src: seminarImage,
           },
           alt: "Kegiatan sosialisasi dan pertemuan teknologi",
         } as ImageMedia,
@@ -86,10 +90,10 @@ export const updates = {
 
         image: {
           source: {
-            type: "url",
-            src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnaHFvP79tl_TtIAApBRV_t49bPipDJdPB_lEAO92X2s07dk42f0INIZU&s=10",
+            type: "file",
+            src: pisahSambutImage,
           },
-          alt: "Kegiatan teknologi dan komunikasi",
+          alt: "pisah sambut",
         } as ImageMedia,
       },
     ],

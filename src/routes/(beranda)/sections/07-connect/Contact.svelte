@@ -1,298 +1,206 @@
 <script lang="ts">
-  import {
-    ArrowRight,
-    ArrowUpRight,
-    AtSign,
-    BookOpen,
-    CircleHelp,
-    Clock3,
-    Mail,
-    MapPinned,
-    MessageCircle,
-    Phone,
-    TriangleAlert,
-  } from "@lucide/svelte";
-  import type { ConnectData } from "../../data/07-connect";
-  import { reveal } from "$lib/actions/reveal";
+	import {
+		ArrowRight, ArrowUpRight, AtSign, BookOpen, CircleHelp,
+		Clock3, Mail, MapPinned, MessageCircle, Phone, TriangleAlert
+	} from '@lucide/svelte';
 
-  let { data }: { data: ConnectData["contact"] } = $props();
+	import { Button } from '$lib/components/ui/button/index.js';
+	import * as Card from '$lib/components/ui/card/index.js';
+	import { Separator } from '$lib/components/ui/separator/index.js';
+	import { reveal } from '$lib/actions/reveal';
+	import type { ConnectData } from '../../data/07-connect';
 
-  let mapLoaded = $state(false);
+	let { data }: { data: ConnectData['contact'] } = $props();
+	let mapLoaded = $state(false);
 
-  const icons = {
-    "book-open": BookOpen,
-    "circle-help": CircleHelp,
-    "message-circle": MessageCircle,
-    "triangle-alert": TriangleAlert,
-  } as const;
+	const icons = {
+		'book-open': BookOpen,
+		'circle-help': CircleHelp,
+		'message-circle': MessageCircle,
+		'triangle-alert': TriangleAlert
+	} as const;
 </script>
 
-<div use:reveal class="grid gap-2.5 sm:gap-3">
-  <!-- =====================================================
-		TOP ACTION ROW
-	===================================================== -->
+<div use:reveal class="min-w-0 space-y-3 sm:space-y-4">
 
-  <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
-    {#each data.actions as action}
-      {@const Icon = icons[action.icon]}
+	<!-- Actions -->
+	<div class="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-4">
+		{#each data.actions as action}
+			{@const Icon = icons[action.icon]}
 
-      <a
-        href={action.target.href}
-        target={action.target.type === "external" ? "_blank" : undefined}
-        rel={action.target.type === "external"
-          ? "noopener noreferrer"
-          : undefined}
-        download={action.target.type === "file" && action.target.download
-          ? true
-          : undefined}
-        class={[
-          "group relative flex min-h-[76px] items-start justify-between overflow-hidden rounded-[12px] p-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/30 focus-visible:ring-offset-2 sm:min-h-[86px] sm:p-3.5",
-          action.tone === "blue" &&
-            "bg-white border border-[#E1EAF0] shadow-[0_4px_16px_rgba(16,47,70,.035)] hover:-translate-y-0.5 hover:border-[#C8DCE8] hover:shadow-[0_7px_22px_rgba(16,47,70,.07)]",
-          action.tone === "danger" &&
-            "bg-white border border-[#E1EAF0] shadow-[0_4px_16px_rgba(16,47,70,.035)] hover:-translate-y-0.5 hover:border-[#E4C7CB] hover:shadow-[0_7px_22px_rgba(155,0,16,.07)]",
-        ]}
-      >
-        <div class="min-w-0">
-          <!-- Icon -->
-          <span
-            class={[
-              "grid size-7 place-items-center rounded-full text-white sm:size-8",
-              action.tone === "blue" && "bg-[#0874D1]",
-              action.tone === "danger" && "bg-[#D72A38]",
-            ]}
-          >
-            <Icon size={14} strokeWidth={1.8} />
-          </span>
+			<Card.Root class="group min-w-0 overflow-hidden rounded-[18px] border-[#E1E9EE] bg-white py-0 shadow-none transition-colors hover:bg-[#F7FAFC]">
+				<a
+					href={action.target.href}
+					target={action.target.type === 'external' ? '_blank' : undefined}
+					rel={action.target.type === 'external' ? 'noopener noreferrer' : undefined}
+					class="flex min-h-[126px] min-w-0 flex-col justify-between p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1761A0]/25 sm:min-h-[136px]"
+				>
+					<div class="flex items-start justify-between gap-3">
+						<span class={[
+							'grid size-9 shrink-0 place-items-center rounded-full',
+							action.tone === 'danger'
+								? 'bg-[#9B0010]/8 text-[#9B0010]'
+								: 'bg-[#EAF3F8] text-[#1761A0]'
+						]}>
+							<Icon size={16} strokeWidth={1.7} />
+						</span>
 
-          <div class="mt-2">
-            <h3
-              class="text-[9px] leading-tight font-bold text-[#173B53] sm:text-[10px]"
-            >
-              {action.label}
-            </h3>
+						<span class={[
+							'grid size-7 shrink-0 place-items-center rounded-full transition-colors',
+							action.tone === 'danger'
+								? 'bg-[#9B0010]/6 text-[#9B0010]'
+								: 'bg-[#F2F6F8] text-[#1761A0] group-hover:bg-[#123F69] group-hover:text-white'
+						]}>
+							<ArrowRight size={12} />
+						</span>
+					</div>
 
-            <p
-              class="mt-0.5 max-w-[130px] text-[7px] leading-[1.35] text-[#526775] sm:text-[8px]"
-            >
-              {action.description}
-            </p>
-          </div>
-        </div>
+					<div class="min-w-0 pt-5">
+						<h3 class={[
+							'text-[11px] leading-[1.15] font-semibold tracking-[-.02em] sm:text-[12px]',
+							action.tone === 'danger' ? 'text-[#831522]' : 'text-[#17344A]'
+						]}>
+							{action.label}
+						</h3>
 
-        <!-- Arrow -->
-        <span
-          class="grid size-6 shrink-0 place-items-center rounded-full bg-[#F2F6F9] text-[#1761A0] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        >
-          <ArrowUpRight size={11} strokeWidth={1.8} />
-        </span>
-      </a>
-    {/each}
-  </div>
+						<p class="mt-1 line-clamp-2 text-[8px] leading-[1.45] text-[#71838E] sm:text-[9px]">
+							{action.description}
+						</p>
+					</div>
+				</a>
+			</Card.Root>
+		{/each}
+	</div>
 
-  <!-- =====================================================
-		BOTTOM CONTACT / MAP ROW
-	===================================================== -->
+	<!-- Contact grid -->
+	<div class="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-[3fr_5fr_3fr] lg:gap-4">
 
-  <div class="grid grid-cols-1 gap-2 sm:grid-cols-4 sm:gap-2.5">
-    <!-- ADDRESS -->
-    <div
-      class="rounded-[12px] border border-[#E1EAF0] bg-white p-3 shadow-[0_4px_16px_rgba(16,47,70,.035)] sm:p-3.5"
-    >
-      <div class="flex items-start justify-between">
-        <div
-          class="grid size-7 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
-        >
-          <MapPinned size={13} strokeWidth={1.8} />
-        </div>
+		<!-- Address -->
+		<Card.Root class="order-2 min-w-0 rounded-[18px] border-[#E1E9EE] bg-white py-0 shadow-none lg:order-1">
+			<Card.Content class="flex h-full min-h-[210px] flex-col p-5">
+				<span class="grid size-9 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+					<MapPinned size={16} strokeWidth={1.7} />
+				</span>
 
-        <a
-          href={data.googleMapsTarget.href}
-          target={data.googleMapsTarget.type === "external"
-            ? "_blank"
-            : undefined}
-          rel={data.googleMapsTarget.type === "external"
-            ? "noopener noreferrer"
-            : undefined}
-          download={data.googleMapsTarget.type === "file" &&
-          data.googleMapsTarget.download
-            ? true
-            : undefined}
-          aria-label={data.address.ariaLabel}
-          class="grid size-6 place-items-center rounded-full bg-[#F3F7FA] text-[#1761A0]"
-        >
-          <ArrowUpRight size={11} strokeWidth={1.8} />
-        </a>
-      </div>
+				<p class="mt-5 text-[8px] font-bold tracking-[.16em] text-[#1761A0] uppercase">
+					{data.address.eyebrow}
+				</p>
 
-      <p
-        class="mt-3 text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase"
-      >
-        {data.address.eyebrow}
-      </p>
+				<p class="mt-2 max-w-[250px] text-[10px] leading-[1.6] text-[#607482] sm:text-[11px]">
+					{data.address.text}
+				</p>
 
-      <p class="mt-1 text-[8px] leading-[1.5] text-[#526775] sm:text-[9px]">
-        {data.address.text}
-      </p>
+				<Button href={data.googleMapsTarget.href} target="_blank" rel="noopener noreferrer"
+					variant="outline"
+					class="mt-auto min-h-9 w-fit rounded-full border-[#B8C9D4] px-3.5 text-[9px] font-semibold text-[#123F69] shadow-none hover:bg-[#F3F7F9]">
+					{data.address.directions}
+					<ArrowRight size={12} />
+				</Button>
+			</Card.Content>
+		</Card.Root>
 
-      <a
-        href={data.googleMapsTarget.href}
-        target={data.googleMapsTarget.type === "external"
-          ? "_blank"
-          : undefined}
-        rel={data.googleMapsTarget.type === "external"
-          ? "noopener noreferrer"
-          : undefined}
-        download={data.googleMapsTarget.type === "file" &&
-        data.googleMapsTarget.download
-          ? true
-          : undefined}
-        class="mt-3 inline-flex min-h-7 items-center gap-1.5 rounded-md border border-[#BFD5E2] px-2.5 text-[8px] font-semibold text-[#1761A0] transition hover:bg-[#1761A0] hover:text-white"
-      >
-        <span>{data.address.directions}</span>
-        <ArrowRight size={10} strokeWidth={1.8} />
-      </a>
-    </div>
+		<!-- Map -->
+		<Card.Root class="order-1 relative min-h-[280px] min-w-0 overflow-hidden rounded-[20px] border-[#DCE7EE] bg-[#EAF1F5] py-0 shadow-none sm:col-span-2 lg:order-2 lg:col-span-1 lg:min-h-[300px] lg:rounded-[22px]">
+			{#if mapLoaded}
+				<iframe
+					src={data.googleMapsEmbedUrl}
+					title={data.mapTitle}
+					loading="lazy"
+					referrerpolicy="no-referrer-when-downgrade"
+					allowfullscreen
+					class="absolute inset-0 size-full border-0"
+				></iframe>
+			{:else}
+				<div class="absolute inset-0 grid place-items-center bg-[#EAF1F5] p-6">
+					<div class="text-center">
+						<span class="mx-auto grid size-14 place-items-center rounded-full bg-white text-[#0874D1] ring-1 ring-[#DCE7EE]">
+							<MapPinned size={22} strokeWidth={1.7} />
+						</span>
 
-    <!-- GOOGLE MAPS — SPAN 2 -->
-    <div
-      class="relative col-span-1 min-h-[190px] overflow-hidden rounded-[12px] border border-[#DDE8EE] bg-[#EAF1F5] shadow-[0_4px_16px_rgba(16,47,70,.035)] sm:col-span-2 sm:min-h-[190px]"
-    >
-      {#if mapLoaded}
-        <iframe
-          src={data.googleMapsEmbedUrl}
-          title={data.mapTitle}
-          class="absolute inset-0 size-full border-0"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      {:else}
-        <button
-          type="button"
-          onclick={() => (mapLoaded = true)}
-          class="absolute inset-0 flex min-h-[190px] w-full flex-col items-center justify-center gap-2 bg-[#EAF1F5] text-sm font-semibold text-[#174F82] transition-colors hover:bg-[#E1EDF3] focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0874D1]"
-        >
-          <MapPinned size={22} strokeWidth={1.8} aria-hidden="true" />
-          <span>{data.mapAction}</span>
-        </button>
-      {/if}
+						<h3 class="mt-4 text-[18px] font-semibold tracking-[-.035em] text-[#123F69]">
+							Lokasi kantor
+						</h3>
 
-      <!-- Map badge -->
-      <div
-        class="pointer-events-none absolute top-2.5 left-2.5 rounded-md bg-white/95 px-2.5 py-1.5 shadow-[0_3px_12px_rgba(0,0,0,.12)] backdrop-blur-sm"
-      >
-        <div class="flex items-center gap-1.5">
-          <MapPinned size={10} strokeWidth={1.9} class="text-[#1761A0]" />
+						<p class="mt-1 text-[10px] text-[#71838E]">
+							Pekanbaru, Riau
+						</p>
 
-          <span class="text-[8px] font-bold text-[#173B53]">
-            {data.mapBadge}
-          </span>
-        </div>
-      </div>
+						<Button onclick={() => (mapLoaded = true)}
+							class="mt-5 h-10 rounded-full bg-[#123F69] px-4 text-[9px] font-semibold text-white shadow-none hover:bg-[#0B3154]">
+							{data.mapAction}
+						</Button>
+					</div>
+				</div>
+			{/if}
 
-      <!-- Google Maps CTA -->
-      <a
-        href={data.googleMapsTarget.href}
-        target={data.googleMapsTarget.type === "external"
-          ? "_blank"
-          : undefined}
-        rel={data.googleMapsTarget.type === "external"
-          ? "noopener noreferrer"
-          : undefined}
-        download={data.googleMapsTarget.type === "file" &&
-        data.googleMapsTarget.download
-          ? true
-          : undefined}
-        class="absolute right-2.5 bottom-2.5 inline-flex min-h-7 items-center gap-1.5 rounded-md bg-[#174F82] px-2.5 text-[8px] font-semibold text-white shadow-md transition hover:bg-[#123F69]"
-      >
-        <span>{data.openMapLabel}</span>
-        <ArrowUpRight size={10} strokeWidth={1.8} />
-      </a>
-    </div>
+			<!-- Badge -->
+			<div class="pointer-events-none absolute top-3 left-3 flex items-center gap-2 rounded-full border border-white/80 bg-white/90 px-3 py-2">
+				<MapPinned size={11} class="text-[#1761A0]" />
+				<span class="text-[8px] font-semibold text-[#17344A]">{data.mapBadge}</span>
+			</div>
 
-    <!-- CONTACT -->
-    <div
-      class="rounded-[12px] border border-[#E1EAF0] bg-white p-3 shadow-[0_4px_16px_rgba(16,47,70,.035)] sm:p-3.5"
-    >
-      <p
-        class="text-[8px] font-bold tracking-[0.08em] text-[#173B53] uppercase"
-      >
-        {data.contactHeading}
-      </p>
+			<!-- Map link -->
+			<a
+				href={data.googleMapsTarget.href}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="absolute right-3 bottom-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-[#123F69] px-3.5 text-[9px] font-semibold text-white transition-colors hover:bg-[#0B3154] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+			>
+				{data.openMapLabel}
+				<ArrowUpRight size={12} />
+			</a>
+		</Card.Root>
 
-      <div class="mt-3 space-y-2.5">
-        <!-- Phone -->
-        <a href={data.phone.href} class="group flex items-center gap-2">
-          <div
-            class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
-          >
-            <Phone size={11} strokeWidth={1.8} />
-          </div>
+		<!-- Contact -->
+		<Card.Root class="order-3 min-w-0 rounded-[18px] border-[#E1E9EE] bg-white py-0 shadow-none">
+			<Card.Content class="flex h-full min-h-[210px] flex-col p-5">
+				<p class="text-[8px] font-bold tracking-[.16em] text-[#1761A0] uppercase">
+					{data.contactHeading}
+				</p>
 
-          <span class="text-[8px] font-medium text-[#647984]">
-            {data.phone.label}
-          </span>
-        </a>
+				<div class="mt-4 space-y-3">
+					<a href={data.phone.href} class="group flex items-center gap-3">
+						<span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+							<Phone size={13} />
+						</span>
+						<span class="text-[9px] font-medium text-[#607482] group-hover:text-[#1761A0]">
+							{data.phone.label}
+						</span>
+					</a>
 
-        <!-- Email -->
-        <a href={data.email.href} class="group flex min-w-0 items-center gap-2">
-          <div
-            class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
-          >
-            <Mail size={11} strokeWidth={1.8} />
-          </div>
+					<a href={data.email.href} class="group flex min-w-0 items-center gap-3">
+						<span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+							<Mail size={13} />
+						</span>
+						<span class="truncate text-[9px] font-medium text-[#607482] group-hover:text-[#1761A0]">
+							{data.email.label}
+						</span>
+					</a>
 
-          <span class="truncate text-[8px] font-medium text-[#647984]">
-            {data.email.label}
-          </span>
-        </a>
+					<a href={data.instagram.target.href} target="_blank" rel="noopener noreferrer"
+						class="group flex min-w-0 items-center gap-3">
+						<span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+							<AtSign size={13} />
+						</span>
+						<span class="truncate text-[9px] font-medium text-[#607482] group-hover:text-[#1761A0]">
+							{data.instagram.label}
+						</span>
+					</a>
+				</div>
 
-        <!-- Instagram -->
-        <a
-          href={data.instagram.target.href}
-          target={data.instagram.target.type === "external"
-            ? "_blank"
-            : undefined}
-          rel={data.instagram.target.type === "external"
-            ? "noopener noreferrer"
-            : undefined}
-          download={data.instagram.target.type === "file" &&
-          data.instagram.target.download
-            ? true
-            : undefined}
-          class="group flex items-center gap-2"
-        >
-          <div
-            class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
-          >
-            <AtSign size={11} strokeWidth={1.8} />
-          </div>
+				<Separator class="my-4 bg-[#E6EDF1]" />
 
-          <span class="text-[8px] font-medium text-[#647984]">
-            {data.instagram.label}
-          </span>
+				<div class="flex items-start gap-3">
+					<span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]">
+						<Clock3 size={13} />
+					</span>
 
-          <ArrowUpRight
-            size={9}
-            strokeWidth={1.8}
-            class="ml-auto text-[#9AAAB4]"
-          />
-        </a>
-
-        <!-- Hours -->
-        <div class="flex items-start gap-2">
-          <div
-            class="grid size-6 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
-          >
-            <Clock3 size={11} strokeWidth={1.8} />
-          </div>
-
-          <span class="text-[8px] leading-[1.4] text-[#647984]">
-            {data.hours.days}<br />
-            {data.hours.time}
-          </span>
-        </div>
-      </div>
-    </div>
-  </div>
+					<p class="text-[9px] leading-[1.5] text-[#607482]">
+						{data.hours.days}<br />
+						{data.hours.time}
+					</p>
+				</div>
+			</Card.Content>
+		</Card.Root>
+	</div>
 </div>
