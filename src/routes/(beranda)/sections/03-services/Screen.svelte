@@ -11,42 +11,62 @@
 	let { data }: { data: ServicesData } = $props();
 </script>
 
-<section id="services" aria-labelledby="services-title"
-	class="bg-[#F8FBFD] px-4 py-12 sm:px-6 lg:px-8 lg:py-16 xl:px-10">
-	<div class="mx-auto max-w-[1680px] space-y-4 lg:space-y-5">
+<section
+	id="services"
+	aria-labelledby="services-title"
+	class="bg-[#F8FBFD] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16 xl:px-10"
+>
+	<div class="mx-auto max-w-[1680px]">
 
-		<!-- Golden split -->
-		<div class="grid gap-4 lg:grid-cols-[minmax(0,.618fr)_minmax(0,1fr)] lg:items-stretch lg:gap-5">
-			<div use:reveal class="flex min-h-[280px] flex-col justify-center py-4 lg:min-h-[320px] lg:pr-10 xl:pr-14">
-				<p class="text-[8px] font-bold tracking-[.2em] text-[#8798A3] uppercase">
-					Layanan
-				</p>
+		<!-- INTRO + FEATURED -->
+		<div class="grid gap-4 lg:grid-cols-[5fr_8fr] lg:items-stretch lg:gap-5">
+			<div
+				use:reveal
+				class="flex flex-col justify-center py-2 sm:py-4 lg:min-h-[320px] lg:pr-10 xl:pr-14"
+			>
+				<p class="text-[9px] font-bold uppercase tracking-[.18em] text-[#8798A3]">Layanan</p>
 
-				<h2 id="services-title"
-					class="mt-4 max-w-[430px] text-[clamp(2.8rem,4.3vw,5rem)] leading-[.9] font-semibold tracking-[-.065em] text-[#111827]">
+				<h2
+					id="services-title"
+					class="mt-3 max-w-[430px] text-[clamp(2.35rem,11vw,5rem)] font-semibold leading-[.9]
+						tracking-[-.06em] text-[#111827]"
+				>
 					<span class="block">{data.services.heading.first}</span>
 					<span class="block">{data.services.heading.second}</span>
-					<span class="block text-[#425466]">{data.services.heading.prefix} <span class="text-[#0874D1]">{data.services.heading.accent}</span></span>
+					<span class="block text-[#425466]">
+						{data.services.heading.prefix}
+						<span class="text-[#0874D1]">{data.services.heading.accent}</span>
+					</span>
 				</h2>
 
-				<p class="mt-5 max-w-[350px] text-[11px] leading-[1.6] text-[#687D8A] sm:text-[12px]">
-					{data.services.description}
-				</p>
+				<div class="mt-4 flex items-end justify-between gap-4 sm:block">
+					<p class="max-w-[36ch] text-[11px] leading-[1.55] text-[#687D8A] sm:text-xs">
+						{data.services.description}
+					</p>
 
-				<Button href={data.services.action.target.href}
-					class="mt-5 h-10 w-fit rounded-full bg-[#101D27] px-4 text-[10px] font-semibold text-white shadow-none hover:bg-[#123F69]">
-					{data.services.action.label}
-					<ArrowRight size={13} />
-				</Button>
+					<Button
+						href={data.services.action.target.href}
+						class="min-h-11 shrink-0 rounded-full bg-[#101D27] px-4 text-[10px] font-semibold
+							text-white shadow-none hover:bg-[#123F69] sm:mt-5"
+					>
+						<span class="hidden sm:inline">{data.services.action.label}</span>
+						<span class="sm:hidden">Semua</span>
+						<ArrowRight size={14} aria-hidden="true" />
+					</Button>
+				</div>
 			</div>
 
 			<Measurement data={data.services.measurement} />
 		</div>
 
-		<!-- 3 services -->
-		<Services data={data.services.items} />
+		<!-- SERVICE GRID -->
+		<div class="mt-4 lg:mt-5">
+			<Services data={data.services.items} />
+		</div>
 
-		<!-- Priority -->
-		<Complaint data={data.complaint} />
+		<!-- PRIORITY SERVICE -->
+		<div class="mt-4 lg:mt-5">
+			<Complaint data={data.complaint} />
+		</div>
 	</div>
 </section>
