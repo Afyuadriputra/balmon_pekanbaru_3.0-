@@ -54,15 +54,26 @@
 			KOMDIGI
 		</span>
 
-		{#if compact}
-			<span
-				class={[
-					'mt-1 block truncate text-[11px] font-semibold tracking-[-.015em] transition-colors duration-300',
-					heroMode ? 'text-white' : 'text-[#17344A]'
-				]}
-			>
-				Balmon Pekanbaru
-			</span>
+{#if compact}
+	<div
+		class={[
+			'max-w-[180px] leading-[1.15] transition-colors duration-300',
+			heroMode ? 'text-white' : 'text-[#17344A]'
+		]}
+	>
+		<span class="block text-[10px] font-semibold tracking-[-0.01em]">
+			Balai Monitor Spektrum Frekuensi Radio
+		</span>
+
+		<span
+			class={[
+				'mt-0.5 block text-[9px] font-medium tracking-[0.01em]',
+				heroMode ? 'text-white/60' : 'text-[#607482]'
+			]}
+		>
+			Kelas I Pekanbaru
+		</span>
+	</div>
 		{:else}
 			<span
 				class={[
