@@ -1,103 +1,41 @@
-import type { ImageMedia, VideoMedia, LinkSource } from "$lib/content/media";
+import { featuredSpectrumVideo, getHomepageNews } from '$lib/content/publications';
+import type { LinkSource } from '$lib/content/media';
 
-import pisahSambutImage from '../sections/06-updates/asset/pisah sambut.webp';
-import postelImage from '../sections/06-updates/asset/postel.webp';
-import seminarImage from '../sections/06-updates/asset/seminar.webp';
+const formatDate = (date: string) =>
+	new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+		.format(new Date(`${date}T00:00:00`));
+
+const items = getHomepageNews(3).map((article) => ({
+	date: formatDate(article.publishedAt),
+	title: article.title,
+	category: article.category,
+	source: article.source,
+	ratio: '16 : 6',
+	target: { type: 'internal', href: `/publikasi/berita/${article.slug}` } as LinkSource,
+	image: article.image
+}));
 
 export const updates = {
-  organization: {
-    eyebrow: "Organisasi & Berita",
+	organization: {
+		eyebrow: 'Organisasi & Berita',
+		title: { first: 'Tim di Balik', second: 'Layanan Publik.' },
+		description: 'Didukung oleh SDM yang menjalankan pengawasan, pengendalian, dan pelayanan publik di bidang spektrum frekuensi radio.',
+		action: {
+			label: 'Lihat Struktur Organisasi',
+			target: { type: 'internal', href: '/profil#struktur-organisasi' } as LinkSource
+		}
+	},
 
-    title: {
-      first: "Tim di Balik",
-      second: "Layanan Publik.",
-    },
-
-    description:
-      "Didukung oleh SDM profesional dan berkomitmen dalam pelayanan kepada masyarakat.",
-
-    action: {
-      label: "Lihat Struktur Organisasi",
-      target: {
-        type: "internal",
-        href: "/profil#struktur-organisasi",
-      } as LinkSource,
-    },
-  },
-
-  news: {
-    video: {
-      id: "ubywHcc_v7g",
-      eyebrow: "Video Profil",
-      title: "Bersama menjaga spektrum untuk Indonesia.",
-      ariaLabel: "Putar video profil Balmon Pekanbaru",
-      source: {
-        type: "youtube",
-        url: "https://www.youtube.com/watch?v=ubywHcc_v7g",
-        embedUrl: "https://www.youtube-nocookie.com/embed/ubywHcc_v7g?rel=0",
-        thumbnail: {
-          source: {
-            type: "url",
-            src: "https://i.ytimg.com/vi/ubywHcc_v7g/hqdefault.jpg",
-          },
-          alt: "",
-        },
-      },
-    } as VideoMedia & { id: string; eyebrow: string },
-
-    eyebrow: "Informasi Terbaru",
-    title: "Berita Terkini",
-
-    allNews: {
-      label: "Lihat Semua Berita",
-      target: { type: "internal", href: "/publikasi/berita" } as LinkSource,
-    },
-
-    items: [
-      {
-        date: "12 Nov 2026",
-        title: "Pengukuran Frekuensi Radio di Kota Dumai",
-        ratio: "16 : 6",
-        target: { type: "internal", href: "/publikasi/berita" } as LinkSource,
-
-        image: {
-          source: {
-            type: "file",
-            src: postelImage,
-          },
-          alt: "Kegiatan teknis pengukuran komunikasi radio",
-        } as ImageMedia,
-      },
-      {
-        date: "5 Nov 2026",
-        title: "Sosialisasi Penggunaan Spektrum di Pelalawan",
-        ratio: "16 : 6",
-        target: { type: "internal", href: "/publikasi/berita" } as LinkSource,
-
-        image: {
-          source: {
-            type: "file",
-            src: seminarImage,
-          },
-          alt: "Kegiatan sosialisasi dan pertemuan teknologi",
-        } as ImageMedia,
-      },
-      {
-        date: "20 Okt 2026",
-        title: "Balmon Pekanbaru Dukung Event Nasional di Riau",
-        ratio: "16 : 6",
-        target: { type: "internal", href: "/publikasi/berita" } as LinkSource,
-
-        image: {
-          source: {
-            type: "file",
-            src: pisahSambutImage,
-          },
-          alt: "pisah sambut",
-        } as ImageMedia,
-      },
-    ],
-  },
-} as const;
+	news: {
+		video: featuredSpectrumVideo,
+		eyebrow: 'Publikasi Resmi',
+		title: 'Berita & Kegiatan',
+		allNews: {
+			label: 'Lihat Semua Berita',
+			target: { type: 'internal', href: '/publikasi/berita' } as LinkSource
+		},
+		items
+	}
+};
 
 export type UpdatesData = typeof updates;

@@ -1,69 +1,200 @@
 <script lang="ts">
 	import '$lib/internal.css';
 	import { Button } from '$lib/components/ui/button';
+	import { ArrowLeft, ExternalLink, Mail, MapPin, Phone } from '@lucide/svelte';
 	import type { PageProps } from './$types';
+
 	let { data }: PageProps = $props();
 	const ppid = $derived(data.ppid);
+	const phoneHref = $derived(`tel:${ppid.contact.phone.replace(/[^\d+]/g, '')}`);
 </script>
 
-<svelte:head><title>{ppid.title} | Keterbukaan Informasi Publik</title><meta name="description" content={ppid.description} /></svelte:head>
+<svelte:head>
+	<title>{ppid.title} | Keterbukaan Informasi Publik</title>
+	<meta name="description" content={ppid.description} />
+</svelte:head>
 
 <div class="internal-page">
 	<div class="page-width">
-		<nav aria-label="Jejak halaman"><a href="/informasi-publik" class="action-link">Kembali ke informasi publik</a></nav>
-		<header class="page-header mt-5">
-			<p class="eyebrow">{ppid.eyebrow}</p>
-			<h1>{ppid.title}</h1>
-			<p class="intro">{ppid.description}</p>
-			<a href="#desk" class="action-link mt-4">Hubungi desk PPID</a>
+
+		<!-- BREADCRUMB -->
+		<nav aria-label="Jejak halaman" class="pt-5 sm:pt-7">
+			<a
+				href="/informasi-publik"
+				class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:text-[#006FB4]"
+			>
+				<ArrowLeft size={16} aria-hidden="true" />
+				Informasi Publik
+			</a>
+		</nav>
+
+		<!-- HEADER -->
+		<header class="page-header grid gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
+			<div>
+				<p class="eyebrow">{ppid.eyebrow}</p>
+			</div>
+
+			<div class="max-w-[65ch]">
+				<h1>{ppid.title}</h1>
+				<p class="intro">{ppid.description}</p>
+
+				<div class="mt-6 flex flex-wrap gap-3">
+					<Button
+						href={ppid.source.url}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="primary-action min-h-11"
+					>
+						Buka ePPID Komdigi
+						<ExternalLink size={16} aria-hidden="true" />
+					</Button>
+
+					<a
+						href="#prosedur"
+						class="inline-flex min-h-11 items-center px-1 font-semibold text-[#1761A0] hover:underline"
+					>
+						Lihat prosedur
+					</a>
+				</div>
+
+				<p class="mt-4 text-xs text-[#687D8A]">
+					Sumber resmi: {ppid.source.publisher}
+				</p>
+			</div>
 		</header>
-		<section class="editorial-section split" aria-labelledby="prosedur-title">
-			<div>
-				<p class="eyebrow mb-3">01 / Permohonan</p>
-				<h2 id="prosedur-title">Prosedur & persyaratan</h2>
-				<p class="meta mt-5">Dasar hukum</p>
-				<p class="mt-2">{ppid.legalBasis}</p>
-			</div>
-			<ol class="measure space-y-5">
-				{#each ppid.procedures as procedure}<li class="border-b border-[#DCE7EE] pb-5">
-						<h3>{procedure.step}</h3>
-						<p class="mt-2">{procedure.detail}</p>
-					</li>{/each}
-			</ol>
-		</section>
-		<section class="editorial-section split" aria-labelledby="hak-title">
-			<div>
-				<p class="eyebrow mb-3">02 / Pemohon</p>
-				<h2 id="hak-title">Hak atas informasi</h2>
-			</div>
-			<ul class="measure list-disc space-y-4 pl-5">
-				{#each ppid.rights as right}<li>{right}</li>{/each}
-			</ul>
-		</section>
-		<section id="desk" class="editorial-section split" aria-labelledby="desk-title">
-			<div>
-				<p class="eyebrow mb-3">03 / Layanan informasi</p>
-				<h2 id="desk-title">Desk PPID</h2>
-				<p class="mt-4">{ppid.contact.officer}</p>
-			</div>
-			<div class="measure">
-				<Button href={'mailto:' + ppid.contact.email} class="primary-action">Hubungi PPID melalui email</Button>
-				<dl class="mt-5 divide-y divide-[#DCE7EE]">
-					<div class="py-4">
-						<dt class="meta">Email</dt>
-						<dd><a class="action-link" href={'mailto:' + ppid.contact.email}>{ppid.contact.email}</a></dd>
+
+		<!-- PROCEDURE -->
+		<section
+			id="prosedur"
+			class="scroll-mt-28 border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16"
+			aria-labelledby="prosedur-title"
+		>
+			<div class="grid gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
+				<div>
+					<p class="eyebrow mb-3">01 / Permohonan</p>
+					<h2 id="prosedur-title">Cara mengakses informasi publik</h2>
+
+					<div class="mt-6 max-w-sm">
+						<p class="meta">Dasar hukum</p>
+						<p class="mt-2 text-[#123F69]">{ppid.legalBasis}</p>
 					</div>
-					<div class="py-4">
-						<dt class="meta">Telepon</dt>
-						<dd><a class="action-link" href={'tel:' + ppid.contact.phone.replace(/[^\d+]/g, '')}>{ppid.contact.phone}</a></dd>
-					</div>
-					<div class="py-4">
-						<dt class="meta">Lokasi pelayanan</dt>
-						<dd class="mt-2">{ppid.contact.deskLocation}</dd>
-					</div>
-				</dl>
-				<a class="action-link" href="/kontak">Lihat lokasi & jam layanan</a>
+				</div>
+
+				<ol class="max-w-[65ch]">
+					{#each ppid.procedures as procedure, index}
+						<li class="grid grid-cols-[3rem_1fr] gap-3 border-b border-[#DCE7EE] py-5 first:pt-0">
+							<span
+								class="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7EE] text-sm font-semibold text-[#1761A0]"
+								aria-hidden="true"
+							>
+								{String(index + 1).padStart(2, '0')}
+							</span>
+
+							<div>
+								<h3>{procedure.step.replace(/^\d+\.\s*/, '')}</h3>
+								<p class="mt-2 text-[#687D8A]">{procedure.detail}</p>
+							</div>
+						</li>
+					{/each}
+				</ol>
 			</div>
 		</section>
+
+		<!-- RIGHTS -->
+		<section class="border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16" aria-labelledby="hak-title">
+			<div class="grid gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
+				<div>
+					<p class="eyebrow mb-3">02 / Pemohon</p>
+					<h2 id="hak-title">Hak atas informasi</h2>
+				</div>
+
+				<ul class="max-w-[65ch]">
+					{#each ppid.rights as right, index}
+						<li class="grid grid-cols-[2rem_1fr] gap-4 border-b border-[#DCE7EE] py-5 first:pt-0">
+							<span class="text-sm font-semibold text-[#006FB4]" aria-hidden="true">
+								{String(index + 1).padStart(2, '0')}
+							</span>
+							<p class="text-[#123F69]">{right}</p>
+						</li>
+					{/each}
+				</ul>
+			</div>
+		</section>
+
+		<!-- OFFICIAL CONTACT -->
+		<section
+			id="desk"
+			class="scroll-mt-28 border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16"
+			aria-labelledby="desk-title"
+		>
+			<div class="grid gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
+				<div>
+					<p class="eyebrow mb-3">03 / Kontak Resmi</p>
+					<h2 id="desk-title">Layanan PPID</h2>
+					<p class="mt-4 max-w-sm text-[#687D8A]">
+						Hubungi kanal resmi apabila Anda memerlukan bantuan terkait layanan informasi publik.
+					</p>
+				</div>
+
+				<div class="max-w-[65ch]">
+					<p class="text-lg font-semibold text-[#102F46]">{ppid.contact.officer}</p>
+
+					<dl class="mt-6 divide-y divide-[#DCE7EE] border-y border-[#DCE7EE]">
+						<div class="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]">
+							<dt class="meta flex items-center gap-2">
+								<Mail size={16} aria-hidden="true" />
+								Email
+							</dt>
+							<dd>
+								<a
+									class="action-link break-all"
+									href={`mailto:${ppid.contact.email}`}
+								>
+									{ppid.contact.email}
+								</a>
+							</dd>
+						</div>
+
+						<div class="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]">
+							<dt class="meta flex items-center gap-2">
+								<Phone size={16} aria-hidden="true" />
+								Kontak
+							</dt>
+							<dd>
+								<a class="action-link" href={phoneHref}>{ppid.contact.phone}</a>
+							</dd>
+						</div>
+
+						<div class="grid gap-2 py-5 sm:grid-cols-[10rem_1fr]">
+							<dt class="meta flex items-start gap-2">
+								<MapPin size={16} class="mt-0.5" aria-hidden="true" />
+								Lokasi
+							</dt>
+							<dd class="text-[#123F69]">{ppid.contact.deskLocation}</dd>
+						</div>
+					</dl>
+
+					<div class="mt-7 flex flex-wrap gap-4">
+						<Button
+							href={ppid.source.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="primary-action min-h-11"
+						>
+							Buka layanan resmi
+							<ExternalLink size={16} aria-hidden="true" />
+						</Button>
+
+						<a
+							href="/kontak"
+							class="inline-flex min-h-11 items-center font-semibold text-[#1761A0] hover:underline"
+						>
+							Kontak Balmon Pekanbaru
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
 	</div>
 </div>

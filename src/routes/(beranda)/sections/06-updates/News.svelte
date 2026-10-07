@@ -3,57 +3,65 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import { Separator } from '$lib/components/ui/separator/index.js';
 	import type { UpdatesData } from '../../data/06-updates';
-
-	import ProfileVideo from './ProfileVideo.svelte';
 	import NewsCard from './NewsCard.svelte';
+	import ProfileVideo from './ProfileVideo.svelte';
 
 	let { data }: { data: UpdatesData['news'] } = $props();
 </script>
 
-<div class="min-w-0">
-	<!-- Video -->
-	<ProfileVideo data={data.video} />
+<section class="min-w-0" aria-labelledby="updates-news-title">
+	<!-- 01 / FEATURED -->
+	<div class="xl:grid xl:grid-cols-[8fr_5fr] xl:gap-6">
+		<ProfileVideo data={data.video} />
 
-	<!-- News -->
-	<div class="mt-6 sm:mt-7">
-		<div class="flex min-w-0 items-end justify-between gap-4">
-			<div class="min-w-0">
-				<div class="flex items-center gap-3">
-					<span class="h-px w-5 shrink-0 bg-[#C7942F]" aria-hidden="true"></span>
-					<p class="truncate text-[8px] font-bold tracking-[.18em] text-[#1761A0] uppercase">
-						{data.eyebrow}
-					</p>
+		<!-- 02 / NEWS -->
+		<div class="mt-7 min-w-0 xl:mt-0">
+			<header class="flex items-end justify-between gap-4">
+				<div class="min-w-0">
+					<div class="flex items-center gap-3">
+						<span class="h-px w-5 shrink-0 bg-[#C7942F]" aria-hidden="true"></span>
+						<p class="text-[10px] font-bold uppercase tracking-[.16em] text-[#1761A0]">
+							{data.eyebrow}
+						</p>
+					</div>
+
+					<h3
+						id="updates-news-title"
+						class="mt-2 text-[clamp(1.5rem,5vw,2rem)] font-semibold leading-[1.02] tracking-[-.04em] text-[#102F46]"
+					>
+						{data.title}
+					</h3>
 				</div>
 
-				<h3 class="mt-2 text-[clamp(1.45rem,5vw,2rem)] leading-none font-semibold tracking-[-.04em] text-[#102F46]">
-					{data.title}
-				</h3>
-			</div>
+				<Button
+					href={data.allNews.target.href}
+					variant="ghost"
+					size="sm"
+					class="min-h-11 shrink-0 rounded-full px-3.5 text-xs font-semibold text-[#1761A0] shadow-none hover:bg-[#EEF5F8] hover:text-[#123F69]"
+				>
+					<span class="hidden sm:inline">{data.allNews.label}</span>
+					<span class="sm:hidden">Semua</span>
+					<ArrowRight size={14} aria-hidden="true" />
+				</Button>
+			</header>
 
-			<Button
-				href={data.allNews.target.href}
-				variant="ghost"
-				size="sm"
-				class="h-9 shrink-0 rounded-full px-3 text-[9px] font-semibold text-[#1761A0] shadow-none hover:bg-[#EEF5F8] hover:text-[#123F69]"
+			<Separator class="mt-4 bg-[#DFE7EC]" />
+
+			<div
+				class="news-rail mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1
+					sm:grid sm:grid-cols-3 sm:overflow-visible
+					xl:grid-cols-1 xl:gap-3"
+				aria-label="Berita dan kegiatan pilihan"
 			>
-				<span class="hidden sm:inline">{data.allNews.label}</span>
-				<span class="sm:hidden">Semua</span>
-				<ArrowRight size={12} />
-			</Button>
-		</div>
-
-		<Separator class="mt-4 bg-[#DFE7EC]" />
-
-		<!-- Mobile rail / desktop grid -->
-		<div class="news-rail mt-3 flex min-w-0 snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:pb-0">
-			{#each data.items as item}
-				<div class="w-[82%] max-w-[330px] shrink-0 snap-start first:ml-0 sm:w-auto sm:max-w-none">
-					<NewsCard {item} />
-				</div>
-			{/each}
+				{#each data.items as item}
+					<div class="w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none">
+						<NewsCard {item} />
+					</div>
+				{/each}
+			</div>
 		</div>
 	</div>
-</div>
+</section>
 
 <style>
 	.news-rail {

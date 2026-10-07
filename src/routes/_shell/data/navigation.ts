@@ -94,8 +94,8 @@ export const navigation = [
 				href: '/informasi-publik?kategori=regulasi'
 			},
 			{
-				label: 'SOP',
-				href: '/informasi-publik?kategori=sop'
+				label: 'Standar Layanan',
+				href: '/informasi-publik?kategori=layanan'
 			},
 			{
 				label: 'Laporan',

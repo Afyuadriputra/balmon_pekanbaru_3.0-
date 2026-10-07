@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight } from '@lucide/svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 	import * as Card from '$lib/components/ui/card/index.js';
 	import type { UpdatesData } from '../../data/06-updates';
 
@@ -8,51 +8,57 @@
 </script>
 
 <Card.Root
-	class="group h-full gap-0 overflow-hidden rounded-[18px] border-[#E1E9EE] bg-white py-0 shadow-none transition-colors duration-200 hover:border-[#CFE0E9]"
+	class="group h-full gap-0 overflow-hidden rounded-2xl border-[#E1E9EE] bg-white py-0 shadow-none
+		transition-[border-color,background-color] duration-200 hover:border-[#C6D9E4]"
 >
 	<a
 		href={item.target.href}
-		target={item.target.type === 'external' ? '_blank' : undefined}
-		rel={item.target.type === 'external' ? 'noopener noreferrer' : undefined}
-		download={item.target.type === 'file' && item.target.download ? true : undefined}
 		data-sveltekit-preload-data="hover"
-		class="block size-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1761A0]/30"
+		aria-label={`Baca ${item.title}`}
+		class="grid h-full grid-rows-[auto_1fr] focus-visible:outline-none focus-visible:ring-2
+			focus-visible:ring-inset focus-visible:ring-[#1761A0]/40
+			xl:grid-cols-[5fr_8fr] xl:grid-rows-1"
 	>
-		<!-- Media -->
-		<div class="relative aspect-[16/8] overflow-hidden bg-[#E7EFF3] sm:aspect-[16/7]">
+		<!-- 01 / MEDIA -->
+		<div class="relative aspect-[16/9] overflow-hidden bg-[#E7EFF3] xl:aspect-auto xl:min-h-[120px]">
 			<img
 				src={item.image.source.src}
 				alt={item.image.alt}
 				loading="lazy"
 				decoding="async"
-				class="size-full object-cover object-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.015]"
+				class="size-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.015]"
 			/>
 		</div>
 
-		<!-- Content -->
-		<Card.Content
-			class="grid min-h-[96px] grid-cols-[minmax(0,1fr)_auto] items-end gap-3 p-3.5 sm:min-h-[106px] sm:p-4"
-		>
+		<!-- 02 / CONTENT -->
+		<Card.Content class="flex min-w-0 flex-col justify-between gap-4 p-4">
 			<div class="min-w-0">
-				<p class="text-[7px] font-semibold tracking-[.08em] text-[#71838E] uppercase sm:text-[8px]">
-					{item.date}
+				<p class="text-[9px] font-bold uppercase tracking-[.1em] text-[#687D8A]">
+					{item.category} · {item.date}
 				</p>
 
-				<h4 class="mt-1.5 line-clamp-2 text-[11px] leading-[1.25] font-semibold tracking-[-.018em] text-[#17344A] sm:text-[12px]">
+				<h4 class="mt-2 line-clamp-3 text-[13px] font-semibold leading-[1.35] tracking-[-.018em] text-[#17344A]">
 					{item.title}
 				</h4>
 			</div>
 
-			<span
-				aria-hidden="true"
-				class="grid size-8 shrink-0 place-items-center rounded-full bg-[#F2F6F8] text-[#1761A0] transition-colors duration-200 group-hover:bg-[#123F69] group-hover:text-white"
-			>
-				<ArrowRight
-					size={13}
-					strokeWidth={1.7}
-					class="transition-transform duration-200 group-hover:translate-x-0.5"
-				/>
-			</span>
+			<div class="flex items-end justify-between gap-3">
+				<p class="line-clamp-1 text-[9px] text-[#687D8A]">
+					{item.source.label}
+				</p>
+
+				<span
+					aria-hidden="true"
+					class="grid size-9 shrink-0 place-items-center rounded-full bg-[#F1F6F8] text-[#1761A0]
+						transition-colors duration-200 group-hover:bg-[#123F69] group-hover:text-white"
+				>
+					<ArrowUpRight
+						size={14}
+						strokeWidth={1.8}
+						class="transition-transform duration-200 motion-safe:group-hover:-translate-y-px motion-safe:group-hover:translate-x-px"
+					/>
+				</span>
+			</div>
 		</Card.Content>
 	</a>
 </Card.Root>

@@ -1,4 +1,10 @@
-export type DocumentCategory = 'regulasi' | 'sop' | 'laporan';
+export type DocumentCategory = 'regulasi' | 'layanan' | 'laporan';
+
+export type OfficialSource = {
+	label: string;
+	publisher: string;
+	url: string;
+};
 
 export type PublicDocument = {
 	id: string;
@@ -7,12 +13,13 @@ export type PublicDocument = {
 	year: string;
 	number?: string;
 	description: string;
+	source: OfficialSource;
 	fileUrl?: string;
 };
 
 export type PpidInfo = {
-	title: string;
 	eyebrow: string;
+	title: string;
 	description: string;
 	legalBasis: string;
 	procedures: readonly { step: string; detail: string }[];
@@ -23,126 +30,175 @@ export type PpidInfo = {
 		phone: string;
 		deskLocation: string;
 	};
+	source: OfficialSource;
 };
+
+const source = {
+	jdihKomdigi: {
+		label: 'JDIH Kemkomdigi',
+		publisher: 'Kementerian Komunikasi dan Digital'
+	},
+	bpk: {
+		label: 'Database Peraturan BPK',
+		publisher: 'Badan Pemeriksa Keuangan Republik Indonesia'
+	},
+	djpp: {
+		label: 'Database Peraturan Perundang-undangan',
+		publisher: 'Direktorat Jenderal Peraturan Perundang-undangan'
+	},
+	djid: {
+		label: 'Direktorat Jenderal Infrastruktur Digital',
+		publisher: 'Kementerian Komunikasi dan Digital'
+	},
+	eppid: {
+		label: 'ePPID Kemkomdigi',
+		publisher: 'Kementerian Komunikasi dan Digital'
+	}
+} as const;
 
 export const publicDocumentsData: readonly PublicDocument[] = [
 	{
-		id: 'reg-01',
+		id: 'reg-uu-36-1999',
 		title: 'Undang-Undang Nomor 36 Tahun 1999 tentang Telekomunikasi',
 		category: 'regulasi',
 		year: '1999',
-		number: 'UU No. 36/1999',
-		description: 'Dasar hukum pokok penyelenggaraan telekomunikasi dan pengelolaan spektrum frekuensi radio di Indonesia.'
+		number: 'UU No. 36 Tahun 1999',
+		description: 'Dasar hukum penyelenggaraan telekomunikasi di Indonesia.',
+		source: {
+			...source.jdihKomdigi,
+			url: 'https://jdih.komdigi.go.id/produk_hukum/view/id/564/t/undangundang%2Bnomor%2B36%2Btahun%2B1999'
+		}
 	},
 	{
-		id: 'reg-02',
+		id: 'reg-uu-14-2008',
 		title: 'Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik',
 		category: 'regulasi',
 		year: '2008',
-		number: 'UU No. 14/2008',
-		description: 'Landasan hukum kewajiban badan publik dalam memberikan akses informasi publik bagi masyarakat.'
+		number: 'UU No. 14 Tahun 2008',
+		description: 'Mengatur hak memperoleh informasi serta kewajiban badan publik dalam penyediaan informasi publik.',
+		source: {
+			...source.bpk,
+			url: 'https://peraturan.bpk.go.id/Details/39047/uu-no-14-tahun2008'
+		}
 	},
 	{
-		id: 'reg-03',
+		id: 'reg-pp-61-2010',
+		title: 'Peraturan Pemerintah Nomor 61 Tahun 2010 tentang Pelaksanaan UU Keterbukaan Informasi Publik',
+		category: 'regulasi',
+		year: '2010',
+		number: 'PP No. 61 Tahun 2010',
+		description: 'Peraturan pelaksanaan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.',
+		source: {
+			...source.djpp,
+			url: 'https://peraturan.go.id/id/pp-no-61-tahun-2010'
+		}
+	},
+	{
+		id: 'reg-pp-46-2021',
 		title: 'Peraturan Pemerintah Nomor 46 Tahun 2021 tentang Pos, Telekomunikasi, dan Penyiaran',
 		category: 'regulasi',
 		year: '2021',
-		number: 'PP No. 46/2021',
-		description: 'Regulasi pelaksanaan sektor pos, telekomunikasi, dan penyiaran pasca harmonisasi peraturan perundang-undangan.'
+		number: 'PP No. 46 Tahun 2021',
+		description: 'Mengatur penyelenggaraan pos, telekomunikasi, penggunaan spektrum frekuensi radio, dan penyiaran.',
+		source: {
+			...source.bpk,
+			url: 'https://peraturan.bpk.go.id/Details/161970/pp-no-46-tahun-2021'
+		}
 	},
 	{
-		id: 'reg-04',
-		title: 'Peraturan Menteri Kominfo tentang Tabel Alokasi Spektrum Frekuensi Radio Indonesia',
+		id: 'reg-permen-8-2026',
+		title: 'Peraturan Menteri Komunikasi dan Digital Nomor 8 Tahun 2026 tentang Tabel Alokasi Spektrum Frekuensi Radio Indonesia',
 		category: 'regulasi',
-		year: '2022',
-		number: 'Permenkominfo TASFRI',
-		description: 'Alokasi dan penetapan pita-pita frekuensi radio untuk berbagai dinas radio di Indonesia.'
+		year: '2026',
+		number: 'Permen Komdigi No. 8 Tahun 2026',
+		description: 'Ketentuan Tabel Alokasi Spektrum Frekuensi Radio Indonesia yang berstatus berlaku.',
+		source: {
+			...source.jdihKomdigi,
+			url: 'https://jdih.komdigi.go.id/produk_hukum/view/id/1005/t/peraturan%2Bmenteri%2Bkomunikasi%2Bdan%2Bdigital%2Bnomor%2B8%2Btahun%2B2026'
+		}
+	},
+
+	{
+		id: 'layanan-penanganan-gangguan',
+		title: 'Prosedur Penanganan Gangguan Spektrum Frekuensi Radio',
+		category: 'layanan',
+		year: '2026',
+		description: 'Informasi resmi mengenai prosedur penanganan gangguan spektrum frekuensi radio.',
+		source: {
+			...source.djid,
+			url: 'https://infradigital.komdigi.go.id/artikel-monitoring-spektrum-frekuensi-radio-prosedur-penanganan-gangguan-11-610'
+		}
 	},
 	{
-		id: 'sop-01',
-		title: 'SOP Penanganan Gangguan Spektrum Frekuensi Radio',
-		category: 'sop',
-		year: '2024',
-		number: 'SOP/BALMON-PKU/01',
-		description: 'Standar Prosedur Operasional verifikasi, pelacakan lapangan, dan terminasi interferensi frekuensi radio.'
+		id: 'layanan-standar-pelayanan',
+		title: 'Standar Pelayanan Direktorat Jenderal Infrastruktur Digital',
+		category: 'layanan',
+		year: '2026',
+		description: 'Halaman resmi standar pelayanan spektrum frekuensi radio dan layanan terkait.',
+		source: {
+			...source.djid,
+			url: 'https://infradigital.komdigi.go.id/artikel-standar-pelayanan-116-5241'
+		}
 	},
+
 	{
-		id: 'sop-02',
-		title: 'SOP Pengukuran Teknis Parameter Frekuensi Radio',
-		category: 'sop',
-		year: '2024',
-		number: 'SOP/BALMON-PKU/02',
-		description: 'Standar Prosedur Operasional kalibrasi dan pengukuran radiasi elektromagnetik stasiun radio pemancar.'
-	},
-	{
-		id: 'sop-03',
-		title: 'SOP Layanan Informasi Publik dan Pengaduan Masyarakat',
-		category: 'sop',
-		year: '2023',
-		number: 'SOP/BALMON-PKU/03',
-		description: 'Standar penerimaan, pemrosesan, dan penyerahan informasi kepada pemohon informasi publik.'
-	},
-	{
-		id: 'lap-01',
-		title: 'Laporan Kinerja Instansi Pemerintah (LAKIP) Balmon Pekanbaru',
+		id: 'lap-lakip-2025',
+		title: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025',
 		category: 'laporan',
 		year: '2025',
-		number: 'LAKIP-2025',
-		description: 'Akuntabilitas kinerja dan capaian target strategis pengawasan spektrum Balmon Pekanbaru.'
+		description: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025.',
+		source: {
+			...source.djid,
+			url: 'https://infradigital.komdigi.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84'
+		}
 	},
 	{
-		id: 'lap-02',
-		title: 'Rencana Kerja dan Anggaran (RKA) Balmon Pekanbaru',
-		category: 'laporan',
-		year: '2025',
-		number: 'RENJA-2025',
-		description: 'Rencana program dan prioritas kerja pengawasan frekuensi radio di wilayah Provinsi Riau.'
-	},
-	{
-		id: 'lap-03',
-		title: 'Ringkasan Laporan Tahunan Monitoring & Penertiban Spektrum',
+		id: 'lap-lakip-2024',
+		title: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2024',
 		category: 'laporan',
 		year: '2024',
-		number: 'LAP-TAHUNAN-2024',
-		description: 'Dokumentasi hasil operasi penertiban dan pemantauan spektrum frekuensi radio sepanjang tahun.'
+		description: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2024.',
+		source: {
+			...source.djid,
+			url: 'https://infradigital.komdigi.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84'
+		}
 	}
 ];
 
 export const ppidData: PpidInfo = {
 	eyebrow: 'Keterbukaan Informasi Publik',
-	title: 'PPID Balmon Pekanbaru',
+	title: 'PPID Kementerian Komunikasi dan Digital',
 	description:
-		'Pejabat Pengelola Informasi dan Dokumentasi (PPID) Pelaksana Balmon Pekanbaru melayani permohonan informasi publik secara transparan, akuntabel, dan bebas pungutan liar sesuai amanat UU No. 14 Tahun 2008.',
+		'Layanan resmi Kementerian Komunikasi dan Digital untuk mengakses serta mengajukan permintaan informasi publik.',
 	legalBasis: 'Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik',
 	procedures: [
 		{
-			step: '1. Pengajuan Permohonan',
-			detail: 'Pemohon menyampaikan permohonan informasi dengan melampirkan fotokopi/scan KTP dan formulir permohonan yang telah diisi lengkap.'
+			step: '1. Akses layanan ePPID',
+			detail: 'Buka layanan Permintaan Informasi pada portal resmi ePPID Kementerian Komunikasi dan Digital.'
 		},
 		{
-			step: '2. Verifikasi Dokumen',
-			detail: 'Petugas PPID memeriksa kelengkapan persyaratan dan mencatat permohonan dalam buku register resmi dalam waktu 1 hari kerja.'
+			step: '2. Lengkapi informasi permohonan',
+			detail: 'Isi identitas pemohon serta informasi yang dibutuhkan sesuai formulir resmi permintaan informasi publik.'
 		},
 		{
-			step: '3. Pemrosesan Informasi',
-			detail: 'PPID memproses ketersediaan dokumen yang diminta dalam tenggat waktu maksimal 10 (sepuluh) hari kerja, dapat diperpanjang 7 hari kerja dengan pemberitahuan tertulis.'
-		},
-		{
-			step: '4. Penyerahan Informasi',
-			detail: 'Pemohon menerima informasi yang diminta atau surat keputusan penolakan apabila informasi termasuk dalam kategori yang dikecualikan menurut undang-undang.'
+			step: '3. Pilih cara memperoleh informasi',
+			detail: 'Formulir resmi menyediakan pilihan cara memperoleh dan menerima informasi sesuai kanal yang tersedia.'
 		}
 	],
 	rights: [
-		'Melihat dan mengetahui informasi publik yang tidak dikecualikan.',
-		'Menghadiri pertemuan publik yang terbuka untuk umum.',
-		'Mendapatkan salinan informasi publik melalui permohonan resmi.',
-		'Mengajukan keberatan dan sengketa informasi ke Komisi Informasi bila permohonan tidak direspons secara patut.'
+		'Memperoleh informasi publik sesuai ketentuan peraturan perundang-undangan.',
+		'Mendapatkan salinan informasi publik melalui permintaan informasi.',
+		'Mengajukan keberatan atau penyelesaian sengketa informasi sesuai mekanisme yang berlaku.'
 	],
 	contact: {
-		officer: 'Petugas Layanan PPID Pelaksana Balmon Pekanbaru',
-		email: 'upt_pekanbaru@postel.go.id',
-		phone: '(0761) 65735',
-		deskLocation: 'Meja Layanan PPID, Kantor Balmon Pekanbaru, Jl. Soekarno - Hatta No. 244, Pekanbaru'
+		officer: 'PPID Kementerian Komunikasi dan Digital',
+		email: 'pelayanan@mail.komdigi.go.id',
+		phone: '0811-56-3344',
+		deskLocation: 'Gedung B Lantai 1, Kementerian Komunikasi dan Digital, Jl. Medan Merdeka Barat No. 9, Jakarta Pusat'
+	},
+	source: {
+		...source.eppid,
+		url: 'https://eppid.komdigi.go.id/beranda'
 	}
 };
 
@@ -150,17 +206,19 @@ export function getPublicInformation() {
 	return {
 		eyebrow: 'Informasi Publik',
 		title: 'Transparansi & Keterbukaan Informasi',
-		description:
-			'Akses resmi ke regulasi, standar operasional prosedur, dan laporan kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru.'
+		description: 'Akses regulasi, standar layanan, laporan kinerja, dan sumber informasi resmi pemerintah.'
 	};
 }
 
-export function getDocuments(category?: string): readonly PublicDocument[] {
+export function getDocuments(category?: DocumentCategory): readonly PublicDocument[] {
 	if (!category) return publicDocumentsData;
 	return publicDocumentsData.filter((doc) => doc.category === category);
+}
+
+export function isDocumentCategory(value: string | null): value is DocumentCategory {
+	return value === 'regulasi' || value === 'layanan' || value === 'laporan';
 }
 
 export function getPpid(): PpidInfo {
 	return ppidData;
 }
-

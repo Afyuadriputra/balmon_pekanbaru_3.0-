@@ -79,15 +79,15 @@ export const performance = {
         } as LinkSource,
         icon: "scroll-text",
       },
-      {
-        label: "SOP",
-        description: "Standar layanan",
-        target: {
-          type: "internal",
-          href: "/informasi-publik?kategori=sop",
-        } as LinkSource,
-        icon: "file-check-2",
-      },
+{
+	label: "Standar Layanan",
+	description: "Prosedur & standar resmi",
+	target: {
+		type: "internal",
+		href: "/informasi-publik?kategori=layanan",
+	} as LinkSource,
+	icon: "file-check-2",
+},
       {
         label: "Laporan",
         description: "Dokumen kinerja",
