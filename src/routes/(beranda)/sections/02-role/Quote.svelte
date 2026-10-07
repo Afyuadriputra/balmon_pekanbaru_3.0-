@@ -1,19 +1,17 @@
 <script lang="ts">
 	import type { RoleData } from '../../data/02-role';
+	import Eyebrow from './Eyebrow.svelte';
+
 	let { data }: { data: RoleData['quote'] } = $props();
 </script>
 
-<div class="flex min-h-[130px] w-full items-center justify-center py-8 sm:py-10">
-	<div class="max-w-[900px] text-center">
-		<div class="flex items-center justify-center gap-3">
-			<span class="h-px w-5 bg-[#C7942F]"></span>
-			<p class="text-[7px] font-bold tracking-[.2em] text-[#1761A0] uppercase sm:text-[8px]">{data.eyebrow}</p>
-		</div>
+<figure class="mx-auto flex min-h-[130px] w-full max-w-[900px] flex-col items-center py-8 text-center sm:py-10 lg:py-12">
+	<Eyebrow text={data.eyebrow} class="justify-center" />
 
-		<blockquote class="mt-4 text-[clamp(1.35rem,3.5vw,2.25rem)] leading-[1.02] font-semibold tracking-[-.04em] text-[#102F46]">
-			“{data.text}”
-		</blockquote>
+	<blockquote
+		class="mt-4 text-[clamp(1.35rem,3.5vw,2.25rem)] leading-[1.08] font-semibold tracking-[-.035em] text-balance text-[#102F46]">
+		&ldquo;{data.text}&rdquo;
+	</blockquote>
 
-		<p class="mt-2 text-[9px] font-medium text-[#82939D] sm:text-[10px]">{data.accent}</p>
-	</div>
-</div>
+	<figcaption class="mt-3 text-xs font-medium text-[#607482] sm:text-[13px]">{data.accent}</figcaption>
+</figure>
