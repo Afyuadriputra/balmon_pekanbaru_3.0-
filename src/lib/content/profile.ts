@@ -1,11 +1,26 @@
-export type OrganizationUnit = {
-	name: string;
-	role: string;
-	description: string;
+export type DataSource = {
+	title: string;
+	documentName: string;
+	url: string;
+	year: number;
+	publisher: string;
 };
 
-export type ProfileFunction = {
-	icon: 'shield-check' | 'activity' | 'ruler' | 'crosshair';
+export type OrganizationLeader = {
+	name: string;
+	role: string;
+	grade: string;
+};
+
+export type PublicMetric = {
+	label: string;
+	value: string;
+	caption: string;
+	highlight?: boolean;
+};
+
+export type OperationalFunction = {
+	code: string;
 	title: string;
 	description: string;
 };
@@ -17,98 +32,87 @@ export type ProfileData = {
 	about: string;
 	vision: string;
 	missions: readonly string[];
-	functions: readonly ProfileFunction[];
+	dataSource: DataSource;
+	territory: {
+		province: string;
+		coverage: string;
+		areaKm2: string;
+		infrastructure: string;
+	};
+	metrics: readonly PublicMetric[];
+	functions: readonly OperationalFunction[];
 	legalBasis: readonly string[];
 	organization: {
 		title: string;
 		description: string;
-		units: readonly OrganizationUnit[];
+		leaders: readonly OrganizationLeader[];
 	};
 };
 
 export const profileData: ProfileData = {
-	eyebrow: 'Profil Instansi',
+	eyebrow: 'Profil Instansi Resmi',
 	name: 'Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru',
 	parentAgency:
-		'Direktorat Jenderal Sumber Daya dan Perangkat Pos dan Informatika, Kementerian Komunikasi dan Digital Republik Indonesia',
+		'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital Republik Indonesia',
 	about:
-		'Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru adalah Unit Pelaksana Teknis (UPT) di lingkungan Direktorat Jenderal Sumber Daya dan Perangkat Pos dan Informatika yang berada di bawah dan bertanggung jawab kepada Direktur Jenderal Sumber Daya dan Perangkat Pos dan Informatika. Balmon Pekanbaru bertugas melaksanakan pengawasan dan pengendalian penggunaan spektrum frekuensi radio serta standardisasi perangkat pos dan informatika di seluruh wilayah kerja Provinsi Riau.',
+		'Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru merupakan Unit Pelaksana Teknis (UPT) di lingkungan Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital. Balmon Pekanbaru bertindak sebagai perpanjangan tangan pemerintah di Provinsi Riau yang bertugas melaksanakan pengawasan dan pengendalian spektrum frekuensi radio guna memastikan layanan telekomunikasi yang andal, tertib, aman, dan berkualitas.',
 	vision:
-		'Terwujudnya pengelolaan spektrum frekuensi radio dan standardisasi perangkat pos dan informatika yang tertib, efektif, efisien, dan aman untuk mendukung kedaulatan serta transformasi digital nasional di Provinsi Riau.',
+		'Terwujudnya Infrastruktur Digital Nasional yang Inklusif, berkualitas, efektif dan efisien serta Berkelanjutan untuk Mendukung Transformasi Digital dalam rangka mewujudkan Asta Cita.',
 	missions: [
-		'Melaksanakan observasi, monitoring, dan pengukuran spektrum frekuensi radio secara berkesinambungan dan akuntabel.',
-		'Mewujudkan penanganan gangguan interferensi frekuensi radio yang cepat, tanggap, dan solutif bagi seluruh pengguna resmi.',
-		'Meningkatkan kepatuhan hukum penggunaan spektrum dan sertifikasi alat/perangkat telekomunikasi melalui penertiban berkala.',
-		'Menyelenggarakan pelayanan publik prima, transparan, dan terintegrasi di bidang perizinan dan konsultasi spektrum frekuensi radio.',
-		'Membangun literasi masyarakat dan kolaborasi lintas sektor dalam pemanfaatan spektrum frekuensi radio yang tertib dan aman.'
+		'Mendukung percepatan konektivitas digital yang inklusif, berkualitas, dan terjangkau termasuk ekosistem digital yang aman dan berkelanjutan.',
+		'Mendorong pertumbuhan industri yang berkelanjutan dalam mempercepat tersedianya konektivitas digital.',
+		'Meningkatkan pengawasan dan pengendalian dalam rangka mengurangi gangguan, marabahaya, serta peredaran perangkat digital ilegal.',
+		'Meningkatkan profesionalitas dan kapasitas SDM Ditjen Infrastruktur Digital dalam tata kelola yang adaptif dan berintegritas.'
+	],
+	dataSource: {
+		title: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru',
+		documentName: 'LAKIP Balai Monitor Kelas I Pekanbaru 2025',
+		url: 'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
+		year: 2025,
+		publisher: 'Ditjen Infrastruktur Digital, Kementerian Komunikasi dan Digital RI'
+	},
+	territory: {
+		province: 'Riau',
+		coverage: '12 Kabupaten/Kota (100% Termonitor)',
+		areaKm2: '89.935,90 km²',
+		infrastructure: '6 Stasiun Tetap, 2 Transportable (Rumbai, Tenayan, Bengkalis, Dumai, Bagansiapiapi), 1 Mobile DF'
+	},
+	metrics: [
+		{ label: 'Indeks Kepuasan Masyarakat', value: '3.92 / 4.00', caption: 'Mutu Pelayanan A (Sangat Baik)', highlight: false },
+		{ label: 'Indeks Integritas (IIPP/IPAK)', value: '3.96 / 4.00', caption: 'Bebas Pungli & Anti Percaloan', highlight: true },
+		{ label: 'Penyelesaian Gangguan SFR', value: '100%', caption: 'Tuntas (SLA Respons Cepat 1x24 Jam)', highlight: false },
+		{ label: 'Verifikasi Site PrimaAksi', value: '2.534 Site', caption: 'Tercapai 100% Validasi Koordinat', highlight: false }
 	],
 	functions: [
-		{
-			icon: 'shield-check',
-			title: 'Pengawasan & Penertiban',
-			description:
-				'Melaksanakan penertiban dan penegakan hukum terhadap penggunaan frekuensi radio tanpa izin atau tidak sesuai peruntukan teknis.'
-		},
-		{
-			icon: 'activity',
-			title: 'Monitoring Spektrum',
-			description:
-				'Melaksanakan pemantauan, deteksi emisi, dan observasi pita spektrum frekuensi radio di darat, maritim, dan penerbangan.'
-		},
-		{
-			icon: 'crosshair',
-			title: 'Penanganan Gangguan',
-			description:
-				'Menelusuri dan menyelesaikan gangguan interferensi frekuensi radio yang merugikan penerbangan, keselamatan, dan komunikasi publik.'
-		},
-		{
-			icon: 'ruler',
-			title: 'Pengukuran Parameter Teknis',
-			description:
-				'Melakukan pengukuran daya pancar, lebar pita, deviasi, harmonisa frekuensi, serta verifikasi kelaikan perangkat radio.'
-		}
+		{ code: '01', title: 'Perencanaan & Program', description: 'Penyusunan rencana kerja, penganggaran, dan evaluasi pemantauan spektrum.' },
+		{ code: '02', title: 'Observasi & Deteksi Emisi', description: 'Pengamatan spektrum, pelacakan arah sinyal (DF), dan pemantauan okupansi pita frekuensi.' },
+		{ code: '03', title: 'Operasi Penertiban & Sanksi', description: 'Penertiban perangkat ilegal, penegakan hukum, dan penetapan sanksi denda administratif.' },
+		{ code: '04', title: 'Pengukuran & Validasi ISR', description: 'Inspeksi open shelter, remote site microwave link, serta audit emisi TV digital dan radio FM.' },
+		{ code: '05', title: 'Penyampaian SPP & Piutang', description: 'Distribusi Surat Perintah Pembayaran BHP Frekuensi serta penagihan piutang negara (PPNTO).' },
+		{ code: '06', title: 'Penanganan Gangguan Radio', description: 'Penyelidikan interferensi berbahaya (harmful interference) penerbangan, maritim, dan seluler.' },
+		{ code: '07', title: 'Pemeliharaan Sarana SMFR', description: 'Perawatan berkelanjutan perangkat monitoring tetap, transportable, bergerak, dan alat ukur.' },
+		{ code: '08', title: 'Sertifikasi Operator Radio', description: 'Ujian Negara Amatir Radio (UNAR CAT) dan sertifikasi maritim nelayan (MOTS/IKRAN/SRC).' },
+		{ code: '09', title: 'Tata Kelola Internal & BMN', description: 'Pengelolaan keuangan, kepegawaian ASN, aset negara, persuratan dinas, dan layanan kehumasan.' }
 	],
 	legalBasis: [
-		'Undang-Undang Republik Indonesia Nomor 36 Tahun 1999 tentang Telekomunikasi.',
-		'Undang-Undang Republik Indonesia Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.',
-		'Peraturan Menteri Komunikasi dan Informatika Nomor 13 Tahun 2021 tentang Organisasi dan Tata Kerja Unit Pelaksana Teknis Bidang Monitor Spektrum Frekuensi Radio.',
-		'Peraturan Pemerintah Nomor 46 Tahun 2021 tentang Pos, Telekomunikasi, dan Penyiaran.',
-		'Regulasi Kementerian Komunikasi dan Digital Republik Indonesia terkait alokasi tabel frekuensi dan standar teknis perangkat telekomunikasi.'
+		'Undang-Undang RI No. 36 Tahun 1999 tentang Telekomunikasi.',
+		'Undang-Undang RI No. 25 Tahun 2009 tentang Pelayanan Publik.',
+		'Peraturan Pemerintah Pengganti Undang-Undang No. 2 Tahun 2022 tentang Cipta Kerja.',
+		'Peraturan Menteri Kominfo No. 1 Tahun 2022 tentang Organisasi dan Tata Kerja UPT Bidang Monitor SFR.',
+		'Peraturan Menteri Komunikasi dan Digital No. 1 Tahun 2025 tentang Organisasi & Tata Kerja Komdigi.',
+		'Peraturan Direktur Jenderal SDPPI No. 3 Tahun 2025 tentang Tata Cara Pembinaan, Pengawasan, dan Sanksi SFR/APT.'
 	],
 	organization: {
-		title: 'Struktur Organisasi',
-		description:
-			'Susunan kelembagaan Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru dirancang untuk memastikan tata kelola yang profesional, tanggap, dan berorientasi pada pelayanan masyarakat.',
-		units: [
-			{
-				name: 'Kepala Balai Monitor',
-				role: 'Pimpinan Satuan Kerja',
-				description:
-					'Memimpin seluruh penyelenggaraan tugas pengawasan, pengendalian, dan tata kelola satuan kerja Balmon Pekanbaru sesuai kebijakan Komdigi.'
-			},
-			{
-				name: 'Subbagian Tata Usaha',
-				role: 'Administrasi & Manajemen Internal',
-				description:
-					'Mengelola urusan kepegawaian, keuangan, perlengkapan, tata laksana, administrasi persuratan, dan kerumahtanggaan balai.'
-			},
-			{
-				name: 'Kelompok Fungsional Pengendali Frekuensi Radio',
-				role: 'Operasional & Teknis',
-				description:
-					'Melaksanakan tugas inti teknis: monitoring spektrum, observasi lapangan, investigasi penanganan gangguan interferensi, dan kalibrasi alat ukur.'
-			},
-			{
-				name: 'Kelompok Fungsional Pranata Humas & TI',
-				role: 'Pelayanan Publik & Sistem Informasi',
-				description:
-					'Mengelola layanan PPID, diseminasi informasi publik, literasi edukasi, pengelolaan portal web, dan infrastruktur sistem informasi.'
-			}
+		title: 'Pimpinan & Tim Kerja Strategis',
+		description: 'Berdasarkan Keputusan Penataan SOTK Ditjen Infrastruktur Digital, Balmon Pekanbaru dijalankan oleh pejabat definitif dan fungsional ahli:',
+		leaders: [
+			{ name: 'Toninotito, S.T., M.T.', role: 'Plt. Kepala Balmon SFR Kelas I Pekanbaru', grade: 'Pengendali Frekuensi Radio Ahli Madya' },
+			{ name: 'Wan Fachrurazi, S.T., M.M.', role: 'Kepala Subbagian Umum', grade: 'Pembina - IV/a' },
+			{ name: 'Toninotito, S.T., M.T.', role: 'Ketua Tim Monitoring & Penertiban SFR/APT', grade: 'Pengendali Frekuensi Radio Ahli Madya' },
+			{ name: 'Nofriadi, S.Kom., M.Kom.', role: 'Ketua Tim Sarpras Monitoring & Layanan', grade: 'Pengendali Frekuensi Radio Ahli Muda' },
+			{ name: 'Mulyadi, S.Kom., M.H.', role: 'Ketua Tim Kualitas Layanan Infrastruktur Digital', grade: 'Pengendali Frekuensi Radio Ahli Madya' }
 		]
 	}
 };
 
-export function getProfile(): ProfileData {
-	return profileData;
-}
-
+export const getProfile = (): ProfileData => profileData;
