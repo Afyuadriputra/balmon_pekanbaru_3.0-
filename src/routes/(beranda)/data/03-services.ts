@@ -9,7 +9,6 @@ import complaintImage from '../sections/03-services/asset/Complaint.webp';
 const internal = (href: string): LinkSource => ({ type: 'internal', href });
 
 export const services = {
-	// Services
 	services: {
 		heading: {
 			first: 'Mudah,',
@@ -29,7 +28,7 @@ export const services = {
 			eyebrow: 'Layanan',
 			title: 'Permohonan Pengukuran',
 			description: 'Layanan pengukuran dan monitoring spektrum frekuensi radio.',
-			target: internal('/layanan/pengukuran'),
+			target: internal('/layanan#pengukuran'),
 			ratio: '5 : 2',
 
 			image: {
@@ -38,12 +37,11 @@ export const services = {
 			} as ImageMedia
 		},
 
-		// Service Items
 		items: [
 			{
 				label: 'Sertifikasi Perangkat',
 				description: 'Informasi sertifikasi perangkat.',
-				target: internal('/layanan/sertifikasi'),
+				target: internal('/layanan#sertifikasi'),
 				icon: 'radio',
 				ratio: '4 : 3',
 
@@ -52,11 +50,10 @@ export const services = {
 					alt: 'Perangkat komunikasi radio'
 				} as ImageMedia
 			},
-
 			{
 				label: 'Konsultasi Spektrum',
 				description: 'Konsultasi penggunaan spektrum.',
-				target: internal('/layanan/konsultasi'),
+				target: internal('/layanan#konsultasi'),
 				icon: 'message-circle',
 				ratio: '4 : 3',
 
@@ -65,11 +62,10 @@ export const services = {
 					alt: 'Konsultasi dan koordinasi teknis'
 				} as ImageMedia
 			},
-
 			{
 				label: 'Informasi Perizinan',
 				description: 'Panduan dan informasi perizinan.',
-				target: internal('/layanan/perizinan'),
+				target: internal('/layanan#konsultasi'),
 				icon: 'file-text',
 				ratio: '4 : 3',
 
@@ -81,12 +77,10 @@ export const services = {
 		]
 	},
 
-	// Complaint
 	complaint: {
 		eyebrow: 'Layanan Prioritas',
 		label: 'Pengaduan Gangguan Frekuensi',
-		description:
-			'Laporkan gangguan frekuensi untuk penanganan yang cepat dan terkoordinasi.',
+		description: 'Laporkan gangguan frekuensi untuk penanganan yang cepat dan terkoordinasi.',
 		actionLabel: 'Ajukan Pengaduan',
 		ariaLabel: 'Pengaduan Gangguan Frekuensi',
 		target: internal('/layanan/pengaduan-gangguan'),

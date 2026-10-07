@@ -21,7 +21,7 @@
 		<!-- BREADCRUMB -->
 		<nav class="pt-5 sm:pt-7" aria-label="Jejak halaman">
 			<a href="/publikasi" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:text-[#006FB4]">
-				<ArrowLeft size={16} aria-hidden="true" /> Publikasi
+				<ArrowLeft size={16} aria-hidden="true" /> Kembali ke Publikasi
 			</a>
 		</nav>
 

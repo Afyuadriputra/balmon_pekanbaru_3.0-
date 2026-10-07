@@ -29,7 +29,7 @@
 		<!-- BACK -->
 		<nav class="mx-auto max-w-[65ch] pt-5 sm:pt-7" aria-label="Jejak halaman">
 			<a href="/publikasi/berita" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:text-[#006FB4]">
-				<ArrowLeft size={16} aria-hidden="true" /> Berita & kegiatan
+				<ArrowLeft size={16} aria-hidden="true" /> Kembali ke Berita & Kegiatan
 			</a>
 		</nav>
 

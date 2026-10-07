@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '$lib/internal.css';
-	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
 	import { Button } from '$lib/components/ui/button';
 	import { ExternalLink, FileSearch, Search } from '@lucide/svelte';
 	import type { PageProps } from './$types';
@@ -17,17 +17,17 @@
 	type CategoryId = (typeof categories)[number]['id'];
 
 	const isCategory = (value: string | null): value is CategoryId =>
-		categories.some((category) => category.id === value);
+		categories.some((item) => item.id === value);
 
-	const selected = $derived.by(() => {
-		const value = page.url.searchParams.get('kategori');
-		return isCategory(value) ? value : 'semua';
-	});
-
+	let selected = $state<CategoryId>('semua');
 	let query = $state('');
 
-	$effect(() => {
-		query = page.url.searchParams.get('q') ?? '';
+	afterNavigate(({ to }) => {
+		const params = to?.url.searchParams;
+		const category = params?.get('kategori') ?? null;
+
+		selected = isCategory(category) ? category : 'semua';
+		query = params?.get('q') ?? '';
 	});
 
 	const normalizedQuery = $derived(query.trim().toLocaleLowerCase('id'));
@@ -35,16 +35,21 @@
 	const results = $derived(
 		data.documents.filter((doc) => {
 			const matchesCategory = selected === 'semua' || doc.category === selected;
-			const searchable = `${doc.title} ${doc.number ?? ''} ${doc.description} ${doc.year}`.toLocaleLowerCase('id');
+			const searchable =
+				`${doc.title} ${doc.number ?? ''} ${doc.description} ${doc.year}`.toLocaleLowerCase('id');
+
 			return matchesCategory && (!normalizedQuery || searchable.includes(normalizedQuery));
 		})
 	);
 
 	function categoryUrl(id: CategoryId) {
 		const params = new URLSearchParams();
+
 		if (id !== 'semua') params.set('kategori', id);
 		if (query.trim()) params.set('q', query.trim());
-		return `/informasi-publik${params.size ? `?${params}` : ''}`;
+
+		const qs = params.toString();
+		return `/informasi-publik${qs ? `?${qs}` : ''}`;
 	}
 </script>
 
@@ -55,12 +60,8 @@
 
 <div class="internal-page">
 	<div class="page-width">
-
-		<!-- PAGE INTRO -->
 		<header class="page-header grid gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
-			<div>
-				<p class="eyebrow">{data.info.eyebrow}</p>
-			</div>
+			<div><p class="eyebrow">{data.info.eyebrow}</p></div>
 
 			<div class="max-w-[65ch]">
 				<h1>{data.info.title}</h1>
@@ -68,47 +69,48 @@
 			</div>
 		</header>
 
-		<!-- DOCUMENT DISCOVERY -->
-		<section class="border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16" aria-labelledby="dokumen-title">
+		<section
+			class="border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16"
+			aria-labelledby="dokumen-title"
+		>
 			<div class="grid gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
-
-				<!-- SEARCH + FILTER -->
 				<div class="lg:sticky lg:top-28 lg:self-start">
 					<p class="eyebrow mb-3">Dokumen Publik</p>
 					<h2 id="dokumen-title">Temukan informasi yang Anda butuhkan</h2>
+
 					<p class="mt-3 max-w-md text-[#687D8A]">
 						Cari berdasarkan judul, nomor peraturan, kata kunci, atau tahun terbit.
 					</p>
 
-<form action="/informasi-publik" method="GET" role="search" class="mt-7">
-	<label for="document-search" class="meta mb-2 block">Cari dokumen</label>
+					<form action="/informasi-publik" method="GET" role="search" class="mt-7">
+						<label for="document-search" class="meta mb-2 block">Cari dokumen</label>
 
-	<div class="relative">
-		<Search
-			size={18}
-			aria-hidden="true"
-			class="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-[#687D8A]"
-		/>
+						<div class="relative">
+							<Search
+								size={18}
+								aria-hidden="true"
+								class="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-[#687D8A]"
+							/>
 
-		<input
-			id="document-search"
-			name="q"
-			type="search"
-			bind:value={query}
-			class="search-input min-h-12 w-full !pl-13 !pr-4"
-			placeholder="Contoh: frekuensi, 2026, PP 46…"
-			autocomplete="off"
-		/>
-	</div>
+							<input
+								id="document-search"
+								name="q"
+								type="search"
+								bind:value={query}
+								class="search-input min-h-12 w-full !pl-12 !pr-4"
+								placeholder="Contoh: frekuensi, 2026, PP 46…"
+								autocomplete="off"
+							/>
+						</div>
 
-	{#if selected !== 'semua'}
-		<input type="hidden" name="kategori" value={selected} />
-	{/if}
+						{#if selected !== 'semua'}
+							<input type="hidden" name="kategori" value={selected} />
+						{/if}
 
-	<Button type="submit" class="primary-action mt-3 min-h-11 w-full sm:w-auto">
-		Cari dokumen
-	</Button>
-</form>
+						<Button type="submit" class="primary-action mt-3 min-h-11 w-full sm:w-auto">
+							Cari dokumen
+						</Button>
+					</form>
 
 					<nav class="mt-8" aria-label="Kategori dokumen">
 						<p class="meta mb-3">Kategori</p>
@@ -132,7 +134,6 @@
 					</nav>
 				</div>
 
-				<!-- RESULTS -->
 				<div class="min-w-0">
 					<div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE7EE] pb-4">
 						<div>
@@ -158,7 +159,9 @@
 								<article class="border-b border-[#DCE7EE] py-7 sm:py-8">
 									<div class="grid gap-5 sm:grid-cols-[1fr_auto] sm:gap-8">
 										<div class="min-w-0">
-											<div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#687D8A]">
+											<div
+												class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold uppercase tracking-[0.08em] text-[#687D8A]"
+											>
 												<span>{doc.category === 'layanan' ? 'Standar Layanan' : doc.category}</span>
 												<span aria-hidden="true">·</span>
 												<span>{doc.year}</span>
@@ -172,7 +175,9 @@
 											<h3 class="mt-3 max-w-[48rem] text-pretty">{doc.title}</h3>
 
 											<details class="group mt-3 max-w-[65ch]">
-												<summary class="inline-flex min-h-11 cursor-pointer items-center font-medium text-[#1761A0] marker:content-none">
+												<summary
+													class="inline-flex min-h-11 cursor-pointer items-center font-medium text-[#1761A0] marker:content-none"
+												>
 													<span class="group-open:hidden">Lihat ringkasan</span>
 													<span class="hidden group-open:inline">Tutup ringkasan</span>
 												</summary>
@@ -218,22 +223,29 @@
 						<div class="flex min-h-72 flex-col items-start justify-center border-b border-[#DCE7EE] py-12">
 							<FileSearch size={30} strokeWidth={1.5} aria-hidden="true" class="text-[#687D8A]" />
 							<h3 class="mt-5">Dokumen tidak ditemukan</h3>
+
 							<p class="mt-2 max-w-md text-[#687D8A]">
 								Coba gunakan kata kunci yang lebih umum atau tampilkan kembali seluruh kategori.
 							</p>
-							<a class="action-link mt-5" href="/informasi-publik">Tampilkan semua dokumen</a>
+
+							<a class="action-link mt-5" href="/informasi-publik">
+								Tampilkan semua dokumen
+							</a>
 						</div>
 					{/if}
 				</div>
 			</div>
 		</section>
 
-		<!-- NEXT ACTION -->
-		<section class="border-t border-[#DCE7EE] py-10 sm:py-12" aria-labelledby="ppid-cta-title">
+		<section
+			class="border-t border-[#DCE7EE] py-10 sm:py-12"
+			aria-labelledby="ppid-cta-title"
+		>
 			<div class="grid items-end gap-6 lg:grid-cols-[8fr_5fr] lg:gap-14">
 				<div>
 					<p class="eyebrow mb-3">Permohonan Informasi</p>
 					<h2 id="ppid-cta-title">Informasi yang Anda cari belum tersedia?</h2>
+
 					<p class="mt-3 max-w-[60ch] text-[#687D8A]">
 						Gunakan layanan PPID untuk mengakses mekanisme resmi permintaan informasi publik.
 					</p>

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '$lib/internal.css';
 	import { Button } from '$lib/components/ui/button';
+	import { ArrowLeft } from '@lucide/svelte';
 	import type { PageProps } from './$types';
 	let { data }: PageProps = $props();
 	const complaint = $derived(data.complaint);
@@ -10,7 +11,9 @@
 
 <div class="internal-page">
 	<div class="page-width">
-		<nav aria-label="Jejak halaman"><a class="action-link" href="/layanan">Kembali ke layanan</a></nav>
+		<nav aria-label="Jejak halaman">
+			<a class="action-link" href="/layanan"><ArrowLeft size={16} aria-hidden="true" /> Kembali ke Layanan</a>
+		</nav>
 		<header class="page-header mt-5">
 			<p class="eyebrow">{complaint.eyebrow}</p>
 			<h1>{complaint.title}</h1>
