@@ -1,10 +1,9 @@
+
 <script lang="ts">
 	import { ImageIcon } from '@lucide/svelte';
 	import type { ImageMedia } from '$lib/content/media';
 
-	let {
-		image, ratio, label = 'Foto', fill = false
-	}: {
+	let { image, ratio, label = 'Foto', fill = false }: {
 		image?: ImageMedia | null;
 		ratio: string;
 		label?: string;
@@ -12,22 +11,23 @@
 	} = $props();
 </script>
 
-<div class={[fill ? 'absolute inset-0' : 'relative size-full', 'overflow-hidden bg-[#EAF1F5]']}>
+<div class={fill ? 'absolute inset-0 overflow-hidden bg-[#EAF1F5]' : 'relative size-full overflow-hidden bg-[#EAF1F5]'}>
 	{#if image?.source.src}
 		<img
 			src={image.source.src}
 			alt={image.alt}
+			width={image.width}
+			height={image.height}
 			loading="lazy"
 			decoding="async"
-			class="size-full object-cover object-center transition-transform duration-500 ease-out
-				motion-safe:group-hover:scale-[1.012]"
+			class="size-full object-cover object-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.015]"
 		/>
 	{:else}
-		<div class="grid size-full place-items-center">
+		<div class="grid size-full min-h-[110px] place-items-center">
 			<div class="text-center text-[#607482]">
-				<ImageIcon size={20} strokeWidth={1.5} class="mx-auto opacity-55" aria-hidden="true" />
-				<p class="mt-2 text-[8px] font-bold uppercase tracking-[.14em]">{label}</p>
-				<p class="mt-1 text-lg font-semibold text-[#123F69]">{ratio}</p>
+				<ImageIcon size={22} strokeWidth={1.5} class="mx-auto opacity-60" aria-hidden="true" />
+				<p class="mt-2 text-[11px] font-semibold">{label}</p>
+				<p class="mt-1 text-xs">{ratio}</p>
 			</div>
 		</div>
 	{/if}

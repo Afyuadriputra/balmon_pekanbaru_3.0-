@@ -1,60 +1,50 @@
+
 <script lang="ts">
 	import { ArrowRight, FileText, MessageCircle, Radio } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Card from '$lib/components/ui/card/index.js';
-	import type { ServicesData } from '../../data/03-services';
+	import type { ServiceCardItem } from '../../data/03-services';
 	import ServiceMedia from './ServiceMedia.svelte';
 
-	type Service = ServicesData['services']['items'][number];
-	let { service }: { service: Service } = $props();
+	let { service }: { service: ServiceCardItem } = $props();
 
-	const icons = {
-		'file-text': FileText,
-		'message-circle': MessageCircle,
-		radio: Radio
-	} as const;
-
-	const Icon = $derived(icons[service.icon]);
+	const icons = { radio: Radio, 'message-circle': MessageCircle, 'file-text': FileText };
+	const Icon = $derived(icons[service.icon as keyof typeof icons] ?? Radio);
+	const badgeStyle = $derived(
+		service.badge.variant === 'gold' ? 'bg-[#FFF3D6] text-[#805A10]' :
+		service.badge.variant === 'blue' ? 'bg-[#E7F2FC] text-[#075C9A]' :
+		'bg-[#EEF2F5] text-[#415763]'
+	);
 </script>
 
-<Card.Root
-	class="group h-full gap-0 overflow-hidden rounded-[18px] border-[#E2EAF0] bg-white py-0 shadow-none
-		transition-colors duration-200 hover:border-[#C8DBE6] sm:rounded-[20px] lg:rounded-[22px]"
->
-	<div class="h-[96px] sm:h-[130px] lg:h-[155px] xl:h-[165px]">
+<Card.Root class="group grid min-w-0 grid-cols-[96px_minmax(0,1fr)] gap-0 overflow-hidden rounded-2xl border border-[#DCE7EE] bg-white py-0 shadow-none transition-colors duration-200 hover:border-[#B9D5E7] sm:flex sm:h-full sm:flex-col">
+	<div class="relative min-h-[130px] overflow-hidden sm:h-[165px] sm:min-h-0">
 		<ServiceMedia image={service.image} ratio={service.ratio} label={service.label} />
 	</div>
 
-	<Card.Content class="flex min-h-[118px] flex-col justify-between gap-3 p-3 sm:min-h-[104px] sm:p-4">
-		<div class="flex items-start gap-2.5">
-			<span
-				class="grid size-9 shrink-0 place-items-center rounded-[11px] bg-[#EEF5F9] text-[#174F82]
-					sm:size-10"
-				aria-hidden="true"
-			>
-				<Icon size={16} strokeWidth={1.7} />
+	<Card.Content class="flex min-w-0 flex-col p-3 sm:flex-1 sm:p-5">
+		<div class="flex flex-wrap items-center gap-2">
+			<span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#EAF3FA] text-[#006FB4]" aria-hidden="true">
+				<Icon size={17} strokeWidth={1.8} />
 			</span>
-
-			<div class="min-w-0">
-				<h3 class="text-[11px] font-semibold leading-[1.2] tracking-[-.02em] text-[#102F46] sm:text-[13px]">
-					{service.label}
-				</h3>
-
-				<p class="mt-1 line-clamp-2 text-[9px] leading-[1.4] text-[#687D8A] sm:text-[10px]">
-					{service.description}
-				</p>
-			</div>
+			<span class={`max-w-full rounded-full px-2 py-1 text-[10px] leading-tight font-semibold ${badgeStyle}`}>{service.badge.text}</span>
 		</div>
 
-		<Button
-			href={service.target.href}
-			size="icon"
-			variant="ghost"
-			class="ml-auto size-11 rounded-full bg-[#F3F7F9] text-[#526775] shadow-none
-				hover:bg-[#123F69] hover:text-white"
-			aria-label={`Buka ${service.label}`}
-		>
-			<ArrowRight size={14} aria-hidden="true" />
-		</Button>
+		<h3 class="mt-2 text-[13px] leading-[1.25] font-semibold tracking-[-.025em] text-[#102F46] sm:text-base">{service.label}</h3>
+		<p class="mt-1 text-[11px] leading-snug text-[#607482] sm:text-xs">{service.sublabel}</p>
+
+		<p class="mt-3 hidden text-[12px] leading-[1.65] text-[#526977] sm:block">{service.description}</p>
+
+		<details class="mt-1 text-xs text-[#526977] sm:hidden">
+			<summary class="flex min-h-11 cursor-pointer items-center text-[11px] font-semibold text-[#006FB4]">Lihat rincian layanan</summary>
+			<p class="pb-2 leading-[1.6]">{service.description}</p>
+		</details>
+
+		<div class="mt-auto flex items-center justify-between gap-2 border-t border-[#EAF0F4] pt-3 sm:mt-5">
+			<p class="min-w-0 text-[10px] leading-snug font-semibold text-[#1761A0] sm:text-xs">{service.sla}</p>
+			<Button href={service.target.href} size="icon" variant="secondary" aria-label={`Buka ${service.label}`} class="size-11 shrink-0 rounded-full bg-[#EAF3FA] text-[#006FB4] shadow-none hover:bg-[#006FB4] hover:text-white">
+				<ArrowRight size={17} aria-hidden="true" />
+			</Button>
+		</div>
 	</Card.Content>
 </Card.Root>

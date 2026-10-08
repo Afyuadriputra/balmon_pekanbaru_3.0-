@@ -1,5 +1,6 @@
+
 <script lang="ts">
-	import { ArrowRight } from '@lucide/svelte';
+	import { ArrowUpRight, RadioTower } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Card from '$lib/components/ui/card/index.js';
 	import type { ServicesData } from '../../data/03-services';
@@ -8,39 +9,34 @@
 	let { data }: { data: ServicesData['services']['measurement'] } = $props();
 </script>
 
-<Card.Root
-	class="group relative h-[230px] overflow-hidden rounded-[20px] border-0 py-0 shadow-none
-		sm:h-[270px] lg:h-full lg:min-h-[320px] lg:rounded-[24px]"
->
-	<ServiceMedia image={data.image} ratio={data.ratio} label="Permohonan Pengukuran" fill />
+<Card.Root class="group relative isolate min-h-[365px] overflow-hidden rounded-2xl border border-[#DCE7EE] bg-[#102F46] py-0 shadow-none lg:min-h-[400px]">
+	<ServiceMedia image={data.image} ratio={data.ratio} label={data.title} fill />
+	<div class="absolute inset-0 bg-linear-to-r from-[#071F33]/95 via-[#071F33]/70 to-[#071F33]/25" aria-hidden="true"></div>
 
-	<div class="absolute inset-0 bg-[#092C47]/68" aria-hidden="true"></div>
-
-	<Card.Content class="relative z-10 flex size-full flex-col justify-between p-5 sm:p-7 lg:p-8">
+	<Card.Content class="relative z-10 flex min-h-[365px] flex-col justify-between p-5 sm:p-7 lg:min-h-[400px]">
 		<div>
-			<p class="text-[9px] font-bold uppercase tracking-[.16em] text-white/75">{data.eyebrow}</p>
+			<p class="flex items-center gap-2 text-[11px] font-medium text-white/90">
+				<RadioTower size={17} strokeWidth={1.8} aria-hidden="true" />
+				{data.eyebrow}
+			</p>
 
-			<h3
-				class="mt-2 max-w-[15ch] text-[clamp(1.45rem,5.5vw,2.5rem)] font-semibold leading-[.98]
-					tracking-[-.045em] text-white"
-			>
+			<h3 class="mt-4 max-w-[20ch] text-[clamp(1.55rem,3vw,2.3rem)] leading-[1.1] font-semibold tracking-[-.04em] text-white">
 				{data.title}
 			</h3>
 
-			<p class="mt-3 max-w-[36ch] text-[11px] leading-[1.55] text-white/78 sm:text-xs">
-				{data.description}
-			</p>
+			<p class="mt-3 max-w-[52ch] text-xs leading-[1.65] text-white/90 sm:text-sm">{data.description}</p>
 		</div>
 
-		<Button
-			href={data.target.href}
-			size="icon"
-			variant="outline"
-			class="size-11 rounded-full border-white/55 bg-white/10 text-white shadow-none backdrop-blur-sm
-				hover:bg-white hover:text-[#123F69] focus-visible:ring-2 focus-visible:ring-white/80"
-			aria-label={`Buka ${data.title}`}
-		>
-			<ArrowRight size={16} aria-hidden="true" />
-		</Button>
+		<div class="mt-6 flex items-end justify-between gap-3 border-t border-white/25 pt-4">
+			<div class="flex flex-wrap gap-x-4 gap-y-2">
+				{#each data.scope.split(' · ') as scope (scope)}
+					<p class="max-w-[22ch] text-[11px] leading-snug font-semibold text-white sm:text-xs">{scope}</p>
+				{/each}
+			</div>
+
+			<Button href={data.target.href} size="icon" variant="secondary" aria-label={`Buka ${data.title}`} class="size-11 shrink-0 rounded-full bg-white text-[#102F46] shadow-none hover:bg-[#E8F3FB]">
+				<ArrowUpRight size={19} aria-hidden="true" />
+			</Button>
+		</div>
 	</Card.Content>
 </Card.Root>

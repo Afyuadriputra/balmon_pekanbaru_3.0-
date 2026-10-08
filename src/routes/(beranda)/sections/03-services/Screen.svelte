@@ -1,72 +1,83 @@
-<script lang="ts">
-	import { ArrowRight } from '@lucide/svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import type { ServicesData } from '../../data/03-services';
-	import { reveal } from '$lib/actions/reveal';
 
-	import Complaint from './Complaint.svelte';
+<script lang="ts">
+	import { ArrowRight, ShieldCheck, Star, Zap } from '@lucide/svelte';
+	import { Button } from '$lib/components/ui/button/index.js';
+	import { reveal } from '$lib/actions/reveal';
+	import type { ServicesData } from '../../data/03-services';
 	import Measurement from './Measurement.svelte';
-	import Services from './Services.svelte';
+	import ServiceCard from './ServiceCard.svelte';
+	import Complaint from './Complaint.svelte';
 
 	let { data }: { data: ServicesData } = $props();
+
+	const metrics = $derived([
+		{ icon: Star, label: 'Kepuasan Masyarakat', value: data.services.statsHighlight.ikmScore },
+		{ icon: ShieldCheck, label: 'Integritas Pelayanan', value: data.services.statsHighlight.integrityScore },
+		{ icon: Zap, label: 'Respons Gangguan', value: data.services.statsHighlight.slaResponse }
+	]);
 </script>
 
-<section
-	id="services"
-	aria-labelledby="services-title"
-	class="bg-[#F8FBFD] px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16 xl:px-10"
->
-	<div class="mx-auto max-w-[1680px]">
+<section id="services" aria-labelledby="services-title" class="overflow-hidden bg-[#F8FBFD] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">
+	<div class="mx-auto max-w-[1280px]">
+		<!-- Intro & Featured: Golden Ratio -->
+		<div class="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-stretch lg:gap-6">
+			<div use:reveal class="flex min-w-0 flex-col justify-center lg:pr-5">
+				<p class="flex items-center gap-2 text-[11px] font-semibold text-[#006FB4]">
+					<span class="h-3 w-1 rounded-full bg-[#006FB4]" aria-hidden="true"></span>
+					Layanan Balmon Pekanbaru
+				</p>
 
-		<!-- INTRO + FEATURED -->
-		<div class="grid gap-4 lg:grid-cols-[5fr_8fr] lg:items-stretch lg:gap-5">
-			<div
-				use:reveal
-				class="flex flex-col justify-center py-2 sm:py-4 lg:min-h-[320px] lg:pr-10 xl:pr-14"
-			>
-				<p class="text-[9px] font-bold uppercase tracking-[.18em] text-[#8798A3]">Layanan</p>
-
-				<h2
-					id="services-title"
-					class="mt-3 max-w-[430px] text-[clamp(2.35rem,11vw,5rem)] font-semibold leading-[.9]
-						tracking-[-.06em] text-[#111827]"
-				>
-					<span class="block">{data.services.heading.first}</span>
-					<span class="block">{data.services.heading.second}</span>
-					<span class="block text-[#425466]">
-						{data.services.heading.prefix}
-						<span class="text-[#0874D1]">{data.services.heading.accent}</span>
-					</span>
+				<h2 id="services-title" class="mt-4 max-w-[12ch] text-[clamp(2.35rem,8.8vw,4.4rem)] leading-[.99] font-bold tracking-[-.055em] text-[#102F46]">
+					<span class="block">{data.services.heading.first} {data.services.heading.second}</span>
+					<span class="block">{data.services.heading.prefix} <span class="text-[#006FB4]">{data.services.heading.accent}</span></span>
 				</h2>
 
-				<div class="mt-4 flex items-end justify-between gap-4 sm:block">
-					<p class="max-w-[36ch] text-[11px] leading-[1.55] text-[#687D8A] sm:text-xs">
-						{data.services.description}
-					</p>
+				<p class="mt-4 max-w-[53ch] text-[13px] leading-[1.7] text-[#526977] sm:text-[15px]">{data.services.description}</p>
 
-					<Button
-						href={data.services.action.target.href}
-						class="min-h-11 shrink-0 rounded-full bg-[#101D27] px-4 text-[10px] font-semibold
-							text-white shadow-none hover:bg-[#123F69] sm:mt-5"
-					>
-						<span class="hidden sm:inline">{data.services.action.label}</span>
-						<span class="sm:hidden">Semua</span>
-						<ArrowRight size={14} aria-hidden="true" />
-					</Button>
+				<div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+					{#each metrics as metric (metric.label)}
+						{@const Icon = metric.icon}
+						<div class="min-w-0 rounded-xl border border-[#DCE7EE] bg-white p-2.5 sm:p-3.5">
+							<Icon size={19} strokeWidth={1.8} class="mb-2 text-[#006FB4]" aria-hidden="true" />
+							<p class="text-[11px] leading-snug font-bold text-[#006FB4] sm:text-[13px]">{metric.value}</p>
+							<p class="mt-1 text-[9px] leading-snug text-[#607482] sm:text-[11px]">{metric.label}</p>
+						</div>
+					{/each}
 				</div>
+
+				<Button href={data.services.action.target.href} class="mt-4 min-h-11 w-full rounded-lg bg-[#006FB4] px-5 text-xs font-semibold text-white shadow-none hover:bg-[#00588F] sm:w-fit sm:text-sm">
+					{data.services.action.label}
+					<ArrowRight size={16} aria-hidden="true" />
+				</Button>
 			</div>
 
 			<Measurement data={data.services.measurement} />
 		</div>
 
-		<!-- SERVICE GRID -->
-		<div class="mt-4 lg:mt-5">
-			<Services data={data.services.items} />
+		<!-- Service Cards -->
+		<div class="mt-4 grid min-w-0 gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+			{#each data.services.items as service (service.label)}
+				<ServiceCard {service} />
+			{/each}
 		</div>
 
-		<!-- PRIORITY SERVICE -->
-		<div class="mt-4 lg:mt-5">
-			<Complaint data={data.complaint} />
+		<!-- Priority Complaint -->
+		<div class="mt-4 sm:mt-5"><Complaint data={data.complaint} /></div>
+
+		<!-- Official Source -->
+		<div class="mt-4 flex items-start gap-3 border-t border-[#DCE7EE] pt-4 text-[#526977]">
+			<span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#EAF3FA] text-[#006FB4]" aria-hidden="true">
+				<ShieldCheck size={17} strokeWidth={1.7} />
+			</span>
+			<div class="min-w-0 text-[11px] leading-relaxed">
+				<p>
+					Sumber data:
+					<a href={data.dataSource.url} class="font-semibold text-[#174F82] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+						{data.dataSource.documentName}
+					</a>
+				</p>
+				<p>{data.dataSource.publisher} · {data.dataSource.year}</p>
+			</div>
 		</div>
 	</div>
 </section>
