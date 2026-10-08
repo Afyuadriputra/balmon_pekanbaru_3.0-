@@ -1,16 +1,17 @@
+
 <script lang="ts">
+	import * as Card from '$lib/components/ui/card/index.js';
 	import type { CoverageData } from '../../data/04-coverage';
 
-	type Stat = CoverageData['workRegion']['statistics'][number];
-	let { stat }: { stat: Stat } = $props();
+	let { stat }: { stat: CoverageData['workRegion']['statistics'][number] } = $props();
 </script>
 
-<div class="flex min-h-[74px] min-w-0 flex-col justify-center px-2.5 py-3 sm:min-h-[82px] sm:px-4">
-	<p class="text-[clamp(1.4rem,6vw,2rem)] leading-none font-semibold tracking-[-.055em] text-[#123F69]">
-		{stat.value}
-	</p>
-
-	<p class="mt-1.5 line-clamp-2 break-words text-[8px] leading-[1.2] font-semibold text-[#1761A0] sm:text-[9px]">
-		{stat.label}
-	</p>
-</div>
+<Card.Root class="h-full min-w-0 gap-0 rounded-xl border-[#DCE7EE] bg-white py-0 shadow-none">
+	<Card.Content class="flex h-full flex-col justify-center p-3 sm:p-4">
+		<p class="break-words text-[clamp(1.15rem,3.8vw,1.55rem)] leading-tight font-bold tracking-[-.04em] text-[#006FB4] tabular-nums">
+			{stat.value}
+		</p>
+		<p class="mt-1 text-[11px] leading-snug font-semibold text-[#102F46]">{stat.label}</p>
+		<p class="mt-1 text-[10px] leading-[1.45] text-[#607482]">{stat.description}</p>
+	</Card.Content>
+</Card.Root>

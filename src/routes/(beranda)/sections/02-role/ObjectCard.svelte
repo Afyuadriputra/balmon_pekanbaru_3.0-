@@ -33,12 +33,6 @@
 		{:else}
 			<MediaPlaceholder ratio={item.ratio} label={item.label} />
 		{/if}
-
-		<span
-			class="absolute top-1.5 right-1.5 hidden rounded bg-white/95 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-[#21527B] lg:inline-block"
-		>
-			{ratioLabel}
-		</span>
 	</div>
 
 	<!-- 05. Object specifications & metadata -->

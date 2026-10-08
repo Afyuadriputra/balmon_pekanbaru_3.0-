@@ -1,55 +1,78 @@
+
 <script lang="ts">
-	import { ArrowRight } from '@lucide/svelte';
+	import { ArrowUpRight, ImageOff, RadioTower, Users } from '@lucide/svelte';
+	import * as Card from '$lib/components/ui/card/index.js';
 	import type { CoverageData } from '../../data/04-coverage';
 
 	type Item = CoverageData['spectrumContext']['items'][number];
 	type Target = CoverageData['spectrumContext']['target'];
 
 	let { item, target, number }: { item: Item; target: Target; number: string } = $props();
+	let imageFailed = $state(false);
+
+	const badgeClass = $derived(
+		item.criticality === 'Kritis' ? 'bg-[#FFF0EE] text-[#A52828]' :
+		item.criticality === 'Tinggi' ? 'bg-[#FFF4DF] text-[#98610A]' :
+		'bg-[#EAF3FC] text-[#175F9B]'
+	);
 </script>
 
-<a
-	href={target.href}
+<a href={target.href}
 	target={target.type === 'external' ? '_blank' : undefined}
 	rel={target.type === 'external' ? 'noopener noreferrer' : undefined}
 	download={target.type === 'file' && target.download ? true : undefined}
-	aria-label={item.label}
-	class="
-		group relative block min-h-0 min-w-0 overflow-hidden
-		rounded-[16px] bg-[#DCE8EE]
-		aspect-[4/3] sm:aspect-[16/10] lg:aspect-video lg:rounded-[18px]
-		focus-visible:outline-none focus-visible:ring-2
-		focus-visible:ring-[#1761A0]/35 focus-visible:ring-offset-2
-	"
->
-	<img
-		src={item.image.source.src}
-		alt={item.image.alt}
-		loading="lazy"
-		decoding="async"
-		class="absolute inset-0 size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-	/>
+	aria-label={`${item.label} — pelajari tugas dan fungsi Balmon`}
+	class="group block h-full min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4]">
 
-	<div class="absolute inset-0 bg-gradient-to-t from-[#061E31]/92 via-[#061E31]/12 to-transparent"></div>
+	<Card.Root class="h-full min-w-0 gap-0 overflow-hidden rounded-xl border-[#DCE7EE] bg-white py-0 shadow-none transition-colors duration-200 group-hover:border-[#9CC7E2]">
+		<div class="relative aspect-[16/9] overflow-hidden bg-[#EAF2F8]">
+			{#if !imageFailed && item.image.source.src}
+				<img src={item.image.source.src} alt={item.image.alt}
+					width={item.image.width} height={item.image.height}
+					loading="lazy" decoding="async"
+					onerror={() => (imageFailed = true)}
+					class="size-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.025]" />
+			{:else}
+				<div class="flex size-full flex-col items-center justify-center gap-2 text-[#607482]">
+					<ImageOff size={24} strokeWidth={1.5} aria-hidden="true" />
+					<span class="text-xs">Gambar tidak tersedia</span>
+				</div>
+			{/if}
 
-	<span class="absolute top-2.5 left-3 text-[8px] font-semibold tabular-nums text-white/70 sm:top-3">
-		{number}
-	</span>
+			<span class="absolute top-3 left-3 rounded-md bg-[#102F46]/85 px-2 py-1 text-[10px] font-semibold text-white">
+				{number}
+			</span>
+			<span class={`absolute top-3 right-3 rounded-md px-2.5 py-1 text-[10px] font-bold ${badgeClass}`}>
+				{item.criticality}
+			</span>
+		</div>
 
-	<div class="absolute inset-x-0 bottom-0 flex min-w-0 items-end gap-2 p-3 sm:gap-3 sm:p-4">
-		<h3 class="line-clamp-2 min-w-0 flex-1 text-[10px] leading-[1.12] font-semibold tracking-[-.02em] text-white sm:text-[12px] lg:text-[13px]">
-			{item.label}
-		</h3>
+		<Card.Content class="flex min-w-0 flex-1 flex-col gap-2 p-4">
+			<div class="flex items-start justify-between gap-2">
+				<h4 class="text-[15px] leading-[1.3] font-bold tracking-[-.02em] text-[#102F46]">
+					{item.label}
+				</h4>
+				<ArrowUpRight size={17} class="shrink-0 text-[#006FB4]" aria-hidden="true" />
+			</div>
 
-		<span
-			aria-hidden="true"
-			class="grid size-7 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white transition-colors duration-200 group-hover:bg-white group-hover:text-[#123F69] sm:size-8"
-		>
-			<ArrowRight
-				size={12}
-				strokeWidth={1.7}
-				class="transition-transform duration-200 group-hover:translate-x-0.5"
-			/>
-		</span>
-	</div>
+			<div class="space-y-1.5 text-[11px] leading-[1.5] text-[#526977]">
+				<p class="flex items-start gap-2">
+					<RadioTower size={14} class="mt-0.5 shrink-0 text-[#006FB4]" aria-hidden="true" />
+					<span>{item.serviceCategory}</span>
+				</p>
+				<p class="flex items-start gap-2">
+					<span class="mt-0.5 shrink-0 font-semibold text-[#006FB4]">MHz</span>
+					<span>{item.frequencyBand}</span>
+				</p>
+				<p class="flex items-start gap-2">
+					<Users size={14} class="mt-0.5 shrink-0 text-[#006FB4]" aria-hidden="true" />
+					<span>{item.userSector}</span>
+				</p>
+			</div>
+
+			<p class="mt-1 border-t border-[#ECF1F5] pt-3 text-xs leading-[1.6] text-[#607482]">
+				{item.description}
+			</p>
+		</Card.Content>
+	</Card.Root>
 </a>
