@@ -1,12 +1,27 @@
 <script lang="ts">
-	import { Image } from '@lucide/svelte';
-	let { ratio, label = 'Foto' }: { ratio: string; label?: string } = $props();
+	// 01. DEPENDENCIES & TYPES
+	import { Image as ImageIcon } from '@lucide/svelte';
+
+	interface MediaPlaceholderProps {
+		ratio: string;
+		label?: string;
+	}
+
+	// 02. PROPS
+	let { ratio, label = 'Media belum tersedia' }: MediaPlaceholderProps = $props();
 </script>
 
-<div class="grid size-full place-items-center bg-[#EDF3F6]">
-	<div class="text-center">
-		<Image size={20} strokeWidth={1.5} class="mx-auto text-[#1761A0]/50" aria-hidden="true" />
-		<p class="mt-2 text-[11px] font-bold tracking-[.14em] text-[#5B6E7A] uppercase">{label}</p>
-		<p class="mt-1 text-base font-semibold tracking-[-.03em] text-[#123F69]">{ratio.replace('Rasio ', '')}</p>
-	</div>
+<!-- 03. Placeholder graphic & ratio badge -->
+<div
+	class="flex size-full min-h-24 flex-col items-center justify-center gap-1.5 bg-[#EAF2F8] px-3 text-center"
+>
+	<ImageIcon size={23} strokeWidth={1.5} class="text-[#87A7BD]" aria-hidden="true" />
+
+	<span class="text-xs font-medium text-[#486477]">
+		{label}
+	</span>
+
+	<span class="text-[11px] text-[#648297]">
+		{ratio}
+	</span>
 </div>

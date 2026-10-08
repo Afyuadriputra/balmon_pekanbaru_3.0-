@@ -1,8 +1,18 @@
 <script lang="ts">
-	let { text, class: className = '' }: { text: string; class?: string } = $props();
+	// 01. DEPENDENCIES & TYPES
+	interface EyebrowProps {
+		text: string;
+		class?: string;
+	}
+
+	// 02. PROPS
+	let { text, class: className = '' }: EyebrowProps = $props();
 </script>
 
-<div class="flex items-center gap-3 {className}">
-	<span class="h-px w-6 bg-[#C7942F]" aria-hidden="true"></span>
-	<p class="text-[11px] font-bold tracking-[.18em] text-[#1761A0] uppercase">{text}</p>
+<div class="flex min-w-0 items-center gap-2.5 {className}">
+	<span class="h-3.5 w-[3px] shrink-0 rounded-full bg-[#006FB4]" aria-hidden="true"></span>
+
+	<p class="text-[11px] leading-snug font-semibold tracking-[.025em] text-[#006FB4] sm:text-xs">
+		{text}
+	</p>
 </div>

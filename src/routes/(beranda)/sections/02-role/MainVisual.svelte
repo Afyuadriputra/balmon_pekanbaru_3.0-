@@ -1,21 +1,48 @@
 <script lang="ts">
+	// 01. DEPENDENCIES & TYPES
 	import type { RoleData } from '../../data/02-role';
-	import MediaCard from './MediaCard.svelte';
+	import MediaPlaceholder from './MediaPlaceholder.svelte';
 
-	let { data }: { data: RoleData['functions'] } = $props();
-	let caption = $derived(data.caption.split(' Â· '));
+	interface MainVisualProps {
+		data: RoleData['functions'];
+	}
+
+	// 02. PROPS
+	let { data }: MainVisualProps = $props();
 </script>
 
-<MediaCard
-	image={data.image}
-	ratio={data.imageRatio}
-	label="Main visual"
-	index="01"
-	class="aspect-[16/10] sm:aspect-[4/3] lg:aspect-auto lg:min-h-[26rem]"
-	captionClass="p-5 sm:p-6 lg:p-7">
-	<p class="max-w-[80%] text-[clamp(1.6rem,3vw,2.8rem)] leading-[.96] font-semibold tracking-[-.04em] text-white">
-		{#each caption as line}
-			<span class="block">{line}</span>
-		{/each}
-	</p>
-</MediaCard>
+<figure
+	class="group relative isolate min-h-[185px] overflow-hidden rounded-xl bg-[#EAF2F8] sm:min-h-[230px] lg:aspect-[4/3] lg:min-h-0"
+>
+	<!-- 03. Visual rendering -->
+	{#if data.image?.source.src}
+		<img
+			src={data.image.source.src}
+			alt={data.image.alt}
+			loading="lazy"
+			decoding="async"
+			class="absolute inset-0 size-full object-cover object-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.015]"
+		/>
+	{:else}
+		<MediaPlaceholder ratio={data.imageRatio} label="Visual tugas Balmon" />
+	{/if}
+
+	<!-- Contrast overlay -->
+	<div
+		class="pointer-events-none absolute inset-0 bg-linear-to-t from-[#071B2D]/90 via-[#071B2D]/20 to-transparent"
+		aria-hidden="true"
+	></div>
+
+	<!-- Caption -->
+	<figcaption class="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5 lg:p-6">
+		<p
+			class="max-w-[35ch] text-[clamp(1rem,2.5vw,1.35rem)] leading-[1.2] font-semibold tracking-[-.025em]"
+		>
+			{data.image?.alt ?? 'Pengawasan Spektrum Frekuensi Radio'}
+		</p>
+
+		<p class="mt-1.5 text-[11px] leading-snug text-white/85 sm:text-xs">
+			{data.caption}
+		</p>
+	</figcaption>
+</figure>
