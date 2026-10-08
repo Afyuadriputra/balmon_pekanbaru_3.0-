@@ -1,21 +1,16 @@
+
 <script lang="ts">
 	import type { PerformanceData } from '../../data/05-performance';
-	import PublicInformation from './PublicInformation.svelte';
 	import Statistics from './Statistics.svelte';
+	import PublicInformation from './PublicInformation.svelte';
 
 	let { data }: { data: PerformanceData } = $props();
 </script>
 
-<section
-	id="performance"
-	class="flex min-h-[100svh] items-center overflow-hidden bg-[#F7FAFC] px-4 py-7 sm:px-6 sm:py-9 lg:px-10 lg:py-10 [content-visibility:auto] [contain-intrinsic-size:100svh]"
-	aria-labelledby="statistics-title"
->
-	<div class="mx-auto w-full max-w-[1280px]">
+<section id="performance" aria-labelledby="statistics-title"
+	class="scroll-mt-24 bg-[#F8FBFD] px-4 py-12 font-sans sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+	<div class="mx-auto w-full max-w-[1280px] min-w-0 space-y-5 lg:space-y-6">
 		<Statistics data={data.statistics} />
-
-		<div class="mt-3 sm:mt-4">
-			<PublicInformation data={data.publicInformation} />
-		</div>
+		<PublicInformation data={data.publicInformation} />
 	</div>
 </section>

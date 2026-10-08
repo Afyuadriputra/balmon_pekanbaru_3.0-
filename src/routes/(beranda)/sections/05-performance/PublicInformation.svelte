@@ -1,80 +1,54 @@
+
 <script lang="ts">
-  import {
-    ArrowUpRight,
-    FileCheck2,
-    FileText,
-    Landmark,
-    ScrollText,
-  } from "@lucide/svelte";
-  import type { PerformanceData } from "../../data/05-performance";
+	import { ArrowUpRight, FileCheck2, FileText, Landmark, ScrollText } from '@lucide/svelte';
+	import * as Card from '$lib/components/ui/card/index.js';
+	import type { PerformanceData } from '../../data/05-performance';
 
-  let { data }: { data: PerformanceData["publicInformation"] } = $props();
+	let { data }: { data: PerformanceData['publicInformation'] } = $props();
 
-  const icons = {
-    "file-check-2": FileCheck2,
-    "file-text": FileText,
-    landmark: Landmark,
-    "scroll-text": ScrollText,
-  } as const;
+	const icons = {
+		'file-check-2': FileCheck2,
+		'file-text': FileText,
+		landmark: Landmark,
+		'scroll-text': ScrollText
+	} as const;
 </script>
 
-<div class="overflow-hidden rounded-[14px] border border-[#E4ECF1] bg-white">
-  <div class="flex items-center justify-between px-4 py-3 sm:px-5">
-    <div>
-      <p
-        class="text-[8px] font-bold tracking-[0.14em] text-[#174F82] uppercase"
-      >
-        {data.eyebrow}
-      </p>
+<Card.Root class="min-w-0 gap-0 overflow-hidden rounded-xl border-[#DCE7EE] bg-white py-0 shadow-none">
+	<Card.Content class="p-0">
+		<div class="flex flex-wrap items-end justify-between gap-2 px-4 py-5 sm:px-6">
+			<div>
+				<p class="text-[11px] font-semibold text-[#006FB4]">{data.eyebrow}</p>
+				<h3 class="mt-1 text-lg font-bold tracking-[-.025em] text-[#102F46]">
+					Akses Informasi Publik
+				</h3>
+				<p class="mt-1 text-xs leading-[1.6] text-[#607482]">{data.description}</p>
+			</div>
+			<span class="text-[11px] font-medium text-[#8294A2]">{data.items.length} Sumber Informasi</span>
+		</div>
 
-      <p class="mt-0.5 text-[10px] font-semibold text-[#637987]">
-        {data.description}
-      </p>
-    </div>
-  </div>
+		<nav aria-label="Tautan informasi publik Balmon Pekanbaru"
+			class="grid grid-cols-2 gap-px border-t border-[#E6EDF3] bg-[#E6EDF3] sm:grid-cols-4">
+			{#each data.items as item (item.label)}
+				{@const Icon = icons[item.icon]}
+				<a href={item.target.href}
+					target={item.target.type === 'external' ? '_blank' : undefined}
+					rel={item.target.type === 'external' ? 'noopener noreferrer' : undefined}
+					download={item.target.type === 'file' && item.target.download ? true : undefined}
+					class="group flex min-h-[116px] min-w-0 flex-col justify-between gap-3 bg-white p-3.5 transition-colors duration-200 hover:bg-[#F1F8FC] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#006FB4] sm:p-5">
+					<div class="flex items-start justify-between gap-2">
+						<span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#EAF3FA] text-[#006FB4]" aria-hidden="true">
+							<Icon size={19} strokeWidth={1.7} />
+						</span>
+						<ArrowUpRight size={16} class="shrink-0 text-[#7A94A5] transition-colors group-hover:text-[#006FB4]" aria-hidden="true" />
+					</div>
 
-  <div class="grid grid-cols-2 border-t border-[#E9EFF3] sm:grid-cols-4">
-    {#each data.items as item, index}
-      {@const Icon = icons[item.icon]}
-
-      <a
-        href={item.target.href}
-        target={item.target.type === "external" ? "_blank" : undefined}
-        rel={item.target.type === "external"
-          ? "noopener noreferrer"
-          : undefined}
-        download={item.target.type === "file" && item.target.download
-          ? true
-          : undefined}
-        class={[
-          "group flex min-h-[62px] items-center gap-2.5 px-3 py-2.5 transition-colors duration-150 hover:bg-[#F5F9FB] focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0874D1]/25 sm:px-4",
-          index < 3 && "sm:border-r sm:border-[#E9EFF3]",
-          index % 2 === 0 && "border-r border-[#E9EFF3]",
-          index < 2 && "border-b border-[#E9EFF3] sm:border-b-0",
-        ]}
-      >
-        <span
-          class="grid size-7 shrink-0 place-items-center rounded-lg bg-[#EEF5F9] text-[#1761A0] transition-colors group-hover:bg-[#E4F0F6]"
-        >
-          <Icon size={14} strokeWidth={1.8} />
-        </span>
-
-        <span class="min-w-0 flex-1">
-          <span class="block text-[9px] font-bold text-[#304B5C]">
-            {item.label}
-          </span>
-
-          <span class="mt-0.5 block truncate text-[7px] text-[#526775]">
-            {item.description}
-          </span>
-        </span>
-
-        <ArrowUpRight
-          size={12}
-          strokeWidth={1.8}
-          class="hidden shrink-0 text-[#9BAAB3] transition duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1761A0] sm:block"
-        />
-      </a>
-    {/each}
-  </div>
-</div>
+					<div class="min-w-0">
+						<p class="text-[12px] leading-snug font-semibold text-[#102F46] sm:text-[13px]">{item.label}</p>
+						<p class="mt-1 text-[11px] leading-[1.5] text-[#607482]">{item.description}</p>
+					</div>
+				</a>
+			{/each}
+		</nav>
+	</Card.Content>
+</Card.Root>
