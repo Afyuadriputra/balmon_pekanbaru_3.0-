@@ -9,10 +9,6 @@
 
 	// 02. PROPS
 	let { item }: ObjectCardProps = $props();
-
-	// 03. DERIVED STATE
-	// Normalize ratio string format for badge presentation (e.g. "16 : 9" -> "16:9")
-	let ratioLabel = $derived(item.ratio.replace(/\s/g, ''));
 </script>
 
 <article

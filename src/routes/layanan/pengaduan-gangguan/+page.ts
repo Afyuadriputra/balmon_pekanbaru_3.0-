@@ -10,4 +10,3 @@ export const load: PageLoad = () => {
 		contact: getContact()
 	};
 };
-

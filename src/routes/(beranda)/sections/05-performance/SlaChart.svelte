@@ -1,4 +1,3 @@
-
 <script lang="ts">
 	import { Activity } from '@lucide/svelte';
 	import * as Card from '$lib/components/ui/card/index.js';
@@ -15,11 +14,16 @@
 					<Activity size={16} aria-hidden="true" />
 					{data.eyebrow}
 				</p>
-				<h3 class="mt-1.5 max-w-[37ch] text-base leading-snug font-bold tracking-[-.025em] text-[#102F46] sm:text-lg">
+				<h3
+					class="mt-1.5 max-w-[37ch] text-base leading-snug font-bold tracking-[-.025em] text-[#102F46] sm:text-lg"
+				>
 					{data.title}
 				</h3>
 			</div>
-			<span class="shrink-0 rounded-md bg-[#EAF3FA] px-2.5 py-1.5 text-xs font-semibold text-[#1761A0]">{data.year}</span>
+			<span
+				class="shrink-0 rounded-md bg-[#EAF3FA] px-2.5 py-1.5 text-xs font-semibold text-[#1761A0]"
+				>{data.year}</span
+			>
 		</div>
 
 		<div class="mt-4 flex flex-wrap items-center gap-2">
@@ -30,8 +34,12 @@
 		</div>
 
 		<figure class="mt-auto min-w-0 pt-6">
-			<svg viewBox="0 0 700 180" preserveAspectRatio="none" aria-hidden="true"
-				class="block h-[135px] w-full sm:h-[175px]">
+			<svg
+				viewBox="0 0 700 180"
+				preserveAspectRatio="none"
+				aria-hidden="true"
+				class="block h-[135px] w-full sm:h-[175px]"
+			>
 				<defs>
 					<linearGradient id="performance-area-fill" x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0%" stop-color="#0874D1" stop-opacity=".23" />
@@ -42,18 +50,30 @@
 				<path d="M0 95 H700" stroke="#EAF1F6" stroke-width="1" stroke-dasharray="5 7" />
 				<path d="M0 40 H700" stroke="#EAF1F6" stroke-width="1" stroke-dasharray="5 7" />
 				<path d={data.areaPath} fill="url(#performance-area-fill)" />
-				<path d={data.linePath} fill="none" stroke="#0874D1" stroke-width="3.5"
-					stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+				<path
+					d={data.linePath}
+					fill="none"
+					stroke="#0874D1"
+					stroke-width="3.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					vector-effect="non-scaling-stroke"
+				/>
 			</svg>
 
-			<div class="mt-2 grid grid-cols-6 gap-1 text-center text-[10px] text-[#607482] sm:grid-cols-12">
+			<div
+				class="mt-2 grid grid-cols-6 gap-1 text-center text-[10px] text-[#607482] sm:grid-cols-12"
+			>
 				{#each data.months as month, index (month)}
 					<span class={index % 2 === 1 ? 'hidden sm:block' : ''}>{month}</span>
 				{/each}
 			</div>
 
-			<figcaption class="mt-3 border-t border-[#EDF2F6] pt-3 text-[11px] leading-[1.6] text-[#71838E]">
-				Ilustrasi visual kurva operasional. Nilai persentase masing-masing bulan belum tersedia pada data grafik ini.
+			<figcaption
+				class="mt-3 border-t border-[#EDF2F6] pt-3 text-[11px] leading-[1.6] text-[#71838E]"
+			>
+				Ilustrasi visual kurva operasional. Nilai persentase masing-masing bulan belum tersedia pada
+				data grafik ini.
 			</figcaption>
 		</figure>
 	</Card.Content>

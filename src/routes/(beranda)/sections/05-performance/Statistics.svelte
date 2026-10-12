@@ -1,4 +1,3 @@
-
 <script lang="ts">
 	import { ArrowUpRight } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
@@ -19,8 +18,10 @@
 				{data.eyebrow}
 			</p>
 
-			<h2 id="statistics-title"
-				class="mt-3 max-w-[13ch] text-[clamp(2.3rem,8vw,4rem)] leading-[1.05] font-bold tracking-[-.055em] text-[#102F46]">
+			<h2
+				id="statistics-title"
+				class="mt-3 max-w-[13ch] text-[clamp(2.3rem,8vw,4rem)] leading-[1.05] font-bold tracking-[-.055em] text-[#102F46]"
+			>
 				{data.title.first}
 				<span class="block text-[#006FB4]">{data.title.second}</span>
 			</h2>
@@ -29,16 +30,25 @@
 				{data.description}
 			</p>
 
-			<Button href={data.action.target.href}
+			<Button
+				href={data.action.target.href}
 				target={data.action.target.type === 'external' ? '_blank' : undefined}
 				rel={data.action.target.type === 'external' ? 'noopener noreferrer' : undefined}
-				class="mt-5 min-h-11 w-full rounded-lg bg-[#006FB4] px-5 text-xs font-semibold text-white shadow-none hover:bg-[#005A94] sm:w-fit">
+				class="group mt-5 min-h-11 w-full rounded-lg bg-[#006FB4] px-5 text-xs font-semibold text-white shadow-none hover:bg-[#005A94] sm:w-fit"
+			>
 				{data.action.label}
-				<ArrowUpRight size={17} aria-hidden="true" />
+				<ArrowUpRight
+					size={17}
+					class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+					aria-hidden="true"
+				/>
 			</Button>
 		</header>
 
-		<div aria-label="Empat indikator kinerja tahun 2025" class="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3">
+		<div
+			aria-label="Empat indikator kinerja tahun 2025"
+			class="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3"
+		>
 			{#each data.metrics as metric (metric.label)}
 				<MetricCard {metric} meta={data.metricMetaLabel} />
 			{/each}

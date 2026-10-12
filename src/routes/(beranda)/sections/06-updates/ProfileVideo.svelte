@@ -7,14 +7,16 @@
 </script>
 
 {#if data.source.type === 'youtube'}
-	<Card.Root class="group relative overflow-hidden rounded-[22px] border-0 bg-[#DCE8EE] py-0 shadow-none">
+	<Card.Root
+		class="group relative overflow-hidden rounded-[22px] border-0 bg-[#DCE8EE] py-0 shadow-none"
+	>
 		<a
 			href={data.source.url}
 			target="_blank"
 			rel="noopener noreferrer"
 			aria-label={data.ariaLabel}
-			class="relative block aspect-[16/10] overflow-hidden focus-visible:outline-none
-				focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white
+			class="relative block aspect-[16/10] overflow-hidden focus-visible:ring-2
+				focus-visible:ring-white focus-visible:outline-none focus-visible:ring-inset
 				sm:aspect-[16/8] xl:h-full xl:min-h-[390px]"
 		>
 			<!-- 01 / THUMBNAIL -->
@@ -34,7 +36,7 @@
 			<!-- 02 / CONTENT -->
 			<div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-7 lg:p-8">
 				<div class="flex items-center justify-between gap-4">
-					<p class="text-[10px] font-bold uppercase tracking-[.16em] text-white/80">
+					<p class="text-[10px] font-bold tracking-[.16em] text-white/80 uppercase">
 						{data.eyebrow}
 					</p>
 
@@ -46,7 +48,7 @@
 
 				<div class="flex items-end justify-between gap-5">
 					<h3
-						class="max-w-[24ch] text-[clamp(1.5rem,5vw,2.35rem)] font-semibold leading-[.98]
+						class="max-w-[24ch] text-[clamp(1.5rem,5vw,2.35rem)] leading-[.98] font-semibold
 							tracking-[-.045em] text-white"
 					>
 						{data.title}

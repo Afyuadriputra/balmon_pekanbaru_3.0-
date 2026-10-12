@@ -18,15 +18,22 @@
 		const target = new URL(href, page.url);
 		if (target.pathname !== page.url.pathname) return false;
 		if (target.hash) return target.hash === page.url.hash;
-		if (target.search) return browser && [...target.searchParams].every(([key, value]) => page.url.searchParams.get(key) === value);
+		if (target.search)
+			return (
+				browser &&
+				[...target.searchParams].every(([key, value]) => page.url.searchParams.get(key) === value)
+			);
 		return !page.url.hash && (!browser || !page.url.searchParams.has('kategori'));
 	}
 
 	function isItemActive(item: (typeof navigation)[number]) {
 		const path = page.url.pathname;
 		if (item.href === '/') return path === '/';
-		return path === item.href || path.startsWith(item.href + '/') ||
-			(item.href === '/publikasi' && path === '/edukasi');
+		return (
+			path === item.href ||
+			path.startsWith(item.href + '/') ||
+			(item.href === '/publikasi' && path === '/edukasi')
+		);
 	}
 
 	function toggleSection(label: string) {
@@ -53,7 +60,6 @@
 	]}
 >
 	<div class="flex h-[68px] items-center gap-3 px-4 sm:px-5">
-
 		<!-- Brand -->
 		<div class="min-w-0 flex-1">
 			<Brand compact {heroMode} />
@@ -64,7 +70,7 @@
 			<Dialog.Trigger
 				aria-label="Buka navigasi"
 				class={[
-					'grid size-11 shrink-0 place-items-center rounded-[10px] border transition-[background-color,border-color,color,transform] duration-150 active:scale-[.97] focus-visible:outline-none focus-visible:ring-2',
+					'grid size-11 shrink-0 place-items-center rounded-[10px] border transition-[background-color,border-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:outline-none active:scale-[.97]',
 
 					heroMode
 						? 'border-white/20 bg-white/10 text-white hover:bg-white/15 focus-visible:ring-white/30'
@@ -77,32 +83,28 @@
 			<Dialog.Portal>
 				<!-- Overlay -->
 				<Dialog.Overlay
-					class="fixed inset-0 z-[90] bg-[#102531]/28 transition-opacity duration-200 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none"
+					class="fixed inset-0 z-[90] bg-[#102531]/28 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
 				/>
 
 				<!-- Drawer -->
 				<Dialog.Content
-					class="fixed inset-y-0 right-0 z-[100] flex w-[min(100vw,390px)] flex-col border-l border-[#E3EBF0] bg-white shadow-[-12px_0_40px_rgba(16,47,70,.10)] transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] data-starting-style:translate-x-full data-ending-style:translate-x-full focus:outline-none motion-reduce:transition-none"
+					class="fixed inset-y-0 right-0 z-[100] flex w-[min(100vw,390px)] flex-col border-l border-[#E3EBF0] bg-white shadow-[-12px_0_40px_rgba(16,47,70,.10)] transition-transform duration-300 ease-[cubic-bezier(.16,1,.3,1)] focus:outline-none data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none"
 				>
 					<!-- Header -->
 					<div class="flex min-h-[76px] items-center justify-between gap-4 px-5">
 						<div class="min-w-0">
-							<Dialog.Title
-								class="text-[13px] font-semibold tracking-[-.02em] text-[#17344A]"
-							>
+							<Dialog.Title class="text-[13px] font-semibold tracking-[-.02em] text-[#17344A]">
 								Menu Utama
 							</Dialog.Title>
 
-							<Dialog.Description
-								class="mt-1 text-[9px] text-[#7A8B95]"
-							>
+							<Dialog.Description class="mt-1 text-[9px] text-[#7A8B95]">
 								Balmon Pekanbaru
 							</Dialog.Description>
 						</div>
 
 						<Dialog.Close
 							aria-label="Tutup navigasi"
-							class="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#F4F7F9] text-[#526775] transition-colors hover:bg-[#EAF0F3] hover:text-[#123F69] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20"
+							class="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#F4F7F9] text-[#526775] transition-colors hover:bg-[#EAF0F3] hover:text-[#123F69] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
 						>
 							<X size={18} strokeWidth={1.8} aria-hidden="true" />
 						</Dialog.Close>
@@ -111,15 +113,10 @@
 					<Separator class="bg-[#E3EBF0]" />
 
 					<!-- Navigation -->
-					<div
-						class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4"
-					>
-						<nav
-							aria-label="Navigasi mobile"
-							data-sveltekit-preload-data="hover"
-						>
+					<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4">
+						<nav aria-label="Navigasi mobile" data-sveltekit-preload-data="hover">
 							<ul class="space-y-1">
-								{#each navigation as item}
+								{#each navigation as item (item.label)}
 									<li>
 										{#if item.children}
 											<button
@@ -129,11 +126,9 @@
 												aria-current={isItemActive(item) ? 'page' : undefined}
 												aria-controls={'mobile-section-' + item.label.replaceAll(' ', '-')}
 												class={[
-													'flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-[13px] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20',
+													'flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-[13px] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
 
-													isItemActive(item)
-														? 'bg-[#EDF4F8] text-[#123F69]'
-														: 'text-[#415763]'
+													isItemActive(item) ? 'bg-[#EDF4F8] text-[#123F69]' : 'text-[#415763]'
 												]}
 											>
 												<span class="flex min-w-0 items-center gap-3">
@@ -141,9 +136,7 @@
 														class={[
 															'h-5 w-0.5 shrink-0 rounded-full',
 
-															isItemActive(item)
-																? 'bg-[#C7942F]'
-																: 'bg-transparent'
+															isItemActive(item) ? 'bg-[#C7942F]' : 'bg-transparent'
 														]}
 														aria-hidden="true"
 													></span>
@@ -157,9 +150,7 @@
 													class={[
 														'shrink-0 transition-transform duration-150',
 
-														openSection === item.label
-															? 'rotate-180'
-															: ''
+														openSection === item.label ? 'rotate-180' : ''
 													]}
 													aria-hidden="true"
 												/>
@@ -178,18 +169,14 @@
 												]}
 											>
 												<div class="min-h-0">
-													<div
-														class="ml-[22px] border-l border-[#E1E9EE] py-1 pl-3"
-													>
-														{#each item.children as child}
+													<div class="ml-[22px] border-l border-[#E1E9EE] py-1 pl-3">
+														{#each item.children as child (child.label)}
 															<a
 																href={child.href}
 																onclick={closeNavigation}
-																aria-current={isActive(child.href)
-																	? 'page'
-																	: undefined}
+																aria-current={isActive(child.href) ? 'page' : undefined}
 																class={[
-																	'flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-[12px] font-medium transition-colors duration-150 hover:bg-[#F4F8FA] hover:text-[#1761A0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20',
+																	'flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-[12px] font-medium transition-colors duration-150 hover:bg-[#F4F8FA] hover:text-[#1761A0] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
 
 																	isActive(child.href)
 																		? 'bg-[#F4F8FA] text-[#1761A0]'
@@ -198,26 +185,18 @@
 															>
 																<span>{child.label}</span>
 
-																<ArrowRight
-																	size={13}
-																	strokeWidth={1.7}
-																	aria-hidden="true"
-																/>
+																<ArrowRight size={13} strokeWidth={1.7} aria-hidden="true" />
 															</a>
 														{/each}
 
 														<a
 															href={item.href}
 															onclick={closeNavigation}
-															class="mt-1 flex min-h-11 items-center justify-between rounded-lg px-3 text-[12px] font-semibold text-[#1761A0] transition-colors hover:bg-[#F4F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20"
+															class="mt-1 flex min-h-11 items-center justify-between rounded-lg px-3 text-[12px] font-semibold text-[#1761A0] transition-colors hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
 														>
 															<span>Lihat Semua</span>
 
-															<ArrowRight
-																size={12}
-																strokeWidth={1.7}
-																aria-hidden="true"
-															/>
+															<ArrowRight size={12} strokeWidth={1.7} aria-hidden="true" />
 														</a>
 													</div>
 												</div>
@@ -226,24 +205,18 @@
 											<a
 												href={item.href}
 												onclick={closeNavigation}
-												aria-current={isActive(item.href)
-													? 'page'
-													: undefined}
+												aria-current={isActive(item.href) ? 'page' : undefined}
 												class={[
-													'flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[13px] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20',
+													'flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[13px] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
 
-													isActive(item.href)
-														? 'bg-[#EDF4F8] text-[#123F69]'
-														: 'text-[#415763]'
+													isActive(item.href) ? 'bg-[#EDF4F8] text-[#123F69]' : 'text-[#415763]'
 												]}
 											>
 												<span
 													class={[
 														'h-5 w-0.5 shrink-0 rounded-full',
 
-														isActive(item.href)
-															? 'bg-[#C7942F]'
-															: 'bg-transparent'
+														isActive(item.href) ? 'bg-[#C7942F]' : 'bg-transparent'
 													]}
 													aria-hidden="true"
 												></span>
@@ -258,9 +231,7 @@
 					</div>
 
 					<!-- Priority -->
-					<div
-						class="shrink-0 border-t border-[#E3EBF0] bg-white p-4"
-					>
+					<div class="shrink-0 border-t border-[#E3EBF0] bg-white p-4">
 						<ComplaintCTA />
 					</div>
 				</Dialog.Content>

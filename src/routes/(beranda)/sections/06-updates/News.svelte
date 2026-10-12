@@ -20,14 +20,14 @@
 				<div class="min-w-0">
 					<div class="flex items-center gap-3">
 						<span class="h-px w-5 shrink-0 bg-[#C7942F]" aria-hidden="true"></span>
-						<p class="text-[10px] font-bold uppercase tracking-[.16em] text-[#1761A0]">
+						<p class="text-[10px] font-bold tracking-[.16em] text-[#1761A0] uppercase">
 							{data.eyebrow}
 						</p>
 					</div>
 
 					<h3
 						id="updates-news-title"
-						class="mt-2 text-[clamp(1.5rem,5vw,2rem)] font-semibold leading-[1.02] tracking-[-.04em] text-[#102F46]"
+						class="mt-2 text-[clamp(1.5rem,5vw,2rem)] leading-[1.02] font-semibold tracking-[-.04em] text-[#102F46]"
 					>
 						{data.title}
 					</h3>
@@ -37,11 +37,15 @@
 					href={data.allNews.target.href}
 					variant="ghost"
 					size="sm"
-					class="min-h-11 shrink-0 rounded-full px-3.5 text-xs font-semibold text-[#1761A0] shadow-none hover:bg-[#EEF5F8] hover:text-[#123F69]"
+					class="group/btn min-h-11 shrink-0 rounded-full px-3.5 text-xs font-semibold text-[#1761A0] shadow-none hover:bg-[#EEF5F8] hover:text-[#123F69]"
 				>
 					<span class="hidden sm:inline">{data.allNews.label}</span>
 					<span class="sm:hidden">Semua</span>
-					<ArrowRight size={14} aria-hidden="true" />
+					<ArrowRight
+						size={14}
+						class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover/btn:translate-x-0.5 motion-reduce:transition-none"
+						aria-hidden="true"
+					/>
 				</Button>
 			</header>
 
@@ -53,7 +57,7 @@
 					xl:grid-cols-1 xl:gap-3"
 				aria-label="Berita dan kegiatan pilihan"
 			>
-				{#each data.items as item}
+				{#each data.items as item (item.title)}
 					<div class="w-[84%] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none">
 						<NewsCard {item} />
 					</div>

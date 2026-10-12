@@ -9,8 +9,9 @@
 	const article = $derived(data.article);
 
 	const publishedAt = $derived(
-		new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
-			.format(new Date(`${article.publishedAt}T00:00:00`))
+		new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+			new Date(`${article.publishedAt}T00:00:00`)
+		)
 	);
 </script>
 
@@ -25,11 +26,18 @@
 
 <div class="internal-page">
 	<article class="page-width !max-w-[1120px]">
-
 		<!-- BACK -->
 		<nav class="mx-auto max-w-[65ch] pt-5 sm:pt-7" aria-label="Jejak halaman">
-			<a href="/publikasi/berita" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:text-[#006FB4]">
-				<ArrowLeft size={16} aria-hidden="true" /> Kembali ke Berita & Kegiatan
+			<a
+				href="/publikasi/berita"
+				class="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] transition-colors duration-160 hover:text-[#006FB4]"
+			>
+				<ArrowLeft
+					size={16}
+					class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:-translate-x-0.5 motion-reduce:transform-none"
+					aria-hidden="true"
+				/>
+				Kembali ke Berita & Kegiatan
 			</a>
 		</nav>
 
@@ -73,14 +81,18 @@
 				/>
 
 				{#if article.image.alt}
-					<figcaption class="mx-auto mt-3 max-w-[65ch] text-xs text-[#687D8A]">{article.image.alt}</figcaption>
+					<figcaption class="mx-auto mt-3 max-w-[65ch] text-xs text-[#687D8A]">
+						{article.image.alt}
+					</figcaption>
 				{/if}
 			</figure>
 		{/if}
 
 		<!-- ARTICLE BODY -->
-		<div class="mx-auto max-w-[65ch] space-y-6 text-[1rem] leading-[1.8] text-[#17344A] sm:text-[1.05rem]">
-			{#each article.content as paragraph}
+		<div
+			class="mx-auto max-w-[65ch] space-y-6 text-[1rem] leading-[1.8] text-[#17344A] sm:text-[1.05rem]"
+		>
+			{#each article.content as paragraph, index (index)}
 				<p>{paragraph}</p>
 			{/each}
 		</div>
@@ -129,9 +141,7 @@
 				</div>
 
 				<div class="flex flex-wrap gap-4 sm:justify-end">
-					<Button href="/publikasi/berita" variant="outline" class="min-h-11">
-						Daftar berita
-					</Button>
+					<Button href="/publikasi/berita" variant="outline" class="min-h-11">Daftar berita</Button>
 
 					<a
 						href={article.source.url}

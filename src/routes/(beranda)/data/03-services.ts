@@ -77,7 +77,8 @@ export type ServicesData = {
 
 export const services: ServicesData = {
 	dataSource: {
-		documentName: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025',
+		documentName:
+			'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025',
 		publisher: 'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital RI',
 		url: 'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
 		year: 2025
@@ -174,7 +175,8 @@ export const services: ServicesData = {
 		label: 'Pengaduan Gangguan Spektrum (Harmful Interference)',
 		description:
 			'Proteksi hukum dan teknis terhadap gangguan frekuensi radio merugikan pada dinas penerbangan (VHF/HF), dinas maritim Selat Malaka, operator seluler, dan jaringan kebencanaan.',
-		slaNotice: 'Wajib ditindaklanjuti dalam waktu 1 x 24 jam kerja sesuai SOP Ditjen Infrastruktur Digital.',
+		slaNotice:
+			'Wajib ditindaklanjuti dalam waktu 1 x 24 jam kerja sesuai SOP Ditjen Infrastruktur Digital.',
 		actionLabel: 'Laporkan Gangguan Frekuensi',
 		ariaLabel: 'Laporkan gangguan spektrum frekuensi radio resmi',
 		target: internal('/layanan/pengaduan-gangguan'),

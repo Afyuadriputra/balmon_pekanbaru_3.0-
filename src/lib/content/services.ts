@@ -123,23 +123,28 @@ export const complaintData: ComplaintInfo = {
 	steps: [
 		{
 			title: '1. Pemeriksaan Mandiri',
-			detail: 'Pastikan instalasi internal, kabel feeder, konektor, filter, dan antena pemancar Anda dalam kondisi prima.'
+			detail:
+				'Pastikan instalasi internal, kabel feeder, konektor, filter, dan antena pemancar Anda dalam kondisi prima.'
 		},
 		{
 			title: '2. Pengumpulan Bukti Awal',
-			detail: 'Catat jam terjadinya interferensi dan rekam sampel audio atau foto tampilan layar spectrum analyzer bila tersedia.'
+			detail:
+				'Catat jam terjadinya interferensi dan rekam sampel audio atau foto tampilan layar spectrum analyzer bila tersedia.'
 		},
 		{
 			title: '3. Penyampaian Laporan',
-			detail: 'Sampaikan laporan resmi melalui email, telepon hotline aduan, atau loket pelayanan Balmon Pekanbaru.'
+			detail:
+				'Sampaikan laporan resmi melalui email, telepon hotline aduan, atau loket pelayanan Balmon Pekanbaru.'
 		},
 		{
 			title: '4. Observasi & Pelacakan Lapangan',
-			detail: 'Tim teknis Balmon bergerak ke titik lokasi menggunakan stasiun pemonitor bergerak (Mobile Direction Finding).'
+			detail:
+				'Tim teknis Balmon bergerak ke titik lokasi menggunakan stasiun pemonitor bergerak (Mobile Direction Finding).'
 		},
 		{
 			title: '5. Tindakan Penghentian',
-			detail: 'Petugas mengidentifikasi sumber pancaran ilegal dan melakukan penertiban secara terkoordinasi.'
+			detail:
+				'Petugas mengidentifikasi sumber pancaran ilegal dan melakukan penertiban secara terkoordinasi.'
 		}
 	],
 	channels: {
@@ -184,4 +189,3 @@ export function getComplaint(): ComplaintInfo {
 export function getServiceFaq(): readonly ServiceFaqItem[] {
 	return serviceFaqData;
 }
-

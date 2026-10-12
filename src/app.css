@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn-svelte/tailwind.css";
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
 @plugin '@tailwindcss/forms';
@@ -48,7 +48,7 @@ body {
 	--chart-3: oklch(0.439 0 0);
 	--chart-4: oklch(0.371 0 0);
 	--chart-5: oklch(0.269 0 0);
-	--radius: 0.625rem;
+	--radius: 0.5rem; /* 8px default button & input radius */
 	--sidebar: oklch(0.986 0.002 67.8);
 	--sidebar-foreground: oklch(0.147 0.004 49.3);
 	--sidebar-primary: oklch(0.214 0.009 43.1);
@@ -57,6 +57,29 @@ body {
 	--sidebar-accent-foreground: oklch(0.214 0.009 43.1);
 	--sidebar-border: oklch(0.922 0.005 34.3);
 	--sidebar-ring: oklch(0.714 0.014 41.2);
+
+	/* Institutional Design System Tokens */
+	--color-primary-navy: #102f46;
+	--color-komdigi-blue: #006fb4;
+	--color-bright-cyan: #01afee;
+	--color-institutional-gold: #c7942f;
+	--color-section-bg: #f8fbfd;
+	--color-border-subtle: #dce7ee;
+	--color-muted-text: #526977;
+
+	/* Motion Tokens: Apple × Swiss Precision */
+	--duration-instant: 100ms;
+	--duration-fast: 160ms;
+	--duration-base: 220ms;
+	--duration-smooth: 400ms;
+
+	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
+	--ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+	--motion-distance: 12px;
+	--motion-arrow: 2px;
+	--motion-card-lift: 2px;
 }
 
 .dark {
@@ -133,6 +156,14 @@ body {
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
+
+	--color-primary-navy: var(--color-primary-navy);
+	--color-komdigi-blue: var(--color-komdigi-blue);
+	--color-bright-cyan: var(--color-bright-cyan);
+	--color-institutional-gold: var(--color-institutional-gold);
+	--color-section-bg: var(--color-section-bg);
+	--color-border-subtle: var(--color-border-subtle);
+	--color-muted-text: var(--color-muted-text);
 }
 
 @layer base {
@@ -141,5 +172,25 @@ body {
 	}
 	body {
 		@apply bg-background text-foreground;
+	}
+}
+
+@utility hover-lift {
+	transition:
+		transform var(--duration-fast) var(--ease-standard),
+		box-shadow var(--duration-fast) var(--ease-standard);
+	@media (prefers-reduced-motion: no-preference) {
+		&:hover {
+			transform: translateY(-2px);
+		}
+	}
+}
+
+@utility active-press {
+	transition: transform var(--duration-instant) var(--ease-standard);
+	@media (prefers-reduced-motion: no-preference) {
+		&:active {
+			transform: scale(0.985);
+		}
 	}
 }

@@ -1,9 +1,13 @@
-
 <script lang="ts">
 	import { ImageIcon } from '@lucide/svelte';
 	import type { ImageMedia } from '$lib/content/media';
 
-	let { image, ratio, label = 'Foto', fill = false }: {
+	let {
+		image,
+		ratio,
+		label = 'Foto',
+		fill = false
+	}: {
 		image?: ImageMedia | null;
 		ratio: string;
 		label?: string;
@@ -11,7 +15,11 @@
 	} = $props();
 </script>
 
-<div class={fill ? 'absolute inset-0 overflow-hidden bg-[#EAF1F5]' : 'relative size-full overflow-hidden bg-[#EAF1F5]'}>
+<div
+	class={fill
+		? 'absolute inset-0 overflow-hidden bg-[#EAF1F5]'
+		: 'relative size-full overflow-hidden bg-[#EAF1F5]'}
+>
 	{#if image?.source.src}
 		<img
 			src={image.source.src}

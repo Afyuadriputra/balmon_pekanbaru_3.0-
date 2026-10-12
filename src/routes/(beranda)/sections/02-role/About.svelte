@@ -1,5 +1,4 @@
 <script lang="ts">
-	/* eslint-disable svelte/no-navigation-without-resolve */
 	// 01. DEPENDENCIES & TYPES
 	import { ArrowRight } from '@lucide/svelte';
 	import type { RoleData } from '../../data/02-role';

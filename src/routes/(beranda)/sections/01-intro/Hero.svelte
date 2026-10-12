@@ -21,10 +21,7 @@
 >
 	<!-- Bg -->
 	<picture class="pointer-events-none absolute inset-0 block size-full">
-		<source
-			media="(min-width: 768px)"
-			srcset={data.background.desktop.source.src}
-		/>
+		<source media="(min-width: 768px)" srcset={data.background.desktop.source.src} />
 
 		<img
 			src={data.background.mobile.source.src}
@@ -64,12 +61,9 @@
 			class="grid min-h-0 flex-1 content-center py-5 sm:py-7 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10 xl:py-8"
 		>
 			<!-- Editorial -->
-			<div class="min-w-0 max-w-[690px]">
+			<div class="max-w-[690px] min-w-0">
 				<div class="flex items-center gap-2.5 sm:gap-3">
-					<span
-						class="h-px w-5 shrink-0 bg-[#D8AA43] sm:w-6"
-						aria-hidden="true"
-					></span>
+					<span class="h-px w-5 shrink-0 bg-[#D8AA43] sm:w-6" aria-hidden="true"></span>
 
 					<p
 						class="truncate text-[7px] font-bold tracking-[.18em] text-white/70 uppercase sm:text-[9px] sm:tracking-[.21em]"
@@ -113,14 +107,12 @@
 			<!-- Desktop 3T -->
 			<div class="hidden justify-self-end xl:block">
 				<div class="border-l border-white/20 pl-7">
-					<p
-						class="text-[8px] font-bold tracking-[.21em] text-[#D8AA43] uppercase"
-					>
+					<p class="text-[8px] font-bold tracking-[.21em] text-[#D8AA43] uppercase">
 						{data.slogan.label}
 					</p>
 
 					<div class="mt-4 space-y-1">
-						{#each data.slogan.items as item}
+						{#each data.slogan.items as item (item)}
 							<p
 								class="text-[clamp(1.35rem,1.8vw,2rem)] leading-none font-semibold tracking-[-.04em] text-white/90"
 							>
@@ -136,9 +128,7 @@
 		<div
 			class="mb-3 flex shrink-0 items-center justify-between gap-4 border-t border-white/15 pt-3 sm:mb-4 sm:pt-4 xl:hidden"
 		>
-			<span
-				class="shrink-0 text-[7px] font-bold tracking-[.17em] text-[#D8AA43] uppercase"
-			>
+			<span class="shrink-0 text-[7px] font-bold tracking-[.17em] text-[#D8AA43] uppercase">
 				{data.slogan.label}
 			</span>
 

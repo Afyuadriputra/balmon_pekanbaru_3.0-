@@ -75,7 +75,8 @@ export const publicDocumentsData: readonly PublicDocument[] = [
 		category: 'regulasi',
 		year: '2008',
 		number: 'UU No. 14 Tahun 2008',
-		description: 'Mengatur hak memperoleh informasi serta kewajiban badan publik dalam penyediaan informasi publik.',
+		description:
+			'Mengatur hak memperoleh informasi serta kewajiban badan publik dalam penyediaan informasi publik.',
 		source: {
 			...source.bpk,
 			url: 'https://peraturan.bpk.go.id/Details/39047/uu-no-14-tahun2008'
@@ -83,11 +84,13 @@ export const publicDocumentsData: readonly PublicDocument[] = [
 	},
 	{
 		id: 'reg-pp-61-2010',
-		title: 'Peraturan Pemerintah Nomor 61 Tahun 2010 tentang Pelaksanaan UU Keterbukaan Informasi Publik',
+		title:
+			'Peraturan Pemerintah Nomor 61 Tahun 2010 tentang Pelaksanaan UU Keterbukaan Informasi Publik',
 		category: 'regulasi',
 		year: '2010',
 		number: 'PP No. 61 Tahun 2010',
-		description: 'Peraturan pelaksanaan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.',
+		description:
+			'Peraturan pelaksanaan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.',
 		source: {
 			...source.djpp,
 			url: 'https://peraturan.go.id/id/pp-no-61-tahun-2010'
@@ -99,7 +102,8 @@ export const publicDocumentsData: readonly PublicDocument[] = [
 		category: 'regulasi',
 		year: '2021',
 		number: 'PP No. 46 Tahun 2021',
-		description: 'Mengatur penyelenggaraan pos, telekomunikasi, penggunaan spektrum frekuensi radio, dan penyiaran.',
+		description:
+			'Mengatur penyelenggaraan pos, telekomunikasi, penggunaan spektrum frekuensi radio, dan penyiaran.',
 		source: {
 			...source.bpk,
 			url: 'https://peraturan.bpk.go.id/Details/161970/pp-no-46-tahun-2021'
@@ -107,11 +111,13 @@ export const publicDocumentsData: readonly PublicDocument[] = [
 	},
 	{
 		id: 'reg-permen-8-2026',
-		title: 'Peraturan Menteri Komunikasi dan Digital Nomor 8 Tahun 2026 tentang Tabel Alokasi Spektrum Frekuensi Radio Indonesia',
+		title:
+			'Peraturan Menteri Komunikasi dan Digital Nomor 8 Tahun 2026 tentang Tabel Alokasi Spektrum Frekuensi Radio Indonesia',
 		category: 'regulasi',
 		year: '2026',
 		number: 'Permen Komdigi No. 8 Tahun 2026',
-		description: 'Ketentuan Tabel Alokasi Spektrum Frekuensi Radio Indonesia yang berstatus berlaku.',
+		description:
+			'Ketentuan Tabel Alokasi Spektrum Frekuensi Radio Indonesia yang berstatus berlaku.',
 		source: {
 			...source.jdihKomdigi,
 			url: 'https://jdih.komdigi.go.id/produk_hukum/view/id/1005/t/peraturan%2Bmenteri%2Bkomunikasi%2Bdan%2Bdigital%2Bnomor%2B8%2Btahun%2B2026'
@@ -146,7 +152,8 @@ export const publicDocumentsData: readonly PublicDocument[] = [
 		title: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025',
 		category: 'laporan',
 		year: '2025',
-		description: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025.',
+		description:
+			'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025.',
 		source: {
 			...source.djid,
 			url: 'https://infradigital.komdigi.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84'
@@ -157,7 +164,8 @@ export const publicDocumentsData: readonly PublicDocument[] = [
 		title: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2024',
 		category: 'laporan',
 		year: '2024',
-		description: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2024.',
+		description:
+			'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2024.',
 		source: {
 			...source.djid,
 			url: 'https://infradigital.komdigi.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84'
@@ -174,15 +182,18 @@ export const ppidData: PpidInfo = {
 	procedures: [
 		{
 			step: '1. Akses layanan ePPID',
-			detail: 'Buka layanan Permintaan Informasi pada portal resmi ePPID Kementerian Komunikasi dan Digital.'
+			detail:
+				'Buka layanan Permintaan Informasi pada portal resmi ePPID Kementerian Komunikasi dan Digital.'
 		},
 		{
 			step: '2. Lengkapi informasi permohonan',
-			detail: 'Isi identitas pemohon serta informasi yang dibutuhkan sesuai formulir resmi permintaan informasi publik.'
+			detail:
+				'Isi identitas pemohon serta informasi yang dibutuhkan sesuai formulir resmi permintaan informasi publik.'
 		},
 		{
 			step: '3. Pilih cara memperoleh informasi',
-			detail: 'Formulir resmi menyediakan pilihan cara memperoleh dan menerima informasi sesuai kanal yang tersedia.'
+			detail:
+				'Formulir resmi menyediakan pilihan cara memperoleh dan menerima informasi sesuai kanal yang tersedia.'
 		}
 	],
 	rights: [
@@ -194,7 +205,8 @@ export const ppidData: PpidInfo = {
 		officer: 'PPID Kementerian Komunikasi dan Digital',
 		email: 'pelayanan@mail.komdigi.go.id',
 		phone: '0811-56-3344',
-		deskLocation: 'Gedung B Lantai 1, Kementerian Komunikasi dan Digital, Jl. Medan Merdeka Barat No. 9, Jakarta Pusat'
+		deskLocation:
+			'Gedung B Lantai 1, Kementerian Komunikasi dan Digital, Jl. Medan Merdeka Barat No. 9, Jakarta Pusat'
 	},
 	source: {
 		...source.eppid,
@@ -206,7 +218,8 @@ export function getPublicInformation() {
 	return {
 		eyebrow: 'Informasi Publik',
 		title: 'Transparansi & Keterbukaan Informasi',
-		description: 'Akses regulasi, standar layanan, laporan kinerja, dan sumber informasi resmi pemerintah.'
+		description:
+			'Akses regulasi, standar layanan, laporan kinerja, dan sumber informasi resmi pemerintah.'
 	};
 }
 

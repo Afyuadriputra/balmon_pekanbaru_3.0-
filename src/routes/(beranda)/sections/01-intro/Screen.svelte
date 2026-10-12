@@ -13,8 +13,5 @@
 </script>
 
 <div class="min-w-0 bg-[#F8FBFD]">
-	<Hero
-		data={data.hero}
-		quickAccess={data.quickAccess}
-	/>
+	<Hero data={data.hero} quickAccess={data.quickAccess} />
 </div>

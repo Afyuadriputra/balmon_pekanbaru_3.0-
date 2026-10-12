@@ -14,8 +14,12 @@
 	const isErrorPage = $derived(page.status >= 400);
 
 	onMount(() => {
-		const desktop = window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
-		let lenis: Lenis | undefined, loading = false, disposed = false;
+		const desktop = window.matchMedia(
+			'(min-width: 1024px) and (prefers-reduced-motion: no-preference)'
+		);
+		let lenis: Lenis | undefined,
+			loading = false,
+			disposed = false;
 
 		async function updateScroll() {
 			if (!desktop.matches) {
@@ -70,7 +74,7 @@
 			}
 
 			observer = new IntersectionObserver(
-				([entry]) => heroMode = entry.isIntersecting && entry.intersectionRatio > 0.08,
+				([entry]) => (heroMode = entry.isIntersecting && entry.intersectionRatio > 0.08),
 				{ threshold: [0, 0.08, 1] }
 			);
 

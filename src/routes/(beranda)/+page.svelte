@@ -14,10 +14,7 @@
 
 <svelte:head>
 	<title>{data.meta.title}</title>
-	<meta
-		name="description"
-		content={data.meta.description}
-	/>
+	<meta name="description" content={data.meta.description} />
 </svelte:head>
 
 <IntroScreen data={data.intro} />

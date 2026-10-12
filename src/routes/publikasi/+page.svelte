@@ -10,29 +10,44 @@
 	const featured = $derived(data.latestNews.find((item) => item.image) ?? data.latestNews[0]);
 	const secondary = $derived(data.latestNews.filter((item) => item.id !== featured?.id));
 	const formatDate = (value: string) =>
-		new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
-			.format(new Date(`${value}T00:00:00`));
+		new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(
+			new Date(`${value}T00:00:00`)
+		);
 </script>
 
 <svelte:head>
 	<title>Publikasi | Balmon Pekanbaru</title>
-	<meta name="description" content="Berita resmi, kegiatan, dan materi edukasi spektrum frekuensi radio." />
+	<meta
+		name="description"
+		content="Berita resmi, kegiatan, dan materi edukasi spektrum frekuensi radio."
+	/>
 </svelte:head>
 
 <div class="internal-page">
 	<div class="page-width">
-
 		<!-- HEADER -->
 		<header class="page-header grid gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<div><p class="eyebrow">Publikasi</p></div>
 
 			<div class="max-w-[65ch]">
 				<h1>Berita, kegiatan & edukasi spektrum</h1>
-				<p class="intro">Informasi resmi dan materi edukasi mengenai pengelolaan, pengawasan, dan pemanfaatan spektrum frekuensi radio.</p>
+				<p class="intro">
+					Informasi resmi dan materi edukasi mengenai pengelolaan, pengawasan, dan pemanfaatan
+					spektrum frekuensi radio.
+				</p>
 
 				<nav class="mt-6 flex flex-wrap gap-3" aria-label="Jelajahi publikasi">
-					<Button href="/publikasi/berita" class="primary-action min-h-11">Berita & kegiatan</Button>
-					<a href="/edukasi" class="inline-flex min-h-11 items-center font-semibold text-[#1761A0] hover:underline">
+					<Button href="/publikasi/berita" class="primary-action group min-h-11">
+						Berita & kegiatan
+						<ArrowRight
+							class="size-4 transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+							aria-hidden="true"
+						/>
+					</Button>
+					<a
+						href="/edukasi"
+						class="inline-flex min-h-11 items-center font-semibold text-[#1761A0] hover:underline"
+					>
 						Edukasi spektrum
 					</a>
 				</nav>
@@ -40,22 +55,36 @@
 		</header>
 
 		<!-- LATEST NEWS -->
-		<section class="border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16" aria-labelledby="berita-title">
+		<section
+			class="border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16"
+			aria-labelledby="berita-title"
+		>
 			<header class="mb-7 flex items-end justify-between gap-4">
 				<div>
 					<p class="eyebrow mb-2">Publikasi resmi</p>
 					<h2 id="berita-title">Berita terbaru</h2>
 				</div>
 
-				<a href="/publikasi/berita" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:underline">
-					Semua berita <ArrowRight size={15} aria-hidden="true" />
+				<a
+					href="/publikasi/berita"
+					class="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:underline"
+				>
+					Semua berita
+					<ArrowRight
+						size={15}
+						class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+						aria-hidden="true"
+					/>
 				</a>
 			</header>
 
 			{#if featured}
 				<article class="grid gap-7 lg:grid-cols-[8fr_5fr] lg:gap-10">
 					{#if featured.image}
-						<a href={`/publikasi/berita/${featured.slug}`} class="group block overflow-hidden rounded-[22px] bg-[#E7EFF3]">
+						<a
+							href={`/publikasi/berita/${featured.slug}`}
+							class="group block overflow-hidden rounded-[22px] bg-[#E7EFF3]"
+						>
 							<img
 								src={featured.image.source.src}
 								alt={featured.image.alt}
@@ -73,13 +102,21 @@
 						<p class="meta">{featured.category} · {formatDate(featured.publishedAt)}</p>
 
 						<h3 class="mt-3 !text-[clamp(1.5rem,4vw,2.2rem)] !leading-[1.05]">
-							<a href={`/publikasi/berita/${featured.slug}`} class="hover:text-[#006FB4]">{featured.title}</a>
+							<a href={`/publikasi/berita/${featured.slug}`} class="hover:text-[#006FB4]"
+								>{featured.title}</a
+							>
 						</h3>
 
 						<p class="mt-4 max-w-[60ch] text-[#687D8A]">{featured.excerpt}</p>
 
 						<div class="mt-5 flex flex-wrap items-center gap-5">
-							<a class="action-link" href={`/publikasi/berita/${featured.slug}`}>Baca berita</a>
+							<a class="action-link group" href={`/publikasi/berita/${featured.slug}`}>
+								Baca berita
+								<ArrowRight
+									class="size-3.5 transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+									aria-hidden="true"
+								/>
+							</a>
 
 							<a
 								href={featured.source.url}
@@ -99,16 +136,23 @@
 				<Separator class="my-8 bg-[#DCE7EE]" />
 
 				<div class="grid gap-x-8 gap-y-0 sm:grid-cols-2">
-					{#each secondary as item}
+					{#each secondary as item (item.id)}
 						<article class="border-b border-[#DCE7EE] py-6 first:pt-0">
 							<p class="meta">{item.category} · {formatDate(item.publishedAt)}</p>
 							<h3 class="mt-2">
-								<a href={`/publikasi/berita/${item.slug}`} class="hover:text-[#006FB4]">{item.title}</a>
+								<a href={`/publikasi/berita/${item.slug}`} class="hover:text-[#006FB4]"
+									>{item.title}</a
+								>
 							</h3>
 							<p class="mt-3 line-clamp-3 text-[#687D8A]">{item.excerpt}</p>
 
-							<a class="action-link mt-4" href={`/publikasi/berita/${item.slug}`}>
-								Baca berita<span class="sr-only">: {item.title}</span>
+							<a class="action-link group mt-4" href={`/publikasi/berita/${item.slug}`}>
+								Baca berita
+								<ArrowRight
+									class="size-3.5 transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+									aria-hidden="true"
+								/>
+								<span class="sr-only">: {item.title}</span>
 							</a>
 						</article>
 					{/each}
@@ -117,20 +161,30 @@
 		</section>
 
 		<!-- EDUCATION -->
-		<section class="border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16" aria-labelledby="edukasi-title">
+		<section
+			class="border-t border-[#DCE7EE] py-10 sm:py-12 lg:py-16"
+			aria-labelledby="edukasi-title"
+		>
 			<div class="grid gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
 				<div>
 					<p class="eyebrow mb-3">Literasi publik</p>
 					<h2 id="edukasi-title">Memahami spektrum radio</h2>
-					<p class="mt-3 max-w-sm text-[#687D8A]">Pelajari konsep, aturan, dan isu spektrum melalui materi yang merujuk sumber pemerintah resmi.</p>
+					<p class="mt-3 max-w-sm text-[#687D8A]">
+						Pelajari konsep, aturan, dan isu spektrum melalui materi yang merujuk sumber pemerintah
+						resmi.
+					</p>
 
-					<Button class="primary-action mt-6 min-h-11" href="/edukasi">
+					<Button class="primary-action group mt-6 min-h-11" href="/edukasi">
 						Jelajahi edukasi
+						<ArrowRight
+							class="size-4 transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+							aria-hidden="true"
+						/>
 					</Button>
 				</div>
 
 				<ul class="divide-y divide-[#DCE7EE]">
-					{#each data.educationTopics.slice(0, 5) as topic, index}
+					{#each data.educationTopics.slice(0, 5) as topic, index (topic.slug)}
 						<li class="grid grid-cols-[2rem_1fr] gap-4 py-5 first:pt-0">
 							<span class="text-xs font-semibold text-[#006FB4]" aria-hidden="true">
 								{String(index + 1).padStart(2, '0')}

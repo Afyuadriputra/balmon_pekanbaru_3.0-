@@ -1,4 +1,3 @@
-
 <script lang="ts">
 	import * as Card from '$lib/components/ui/card/index.js';
 	import type { CoverageData } from '../../data/04-coverage';
@@ -8,7 +7,9 @@
 
 <Card.Root class="h-full min-w-0 gap-0 rounded-xl border-[#DCE7EE] bg-white py-0 shadow-none">
 	<Card.Content class="flex h-full flex-col justify-center p-3 sm:p-4">
-		<p class="break-words text-[clamp(1.15rem,3.8vw,1.55rem)] leading-tight font-bold tracking-[-.04em] text-[#006FB4] tabular-nums">
+		<p
+			class="text-[clamp(1.15rem,3.8vw,1.55rem)] leading-tight font-bold tracking-[-.04em] break-words text-[#006FB4] tabular-nums"
+		>
 			{stat.value}
 		</p>
 		<p class="mt-1 text-[11px] leading-snug font-semibold text-[#102F46]">{stat.label}</p>

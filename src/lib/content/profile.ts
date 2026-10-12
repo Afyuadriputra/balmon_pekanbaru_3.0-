@@ -75,24 +75,89 @@ export const profileData: ProfileData = {
 		province: 'Riau',
 		coverage: '12 Kabupaten/Kota (100% Termonitor)',
 		areaKm2: '89.935,90 km²',
-		infrastructure: '6 Stasiun Tetap, 2 Transportable (Rumbai, Tenayan, Bengkalis, Dumai, Bagansiapiapi), 1 Mobile DF'
+		infrastructure:
+			'6 Stasiun Tetap, 2 Transportable (Rumbai, Tenayan, Bengkalis, Dumai, Bagansiapiapi), 1 Mobile DF'
 	},
 	metrics: [
-		{ label: 'Indeks Kepuasan Masyarakat', value: '3.92 / 4.00', caption: 'Mutu Pelayanan A (Sangat Baik)', highlight: false },
-		{ label: 'Indeks Integritas (IIPP/IPAK)', value: '3.96 / 4.00', caption: 'Bebas Pungli & Anti Percaloan', highlight: true },
-		{ label: 'Penyelesaian Gangguan SFR', value: '100%', caption: 'Tuntas (SLA Respons Cepat 1x24 Jam)', highlight: false },
-		{ label: 'Verifikasi Site PrimaAksi', value: '2.534 Site', caption: 'Tercapai 100% Validasi Koordinat', highlight: false }
+		{
+			label: 'Indeks Kepuasan Masyarakat',
+			value: '3.92 / 4.00',
+			caption: 'Mutu Pelayanan A (Sangat Baik)',
+			highlight: false
+		},
+		{
+			label: 'Indeks Integritas (IIPP/IPAK)',
+			value: '3.96 / 4.00',
+			caption: 'Bebas Pungli & Anti Percaloan',
+			highlight: true
+		},
+		{
+			label: 'Penyelesaian Gangguan SFR',
+			value: '100%',
+			caption: 'Tuntas (SLA Respons Cepat 1x24 Jam)',
+			highlight: false
+		},
+		{
+			label: 'Verifikasi Site PrimaAksi',
+			value: '2.534 Site',
+			caption: 'Tercapai 100% Validasi Koordinat',
+			highlight: false
+		}
 	],
 	functions: [
-		{ code: '01', title: 'Perencanaan & Program', description: 'Penyusunan rencana kerja, penganggaran, dan evaluasi pemantauan spektrum.' },
-		{ code: '02', title: 'Observasi & Deteksi Emisi', description: 'Pengamatan spektrum, pelacakan arah sinyal (DF), dan pemantauan okupansi pita frekuensi.' },
-		{ code: '03', title: 'Operasi Penertiban & Sanksi', description: 'Penertiban perangkat ilegal, penegakan hukum, dan penetapan sanksi denda administratif.' },
-		{ code: '04', title: 'Pengukuran & Validasi ISR', description: 'Inspeksi open shelter, remote site microwave link, serta audit emisi TV digital dan radio FM.' },
-		{ code: '05', title: 'Penyampaian SPP & Piutang', description: 'Distribusi Surat Perintah Pembayaran BHP Frekuensi serta penagihan piutang negara (PPNTO).' },
-		{ code: '06', title: 'Penanganan Gangguan Radio', description: 'Penyelidikan interferensi berbahaya (harmful interference) penerbangan, maritim, dan seluler.' },
-		{ code: '07', title: 'Pemeliharaan Sarana SMFR', description: 'Perawatan berkelanjutan perangkat monitoring tetap, transportable, bergerak, dan alat ukur.' },
-		{ code: '08', title: 'Sertifikasi Operator Radio', description: 'Ujian Negara Amatir Radio (UNAR CAT) dan sertifikasi maritim nelayan (MOTS/IKRAN/SRC).' },
-		{ code: '09', title: 'Tata Kelola Internal & BMN', description: 'Pengelolaan keuangan, kepegawaian ASN, aset negara, persuratan dinas, dan layanan kehumasan.' }
+		{
+			code: '01',
+			title: 'Perencanaan & Program',
+			description: 'Penyusunan rencana kerja, penganggaran, dan evaluasi pemantauan spektrum.'
+		},
+		{
+			code: '02',
+			title: 'Observasi & Deteksi Emisi',
+			description:
+				'Pengamatan spektrum, pelacakan arah sinyal (DF), dan pemantauan okupansi pita frekuensi.'
+		},
+		{
+			code: '03',
+			title: 'Operasi Penertiban & Sanksi',
+			description:
+				'Penertiban perangkat ilegal, penegakan hukum, dan penetapan sanksi denda administratif.'
+		},
+		{
+			code: '04',
+			title: 'Pengukuran & Validasi ISR',
+			description:
+				'Inspeksi open shelter, remote site microwave link, serta audit emisi TV digital dan radio FM.'
+		},
+		{
+			code: '05',
+			title: 'Penyampaian SPP & Piutang',
+			description:
+				'Distribusi Surat Perintah Pembayaran BHP Frekuensi serta penagihan piutang negara (PPNTO).'
+		},
+		{
+			code: '06',
+			title: 'Penanganan Gangguan Radio',
+			description:
+				'Penyelidikan interferensi berbahaya (harmful interference) penerbangan, maritim, dan seluler.'
+		},
+		{
+			code: '07',
+			title: 'Pemeliharaan Sarana SMFR',
+			description:
+				'Perawatan berkelanjutan perangkat monitoring tetap, transportable, bergerak, dan alat ukur.'
+		},
+		{
+			code: '08',
+			title: 'Sertifikasi Operator Radio',
+			description:
+				'Ujian Negara Amatir Radio (UNAR CAT) dan sertifikasi maritim nelayan (MOTS/IKRAN/SRC).'
+		},
+		{
+			code: '09',
+			title: 'Tata Kelola Internal & BMN',
+			description:
+				'Pengelolaan keuangan, kepegawaian ASN, aset negara, persuratan dinas, dan layanan kehumasan.'
+		}
 	],
 	legalBasis: [
 		'Undang-Undang RI No. 36 Tahun 1999 tentang Telekomunikasi.',
@@ -104,13 +169,34 @@ export const profileData: ProfileData = {
 	],
 	organization: {
 		title: 'Pimpinan & Tim Kerja Strategis',
-		description: 'Berdasarkan Keputusan Penataan SOTK Ditjen Infrastruktur Digital, Balmon Pekanbaru dijalankan oleh pejabat definitif dan fungsional ahli:',
+		description:
+			'Berdasarkan Keputusan Penataan SOTK Ditjen Infrastruktur Digital, Balmon Pekanbaru dijalankan oleh pejabat definitif dan fungsional ahli:',
 		leaders: [
-			{ name: 'Toninotito, S.T., M.T.', role: 'Plt. Kepala Balmon SFR Kelas I Pekanbaru', grade: 'Pengendali Frekuensi Radio Ahli Madya' },
-			{ name: 'Wan Fachrurazi, S.T., M.M.', role: 'Kepala Subbagian Umum', grade: 'Pembina - IV/a' },
-			{ name: 'Toninotito, S.T., M.T.', role: 'Ketua Tim Monitoring & Penertiban SFR/APT', grade: 'Pengendali Frekuensi Radio Ahli Madya' },
-			{ name: 'Nofriadi, S.Kom., M.Kom.', role: 'Ketua Tim Sarpras Monitoring & Layanan', grade: 'Pengendali Frekuensi Radio Ahli Muda' },
-			{ name: 'Mulyadi, S.Kom., M.H.', role: 'Ketua Tim Kualitas Layanan Infrastruktur Digital', grade: 'Pengendali Frekuensi Radio Ahli Madya' }
+			{
+				name: 'Toninotito, S.T., M.T.',
+				role: 'Plt. Kepala Balmon SFR Kelas I Pekanbaru',
+				grade: 'Pengendali Frekuensi Radio Ahli Madya'
+			},
+			{
+				name: 'Wan Fachrurazi, S.T., M.M.',
+				role: 'Kepala Subbagian Umum',
+				grade: 'Pembina - IV/a'
+			},
+			{
+				name: 'Toninotito, S.T., M.T.',
+				role: 'Ketua Tim Monitoring & Penertiban SFR/APT',
+				grade: 'Pengendali Frekuensi Radio Ahli Madya'
+			},
+			{
+				name: 'Nofriadi, S.Kom., M.Kom.',
+				role: 'Ketua Tim Sarpras Monitoring & Layanan',
+				grade: 'Pengendali Frekuensi Radio Ahli Muda'
+			},
+			{
+				name: 'Mulyadi, S.Kom., M.H.',
+				role: 'Ketua Tim Kualitas Layanan Infrastruktur Digital',
+				grade: 'Pengendali Frekuensi Radio Ahli Madya'
+			}
 		]
 	}
 };

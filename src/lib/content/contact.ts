@@ -42,7 +42,8 @@ export const contactData: ContactData = {
 		text: 'Jl. Soekarno - Hatta No. 244, Arengka Atas, Pekanbaru, Riau',
 		city: 'Pekanbaru',
 		postalCode: '28125',
-		directions: 'Berada di jalur utama Soekarno-Hatta (Arengka Atas), dekat persimpangan lampu merah Arifin Achmad.'
+		directions:
+			'Berada di jalur utama Soekarno-Hatta (Arengka Atas), dekat persimpangan lampu merah Arifin Achmad.'
 	},
 	phone: {
 		label: '(0761) 65735',
@@ -77,4 +78,3 @@ export const contactData: ContactData = {
 export function getContact(): ContactData {
 	return contactData;
 }
-

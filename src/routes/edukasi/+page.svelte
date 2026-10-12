@@ -18,7 +18,6 @@
 
 <div class="internal-page">
 	<div class="page-width">
-
 		<!-- HEADER -->
 		<header class="page-header grid gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<div>
@@ -28,7 +27,8 @@
 			<div class="max-w-[65ch]">
 				<h1>Edukasi Spektrum Frekuensi Radio</h1>
 				<p class="intro">
-					Pahami penggunaan spektrum, gangguan frekuensi, sertifikasi perangkat, dan keselamatan komunikasi melalui materi yang merujuk sumber pemerintah resmi.
+					Pahami penggunaan spektrum, gangguan frekuensi, sertifikasi perangkat, dan keselamatan
+					komunikasi melalui materi yang merujuk sumber pemerintah resmi.
 				</p>
 			</div>
 		</header>
@@ -38,13 +38,14 @@
 			class="topic-rail flex snap-x gap-2 overflow-x-auto border-y border-[#DCE7EE] py-4"
 			aria-label="Daftar topik edukasi"
 		>
-			{#each data.topics as topic, index}
+			{#each data.topics as topic, index (topic.slug)}
 				<a
 					href={`#${topic.slug}`}
 					class="inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE]
-						bg-white px-4 text-sm font-semibold text-[#123F69] transition-colors
-						hover:border-[#006FB4] hover:text-[#006FB4]
-						focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4]"
+						bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)]
+						hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2
+						focus-visible:outline-offset-2 focus-visible:outline-[#006FB4]
+						active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100"
 				>
 					<span class="text-xs text-[#006FB4]">{String(index + 1).padStart(2, '0')}</span>
 					{topic.title}
@@ -53,21 +54,20 @@
 		</nav>
 
 		<!-- TOPICS -->
-		{#each data.topics as topic, index}
+		{#each data.topics as topic, index (topic.slug)}
 			<section
 				id={topic.slug}
 				class="scroll-mt-28 border-b border-[#DCE7EE] py-10 sm:py-12 lg:py-16"
 				aria-labelledby={`title-${topic.slug}`}
 			>
 				<div class="grid gap-9 lg:grid-cols-[5fr_8fr] lg:gap-14">
-
 					<!-- CONTEXT -->
 					<div class="lg:sticky lg:top-28 lg:self-start">
 						<p class="eyebrow mb-3">Topik {String(index + 1).padStart(2, '0')}</p>
 
 						<h2 id={`title-${topic.slug}`}>{topic.title}</h2>
 
-						<p class="mt-4 max-w-md font-medium leading-relaxed text-[#174F82]">
+						<p class="mt-4 max-w-md leading-relaxed font-medium text-[#174F82]">
 							{topic.summary}
 						</p>
 
@@ -85,9 +85,9 @@
 					</div>
 
 					<!-- CONTENT -->
-					<div class="min-w-0 max-w-[65ch]">
+					<div class="max-w-[65ch] min-w-0">
 						<div class="space-y-5 text-[#17344A]">
-							{#each topic.content as paragraph}
+							{#each topic.content as paragraph, pIndex (pIndex)}
 								<p class="leading-[1.8]">{paragraph}</p>
 							{/each}
 						</div>
@@ -185,14 +185,19 @@
 					<p class="eyebrow mb-3">Layanan</p>
 					<h2 id="education-next-title">Masih membutuhkan penjelasan?</h2>
 					<p class="mt-3 max-w-[60ch] text-[#687D8A]">
-						Lihat layanan konsultasi untuk informasi lebih lanjut mengenai penggunaan spektrum dan layanan terkait.
+						Lihat layanan konsultasi untuk informasi lebih lanjut mengenai penggunaan spektrum dan
+						layanan terkait.
 					</p>
 				</div>
 
 				<div class="lg:text-right">
-					<Button class="primary-action min-h-11" href="/layanan#konsultasi">
+					<Button class="primary-action group min-h-11" href="/layanan#konsultasi">
 						Layanan konsultasi
-						<ArrowRight size={15} aria-hidden="true" />
+						<ArrowRight
+							size={15}
+							class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+							aria-hidden="true"
+						/>
 					</Button>
 				</div>
 			</div>

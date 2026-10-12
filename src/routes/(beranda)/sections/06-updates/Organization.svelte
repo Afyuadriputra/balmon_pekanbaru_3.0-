@@ -17,8 +17,10 @@
 	</div>
 
 	<!-- Title -->
-	<h2 id="organization-title"
-		class="mt-5 max-w-[470px] text-[clamp(2.6rem,10vw,4.5rem)] leading-[.91] font-semibold tracking-[-.055em] text-[#102F46] lg:text-[clamp(2.8rem,3.9vw,4.5rem)]">
+	<h2
+		id="organization-title"
+		class="mt-5 max-w-[470px] text-[clamp(2.6rem,10vw,4.5rem)] leading-[.91] font-semibold tracking-[-.055em] text-[#102F46] lg:text-[clamp(2.8rem,3.9vw,4.5rem)]"
+	>
 		{data.title.first}
 		<span class="block text-[#1761A0]">{data.title.second}</span>
 	</h2>
@@ -29,9 +31,15 @@
 	</p>
 
 	<!-- CTA -->
-	<Button href={data.action.target.href} variant="outline"
-		class="mt-6 min-h-10 w-fit rounded-full border-[#B8C9D4] bg-transparent px-4 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-white">
+	<Button
+		href={data.action.target.href}
+		variant="outline"
+		class="group mt-6 min-h-10 w-fit rounded-full border-[#B8C9D4] bg-transparent px-4 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-white"
+	>
 		{data.action.label}
-		<ArrowRight size={13} />
+		<ArrowRight
+			size={13}
+			class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+		/>
 	</Button>
 </div>

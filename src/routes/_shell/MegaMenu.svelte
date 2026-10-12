@@ -3,7 +3,10 @@
 	import { ArrowRight } from '@lucide/svelte';
 	import type { NavigationItem } from './data/navigation';
 
-	let { item, isActive }: {
+	let {
+		item,
+		isActive
+	}: {
 		item: NavigationItem;
 		isActive: (href: string) => boolean;
 	} = $props();
@@ -18,8 +21,9 @@
 
 {#if item.children}
 	<NavigationMenu.Content class="absolute top-0 left-0 w-[min(920px,calc(100vw-3rem))]">
-		<div class="grid overflow-hidden rounded-[20px] border border-[#DDE7ED] bg-white shadow-[0_18px_48px_rgba(16,47,70,.09)] lg:grid-cols-[5fr_8fr]">
-
+		<div
+			class="grid overflow-hidden rounded-[20px] border border-[#DDE7ED] bg-white shadow-[0_18px_48px_rgba(16,47,70,.09)] lg:grid-cols-[5fr_8fr]"
+		>
 			<!-- Intro -->
 			<div class="border-b border-[#E3EBF0] p-6 lg:border-r lg:border-b-0 lg:p-7">
 				<span class="block h-0.5 w-6 bg-[#C7942F]" aria-hidden="true"></span>
@@ -28,7 +32,9 @@
 					{item.label}
 				</p>
 
-				<h3 class="mt-2 max-w-[260px] text-[22px] leading-[1.05] font-semibold tracking-[-.04em] text-[#102F46]">
+				<h3
+					class="mt-2 max-w-[260px] text-[22px] leading-[1.05] font-semibold tracking-[-.04em] text-[#102F46]"
+				>
 					{item.label}
 				</h3>
 
@@ -36,8 +42,10 @@
 					{descriptions[item.label] ?? ''}
 				</p>
 
-				<NavigationMenu.Link href={item.href}
-					class="group mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C8D7E0] px-4 text-[10px] font-semibold text-[#123F69] hover:bg-[#F4F8FA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1761A0]/20">
+				<NavigationMenu.Link
+					href={item.href}
+					class="group mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C8D7E0] px-4 text-[10px] font-semibold text-[#123F69] hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
+				>
 					Lihat Semua
 					<ArrowRight size={13} class="transition-transform group-hover:translate-x-0.5" />
 				</NavigationMenu.Link>
@@ -45,21 +53,23 @@
 
 			<!-- Links -->
 			<div class="grid content-center gap-1 p-4 sm:grid-cols-2 lg:p-5">
-				{#each item.children as child}
+				{#each item.children as child (child.label)}
 					<NavigationMenu.Link
 						href={child.href}
 						active={isActive(child.href)}
 						aria-current={isActive(child.href) ? 'page' : undefined}
 						class={[
-							'group grid min-h-[68px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-4 py-3 outline-none transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20',
+							'group grid min-h-[68px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-4 py-3 transition-colors duration-160 outline-none hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30',
 							isActive(child.href) ? 'bg-[#EDF4F8]' : ''
 						]}
 					>
 						<span class="min-w-0">
-							<span class={[
-								'block truncate text-[12px] font-semibold tracking-[-.015em]',
-								isActive(child.href) ? 'text-[#1761A0]' : 'text-[#17344A]'
-							]}>
+							<span
+								class={[
+									'block truncate text-[12px] font-semibold tracking-[-.015em]',
+									isActive(child.href) ? 'text-[#1761A0]' : 'text-[#17344A]'
+								]}
+							>
 								{child.label}
 							</span>
 
@@ -68,8 +78,13 @@
 							</span>
 						</span>
 
-						<span class="grid size-8 place-items-center rounded-full bg-[#EEF4F7] text-[#1761A0] transition-colors group-hover:bg-[#123F69] group-hover:text-white">
-							<ArrowRight size={13} />
+						<span
+							class="grid size-8 place-items-center rounded-full bg-[#EEF4F7] text-[#1761A0] transition-colors duration-160 group-hover:bg-[#123F69] group-hover:text-white"
+						>
+							<ArrowRight
+								size={13}
+								class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+							/>
 						</span>
 					</NavigationMenu.Link>
 				{/each}

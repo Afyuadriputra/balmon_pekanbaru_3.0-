@@ -1,7 +1,7 @@
 <script lang="ts">
 	import '$lib/internal.css';
 	import { Button } from '$lib/components/ui/button';
-	import { ArrowLeft, ExternalLink, Mail, MapPin, Phone } from '@lucide/svelte';
+	import { ArrowLeft, ArrowRight, ExternalLink, Mail, MapPin, Phone } from '@lucide/svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -16,14 +16,17 @@
 
 <div class="internal-page">
 	<div class="page-width">
-
 		<!-- BREADCRUMB -->
 		<nav aria-label="Jejak halaman" class="pt-5 sm:pt-7">
 			<a
 				href="/informasi-publik"
-				class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:text-[#006FB4]"
+				class="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] transition-colors duration-160 hover:text-[#006FB4]"
 			>
-				<ArrowLeft size={16} aria-hidden="true" />
+				<ArrowLeft
+					size={16}
+					class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:-translate-x-0.5 motion-reduce:transform-none"
+					aria-hidden="true"
+				/>
 				Kembali ke Informasi Publik
 			</a>
 		</nav>
@@ -43,7 +46,7 @@
 						href={ppid.source.url}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="primary-action min-h-11"
+						class="primary-action inline-flex min-h-11 items-center gap-2"
 					>
 						Buka ePPID Komdigi
 						<ExternalLink size={16} aria-hidden="true" />
@@ -81,7 +84,7 @@
 				</div>
 
 				<ol class="max-w-[65ch]">
-					{#each ppid.procedures as procedure, index}
+					{#each ppid.procedures as procedure, index (procedure.step)}
 						<li class="grid grid-cols-[3rem_1fr] gap-3 border-b border-[#DCE7EE] py-5 first:pt-0">
 							<span
 								class="flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7EE] text-sm font-semibold text-[#1761A0]"
@@ -109,7 +112,7 @@
 				</div>
 
 				<ul class="max-w-[65ch]">
-					{#each ppid.rights as right, index}
+					{#each ppid.rights as right, index (right)}
 						<li class="grid grid-cols-[2rem_1fr] gap-4 border-b border-[#DCE7EE] py-5 first:pt-0">
 							<span class="text-sm font-semibold text-[#006FB4]" aria-hidden="true">
 								{String(index + 1).padStart(2, '0')}
@@ -146,10 +149,7 @@
 								Email
 							</dt>
 							<dd>
-								<a
-									class="action-link break-all"
-									href={`mailto:${ppid.contact.email}`}
-								>
+								<a class="action-link break-all" href={`mailto:${ppid.contact.email}`}>
 									{ppid.contact.email}
 								</a>
 							</dd>
@@ -179,22 +179,22 @@
 							href={ppid.source.url}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="primary-action min-h-11"
+							class="primary-action inline-flex min-h-11 items-center gap-2"
 						>
 							Buka layanan resmi
 							<ExternalLink size={16} aria-hidden="true" />
 						</Button>
 
-						<a
-							href="/kontak"
-							class="inline-flex min-h-11 items-center font-semibold text-[#1761A0] hover:underline"
-						>
+						<a href="/kontak" class="action-link group">
 							Kontak Balmon Pekanbaru
+							<ArrowRight
+								class="size-3.5 transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+								aria-hidden="true"
+							/>
 						</a>
 					</div>
 				</div>
 			</div>
 		</section>
-
 	</div>
 </div>

@@ -1,27 +1,38 @@
 <script lang="ts">
 	import '$lib/internal.css';
-	import { ArrowLeft, ArrowUpRight, ExternalLink } from '@lucide/svelte';
+	import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from '@lucide/svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const formatDate = (value: string) =>
-		new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })
-			.format(new Date(`${value}T00:00:00`));
+		new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+			new Date(`${value}T00:00:00`)
+		);
 </script>
 
 <svelte:head>
 	<title>Berita & Kegiatan | Balmon Pekanbaru</title>
-	<meta name="description" content="Berita dan publikasi resmi terkait spektrum frekuensi radio dan layanan infrastruktur digital." />
+	<meta
+		name="description"
+		content="Berita dan publikasi resmi terkait spektrum frekuensi radio dan layanan infrastruktur digital."
+	/>
 </svelte:head>
 
 <div class="internal-page">
 	<div class="page-width">
-
 		<!-- BREADCRUMB -->
 		<nav class="pt-5 sm:pt-7" aria-label="Jejak halaman">
-			<a href="/publikasi" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] hover:text-[#006FB4]">
-				<ArrowLeft size={16} aria-hidden="true" /> Kembali ke Publikasi
+			<a
+				href="/publikasi"
+				class="group inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#1761A0] transition-colors duration-160 hover:text-[#006FB4]"
+			>
+				<ArrowLeft
+					size={16}
+					class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:-translate-x-0.5 motion-reduce:transform-none"
+					aria-hidden="true"
+				/>
+				Kembali ke Publikasi
 			</a>
 		</nav>
 
@@ -31,14 +42,19 @@
 
 			<div class="max-w-[65ch]">
 				<h1>Berita & Kegiatan</h1>
-				<p class="intro">Berita resmi mengenai pengawasan spektrum, pelayanan publik, organisasi, dan perkembangan infrastruktur digital.</p>
+				<p class="intro">
+					Berita resmi mengenai pengawasan spektrum, pelayanan publik, organisasi, dan perkembangan
+					infrastruktur digital.
+				</p>
 			</div>
 		</header>
 
 		<!-- ARCHIVE -->
 		<section class="border-t border-[#DCE7EE]" aria-label="Daftar berita">
-			{#each data.articles as article, index}
-				<article class="grid gap-5 border-b border-[#DCE7EE] py-7 sm:py-8 lg:grid-cols-[5fr_8fr] lg:gap-10">
+			{#each data.articles as article, index (article.id)}
+				<article
+					class="grid gap-5 border-b border-[#DCE7EE] py-7 sm:py-8 lg:grid-cols-[5fr_8fr] lg:gap-10"
+				>
 					<div>
 						{#if article.image}
 							<a
@@ -68,14 +84,24 @@
 						<p class="meta">{article.category} · {formatDate(article.publishedAt)}</p>
 
 						<h2 class="mt-3 !text-xl sm:!text-2xl">
-							<a href={`/publikasi/berita/${article.slug}`} class="hover:text-[#006FB4]">{article.title}</a>
+							<a href={`/publikasi/berita/${article.slug}`} class="hover:text-[#006FB4]"
+								>{article.title}</a
+							>
 						</h2>
 
 						<p class="mt-3 max-w-[65ch] text-[#687D8A]">{article.excerpt}</p>
 
 						<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-							<a class="action-link inline-flex items-center gap-1.5" href={`/publikasi/berita/${article.slug}`}>
-								Baca artikel <ArrowUpRight size={14} aria-hidden="true" />
+							<a
+								class="action-link group inline-flex items-center gap-1.5"
+								href={`/publikasi/berita/${article.slug}`}
+							>
+								Baca artikel
+								<ArrowUpRight
+									size={14}
+									class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transform-none"
+									aria-hidden="true"
+								/>
 							</a>
 
 							<a
@@ -93,21 +119,34 @@
 			{:else}
 				<div class="py-12">
 					<h2>Belum ada berita tersedia</h2>
-					<p class="mt-2 text-[#687D8A]">Publikasi akan ditampilkan setelah sumber resmi tersedia.</p>
+					<p class="mt-2 text-[#687D8A]">
+						Publikasi akan ditampilkan setelah sumber resmi tersedia.
+					</p>
 				</div>
 			{/each}
 		</section>
 
 		<!-- NEXT ACTION -->
-		<section class="grid items-end gap-6 border-t border-[#DCE7EE] py-10 sm:py-12 lg:grid-cols-[8fr_5fr]">
+		<section
+			class="grid items-end gap-6 border-t border-[#DCE7EE] py-10 sm:py-12 lg:grid-cols-[8fr_5fr]"
+		>
 			<div>
 				<p class="eyebrow mb-3">Literasi publik</p>
 				<h2>Pelajari penggunaan spektrum</h2>
-				<p class="mt-3 max-w-[58ch] text-[#687D8A]">Pahami konsep dan aturan penggunaan spektrum melalui materi berbasis sumber resmi.</p>
+				<p class="mt-3 max-w-[58ch] text-[#687D8A]">
+					Pahami konsep dan aturan penggunaan spektrum melalui materi berbasis sumber resmi.
+				</p>
 			</div>
 
 			<div class="lg:text-right">
-				<a class="action-link" href="/edukasi">Buka materi edukasi</a>
+				<a class="action-link group" href="/edukasi">
+					Buka materi edukasi
+					<ArrowRight
+						size={14}
+						class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transform-none"
+						aria-hidden="true"
+					/>
+				</a>
 			</div>
 		</section>
 	</div>

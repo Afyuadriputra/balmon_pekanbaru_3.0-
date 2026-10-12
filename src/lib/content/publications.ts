@@ -65,8 +65,7 @@ const remoteImage = (src: string, alt: string): ImageMedia => ({
 	height: IMAGE_HEIGHT
 });
 
-const placeholderImage = (alt: string): ImageMedia =>
-	fileImage(PLACEHOLDER_16_9, alt);
+export const placeholderImage = (alt: string): ImageMedia => fileImage(PLACEHOLDER_16_9, alt);
 
 export const featuredSpectrumVideo: VideoMedia & { id: string; eyebrow: string } = {
 	id: 'j7YUD0ZfuRw',
@@ -91,7 +90,8 @@ export const newsArticles: readonly NewsArticle[] = [
 	{
 		id: 'news-gnss-2026',
 		slug: 'mitigasi-gangguan-gnss-keselamatan-penerbangan',
-		title: 'Komdigi, Kemhan, dan TNI AU Perkuat Mitigasi Gangguan GNSS untuk Keselamatan Penerbangan',
+		title:
+			'Komdigi, Kemhan, dan TNI AU Perkuat Mitigasi Gangguan GNSS untuk Keselamatan Penerbangan',
 		excerpt:
 			'Komdigi bersama Kemhan dan TNI AU melakukan pengujian teknis untuk memperkuat mitigasi gangguan spektrum pada layanan GNSS.',
 		content: [
@@ -104,7 +104,7 @@ export const newsArticles: readonly NewsArticle[] = [
 			'https://infradigital.komdigi.go.id/berita-komdigi-kemhan-dan-tni-au-perkuat-mitigasi-gangguan-gnss-untuk-keselamatan-penerbangan-27-6862'
 		),
 		image: remoteImage(
-			'https://postel.go.id/uploads/pages/20261006080955-GNSS_1.jpg',	
+			'https://postel.go.id/uploads/pages/20261006080955-GNSS_1.jpg',
 			'Mitigasi gangguan GNSS untuk keselamatan penerbangan'
 		),
 		featured: true,
@@ -355,9 +355,7 @@ export const educationTopics: readonly EducationTopic[] = [
 			'Pengujian dan sertifikasi membantu menjaga interoperabilitas serta mengurangi risiko gangguan ketika perangkat digunakan pada jaringan telekomunikasi.'
 		],
 		icon: 'shield-check',
-		source: djid(
-			'https://infradigital.komdigi.go.id/artikel-hasil-survey-pelayanan-publik-1-2233'
-		),
+		source: djid('https://infradigital.komdigi.go.id/artikel-hasil-survey-pelayanan-publik-1-2233'),
 		image: remoteImage(
 			'https://sertifikatsdppi.id/wp-content/uploads/2023/02/foto-untuk-diisi-artikel-Tarif-1024x576.png',
 			'Ilustrasi sertifikasi perangkat telekomunikasi'

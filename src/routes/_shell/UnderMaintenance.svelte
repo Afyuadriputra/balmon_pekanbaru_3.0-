@@ -32,10 +32,7 @@
 <svelte:head>
 	<title>{title} · Balmon Pekanbaru</title>
 
-	<meta
-		name="description"
-		content={description}
-	/>
+	<meta name="description" content={description} />
 </svelte:head>
 
 <section
@@ -51,9 +48,7 @@
 
 		<div class="order-2 lg:order-1">
 			<!-- Eyebrow -->
-			<p
-				class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]"
-			>
+			<p class="text-[9px] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[10px]">
 				{statusLabel}
 			</p>
 
@@ -66,9 +61,7 @@
 			</h1>
 
 			<!-- Description -->
-			<p
-				class="mt-5 max-w-[440px] text-[13px] leading-6 text-[#657985] sm:text-[14px]"
-			>
+			<p class="mt-5 max-w-[440px] text-[13px] leading-6 text-[#657985] sm:text-[14px]">
 				{description}
 			</p>
 
@@ -79,7 +72,7 @@
 			<div class="mt-6 flex flex-wrap items-center gap-3">
 				<a
 					href="/"
-					class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#123F69] px-5 text-[12px] font-semibold text-white transition duration-200 hover:bg-[#0B3154] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01AFEE]/30 focus-visible:ring-offset-2 sm:min-h-12 sm:text-[13px]"
+					class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#123F69] px-5 text-[12px] font-semibold text-white transition duration-200 hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-[#01AFEE]/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12 sm:text-[13px]"
 				>
 					Kembali ke Beranda
 				</a>
@@ -87,16 +80,14 @@
 				<button
 					type="button"
 					onclick={goBack}
-					class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#CCD9E0] bg-transparent px-5 text-[12px] font-semibold text-[#536671] transition duration-200 hover:border-[#174F82] hover:text-[#174F82] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01AFEE]/25 focus-visible:ring-offset-2 sm:min-h-12 sm:text-[13px]"
+					class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#CCD9E0] bg-transparent px-5 text-[12px] font-semibold text-[#536671] transition duration-200 hover:border-[#174F82] hover:text-[#174F82] focus-visible:ring-2 focus-visible:ring-[#01AFEE]/25 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12 sm:text-[13px]"
 				>
 					Kembali
 				</button>
 			</div>
 
 			<!-- Brand -->
-			<p
-				class="mt-8 text-[8px] font-semibold tracking-[0.16em] text-[#9AA6AD] uppercase"
-			>
+			<p class="mt-8 text-[8px] font-semibold tracking-[0.16em] text-[#9AA6AD] uppercase">
 				Balmon Pekanbaru · KOMDIGI
 			</p>
 		</div>
@@ -106,9 +97,7 @@
 		===================================================== -->
 
 		<div class="order-1 lg:order-2">
-			<div
-				class="relative overflow-hidden rounded-[18px] bg-[#E8EEF2]"
-			>
+			<div class="relative overflow-hidden rounded-[18px] bg-[#E8EEF2]">
 				<video
 					class="block aspect-[16/10] w-full object-cover"
 					src="/maintanance.mp4"
@@ -123,15 +112,11 @@
 
 			<!-- Caption -->
 			<div class="mt-3 flex items-center justify-between">
-				<p
-					class="text-[8px] font-medium tracking-[0.12em] text-[#89979F] uppercase"
-				>
+				<p class="text-[8px] font-medium tracking-[0.12em] text-[#89979F] uppercase">
 					Balmon Pekanbaru
 				</p>
 
-				<p
-					class="text-[8px] font-medium tracking-[0.08em] text-[#A1ADB4] uppercase"
-				>
+				<p class="text-[8px] font-medium tracking-[0.08em] text-[#A1ADB4] uppercase">
 					Currently updating
 				</p>
 			</div>

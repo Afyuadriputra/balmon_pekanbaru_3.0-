@@ -18,17 +18,23 @@
 		const target = new URL(href, page.url);
 		if (target.pathname !== page.url.pathname) return false;
 		if (target.hash) return target.hash === page.url.hash;
-		if (target.search) return browser && [...target.searchParams].every(([key, value]) => page.url.searchParams.get(key) === value);
+		if (target.search)
+			return (
+				browser &&
+				[...target.searchParams].every(([key, value]) => page.url.searchParams.get(key) === value)
+			);
 		return !page.url.hash && (!browser || !page.url.searchParams.has('kategori'));
 	}
 
 	function isItemActive(item: (typeof navigation)[number]) {
 		const path = page.url.pathname;
 		if (item.href === '/') return path === '/';
-		return path === item.href || path.startsWith(item.href + '/') ||
-			(item.href === '/publikasi' && path === '/edukasi');
+		return (
+			path === item.href ||
+			path.startsWith(item.href + '/') ||
+			(item.href === '/publikasi' && path === '/edukasi')
+		);
 	}
-
 </script>
 
 <header
@@ -51,13 +57,9 @@
 
 		<!-- Navigation -->
 		<div class="ml-auto flex min-w-0 items-center gap-4">
-			<NavigationMenu.Root
-				class="relative"
-				delayDuration={120}
-				skipDelayDuration={200}
-			>
+			<NavigationMenu.Root class="relative" delayDuration={120} skipDelayDuration={200}>
 				<NavigationMenu.List class="flex items-center gap-0.5">
-					{#each navigation as item}
+					{#each navigation as item (item.label)}
 						<NavigationMenu.Item value={item.label}>
 							{#if item.children}
 								<NavigationMenu.Trigger
@@ -67,13 +69,9 @@
 
 										heroMode
 											? 'text-white/72 hover:bg-white/10 hover:text-white focus-visible:ring-white/30 data-[state=open]:bg-white/10 data-[state=open]:text-white'
-											: 'text-[#526775] hover:bg-[#F3F7F9] hover:text-[#123F69] focus-visible:ring-[#1761A0]/20 data-[state=open]:bg-[#F1F6F9] data-[state=open]:text-[#123F69]',
+											: 'text-[#526775] hover:bg-[#F3F7F9] hover:text-[#123F69] focus-visible:ring-[#006FB4]/30 data-[state=open]:bg-[#F1F6F9] data-[state=open]:text-[#123F69]',
 
-										isItemActive(item)
-											? heroMode
-												? 'text-white'
-												: 'text-[#123F69]'
-											: ''
+										isItemActive(item) ? (heroMode ? 'text-white' : 'text-[#123F69]') : ''
 									]}
 								>
 									{item.label}
@@ -81,7 +79,7 @@
 									<ChevronDown
 										size={14}
 										strokeWidth={1.8}
-										class="transition-transform duration-150 group-data-[state=open]:rotate-180"
+										class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-data-[state=open]:rotate-180 motion-reduce:transition-none"
 									/>
 
 									{#if isItemActive(item)}
@@ -105,11 +103,7 @@
 											? 'text-white/72 hover:bg-white/10 hover:text-white focus-visible:ring-white/30'
 											: 'text-[#526775] hover:bg-[#F3F7F9] hover:text-[#123F69] focus-visible:ring-[#1761A0]/20',
 
-										isActive(item.href)
-											? heroMode
-												? 'text-white'
-												: 'text-[#123F69]'
-											: ''
+										isActive(item.href) ? (heroMode ? 'text-white' : 'text-[#123F69]') : ''
 									]}
 								>
 									{item.label}
@@ -127,9 +121,7 @@
 				</NavigationMenu.List>
 
 				<!-- Mega viewport -->
-				<div
-					class="absolute top-full left-1/2 z-[70] -translate-x-1/2 pt-2"
-				>
+				<div class="absolute top-full left-1/2 z-[70] -translate-x-1/2 pt-2">
 					<NavigationMenu.Viewport
 						class="relative h-[var(--bits-navigation-menu-viewport-height)] w-[var(--bits-navigation-menu-viewport-width)] origin-top overflow-hidden rounded-[20px] transition-[width,height] duration-200"
 					/>

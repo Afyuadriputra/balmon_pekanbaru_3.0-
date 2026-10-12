@@ -15,10 +15,8 @@
 	title="Beranda"
 	class={[
 		'group flex min-h-11 min-w-0 items-center gap-3 rounded-lg',
-		'focus-visible:outline-none focus-visible:ring-2',
-		heroMode
-			? 'focus-visible:ring-white/35'
-			: 'focus-visible:ring-[#1761A0]/25'
+		'focus-visible:ring-2 focus-visible:outline-none',
+		heroMode ? 'focus-visible:ring-white/35' : 'focus-visible:ring-[#1761A0]/25'
 	]}
 >
 	<!-- Logo -->
@@ -54,26 +52,26 @@
 			KOMDIGI
 		</span>
 
-{#if compact}
-	<div
-		class={[
-			'max-w-[180px] leading-[1.15] transition-colors duration-300',
-			heroMode ? 'text-white' : 'text-[#17344A]'
-		]}
-	>
-		<span class="block text-[10px] font-semibold tracking-[-0.01em]">
-			Balai Monitor Spektrum Frekuensi Radio
-		</span>
+		{#if compact}
+			<div
+				class={[
+					'max-w-[180px] leading-[1.15] transition-colors duration-300',
+					heroMode ? 'text-white' : 'text-[#17344A]'
+				]}
+			>
+				<span class="block text-[10px] font-semibold tracking-[-0.01em]">
+					Balai Monitor Spektrum Frekuensi Radio
+				</span>
 
-		<span
-			class={[
-				'mt-0.5 block text-[9px] font-medium tracking-[0.01em]',
-				heroMode ? 'text-white/60' : 'text-[#607482]'
-			]}
-		>
-			Kelas I Pekanbaru
-		</span>
-	</div>
+				<span
+					class={[
+						'mt-0.5 block text-[9px] font-medium tracking-[0.01em]',
+						heroMode ? 'text-white/60' : 'text-[#607482]'
+					]}
+				>
+					Kelas I Pekanbaru
+				</span>
+			</div>
 		{:else}
 			<span
 				class={[
