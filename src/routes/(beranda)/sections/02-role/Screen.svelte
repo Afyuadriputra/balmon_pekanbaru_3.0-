@@ -17,7 +17,7 @@
 <section
 	id="about"
 	aria-labelledby="about-title"
-	class="overflow-x-clip bg-[#F8FBFD] px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-14 xl:py-16"
+	class="overflow-x-clip bg-[#F8FBFD] px-4 py-8 [contain-intrinsic-size:1100px] [content-visibility:auto] sm:px-6 sm:py-12 lg:px-8 lg:py-14 xl:py-16"
 >
 	<div class="mx-auto w-full max-w-[1280px] min-w-0">
 		<!-- 03. Institutional overview -->

@@ -60,29 +60,32 @@
 	$effect(() => {
 		const pathname = page.url.pathname;
 		let observer: IntersectionObserver | undefined;
-		let frame = 0;
 
-		heroMode = pathname === '/';
-		if (pathname !== '/') return;
+		const isHome = pathname === '/';
+		if (heroMode !== isHome) {
+			heroMode = isHome;
+		}
+		if (!isHome) return;
 
-		frame = requestAnimationFrame(() => {
-			const hero = document.querySelector<HTMLElement>('#hero');
+		const hero = document.querySelector<HTMLElement>('#hero');
+		if (!hero) {
+			heroMode = false;
+			return;
+		}
 
-			if (!hero) {
-				heroMode = false;
-				return;
-			}
+		observer = new IntersectionObserver(
+			([entry]) => {
+				const isHero = entry.isIntersecting && entry.intersectionRatio > 0.08;
+				if (heroMode !== isHero) {
+					heroMode = isHero;
+				}
+			},
+			{ threshold: [0, 0.08, 1] }
+		);
 
-			observer = new IntersectionObserver(
-				([entry]) => (heroMode = entry.isIntersecting && entry.intersectionRatio > 0.08),
-				{ threshold: [0, 0.08, 1] }
-			);
-
-			observer.observe(hero);
-		});
+		observer.observe(hero);
 
 		return () => {
-			cancelAnimationFrame(frame);
 			observer?.disconnect();
 		};
 	});

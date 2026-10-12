@@ -15,6 +15,22 @@
 <svelte:head>
 	<title>{data.meta.title}</title>
 	<meta name="description" content={data.meta.description} />
+	<link
+		rel="preload"
+		as="image"
+		type="image/webp"
+		href={data.intro.hero.background.mobile.source.src}
+		media="(max-width: 767px)"
+		fetchpriority="high"
+	/>
+	<link
+		rel="preload"
+		as="image"
+		type="image/webp"
+		href={data.intro.hero.background.desktop.source.src}
+		media="(min-width: 768px)"
+		fetchpriority="high"
+	/>
 </svelte:head>
 
 <IntroScreen data={data.intro} />

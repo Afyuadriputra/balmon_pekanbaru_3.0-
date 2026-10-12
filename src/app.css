@@ -3,8 +3,6 @@
 @import 'shadcn-svelte/tailwind.css';
 
 @custom-variant dark (&:is(.dark *));
-@plugin '@tailwindcss/forms';
-@plugin '@tailwindcss/typography';
 
 html {
 	font-family: var(--font-primary);
@@ -167,8 +165,12 @@ body {
 }
 
 @layer base {
-	* {
-		@apply border-border outline-ring/50;
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--border, currentColor);
 	}
 	body {
 		@apply bg-background text-foreground;

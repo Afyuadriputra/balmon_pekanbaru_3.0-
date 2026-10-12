@@ -30,7 +30,9 @@
 	}
 </script>
 
-<footer class="overflow-hidden bg-[#07345C] text-white">
+<footer
+	class="overflow-hidden bg-[#07345C] text-white [contain-intrinsic-size:350px] [content-visibility:auto]"
+>
 	<!-- =====================================================
 		CTA IMAGE BANNER
 		RATIO BACKGROUND: ± 6.4 : 1

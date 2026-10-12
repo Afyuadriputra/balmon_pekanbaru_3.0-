@@ -1,4 +1,3 @@
-import { animate, inView } from 'motion';
 import { motionConfig, reducedMotionQuery } from '../motion/config';
 
 type RevealOptions = {
@@ -7,67 +6,62 @@ type RevealOptions = {
 };
 
 export function reveal(node: HTMLElement, options: RevealOptions = {}) {
+	if (typeof window === 'undefined') return;
 	const media = window.matchMedia(reducedMotionQuery);
 	if (media.matches) return;
 
-	const originalOpacity = node.style.opacity;
-	const originalTransform = node.style.transform;
-	const originalTransition = node.style.transition;
-	let animation: ReturnType<typeof animate> | undefined;
-	let stopObserving = () => {};
+	let animation: { stop: () => void } | undefined;
 	let disposed = false;
 
-	const restore = () => {
-		node.style.opacity = originalOpacity;
-		node.style.transform = originalTransform;
-		node.style.transition = originalTransition;
-	};
-
 	const revealNow = () => {
+		observer.disconnect();
 		animation?.stop();
-		stopObserving();
-		restore();
+		node.style.opacity = '';
+		node.style.transform = '';
+		node.style.transition = '';
 	};
 
-	const onPreferenceChange = (event: MediaQueryListEvent) => {
-		if (event.matches) revealNow();
-	};
-	media.addEventListener('change', onPreferenceChange);
-	node.addEventListener('focusin', revealNow);
+	node.addEventListener('focusin', revealNow, { once: true });
 
-	node.style.opacity = '0';
-	node.style.transform = `translateY(${options.distance ?? motionConfig.distance}px)`;
-	node.style.transition = 'none';
+	const observer = new IntersectionObserver(
+		async ([entry]) => {
+			if (!entry?.isIntersecting) return;
+			observer?.disconnect();
+			if (disposed) return;
 
-	stopObserving = inView(
-		node,
-		() => {
-			animation = animate(
-				node,
-				{ opacity: 1, transform: 'translateY(0px)' },
-				{
-					duration: options.duration ?? motionConfig.duration,
-					ease: motionConfig.ease
-				}
-			);
-			void animation.then(
-				() => {
-					if (!disposed) restore();
-				},
-				() => {}
-			);
+			// Set initial offset right before animation starts to avoid layout thrashing on initial load
+			node.style.opacity = '0';
+			node.style.transform = `translateY(${options.distance ?? motionConfig.distance}px)`;
+			node.style.transition = 'none';
+
+			try {
+				const { animate } = await import('motion');
+				if (disposed) return;
+				animation = animate(
+					node,
+					{ opacity: 1, transform: 'translateY(0px)' },
+					{
+						duration: options.duration ?? motionConfig.duration,
+						ease: motionConfig.ease
+					}
+				);
+				await animation;
+				if (!disposed) revealNow();
+			} catch {
+				revealNow();
+			}
 		},
-		{ amount: 0.15 }
+		{ threshold: 0.1, rootMargin: '50px' }
 	);
+
+	observer.observe(node);
 
 	return {
 		destroy() {
 			disposed = true;
-			stopObserving();
+			observer.disconnect();
 			animation?.stop();
-			media.removeEventListener('change', onPreferenceChange);
-			node.removeEventListener('focusin', revealNow);
-			restore();
+			revealNow();
 		}
 	};
 }

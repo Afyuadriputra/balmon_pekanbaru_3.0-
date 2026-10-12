@@ -23,7 +23,7 @@
 <section
 	id="services"
 	aria-labelledby="services-title"
-	class="overflow-hidden bg-[#F8FBFD] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20"
+	class="overflow-hidden bg-[#F8FBFD] px-4 py-10 [contain-intrinsic-size:1000px] [content-visibility:auto] sm:px-6 sm:py-14 lg:px-8 lg:py-20"
 >
 	<div class="mx-auto max-w-[1280px]">
 		<!-- Intro & Featured: Golden Ratio -->
