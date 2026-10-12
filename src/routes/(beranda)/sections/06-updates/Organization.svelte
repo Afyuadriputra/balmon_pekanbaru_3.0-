@@ -34,7 +34,7 @@
 	<Button
 		href={data.action.target.href}
 		variant="outline"
-		class="group mt-6 min-h-10 w-fit rounded-full border-[#B8C9D4] bg-transparent px-4 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-white"
+		class="group mt-6 min-h-11 w-fit rounded-full border-[#B8C9D4] bg-transparent px-4 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-white"
 	>
 		{data.action.label}
 		<ArrowRight

@@ -82,7 +82,7 @@
 							{action.label}
 						</h3>
 
-						<p class="mt-1 line-clamp-2 text-[8px] leading-[1.45] text-[#71838E] sm:text-[9px]">
+						<p class="mt-1 line-clamp-2 text-[8px] leading-[1.45] text-[#546673] sm:text-[9px]">
 							{action.description}
 						</p>
 					</div>
@@ -115,7 +115,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					variant="outline"
-					class="group mt-auto min-h-9 w-fit rounded-full border-[#B8C9D4] px-3.5 text-[9px] font-semibold text-[#123F69] shadow-none hover:bg-[#F3F7F9]"
+					class="group mt-auto min-h-11 w-fit rounded-full border-[#B8C9D4] px-3.5 text-[9px] font-semibold text-[#123F69] shadow-none hover:bg-[#F3F7F9]"
 				>
 					{data.address.directions}
 					<ArrowRight
@@ -152,11 +152,11 @@
 							Lokasi kantor
 						</h3>
 
-						<p class="mt-1 text-[10px] text-[#71838E]">Pekanbaru, Riau</p>
+						<p class="mt-1 text-[10px] text-[#546673]">Pekanbaru, Riau</p>
 
 						<Button
 							onclick={() => (mapLoaded = true)}
-							class="mt-5 h-10 rounded-full bg-[#123F69] px-4 text-[9px] font-semibold text-white shadow-none hover:bg-[#0B3154]"
+							class="mt-5 min-h-11 h-11 rounded-full bg-[#123F69] px-4 text-[9px] font-semibold text-white shadow-none hover:bg-[#0B3154]"
 						>
 							{data.mapAction}
 						</Button>
@@ -177,7 +177,7 @@
 				href={data.googleMapsTarget.href}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="group absolute right-3 bottom-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-[#123F69] px-3.5 text-[9px] font-semibold text-white transition-colors hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+				class="group absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#123F69] px-3.5 text-[9px] font-semibold text-white transition-colors hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
 			>
 				{data.openMapLabel}
 				<ArrowUpRight
@@ -194,8 +194,8 @@
 					{data.contactHeading}
 				</p>
 
-				<div class="mt-4 space-y-3">
-					<a href={data.phone.href} class="group flex items-center gap-3">
+				<div class="mt-4 space-y-2">
+					<a href={data.phone.href} class="group flex min-h-11 items-center gap-3 py-1">
 						<span
 							class="grid size-8 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
 						>
@@ -206,7 +206,7 @@
 						</span>
 					</a>
 
-					<a href={data.email.href} class="group flex min-w-0 items-center gap-3">
+					<a href={data.email.href} class="group flex min-h-11 min-w-0 items-center gap-3 py-1">
 						<span
 							class="grid size-8 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"
 						>
@@ -221,7 +221,7 @@
 						href={data.instagram.target.href}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="group flex min-w-0 items-center gap-3"
+						class="group flex min-h-11 min-w-0 items-center gap-3 py-1"
 					>
 						<span
 							class="grid size-8 shrink-0 place-items-center rounded-full bg-[#EDF5FA] text-[#1761A0]"

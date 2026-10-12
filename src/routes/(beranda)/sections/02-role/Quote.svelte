@@ -68,7 +68,7 @@
 				href={source.url}
 				target="_blank"
 				rel="external noopener noreferrer"
-				class="inline-flex items-start gap-1 text-xs leading-[1.45] font-semibold text-[#174F82] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] sm:text-[13px]"
+				class="inline-flex min-h-11 items-center gap-1 py-1 text-xs leading-[1.45] font-semibold text-[#174F82] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] sm:text-[13px]"
 			>
 				Sumber data: {source.documentName}
 

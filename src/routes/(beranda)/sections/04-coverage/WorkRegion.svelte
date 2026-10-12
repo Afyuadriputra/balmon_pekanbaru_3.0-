@@ -214,7 +214,7 @@
 	</div>
 
 	<!-- 04. OFFICIAL SOURCE -->
-	<div class="flex items-start gap-3 rounded-xl border border-[#DCE7EE] bg-white p-4">
+	<div class="relative isolate flex items-start gap-3 rounded-xl border border-[#DCE7EE] bg-white p-4">
 		<FileText size={20} class="mt-0.5 shrink-0 text-[#006FB4]" aria-hidden="true" />
 		<div class="min-w-0 text-[11px] leading-[1.6] text-[#526977]">
 			<p>

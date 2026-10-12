@@ -25,7 +25,7 @@
 		target={data.action.target.type === 'external' ? '_blank' : undefined}
 		rel={data.action.target.type === 'external' ? 'noopener noreferrer' : undefined}
 		download={data.action.target.type === 'file' && data.action.target.download ? true : undefined}
-		class="group inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 text-[9px] font-bold text-[#174F82] transition-[background-color,color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:bg-[#EAF4F9] focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none"
+		class="group inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-[9px] font-bold text-[#174F82] transition-[background-color,color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:bg-[#EAF4F9] focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none"
 	>
 		<span>{data.action.label}</span>
 

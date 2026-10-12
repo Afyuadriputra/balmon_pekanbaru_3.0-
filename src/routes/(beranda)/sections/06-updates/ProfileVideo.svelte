@@ -14,7 +14,6 @@
 			href={data.source.url}
 			target="_blank"
 			rel="noopener noreferrer"
-			aria-label={data.ariaLabel}
 			class="relative block aspect-[16/10] overflow-hidden focus-visible:ring-2
 				focus-visible:ring-white focus-visible:outline-none focus-visible:ring-inset
 				sm:aspect-[16/8] xl:h-full xl:min-h-[390px]"

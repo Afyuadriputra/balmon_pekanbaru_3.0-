@@ -25,7 +25,7 @@
 				</h3>
 				<p class="mt-1 text-xs leading-[1.6] text-[#607482]">{data.description}</p>
 			</div>
-			<span class="text-[11px] font-medium text-[#8294A2]"
+			<span class="text-[11px] font-medium text-[#526977]"
 				>{data.items.length} Sumber Informasi</span
 			>
 		</div>

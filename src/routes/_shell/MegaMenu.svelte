@@ -38,13 +38,13 @@
 					{item.label}
 				</h3>
 
-				<p class="mt-3 max-w-[280px] text-[11px] leading-[1.6] text-[#687D8A]">
+				<p class="mt-3 max-w-[280px] text-[11px] leading-[1.6] text-[#4E6573]">
 					{descriptions[item.label] ?? ''}
 				</p>
 
 				<NavigationMenu.Link
 					href={item.href}
-					class="group mt-6 inline-flex min-h-10 items-center gap-2 rounded-full border border-[#C8D7E0] px-4 text-[10px] font-semibold text-[#123F69] hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
+					class="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#C8D7E0] px-4 text-[10px] font-semibold text-[#123F69] hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
 				>
 					Lihat Semua
 					<ArrowRight size={13} class="transition-transform group-hover:translate-x-0.5" />

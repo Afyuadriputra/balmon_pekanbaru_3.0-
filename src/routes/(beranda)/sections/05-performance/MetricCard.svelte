@@ -27,7 +27,7 @@
 			>
 				<Icon size={19} strokeWidth={1.8} />
 			</span>
-			<span class="text-right text-[10px] font-semibold tracking-wide text-[#8294A2]">{meta}</span>
+			<span class="text-right text-[10px] font-semibold tracking-wide text-[#526977]">{meta}</span>
 		</div>
 
 		<div class="mt-auto pt-4">

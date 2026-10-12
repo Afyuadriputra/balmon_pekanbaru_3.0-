@@ -52,7 +52,6 @@
 		<Button
 			href={data.target.href}
 			variant="secondary"
-			aria-label={data.ariaLabel}
 			class="group/btn min-h-11 w-full shrink-0 rounded-lg bg-white px-5 text-xs font-semibold text-[#102F46] shadow-none hover:bg-[#E8F3FB] sm:w-fit"
 		>
 			{data.actionLabel}

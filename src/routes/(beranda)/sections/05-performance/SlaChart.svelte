@@ -70,7 +70,7 @@
 			</div>
 
 			<figcaption
-				class="mt-3 border-t border-[#EDF2F6] pt-3 text-[11px] leading-[1.6] text-[#71838E]"
+				class="mt-3 border-t border-[#EDF2F6] pt-3 text-[11px] leading-[1.6] text-[#526977]"
 			>
 				Ilustrasi visual kurva operasional. Nilai persentase masing-masing bulan belum tersedia pada
 				data grafik ini.

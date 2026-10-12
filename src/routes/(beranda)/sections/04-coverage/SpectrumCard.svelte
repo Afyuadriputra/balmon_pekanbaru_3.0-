@@ -23,7 +23,6 @@
 	target={target.type === 'external' ? '_blank' : undefined}
 	rel={target.type === 'external' ? 'noopener noreferrer' : undefined}
 	download={target.type === 'file' && target.download ? true : undefined}
-	aria-label={`${item.label} — pelajari tugas dan fungsi Balmon`}
 	class="group block h-full min-w-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4]"
 >
 	<Card.Root

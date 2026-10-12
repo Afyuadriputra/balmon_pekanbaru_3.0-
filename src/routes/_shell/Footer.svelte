@@ -106,7 +106,7 @@
 							target={social.href.startsWith('http') ? '_blank' : undefined}
 							rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
 							aria-label={social.label}
-							class="grid size-7 place-items-center rounded-full text-white/65 transition-[background-color,color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none"
+							class="grid size-10 place-items-center rounded-full text-white/65 transition-[background-color,color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none"
 						>
 							{#if social.type === 'instagram'}
 								<!-- Instagram SVG -->
@@ -149,10 +149,10 @@
 					type="button"
 					onclick={scrollToTop}
 					aria-label="Kembali ke atas"
-					class="group grid size-9 shrink-0 place-items-center rounded-lg bg-white text-[#174F82] shadow-[0_4px_15px_rgba(0,0,0,.12)] transition-[background-color,transform,box-shadow] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:-translate-y-0.5 hover:bg-[#F1F8FC] focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07345C] focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none sm:size-10"
+					class="group grid size-11 shrink-0 place-items-center rounded-lg bg-white text-[#174F82] shadow-[0_4px_15px_rgba(0,0,0,.12)] transition-[background-color,transform,box-shadow] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:-translate-y-0.5 hover:bg-[#F1F8FC] focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#07345C] focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none"
 				>
 					<ArrowUp
-						size={16}
+						size={18}
 						strokeWidth={1.8}
 						class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:-translate-y-0.5 motion-reduce:transition-none"
 					/>

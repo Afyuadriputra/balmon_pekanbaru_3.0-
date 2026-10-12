@@ -14,7 +14,6 @@
 	<a
 		href={item.target.href}
 		data-sveltekit-preload-data="hover"
-		aria-label={`Baca ${item.title}`}
 		class="grid h-full grid-rows-[auto_1fr] focus-visible:ring-2 focus-visible:ring-[#1761A0]/40
 			focus-visible:outline-none focus-visible:ring-inset
 			xl:grid-cols-[5fr_8fr] xl:grid-rows-1"
@@ -35,7 +34,7 @@
 		<!-- 02 / CONTENT -->
 		<Card.Content class="flex min-w-0 flex-col justify-between gap-4 p-4">
 			<div class="min-w-0">
-				<p class="text-[9px] font-bold tracking-[.1em] text-[#687D8A] uppercase">
+				<p class="text-[9px] font-bold tracking-[.1em] text-[#4E6573] uppercase">
 					{item.category} · {item.date}
 				</p>
 
@@ -47,7 +46,7 @@
 			</div>
 
 			<div class="flex items-end justify-between gap-3">
-				<p class="line-clamp-1 text-[9px] text-[#687D8A]">
+				<p class="line-clamp-1 text-[9px] text-[#4E6573]">
 					{item.source.label}
 				</p>
 

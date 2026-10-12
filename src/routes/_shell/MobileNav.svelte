@@ -104,7 +104,7 @@
 
 						<Dialog.Close
 							aria-label="Tutup navigasi"
-							class="grid size-10 shrink-0 place-items-center rounded-[10px] bg-[#F4F7F9] text-[#526775] transition-colors hover:bg-[#EAF0F3] hover:text-[#123F69] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
+							class="grid size-11 shrink-0 place-items-center rounded-[10px] bg-[#F4F7F9] text-[#526775] transition-colors hover:bg-[#EAF0F3] hover:text-[#123F69] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
 						>
 							<X size={18} strokeWidth={1.8} aria-hidden="true" />
 						</Dialog.Close>
