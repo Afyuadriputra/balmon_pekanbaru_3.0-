@@ -52,7 +52,7 @@
 
 <header
 	class={[
-		'sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 xl:hidden',
+		'sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none xl:hidden',
 
 		heroMode
 			? 'border-transparent bg-transparent shadow-none backdrop-blur-none'
@@ -70,7 +70,7 @@
 			<Dialog.Trigger
 				aria-label="Buka navigasi"
 				class={[
-					'grid size-11 shrink-0 place-items-center rounded-[10px] border transition-[background-color,border-color,color,transform] duration-150 focus-visible:ring-2 focus-visible:outline-none active:scale-[.97]',
+					'grid size-11 shrink-0 place-items-center rounded-[10px] border transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(.2,0,0,1)] focus-visible:ring-2 focus-visible:outline-none active:scale-[.97] motion-reduce:transition-none',
 
 					heroMode
 						? 'border-white/20 bg-white/10 text-white hover:bg-white/15 focus-visible:ring-white/30'

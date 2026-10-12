@@ -90,7 +90,7 @@
 
 		<!-- ARTICLE BODY -->
 		<div
-			class="mx-auto max-w-[65ch] space-y-6 text-[1rem] leading-[1.8] text-[#17344A] sm:text-[1.05rem]"
+			class="editorial-copy mx-auto max-w-[65ch] text-[1rem] text-[#17344A] sm:text-[1.05rem]"
 		>
 			{#each article.content as paragraph, index (index)}
 				<p>{paragraph}</p>

@@ -7,7 +7,7 @@
 
 <Button
 	href="/layanan/pengaduan-gangguan"
-	class="h-11 shrink-0 rounded-[10px] bg-[#9B0010] px-4 text-[11px] font-semibold text-white shadow-none hover:bg-[#82000D] focus-visible:ring-[#9B0010]/25"
+	class="h-11 shrink-0 rounded-[10px] bg-[#9B0010] px-4 text-[11px] font-semibold text-white shadow-none transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] hover:bg-[#82000D] focus-visible:ring-[#9B0010]/25 motion-reduce:transition-none"
 >
 	<TriangleAlert size={15} strokeWidth={1.8} />
 	<span class={compact ? '2xl:hidden' : 'hidden'}>Pengaduan</span>

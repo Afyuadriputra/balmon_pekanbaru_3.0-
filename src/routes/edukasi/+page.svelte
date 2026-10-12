@@ -86,9 +86,9 @@
 
 					<!-- CONTENT -->
 					<div class="max-w-[65ch] min-w-0">
-						<div class="space-y-5 text-[#17344A]">
+						<div class="editorial-copy text-[#17344A]">
 							{#each topic.content as paragraph, pIndex (pIndex)}
-								<p class="leading-[1.8]">{paragraph}</p>
+								<p>{paragraph}</p>
 							{/each}
 						</div>
 

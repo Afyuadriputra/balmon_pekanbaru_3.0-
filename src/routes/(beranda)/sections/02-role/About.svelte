@@ -59,7 +59,7 @@
 			</h2>
 
 			<p
-				class="mt-3 max-w-[62ch] text-[13px] leading-[1.68] text-[#526879] sm:text-[14px] lg:mt-4 lg:max-w-[55ch] lg:text-[15px]"
+				class="editorial-paragraph mt-3 max-w-[62ch] text-[13px] text-[#526879] sm:text-[14px] lg:mt-4 lg:max-w-[55ch] lg:text-[15px]"
 			>
 				{data.description}
 			</p>

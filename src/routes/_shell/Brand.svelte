@@ -36,7 +36,7 @@
 	<span
 		aria-hidden="true"
 		class={[
-			'h-8 w-px shrink-0 transition-colors duration-300',
+			'h-8 w-px shrink-0 transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 			heroMode ? 'bg-white/25' : 'bg-[#DCE7EE]'
 		]}
 	></span>
@@ -45,7 +45,7 @@
 	<span class="min-w-0">
 		<span
 			class={[
-				'block text-[8px] font-bold tracking-[.16em] uppercase transition-colors duration-300',
+				'block text-[8px] font-bold tracking-[.16em] uppercase transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 				heroMode ? 'text-[#6DD2FA]' : 'text-[#1761A0]'
 			]}
 		>
@@ -55,7 +55,7 @@
 		{#if compact}
 			<div
 				class={[
-					'max-w-[180px] leading-[1.15] transition-colors duration-300',
+					'max-w-[180px] leading-[1.15] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 					heroMode ? 'text-white' : 'text-[#17344A]'
 				]}
 			>
@@ -65,8 +65,8 @@
 
 				<span
 					class={[
-						'mt-0.5 block text-[9px] font-medium tracking-[0.01em]',
-						heroMode ? 'text-white/60' : 'text-[#607482]'
+						'mt-0.5 block text-[9px] font-medium tracking-[0.01em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+						heroMode ? 'text-white/70' : 'text-[#607482]'
 					]}
 				>
 					Kelas I Pekanbaru
@@ -75,7 +75,7 @@
 		{:else}
 			<span
 				class={[
-					'mt-1 block text-[10.5px] leading-[1.35] font-semibold tracking-[-.015em] transition-colors duration-300',
+					'mt-1 block text-[10.5px] leading-[1.35] font-semibold tracking-[-.015em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 					heroMode ? 'text-white' : 'text-[#17344A]'
 				]}
 			>
@@ -83,8 +83,8 @@
 
 				<span
 					class={[
-						'block transition-colors duration-300',
-						heroMode ? 'text-white/60' : 'text-[#607482]'
+						'block transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+						heroMode ? 'text-white/70' : 'text-[#607482]'
 					]}
 				>
 					Kelas I Pekanbaru

@@ -82,7 +82,7 @@
 			</header>
 
 			<div>
-				<p class="max-w-[65ch] text-sm leading-[1.75] text-[#334155] sm:text-base">
+				<p class="editorial-paragraph max-w-[65ch] text-sm text-[#334155] sm:text-base">
 					{profile.about}
 				</p>
 

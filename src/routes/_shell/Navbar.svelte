@@ -12,7 +12,7 @@
 	let { heroMode = false } = $props<{ heroMode?: boolean }>();
 
 	const trigger =
-		'group relative inline-flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 2xl:px-3 2xl:text-[12.5px]';
+		'group relative inline-flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold whitespace-nowrap transition-[color,background-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 2xl:px-3 2xl:text-[12.5px]';
 
 	function isActive(href: string) {
 		const target = new URL(href, page.url);
@@ -39,7 +39,7 @@
 
 <header
 	class={[
-		'sticky top-0 z-50 hidden w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 xl:block',
+		'sticky top-0 z-50 hidden w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none xl:block',
 		heroMode
 			? 'border-transparent bg-transparent shadow-none backdrop-blur-none'
 			: 'border-[#E3EBF0] bg-white/95 shadow-[0_4px_18px_rgba(16,47,70,.035)] backdrop-blur-xl'
@@ -68,7 +68,7 @@
 										trigger,
 
 										heroMode
-											? 'text-white/72 hover:bg-white/10 hover:text-white focus-visible:ring-white/30 data-[state=open]:bg-white/10 data-[state=open]:text-white'
+											? 'text-white/85 hover:bg-white/10 hover:text-white focus-visible:ring-white/30 data-[state=open]:bg-white/10 data-[state=open]:text-white'
 											: 'text-[#526775] hover:bg-[#F3F7F9] hover:text-[#123F69] focus-visible:ring-[#006FB4]/30 data-[state=open]:bg-[#F1F6F9] data-[state=open]:text-[#123F69]',
 
 										isItemActive(item) ? (heroMode ? 'text-white' : 'text-[#123F69]') : ''
@@ -100,7 +100,7 @@
 										trigger,
 
 										heroMode
-											? 'text-white/72 hover:bg-white/10 hover:text-white focus-visible:ring-white/30'
+											? 'text-white/85 hover:bg-white/10 hover:text-white focus-visible:ring-white/30'
 											: 'text-[#526775] hover:bg-[#F3F7F9] hover:text-[#123F69] focus-visible:ring-[#1761A0]/20',
 
 										isActive(item.href) ? (heroMode ? 'text-white' : 'text-[#123F69]') : ''
@@ -131,7 +131,7 @@
 			<!-- Divider -->
 			<div
 				class={[
-					'h-7 w-px transition-colors duration-300',
+					'h-7 w-px transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 					heroMode ? 'bg-white/20' : 'bg-[#E0E8ED]'
 				]}
 				aria-hidden="true"

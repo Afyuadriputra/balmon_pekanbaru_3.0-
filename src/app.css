@@ -196,3 +196,31 @@ body {
 		}
 	}
 }
+
+/* Institutional Editorial Typography System: Apple × Swiss Precision */
+.editorial-copy {
+	overflow-wrap: break-word;
+}
+
+.editorial-copy > p,
+.editorial-paragraph {
+	line-height: 1.75;
+	text-align: left;
+	text-indent: 0.9em;
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+.editorial-copy > p + p {
+	margin-top: 1.25rem;
+}
+
+@media (min-width: 768px) {
+	.editorial-copy > p,
+	.editorial-paragraph {
+		text-align: justify;
+		text-align-last: left;
+		text-indent: 1.4em;
+		line-height: 1.8;
+	}
+}

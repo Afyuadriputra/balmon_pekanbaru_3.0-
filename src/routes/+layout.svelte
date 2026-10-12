@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import type Lenis from 'lenis';
 	import '@fontsource-variable/noto-sans';
 	import '../app.css';
@@ -58,36 +58,70 @@
 	});
 
 	$effect(() => {
-		const pathname = page.url.pathname;
-		let observer: IntersectionObserver | undefined;
+		const isHome = page.url.pathname === '/';
 
-		const isHome = pathname === '/';
-		if (heroMode !== isHome) {
-			heroMode = isHome;
-		}
-		if (!isHome) return;
-
-		const hero = document.querySelector<HTMLElement>('#hero');
-		if (!hero) {
-			heroMode = false;
-			return;
-		}
-
-		observer = new IntersectionObserver(
-			([entry]) => {
-				const isHero = entry.isIntersecting && entry.intersectionRatio > 0.08;
-				if (heroMode !== isHero) {
-					heroMode = isHero;
+		return untrack(() => {
+			if (!isHome) {
+				if (heroMode !== false) {
+					heroMode = false;
 				}
-			},
-			{ threshold: [0, 0.08, 1] }
-		);
+				return;
+			}
 
-		observer.observe(hero);
+			const hero = document.querySelector<HTMLElement>('#hero');
+			if (!hero) {
+				if (heroMode !== false) {
+					heroMode = false;
+				}
+				return;
+			}
 
-		return () => {
-			observer?.disconnect();
-		};
+			const getNavHeight = () => {
+				const desktopNav = document.querySelector<HTMLElement>('header.xl\\:block');
+				const mobileNav = document.querySelector<HTMLElement>('header.xl\\:hidden');
+				if (desktopNav && desktopNav.offsetHeight > 0) return desktopNav.offsetHeight;
+				if (mobileNav && mobileNav.offsetHeight > 0) return mobileNav.offsetHeight;
+				return window.innerWidth >= 1280 ? 78 : 68;
+			};
+
+			const navHeight = getNavHeight();
+			const heroRect = hero.getBoundingClientRect();
+			const initiallyInHero = heroRect.bottom > navHeight;
+			if (heroMode !== initiallyInHero) {
+				heroMode = initiallyInHero;
+			}
+
+			let observer: IntersectionObserver | undefined;
+
+			const setupObserver = () => {
+				observer?.disconnect();
+				const currentNavHeight = getNavHeight();
+				observer = new IntersectionObserver(
+					([entry]) => {
+						const isHero = entry.isIntersecting;
+						if (heroMode !== isHero) {
+							heroMode = isHero;
+						}
+					},
+					{
+						rootMargin: `-${currentNavHeight}px 0px 0px 0px`,
+						threshold: 0
+					}
+				);
+				observer.observe(hero);
+			};
+
+			setupObserver();
+
+			const xlQuery = window.matchMedia('(min-width: 1280px)');
+			const onBreakpointChange = () => setupObserver();
+			xlQuery.addEventListener('change', onBreakpointChange);
+
+			return () => {
+				xlQuery.removeEventListener('change', onBreakpointChange);
+				observer?.disconnect();
+			};
+		});
 	});
 </script>
 
