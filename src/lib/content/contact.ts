@@ -23,7 +23,7 @@ export type ContactData = {
 
 // Canonical modular JSON via Static Repository & Mapper
 export const contactData: ContactData = mapOfficeContactToLegacy(
-	staticContactsRepository.getOfficeContact()
+	staticContactsRepository.getOfficeContactSync()
 );
 
 export const getContact = (): ContactData => contactData;

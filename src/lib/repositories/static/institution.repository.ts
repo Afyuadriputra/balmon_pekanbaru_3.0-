@@ -12,20 +12,36 @@ import organizationData from '$lib/data/institution/organization.json';
 import legalBasesData from '$lib/data/institution/legal-bases.json';
 
 export class StaticInstitutionRepository implements InstitutionReader {
-	getProfile(): InstitutionProfileDTO {
+	getProfileSync(): InstitutionProfileDTO {
 		return profileData as InstitutionProfileDTO;
 	}
 
-	getFunctions(): readonly OperationalFunctionDTO[] {
+	async getProfile(): Promise<InstitutionProfileDTO> {
+		return this.getProfileSync();
+	}
+
+	getFunctionsSync(): readonly OperationalFunctionDTO[] {
 		return functionsData as readonly OperationalFunctionDTO[];
 	}
 
-	getLeaders(): readonly OrganizationLeaderDTO[] {
+	async getFunctions(): Promise<readonly OperationalFunctionDTO[]> {
+		return this.getFunctionsSync();
+	}
+
+	getLeadersSync(): readonly OrganizationLeaderDTO[] {
 		return organizationData.leaders as readonly OrganizationLeaderDTO[];
 	}
 
-	getLegalBases(): readonly LegalBasisDTO[] {
+	async getLeaders(): Promise<readonly OrganizationLeaderDTO[]> {
+		return this.getLeadersSync();
+	}
+
+	getLegalBasesSync(): readonly LegalBasisDTO[] {
 		return legalBasesData as readonly LegalBasisDTO[];
+	}
+
+	async getLegalBases(): Promise<readonly LegalBasisDTO[]> {
+		return this.getLegalBasesSync();
 	}
 }
 

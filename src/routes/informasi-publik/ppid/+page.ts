@@ -1,10 +1,14 @@
-import { getPpid } from '$lib/content/public-info';
+import { getPublicInformationRepository } from '$lib/repositories';
+import { mapPpidInfoToLegacy } from '$lib/mappers/public-information.mapper';
 import type { PageLoad } from './$types';
 
 export const prerender = true;
 
-export const load: PageLoad = () => {
+export const load: PageLoad = async ({ fetch }) => {
+	const repo = getPublicInformationRepository({ fetch });
+	const ppidDto = await repo.getPpidInfo();
+
 	return {
-		ppid: getPpid()
+		ppid: mapPpidInfoToLegacy(ppidDto)
 	};
 };

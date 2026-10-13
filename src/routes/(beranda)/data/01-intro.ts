@@ -26,13 +26,13 @@ export type QuickAccessItem = {
 	priority: boolean;
 };
 
-const editorial = staticSiteContentRepository.getHomepageEditorial();
+const editorial = staticSiteContentRepository.getHomepageEditorialSync();
 
 // 02. PAGE METADATA
 export const homeMeta = mapSiteMetaToLegacy(editorial.meta);
 
 // 03. HERO — backed by canonical modular JSON & asset registry
-export const hero: HeroData = mapHeroToLegacy(staticSiteContentRepository.getHero());
+export const hero: HeroData = mapHeroToLegacy(staticSiteContentRepository.getHeroSync());
 
 // 04. QUICK ACCESS
 export const quickAccess = editorial.quickAccess.map(

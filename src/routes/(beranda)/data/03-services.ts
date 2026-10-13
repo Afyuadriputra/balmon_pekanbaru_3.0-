@@ -57,8 +57,8 @@ export type ServicesData = {
 	};
 };
 
-const lakipDoc = staticPublicInformationRepository.getDocumentById('lap-lakip-2025');
-const editorial = staticSiteContentRepository.getHomepageEditorial();
+const lakipDoc = staticPublicInformationRepository.getDocumentByIdSync('lap-lakip-2025');
+const editorial = staticSiteContentRepository.getHomepageEditorialSync();
 
 const measurementSrc = getLocalAsset('services-measurement');
 const certificationSrc = getLocalAsset('services-certification');

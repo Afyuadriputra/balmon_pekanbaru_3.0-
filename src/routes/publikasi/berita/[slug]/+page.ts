@@ -1,19 +1,23 @@
 import { error } from '@sveltejs/kit';
-import { getNews, getNewsBySlug } from '$lib/content/publications';
+import { getPublicationsRepository } from '$lib/repositories';
+import { mapNewsArticleToLegacy } from '$lib/mappers/publications.mapper';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const prerender = true;
 
-export const entries: EntryGenerator = () => {
-	return getNews().map((a) => ({ slug: a.slug }));
+export const entries: EntryGenerator = async () => {
+	const repo = getPublicationsRepository();
+	const articles = await repo.getArticles();
+	return articles.map((a) => ({ slug: a.slug }));
 };
 
-export const load: PageLoad = ({ params }) => {
-	const article = getNewsBySlug(params.slug);
-	if (!article) {
+export const load: PageLoad = async ({ params, fetch }) => {
+	const repo = getPublicationsRepository({ fetch });
+	const articleDto = await repo.getArticleBySlug(params.slug);
+	if (!articleDto) {
 		throw error(404, 'Berita tidak ditemukan');
 	}
 	return {
-		article
+		article: mapNewsArticleToLegacy(articleDto)
 	};
 };

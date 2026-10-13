@@ -35,6 +35,7 @@ const placeholderRoutes = new Set([
 ]);
 
 export default defineConfig({
+	envPrefix: ['VITE_', 'BALMON_'],
 	plugins: [
 		tailwindcss(),
 

@@ -36,10 +36,10 @@ export type PpidInfo = {
 
 // Canonical modular JSON via Static Repository & Mappers
 export const publicDocumentsData: readonly PublicDocument[] =
-	staticPublicInformationRepository.getDocuments().map(mapPublicDocumentToLegacy);
+	staticPublicInformationRepository.getDocumentsSync().map(mapPublicDocumentToLegacy);
 
 export const ppidData: PpidInfo = mapPpidInfoToLegacy(
-	staticPublicInformationRepository.getPpidInfo()
+	staticPublicInformationRepository.getPpidInfoSync()
 );
 
 // 04. PUBLIC API — backward compatible

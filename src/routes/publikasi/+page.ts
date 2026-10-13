@@ -1,11 +1,25 @@
-import { getLatestNews, getEducation } from '$lib/content/publications';
+import { getPublicationsRepository } from '$lib/repositories';
+import {
+	mapNewsArticleToLegacy,
+	mapEducationTopicToLegacy,
+	mapFeaturedVideoToLegacy
+} from '$lib/mappers/publications.mapper';
 import type { PageLoad } from './$types';
 
 export const prerender = true;
 
-export const load: PageLoad = () => {
+export const load: PageLoad = async ({ fetch }) => {
+	const repo = getPublicationsRepository({ fetch });
+	const [articleDtos, topicDtos, videoDto] = await Promise.all([
+		repo.getArticles(3),
+		repo.getEducationTopics(),
+		repo.getFeaturedVideo()
+	]);
+
+	const video = mapFeaturedVideoToLegacy(videoDto);
+
 	return {
-		latestNews: getLatestNews(3),
-		educationTopics: getEducation()
+		latestNews: articleDtos.map(mapNewsArticleToLegacy),
+		educationTopics: topicDtos.map((t) => mapEducationTopicToLegacy(t, video))
 	};
 };

@@ -68,19 +68,19 @@ export type ServiceFaqItem = { question: string; answer: string };
 
 // 03. REPOSITORY INSTANCES — backed by canonical modular JSON
 export const officialServiceLinks: readonly OfficialServiceLink[] = staticServicesRepository
-	.getPortals()
+	.getPortalsSync()
 	.map(mapPortalItemToLegacy);
 
 export const servicesData: readonly ServiceItem[] = staticServicesRepository
-	.getCatalog()
+	.getCatalogSync()
 	.map(mapServiceItemToLegacy);
 
 export const complaintData: ComplaintInfo = mapComplaintInfoToLegacy(
-	staticServicesRepository.getComplaintInfo()
+	staticServicesRepository.getComplaintInfoSync()
 );
 
 export const serviceFaqData: readonly ServiceFaqItem[] = staticServicesRepository
-	.getFaqs()
+	.getFaqsSync()
 	.map(mapFaqItemToLegacy);
 
 // 04. PUBLIC API — backward compatible

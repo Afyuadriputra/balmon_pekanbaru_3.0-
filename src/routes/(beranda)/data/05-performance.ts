@@ -7,8 +7,8 @@ import { mapPerformanceToLegacy } from '$lib/mappers/performance.mapper';
 const internal = (href: string): LinkSource => ({ type: 'internal', href });
 const external = (href: string): LinkSource => ({ type: 'external', href });
 
-const lakip = staticPublicInformationRepository.getDocumentById('lap-lakip-2025');
-const ppid = staticPublicInformationRepository.getPpidInfo();
+const lakip = staticPublicInformationRepository.getDocumentByIdSync('lap-lakip-2025');
+const ppid = staticPublicInformationRepository.getPpidInfoSync();
 
 const lakipTarget = lakip
 	? external(lakip.source.url)
@@ -18,8 +18,8 @@ const ppidTarget = external(ppid.source.url);
 
 // 02. PERFORMANCE DATA — mapped from canonical modular JSON
 export const performance = mapPerformanceToLegacy({
-	metricsDto: staticPerformanceRepository.getMetrics(2025),
-	distributionDto: staticPerformanceRepository.getDistribution(2025),
+	metricsDto: staticPerformanceRepository.getMetricsSync(2025),
+	distributionDto: staticPerformanceRepository.getDistributionSync(2025),
 	lakipTarget,
 	ppidTarget
 });

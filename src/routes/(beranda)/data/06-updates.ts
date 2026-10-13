@@ -2,7 +2,7 @@ import { featuredSpectrumVideo, getHomepageNews } from '$lib/content/publication
 import { staticSiteContentRepository } from '$lib/repositories/static/site-content.repository';
 import type { LinkSource } from '$lib/content/media';
 
-const editorial = staticSiteContentRepository.getHomepageEditorial();
+const editorial = staticSiteContentRepository.getHomepageEditorialSync();
 
 const formatDate = (date: string) =>
 	new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(

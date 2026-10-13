@@ -49,9 +49,9 @@ export type RoleData = {
 	};
 };
 
-const lakipDoc = staticPublicInformationRepository.getDocumentById('lap-lakip-2025');
-const profile = staticInstitutionRepository.getProfile();
-const functionsList = staticInstitutionRepository.getFunctions();
+const lakipDoc = staticPublicInformationRepository.getDocumentByIdSync('lap-lakip-2025');
+const profile = staticInstitutionRepository.getProfileSync();
+const functionsList = staticInstitutionRepository.getFunctionsSync();
 
 const mainVisualSrc = getLocalAsset('role-main-visual');
 const radioTvSrc = getLocalAsset('role-radio-tv');

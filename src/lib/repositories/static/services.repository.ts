@@ -13,25 +13,46 @@ import faqsData from '$lib/data/services/faqs.json';
 import complaintDataJson from '$lib/data/services/complaint.json';
 
 export class StaticServicesRepository implements ServicesReader {
-	getCatalog(): readonly ServiceItemDTO[] {
-		return catalogData as readonly ServiceItemDTO[];
+	getCatalogSync(featured?: boolean): readonly ServiceItemDTO[] {
+		const items = catalogData as readonly ServiceItemDTO[];
+		return featured !== undefined ? items.filter((s) => s.featured === featured) : items;
 	}
 
-	getServiceBySlug(slug: string): ServiceItemDTO | undefined {
+	async getCatalog(featured?: boolean): Promise<readonly ServiceItemDTO[]> {
+		return this.getCatalogSync(featured);
+	}
+
+	getServiceBySlugSync(slug: string): ServiceItemDTO | undefined {
 		return (catalogData as readonly ServiceItemDTO[]).find((item) => item.slug === slug);
 	}
 
-	getPortals(category?: ServicePortalCategory): readonly PortalItemDTO[] {
+	async getServiceBySlug(slug: string): Promise<ServiceItemDTO | undefined> {
+		return this.getServiceBySlugSync(slug);
+	}
+
+	getPortalsSync(category?: ServicePortalCategory): readonly PortalItemDTO[] {
 		const portals = portalsData as readonly PortalItemDTO[];
 		return category ? portals.filter((p) => p.category === category) : portals;
 	}
 
-	getFaqs(): readonly FaqItemDTO[] {
+	async getPortals(category?: ServicePortalCategory): Promise<readonly PortalItemDTO[]> {
+		return this.getPortalsSync(category);
+	}
+
+	getFaqsSync(): readonly FaqItemDTO[] {
 		return faqsData as readonly FaqItemDTO[];
 	}
 
-	getComplaintInfo(): ComplaintInfoDTO {
+	async getFaqs(): Promise<readonly FaqItemDTO[]> {
+		return this.getFaqsSync();
+	}
+
+	getComplaintInfoSync(): ComplaintInfoDTO {
 		return complaintDataJson as ComplaintInfoDTO;
+	}
+
+	async getComplaintInfo(): Promise<ComplaintInfoDTO> {
+		return this.getComplaintInfoSync();
 	}
 }
 

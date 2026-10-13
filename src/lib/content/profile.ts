@@ -54,15 +54,15 @@ export type ProfileData = {
 	};
 };
 
-const lakipDoc = staticPublicInformationRepository.getDocumentById('lap-lakip-2025');
-const coverageSummary = staticCoverageRepository.getSummary();
+const lakipDoc = staticPublicInformationRepository.getDocumentByIdSync('lap-lakip-2025');
+const coverageSummary = staticCoverageRepository.getSummarySync();
 
 // Canonical modular JSON via Static Repositories & Mappers
 export const profileData: ProfileData = mapInstitutionProfileToLegacy({
-	profile: staticInstitutionRepository.getProfile(),
-	functions: staticInstitutionRepository.getFunctions(),
-	leaders: staticInstitutionRepository.getLeaders(),
-	legalBases: staticInstitutionRepository.getLegalBases(),
+	profile: staticInstitutionRepository.getProfileSync(),
+	functions: staticInstitutionRepository.getFunctionsSync(),
+	leaders: staticInstitutionRepository.getLeadersSync(),
+	legalBases: staticInstitutionRepository.getLegalBasesSync(),
 	dataSource: {
 		title: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru',
 		documentName: lakipDoc?.title ?? 'LAKIP Balai Monitor Kelas I Pekanbaru 2025',

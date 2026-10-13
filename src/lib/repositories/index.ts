@@ -1,13 +1,9 @@
 /**
- * Static Repositories Export Index
+ * Repositories Export Index
+ * Interfaces, Static, API implementations, and Provider Selector
  */
 
 export * from './interfaces';
-export * from './static/contacts.repository';
-export * from './static/services.repository';
-export * from './static/public-information.repository';
-export * from './static/publications.repository';
-export * from './static/institution.repository';
-export * from './static/coverage.repository';
-export * from './static/performance.repository';
-export * from './static/site-content.repository';
+export * from './static';
+export * from './api';
+export * from './provider';

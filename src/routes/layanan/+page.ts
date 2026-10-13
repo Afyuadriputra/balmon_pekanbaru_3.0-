@@ -1,11 +1,24 @@
-import { getServices, getServiceFaq } from '$lib/content/services';
+import { getServicesRepository } from '$lib/repositories';
+import {
+	mapServiceItemToLegacy,
+	mapFaqItemToLegacy,
+	mapPortalItemToLegacy
+} from '$lib/mappers/services.mapper';
 import type { PageLoad } from './$types';
 
 export const prerender = true;
 
-export const load: PageLoad = () => {
+export const load: PageLoad = async ({ fetch }) => {
+	const repo = getServicesRepository({ fetch });
+	const [catalogDtos, faqDtos, portalDtos] = await Promise.all([
+		repo.getCatalog(),
+		repo.getFaqs(),
+		repo.getPortals()
+	]);
+
 	return {
-		services: getServices(),
-		faq: getServiceFaq()
+		services: catalogDtos.map(mapServiceItemToLegacy),
+		faq: faqDtos.map(mapFaqItemToLegacy),
+		officialPortals: portalDtos.map(mapPortalItemToLegacy)
 	};
 };

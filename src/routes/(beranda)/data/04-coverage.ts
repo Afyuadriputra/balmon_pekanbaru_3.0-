@@ -69,12 +69,12 @@ export type CoverageData = {
 	};
 };
 
-const lakipDoc = staticPublicInformationRepository.getDocumentById('lap-lakip-2025');
+const lakipDoc = staticPublicInformationRepository.getDocumentByIdSync('lap-lakip-2025');
 
 export const coverage: CoverageData = mapCoverageToLegacy({
-	summary: staticCoverageRepository.getSummary(),
-	districts: staticCoverageRepository.getDistricts(),
-	spectrumApplications: staticCoverageRepository.getSpectrumApplications(),
+	summary: staticCoverageRepository.getSummarySync(),
+	districts: staticCoverageRepository.getDistrictsSync(),
+	spectrumApplications: staticCoverageRepository.getSpectrumApplicationsSync(),
 	dataSource: {
 		documentName:
 			lakipDoc?.title ??

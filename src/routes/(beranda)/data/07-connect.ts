@@ -7,10 +7,63 @@ const internal = (href: string): LinkSource => ({ type: 'internal', href });
 const external = (href: string): LinkSource => ({ type: 'external', href });
 const address = `${contactData.address.text} ${contactData.address.postalCode}`;
 
-const editorial = staticSiteContentRepository.getHomepageEditorial();
+const editorial = staticSiteContentRepository.getHomepageEditorialSync();
+
+export type ConnectActionIcon =
+	| 'book-open'
+	| 'circle-help'
+	| 'message-circle'
+	| 'triangle-alert';
+
+export type ConnectActionItem = {
+	readonly label: string;
+	readonly description: string;
+	readonly target: LinkSource;
+	readonly icon: ConnectActionIcon;
+	readonly tone: string;
+};
+
+export type ConnectData = {
+	readonly education: {
+		readonly eyebrow: string;
+		readonly title: { readonly first: string; readonly second: string };
+		readonly description: string;
+		readonly action: { readonly label: string; readonly target: LinkSource };
+	};
+	readonly contact: {
+		readonly coordinates: {
+			readonly latitude: number;
+			readonly longitude: number;
+		};
+		readonly googleMapsTarget: LinkSource;
+		readonly googleMapsEmbedUrl: string;
+		readonly mapTitle: string;
+		readonly mapAction: string;
+		readonly mapBadge: string;
+		readonly openMapLabel: string;
+		readonly address: {
+			readonly eyebrow: string;
+			readonly text: string;
+			readonly directions: string;
+			readonly ariaLabel: string;
+		};
+		readonly actions: readonly ConnectActionItem[];
+		readonly contactHeading: string;
+		readonly phone: { readonly label: string; readonly href: string };
+		readonly email: { readonly label: string; readonly href: string };
+		readonly whatsapp: { readonly label: string; readonly target: LinkSource };
+		readonly instagram: { readonly label: string; readonly target: LinkSource };
+		readonly hours: { readonly days: string; readonly time: string };
+	};
+	readonly finalCTA: {
+		readonly brand: string;
+		readonly title: string;
+		readonly action: { readonly label: string; readonly target: LinkSource };
+	};
+};
 
 // 02. HOMEPAGE CONNECT DATA
-export const connect = {
+export const connect: ConnectData = {
 	education: {
 		eyebrow: editorial.connectIntro.eyebrow,
 		title: editorial.connectIntro.title,
@@ -19,7 +72,6 @@ export const connect = {
 	},
 
 	contact: {
-		// Single Source of Truth: contact.ts
 		coordinates: {
 			latitude: contactData.map.latitude,
 			longitude: contactData.map.longitude
@@ -39,7 +91,6 @@ export const connect = {
 			ariaLabel: 'Buka lokasi Balmon Pekanbaru di Google Maps'
 		},
 
-		// Empat aksi existing; tidak menambah kartu/kolom baru.
 		actions: [
 			{
 				label: 'Edukasi Spektrum',
@@ -99,6 +150,4 @@ export const connect = {
 			target: internal(editorial.finalCTA.actionHref)
 		}
 	}
-} as const;
-
-export type ConnectData = typeof connect;
+};

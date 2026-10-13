@@ -3,8 +3,12 @@ import type { ContactsReader } from '../interfaces';
 import officeData from '$lib/data/contacts/office.json';
 
 export class StaticContactsRepository implements ContactsReader {
-	getOfficeContact(): OfficeContactDTO {
+	getOfficeContactSync(): OfficeContactDTO {
 		return officeData as OfficeContactDTO;
+	}
+
+	async getOfficeContact(): Promise<OfficeContactDTO> {
+		return this.getOfficeContactSync();
 	}
 }
 

@@ -10,16 +10,28 @@ import spectrumAppsData from '$lib/data/coverage/spectrum-applications.json';
 import summaryData from '$lib/data/coverage/summary.json';
 
 export class StaticCoverageRepository implements CoverageReader {
-	getDistricts(): readonly DistrictCoverageDTO[] {
+	getDistrictsSync(): readonly DistrictCoverageDTO[] {
 		return districtsData as readonly DistrictCoverageDTO[];
 	}
 
-	getSpectrumApplications(): readonly SpectrumApplicationDTO[] {
+	async getDistricts(): Promise<readonly DistrictCoverageDTO[]> {
+		return this.getDistrictsSync();
+	}
+
+	getSpectrumApplicationsSync(): readonly SpectrumApplicationDTO[] {
 		return spectrumAppsData as readonly SpectrumApplicationDTO[];
 	}
 
-	getSummary(): CoverageSummaryDTO {
+	async getSpectrumApplications(): Promise<readonly SpectrumApplicationDTO[]> {
+		return this.getSpectrumApplicationsSync();
+	}
+
+	getSummarySync(): CoverageSummaryDTO {
 		return summaryData as CoverageSummaryDTO;
+	}
+
+	async getSummary(): Promise<CoverageSummaryDTO> {
+		return this.getSummarySync();
 	}
 }
 

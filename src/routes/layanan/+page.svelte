@@ -11,7 +11,7 @@
 
   // 01. DATA
   let { data }: PageProps = $props();
-  const officialPortals = getOfficialServiceLinks();
+  const officialPortals = $derived(data.officialPortals ?? getOfficialServiceLinks());
 
   const portalGroups: readonly {
     id: OfficialServiceCategory; title: string;

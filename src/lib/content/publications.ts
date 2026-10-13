@@ -52,14 +52,14 @@ export const placeholderImage = (alt: string): ImageMedia => ({
 
 // Canonical modular JSON via Static Repository & Mappers
 export const featuredSpectrumVideo: VideoMedia & { id: string; eyebrow: string } =
-	mapFeaturedVideoToLegacy(staticPublicationsRepository.getFeaturedVideo());
+	mapFeaturedVideoToLegacy(staticPublicationsRepository.getFeaturedVideoSync());
 
 export const newsArticles: readonly NewsArticle[] = staticPublicationsRepository
-	.getArticles()
+	.getArticlesSync()
 	.map(mapNewsArticleToLegacy);
 
 export const educationTopics: readonly EducationTopic[] = staticPublicationsRepository
-	.getEducationTopics()
+	.getEducationTopicsSync()
 	.map((topic) => mapEducationTopicToLegacy(topic, featuredSpectrumVideo));
 
 export function getNews(): readonly NewsArticle[] {
