@@ -1,0 +1,40 @@
+{
+  "$schema": "../../contracts/schemas/contacts.schema.json",
+  "officeName": "Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+  "parentAgency": "Kementerian Komunikasi dan Digital Republik Indonesia",
+  "address": {
+    "street": "Jl. Soekarno - Hatta No. 244, Arengka Atas, Pekanbaru, Riau",
+    "city": "Pekanbaru",
+    "postalCode": "28125",
+    "directions": "Berada di jalur utama Soekarno-Hatta (Arengka Atas), dekat persimpangan lampu merah Arifin Achmad."
+  },
+  "phone": {
+    "display": "(0761) 65735",
+    "uri": "tel:+6276165735"
+  },
+  "whatsapp": {
+    "display": "0811-7512-748",
+    "uri": "https://api.whatsapp.com/send/?phone=628117512748&text&type=phone_number&app_absent=0"
+  },
+  "email": {
+    "display": "upt_pekanbaru@postel.go.id",
+    "uri": "mailto:upt_pekanbaru@postel.go.id"
+  },
+  "serviceHours": {
+    "days": "Senin – Jumat",
+    "time": "08.00 – 16.00 WIB",
+    "note": "Hari Sabtu, Minggu, dan Hari Libur Nasional tutup. Layanan aduan interferensi darurat keselamatan tetap dipantau."
+  },
+  "location": {
+    "latitude": 0.4410711688313704,
+    "longitude": 101.42136007621846,
+    "targetUrl": "https://www.google.com/maps/search/?api=1&query=0.4410711688313704,101.42136007621846",
+    "embedUrl": "https://www.google.com/maps?q=0.4410711688313704,101.42136007621846&z=17&hl=id&output=embed"
+  },
+  "socials": {
+    "instagram": {
+      "label": "@balmon_pekanbaru",
+      "url": "https://www.instagram.com/balmon_pekanbaru/"
+    }
+  }
+}
