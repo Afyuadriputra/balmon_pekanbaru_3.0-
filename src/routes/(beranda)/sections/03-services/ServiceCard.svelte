@@ -66,9 +66,11 @@
 			</p>
 			<Button
 				href={service.target.href}
+				target={service.target.type === 'external' ? '_blank' : undefined}
+				rel={service.target.type === 'external' ? 'noopener noreferrer' : undefined}
 				size="icon"
 				variant="secondary"
-				aria-label={`Buka ${service.label}`}
+				aria-label={`Buka ${service.label}${service.target.type === 'external' ? ' di tab baru' : ''}`}
 				class="size-11 shrink-0 rounded-full bg-[#EAF3FA] text-[#006FB4] shadow-none hover:bg-[#006FB4] hover:text-white"
 			>
 				<ArrowRight
