@@ -1,0 +1,20 @@
+{
+  "eyebrow": "Balmon Pekanbaru · KOMDIGI",
+  "title": {
+    "first": "Spektrum Tertib.",
+    "second": "Riau Terhubung."
+  },
+  "description": "Menjaga spektrum frekuensi radio tetap tertib, aman, dan andal untuk mendukung konektivitas di Riau.",
+  "action": {
+    "label": "Lihat Layanan",
+    "href": "/#services"
+  },
+  "slogan": {
+    "label": "3T KOMDIGI",
+    "items": ["Terhubung", "Tumbuh", "Terjaga"]
+  },
+  "backgroundAssetKeys": {
+    "desktop": "hero-desktop",
+    "mobile": "hero-mobile"
+  }
+}

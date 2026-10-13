@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "title": "Balmon Pekanbaru | Monitoring Spektrum Frekuensi Radio",
+    "description": "Informasi layanan, monitoring spektrum, wilayah kerja, dan pengaduan gangguan Balmon Pekanbaru."
+  },
+  "quickAccess": [
+    {
+      "label": "Monitoring Spektrum",
+      "description": "Pantau penggunaan frekuensi",
+      "href": "/profil#tugas-fungsi",
+      "icon": "waves",
+      "priority": false
+    },
+    {
+      "label": "Perizinan Radio",
+      "description": "Informasi dan akses perizinan ISR",
+      "href": "/layanan",
+      "icon": "shield-check",
+      "priority": false
+    },
+    {
+      "label": "Pengaduan Gangguan",
+      "description": "Laporkan interferensi radio",
+      "href": "/layanan/pengaduan-gangguan",
+      "icon": "radio-tower",
+      "priority": true
+    },
+    {
+      "label": "Informasi & FAQ",
+      "description": "Temukan informasi Balmon",
+      "href": "/layanan#faq",
+      "icon": "circle-help",
+      "priority": false
+    }
+  ],
+  "servicesIntro": {
+    "heading": {
+      "first": "Cepat,",
+      "second": "Pasti,",
+      "prefix": "dan",
+      "accent": "Berintegritas."
+    },
+    "description": "Layanan publik terintegrasi Balmon Pekanbaru untuk perizinan spektrum, sertifikasi kecakapan operator, serta audit teknis telekomunikasi di Provinsi Riau."
+  },
+  "updatesIntro": {
+    "eyebrow": "Organisasi & Berita",
+    "title": {
+      "first": "Tim di Balik",
+      "second": "Layanan Publik."
+    },
+    "description": "Didukung oleh SDM yang menjalankan pengawasan, pengendalian, dan pelayanan publik di bidang spektrum frekuensi radio."
+  },
+  "connectIntro": {
+    "eyebrow": "Edukasi & Hubungi Kami",
+    "title": {
+      "first": "Belajar, Bertanya,",
+      "second": "Berkontribusi."
+    },
+    "description": "Akses materi edukasi, ajukan pertanyaan, atau hubungi kami untuk informasi lebih lanjut."
+  },
+  "finalCTA": {
+    "brand": "Balmon Pekanbaru",
+    "title": "Spektrum tertib, komunikasi lebih andal.",
+    "actionLabel": "Jelajahi Layanan",
+    "actionHref": "/layanan"
+  }
+}
