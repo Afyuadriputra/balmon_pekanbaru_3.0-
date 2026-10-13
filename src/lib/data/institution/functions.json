@@ -1,0 +1,65 @@
+[
+  {
+    "code": "01",
+    "title": "Perencanaan & Program",
+    "description": "Penyusunan rencana kerja, penganggaran, dan evaluasi pemantauan spektrum.",
+    "icon": "bar-chart-3",
+    "metric": "Kualitas Pelaporan UAKPA 100%"
+  },
+  {
+    "code": "02",
+    "title": "Observasi & Deteksi Emisi",
+    "description": "Pengamatan spektrum, pelacakan arah sinyal (DF), dan pemantauan okupansi pita frekuensi.",
+    "icon": "activity",
+    "metric": "784 ISR Teridentifikasi"
+  },
+  {
+    "code": "03",
+    "title": "Operasi Penertiban & Sanksi",
+    "description": "Penertiban perangkat ilegal, penegakan hukum, dan penetapan sanksi denda administratif.",
+    "icon": "shield-check",
+    "metric": "32 Stasiun Ditertibkan (100% Lunas)"
+  },
+  {
+    "code": "04",
+    "title": "Pengukuran & Validasi ISR",
+    "description": "Inspeksi open shelter, remote site microwave link, serta audit emisi TV digital dan radio FM.",
+    "icon": "ruler",
+    "metric": "6.360 ISR & Stasiun Terukur"
+  },
+  {
+    "code": "05",
+    "title": "Penyampaian SPP & Piutang",
+    "description": "Distribusi Surat Perintah Pembayaran BHP Frekuensi serta penagihan piutang negara (PPNTO).",
+    "icon": "file-text",
+    "metric": "253 SPP & Tagihan BHP Tertangani"
+  },
+  {
+    "code": "06",
+    "title": "Penanganan Gangguan Radio",
+    "description": "Penyelidikan interferensi berbahaya (harmful interference) penerbangan, maritim, dan seluler.",
+    "icon": "crosshair",
+    "metric": "100% Aduan Selesai (Nihil Insiden)"
+  },
+  {
+    "code": "07",
+    "title": "Pemeliharaan Sarana SMFR",
+    "description": "Perawatan berkelanjutan perangkat monitoring tetap, transportable, bergerak, dan alat ukur.",
+    "icon": "radio-tower",
+    "metric": "Ketersediaan SMFR 92% (Target 85%)"
+  },
+  {
+    "code": "08",
+    "title": "Sertifikasi Operator Radio",
+    "description": "Ujian Negara Amatir Radio (UNAR CAT) dan sertifikasi maritim nelayan (MOTS/IKRAN/SRC).",
+    "icon": "file-check-2",
+    "metric": "101 Lulus UNAR & 97 MOTS"
+  },
+  {
+    "code": "09",
+    "title": "Tata Kelola Internal & BMN",
+    "description": "Pengelolaan keuangan, kepegawaian ASN, aset negara, persuratan dinas, dan layanan kehumasan.",
+    "icon": "landmark",
+    "metric": "Aset BMN Rp46,05 Miliar"
+  }
+]

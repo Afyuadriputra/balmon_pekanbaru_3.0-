@@ -1,0 +1,31 @@
+{
+  "title": "Pimpinan & Tim Kerja Strategis",
+  "description": "Berdasarkan Keputusan Penataan SOTK Ditjen Infrastruktur Digital, Balmon Pekanbaru dijalankan oleh pejabat definitif dan fungsional ahli:",
+  "leaders": [
+    {
+      "name": "Toninotito, S.T., M.T.",
+      "role": "Plt. Kepala Balmon SFR Kelas I Pekanbaru",
+      "grade": "Pengendali Frekuensi Radio Ahli Madya"
+    },
+    {
+      "name": "Wan Fachrurazi, S.T., M.M.",
+      "role": "Kepala Subbagian Umum",
+      "grade": "Pembina - IV/a"
+    },
+    {
+      "name": "Toninotito, S.T., M.T.",
+      "role": "Ketua Tim Monitoring & Penertiban SFR/APT",
+      "grade": "Pengendali Frekuensi Radio Ahli Madya"
+    },
+    {
+      "name": "Nofriadi, S.Kom., M.Kom.",
+      "role": "Ketua Tim Sarpras Monitoring & Layanan",
+      "grade": "Pengendali Frekuensi Radio Ahli Muda"
+    },
+    {
+      "name": "Mulyadi, S.Kom., M.H.",
+      "role": "Ketua Tim Kualitas Layanan Infrastruktur Digital",
+      "grade": "Pengendali Frekuensi Radio Ahli Madya"
+    }
+  ]
+}
