@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://balmonpekanbaru.postel.go.id/schemas/publications.schema.json",
+  "title": "PublicationsDomainSchema",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "type": "string" },
+    "articles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "slug", "title", "excerpt", "content", "publishedAt", "category", "source", "featured", "published"],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "title": { "type": "string" },
+          "excerpt": { "type": "string" },
+          "content": { "type": "array", "items": { "type": "string" } },
+          "publishedAt": { "type": "string" },
+          "category": { "type": "string" },
+          "source": {
+            "type": "object",
+            "required": ["label", "publisher", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "publisher": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          },
+          "image": {
+            "type": "object",
+            "required": ["alt"],
+            "properties": {
+              "type": { "type": "string", "enum": ["url", "local"] },
+              "url": { "type": "string" },
+              "assetKey": { "type": "string" },
+              "alt": { "type": "string" },
+              "width": { "type": "integer" },
+              "height": { "type": "integer" }
+            }
+          },
+          "featured": { "type": "boolean" },
+          "published": { "type": "boolean" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "slug", "title", "summary", "content", "icon", "source"],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string" },
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "content": { "type": "array", "items": { "type": "string" } },
+          "icon": { "type": "string" },
+          "source": {
+            "type": "object",
+            "required": ["label", "publisher", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "publisher": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          },
+          "image": {
+            "type": "object",
+            "required": ["alt"],
+            "properties": {
+              "type": { "type": "string", "enum": ["url", "local"] },
+              "url": { "type": "string" },
+              "assetKey": { "type": "string" },
+              "alt": { "type": "string" }
+            }
+          },
+          "videoId": { "type": "string" }
+        }
+      }
+    },
+    "featuredVideo": {
+      "type": "object",
+      "required": ["id", "title", "ariaLabel", "youtubeUrl", "embedUrl", "thumbnailUrl", "thumbnailAlt"],
+      "properties": {
+        "id": { "type": "string" },
+        "eyebrow": { "type": "string" },
+        "title": { "type": "string" },
+        "ariaLabel": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "embedUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "thumbnailAlt": { "type": "string" }
+      }
+    }
+  }
+}

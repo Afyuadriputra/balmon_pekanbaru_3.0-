@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://balmonpekanbaru.postel.go.id/schemas/institution.schema.json",
+  "title": "InstitutionDomainSchema",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "type": "string" },
+    "profile": {
+      "type": "object",
+      "required": ["eyebrow", "name", "parentAgency", "about", "vision", "missions"],
+      "properties": {
+        "eyebrow": { "type": "string" },
+        "name": { "type": "string" },
+        "parentAgency": { "type": "string" },
+        "about": { "type": "string" },
+        "vision": { "type": "string" },
+        "missions": { "type": "array", "items": { "type": "string" } },
+        "quote": {
+          "type": "object",
+          "required": ["eyebrow", "text", "accent", "source"],
+          "properties": {
+            "eyebrow": { "type": "string" },
+            "text": { "type": "string" },
+            "accent": { "type": "string" },
+            "source": { "type": "string" }
+          }
+        }
+      }
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "title", "description"],
+        "properties": {
+          "code": { "type": "string" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "icon": { "type": "string" },
+          "metric": { "type": "string" }
+        }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "required": ["title", "description", "leaders"],
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "leaders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "role", "grade"],
+            "properties": {
+              "name": { "type": "string" },
+              "role": { "type": "string" },
+              "grade": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "legalBases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" }
+        }
+      }
+    }
+  }
+}

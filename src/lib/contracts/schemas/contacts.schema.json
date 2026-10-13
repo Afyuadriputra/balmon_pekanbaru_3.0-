@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://balmonpekanbaru.postel.go.id/schemas/contacts.schema.json",
+  "title": "ContactsDomainSchema",
+  "type": "object",
+  "required": [
+    "officeName",
+    "parentAgency",
+    "address",
+    "phone",
+    "whatsapp",
+    "email",
+    "serviceHours",
+    "location",
+    "socials"
+  ],
+  "properties": {
+    "officeName": { "type": "string" },
+    "parentAgency": { "type": "string" },
+    "address": {
+      "type": "object",
+      "required": ["street", "city", "postalCode", "directions"],
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "postalCode": { "type": "string" },
+        "directions": { "type": "string" }
+      }
+    },
+    "phone": {
+      "type": "object",
+      "required": ["display", "uri"],
+      "properties": {
+        "display": { "type": "string" },
+        "uri": { "type": "string" }
+      }
+    },
+    "whatsapp": {
+      "type": "object",
+      "required": ["display", "uri"],
+      "properties": {
+        "display": { "type": "string" },
+        "uri": { "type": "string" }
+      }
+    },
+    "email": {
+      "type": "object",
+      "required": ["display", "uri"],
+      "properties": {
+        "display": { "type": "string" },
+        "uri": { "type": "string" }
+      }
+    },
+    "serviceHours": {
+      "type": "object",
+      "required": ["days", "time", "note"],
+      "properties": {
+        "days": { "type": "string" },
+        "time": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["latitude", "longitude", "targetUrl", "embedUrl"],
+      "properties": {
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "targetUrl": { "type": "string" },
+        "embedUrl": { "type": "string" }
+      }
+    },
+    "socials": {
+      "type": "object",
+      "required": ["instagram"],
+      "properties": {
+        "instagram": {
+          "type": "object",
+          "required": ["label", "url"],
+          "properties": {
+            "label": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

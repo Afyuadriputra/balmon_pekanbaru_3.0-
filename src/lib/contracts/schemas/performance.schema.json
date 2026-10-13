@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://balmonpekanbaru.postel.go.id/schemas/performance.schema.json",
+  "title": "PerformanceDomainSchema",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "type": "string" },
+    "metrics": {
+      "type": "object",
+      "required": ["year", "eyebrow", "title", "description", "metrics", "chart", "documentId"],
+      "properties": {
+        "year": { "type": "integer" },
+        "eyebrow": { "type": "string" },
+        "title": {
+          "type": "object",
+          "required": ["first", "second"],
+          "properties": {
+            "first": { "type": "string" },
+            "second": { "type": "string" }
+          }
+        },
+        "description": { "type": "string" },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "value", "label"],
+            "properties": {
+              "id": { "type": "string" },
+              "value": { "type": "string" },
+              "label": { "type": "string" },
+              "caption": { "type": "string" },
+              "highlight": { "type": "boolean" },
+              "icon": { "type": "string" }
+            }
+          }
+        },
+        "chart": {
+          "type": "object",
+          "required": ["eyebrow", "title", "year", "months", "averageAvailability", "targetAvailability", "areaPath", "linePath"],
+          "properties": {
+            "eyebrow": { "type": "string" },
+            "title": { "type": "string" },
+            "year": { "type": "string" },
+            "months": { "type": "array", "items": { "type": "string" } },
+            "averageAvailability": { "type": "string" },
+            "targetAvailability": { "type": "string" },
+            "areaPath": { "type": "string" },
+            "linePath": { "type": "string" }
+          }
+        },
+        "documentId": { "type": "string" }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "required": ["eyebrow", "title", "year", "totalValue", "totalLabel", "gradient", "items"],
+      "properties": {
+        "eyebrow": { "type": "string" },
+        "title": { "type": "string" },
+        "year": { "type": "string" },
+        "totalValue": { "type": "string" },
+        "totalLabel": { "type": "string" },
+        "gradient": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "color"],
+            "properties": {
+              "label": { "type": "string" },
+              "color": { "type": "string" },
+              "count": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

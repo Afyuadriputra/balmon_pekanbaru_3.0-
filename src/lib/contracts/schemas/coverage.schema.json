@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://balmonpekanbaru.postel.go.id/schemas/coverage.schema.json",
+  "title": "CoverageDomainSchema",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": { "type": "string" },
+    "districts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "areaKm2", "population", "totalIsr", "monitoredIsr"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string", "enum": ["Kabupaten", "Kota"] },
+          "areaKm2": { "type": "number" },
+          "population": { "type": "integer" },
+          "totalIsr": { "type": "integer" },
+          "monitoredIsr": { "type": "integer" }
+        }
+      }
+    },
+    "spectrumApplications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "serviceCategory", "frequencyBand", "userSector", "criticality", "description", "imageUrl", "imageAlt"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "serviceCategory": { "type": "string" },
+          "frequencyBand": { "type": "string" },
+          "userSector": { "type": "string" },
+          "criticality": { "type": "string", "enum": ["Standar", "Tinggi", "Kritis"] },
+          "description": { "type": "string" },
+          "imageUrl": { "type": "string" },
+          "imageAlt": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["province", "coverageArea", "areaKm2", "infrastructure", "statistics"],
+      "properties": {
+        "province": { "type": "string" },
+        "coverageArea": { "type": "string" },
+        "areaKm2": { "type": "string" },
+        "infrastructure": { "type": "string" },
+        "statistics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value", "label", "description"],
+            "properties": {
+              "value": { "type": "string" },
+              "label": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
