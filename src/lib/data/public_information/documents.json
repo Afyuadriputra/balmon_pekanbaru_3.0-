@@ -1,0 +1,127 @@
+[
+  {
+    "id": "layanan-sosialisasi-2026",
+    "title": "Sosialisasi Tahun 2026",
+    "category": "layanan",
+    "year": "2026",
+    "description": "Folder materi sosialisasi tahun 2026 yang tercantum pada daftar tautan pelayanan Balmon Pekanbaru.",
+    "source": {
+      "label": "Daftar Link Pelayanan Balmon Pekanbaru",
+      "publisher": "Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+      "url": "https://drive.google.com/drive/folders/15cmOA-3zS3waldyrNESC_OPDb5Grx834?usp=sharing"
+    }
+  },
+  {
+    "id": "reg-uu-36-1999",
+    "title": "Undang-Undang Nomor 36 Tahun 1999 tentang Telekomunikasi",
+    "category": "regulasi",
+    "year": "1999",
+    "number": "UU No. 36 Tahun 1999",
+    "description": "Dasar hukum penyelenggaraan telekomunikasi di Indonesia.",
+    "source": {
+      "label": "JDIH Kemkomdigi",
+      "publisher": "Kementerian Komunikasi dan Digital",
+      "url": "https://jdih.komdigi.go.id/produk_hukum/view/id/564/t/undangundang%2Bnomor%2B36%2Btahun%2B1999"
+    }
+  },
+  {
+    "id": "reg-uu-14-2008",
+    "title": "Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+    "category": "regulasi",
+    "year": "2008",
+    "number": "UU No. 14 Tahun 2008",
+    "description": "Mengatur hak memperoleh informasi serta kewajiban badan publik dalam penyediaan informasi publik.",
+    "source": {
+      "label": "Database Peraturan BPK",
+      "publisher": "Badan Pemeriksa Keuangan Republik Indonesia",
+      "url": "https://peraturan.bpk.go.id/Details/39047/uu-no-14-tahun2008"
+    }
+  },
+  {
+    "id": "reg-pp-61-2010",
+    "title": "Peraturan Pemerintah Nomor 61 Tahun 2010 tentang Pelaksanaan UU Keterbukaan Informasi Publik",
+    "category": "regulasi",
+    "year": "2010",
+    "number": "PP No. 61 Tahun 2010",
+    "description": "Peraturan pelaksanaan Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik.",
+    "source": {
+      "label": "Database Peraturan Perundang-undangan",
+      "publisher": "Direktorat Jenderal Peraturan Perundang-undangan",
+      "url": "https://peraturan.go.id/id/pp-no-61-tahun-2010"
+    }
+  },
+  {
+    "id": "reg-pp-46-2021",
+    "title": "Peraturan Pemerintah Nomor 46 Tahun 2021 tentang Pos, Telekomunikasi, dan Penyiaran",
+    "category": "regulasi",
+    "year": "2021",
+    "number": "PP No. 46 Tahun 2021",
+    "description": "Mengatur penyelenggaraan pos, telekomunikasi, penggunaan spektrum frekuensi radio, dan penyiaran.",
+    "source": {
+      "label": "Database Peraturan BPK",
+      "publisher": "Badan Pemeriksa Keuangan Republik Indonesia",
+      "url": "https://peraturan.bpk.go.id/Details/161970/pp-no-46-tahun-2021"
+    }
+  },
+  {
+    "id": "reg-permen-8-2026",
+    "title": "Peraturan Menteri Komunikasi dan Digital Nomor 8 Tahun 2026 tentang Tabel Alokasi Spektrum Frekuensi Radio Indonesia",
+    "category": "regulasi",
+    "year": "2026",
+    "number": "Permen Komdigi No. 8 Tahun 2026",
+    "description": "Ketentuan Tabel Alokasi Spektrum Frekuensi Radio Indonesia yang berstatus berlaku.",
+    "source": {
+      "label": "JDIH Kemkomdigi",
+      "publisher": "Kementerian Komunikasi dan Digital",
+      "url": "https://jdih.komdigi.go.id/produk_hukum/view/id/1005/t/peraturan%2Bmenteri%2Bkomunikasi%2Bdan%2Bdigital%2Bnomor%2B8%2Btahun%2B2026"
+    }
+  },
+  {
+    "id": "layanan-penanganan-gangguan",
+    "title": "Prosedur Penanganan Gangguan Spektrum Frekuensi Radio",
+    "category": "layanan",
+    "year": "2026",
+    "description": "Informasi resmi mengenai prosedur penanganan gangguan spektrum frekuensi radio.",
+    "source": {
+      "label": "Direktorat Jenderal Infrastruktur Digital",
+      "publisher": "Kementerian Komunikasi dan Digital",
+      "url": "https://infradigital.komdigi.go.id/artikel-monitoring-spektrum-frekuensi-radio-prosedur-penanganan-gangguan-11-610"
+    }
+  },
+  {
+    "id": "layanan-standar-pelayanan",
+    "title": "Standar Pelayanan Direktorat Jenderal Infrastruktur Digital",
+    "category": "layanan",
+    "year": "2026",
+    "description": "Halaman resmi standar pelayanan spektrum frekuensi radio dan layanan terkait.",
+    "source": {
+      "label": "Direktorat Jenderal Infrastruktur Digital",
+      "publisher": "Kementerian Komunikasi dan Digital",
+      "url": "https://infradigital.komdigi.go.id/artikel-standar-pelayanan-116-5241"
+    }
+  },
+  {
+    "id": "lap-lakip-2025",
+    "title": "Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025",
+    "category": "laporan",
+    "year": "2025",
+    "description": "Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025.",
+    "source": {
+      "label": "Direktorat Jenderal Infrastruktur Digital",
+      "publisher": "Kementerian Komunikasi dan Digital",
+      "url": "https://infradigital.komdigi.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84"
+    }
+  },
+  {
+    "id": "lap-lakip-2024",
+    "title": "Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2024",
+    "category": "laporan",
+    "year": "2024",
+    "description": "Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2024.",
+    "source": {
+      "label": "Direktorat Jenderal Infrastruktur Digital",
+      "publisher": "Kementerian Komunikasi dan Digital",
+      "url": "https://infradigital.komdigi.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84"
+    }
+  }
+]

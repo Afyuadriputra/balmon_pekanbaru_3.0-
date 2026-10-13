@@ -1,0 +1,36 @@
+{
+  "eyebrow": "Keterbukaan Informasi Publik",
+  "title": "PPID Kementerian Komunikasi dan Digital",
+  "description": "Layanan resmi Kementerian Komunikasi dan Digital untuk mengakses serta mengajukan permintaan informasi publik.",
+  "legalBasis": "Undang-Undang Nomor 14 Tahun 2008 tentang Keterbukaan Informasi Publik",
+  "procedures": [
+    {
+      "step": "1. Akses layanan ePPID",
+      "detail": "Buka layanan Permintaan Informasi pada portal resmi ePPID Kementerian Komunikasi dan Digital."
+    },
+    {
+      "step": "2. Lengkapi informasi permohonan",
+      "detail": "Isi identitas pemohon serta informasi yang dibutuhkan sesuai formulir resmi permintaan informasi publik."
+    },
+    {
+      "step": "3. Pilih cara memperoleh informasi",
+      "detail": "Formulir resmi menyediakan pilihan cara memperoleh dan menerima informasi sesuai kanal yang tersedia."
+    }
+  ],
+  "rights": [
+    "Memperoleh informasi publik sesuai ketentuan peraturan perundang-undangan.",
+    "Mendapatkan salinan informasi publik melalui permintaan informasi.",
+    "Mengajukan keberatan atau penyelesaian sengketa informasi sesuai mekanisme yang berlaku."
+  ],
+  "contact": {
+    "officer": "PPID Kementerian Komunikasi dan Digital",
+    "email": "pelayanan@mail.komdigi.go.id",
+    "phone": "0811-56-3344",
+    "deskLocation": "Gedung B Lantai 1, Kementerian Komunikasi dan Digital, Jl. Medan Merdeka Barat No. 9, Jakarta Pusat"
+  },
+  "source": {
+    "label": "ePPID Kemkomdigi",
+    "publisher": "Kementerian Komunikasi dan Digital",
+    "url": "https://eppid.komdigi.go.id/beranda"
+  }
+}
