@@ -1,0 +1,1341 @@
+openapi: 3.1.0
+info:
+  title: Balmon Pekanbaru Public API
+  summary: Backend-agnostic public data contract for Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru
+  description: >
+    Official public data contract for Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru,
+    Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital Republik Indonesia.
+    This contract specifies read-only public endpoints for institutional profiles, public services,
+    official portals, documents, news, spectrum education, territorial coverage, and verified performance metrics.
+  version: 1.0.0
+  contact:
+    name: Tim Pengelola Data & TI Balmon Pekanbaru
+    email: upt_pekanbaru@postel.go.id
+    url: https://balmonpekanbaru.postel.go.id
+
+servers:
+  - url: https://balmonpekanbaru.postel.go.id/api/v1/public
+    description: Production Public API (Future Target)
+  - url: http://localhost:8000/api/v1/public
+    description: Local Development Server
+
+tags:
+  - name: Contacts
+    description: Office location, official hotlines, working hours, and social media
+  - name: Services
+    description: Public service catalog, official portals, FAQs, and interference complaints
+  - name: Public Information
+    description: Statutory regulations, public documents, LAKIP reports, and PPID services
+  - name: Publications
+    description: Official news articles, spectrum educational topics, and featured media
+  - name: Institution
+    description: Vision, mission, statutory functions, leadership team, and legal basis
+  - name: Coverage
+    description: Territorial surveillance, district statistics, and spectrum utilization sectors
+  - name: Performance
+    description: Accountability metrics, SMFR availability SLA, and service output volumes
+  - name: Site Content
+    description: Editorial hero content, quick access links, and homepage structure
+
+paths:
+  /contacts:
+    get:
+      tags: [Contacts]
+      summary: Retrieve official office contact and location details
+      operationId: getOfficeContacts
+      responses:
+        '200':
+          description: Office contact information retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfficeContactResponse'
+
+  /services:
+    get:
+      tags: [Services]
+      summary: List public service catalog items
+      operationId: listServices
+      parameters:
+        - name: featured
+          in: query
+          description: Filter by featured status
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of service items
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceListResponse'
+
+  /services/{slug}:
+    get:
+      tags: [Services]
+      summary: Get service details by slug
+      operationId: getServiceBySlug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+          example: permohonan-pengukuran-spektrum
+      responses:
+        '200':
+          description: Service details retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceDetailResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /portals:
+    get:
+      tags: [Services]
+      summary: List official ministerial and UPT service portals
+      operationId: listPortals
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [panduan, perizinan, pembayaran, pengaduan, nelayan]
+      responses:
+        '200':
+          description: Official service portal registry
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PortalListResponse'
+
+  /faqs:
+    get:
+      tags: [Services]
+      summary: List frequently asked questions
+      operationId: listFaqs
+      responses:
+        '200':
+          description: FAQs retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FaqListResponse'
+
+  /complaints:
+    get:
+      tags: [Services]
+      summary: Retrieve harmful interference complaint procedure and channels
+      operationId: getComplaintInfo
+      responses:
+        '200':
+          description: Harmful interference complaint information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplaintResponse'
+
+  /documents:
+    get:
+      tags: [Public Information]
+      summary: List public documents, regulations, and reports
+      operationId: listDocuments
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [regulasi, layanan, laporan]
+        - name: year
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of public documents
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentListResponse'
+
+  /documents/{id}:
+    get:
+      tags: [Public Information]
+      summary: Get public document by ID
+      operationId: getDocumentById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          example: lap-lakip-2025
+      responses:
+        '200':
+          description: Document details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentDetailResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /ppid:
+    get:
+      tags: [Public Information]
+      summary: Retrieve PPID information and procedures
+      operationId: getPpidInfo
+      responses:
+        '200':
+          description: PPID information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PpidResponse'
+
+  /articles:
+    get:
+      tags: [Publications]
+      summary: List official news articles
+      operationId: listArticles
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: News articles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleListResponse'
+
+  /articles/{slug}:
+    get:
+      tags: [Publications]
+      summary: Get news article by slug
+      operationId: getArticleBySlug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: News article details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleDetailResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /education:
+    get:
+      tags: [Publications]
+      summary: List spectrum educational topics
+      operationId: listEducationTopics
+      responses:
+        '200':
+          description: Educational topics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EducationListResponse'
+
+  /education/{slug}:
+    get:
+      tags: [Publications]
+      summary: Get educational topic by slug
+      operationId: getEducationTopicBySlug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Educational topic details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EducationDetailResponse'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /institution:
+    get:
+      tags: [Institution]
+      summary: Get institutional overview, vision, and mission
+      operationId: getInstitutionOverview
+      responses:
+        '200':
+          description: Institutional profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstitutionResponse'
+
+  /institution/functions:
+    get:
+      tags: [Institution]
+      summary: Get mandated statutory operational functions
+      operationId: getInstitutionFunctions
+      responses:
+        '200':
+          description: 9 Operational functions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FunctionsResponse'
+
+  /institution/leaders:
+    get:
+      tags: [Institution]
+      summary: Get institutional leadership structure
+      operationId: getInstitutionLeaders
+      responses:
+        '200':
+          description: Leadership team
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeadersResponse'
+
+  /coverage:
+    get:
+      tags: [Coverage]
+      summary: Get territorial surveillance summary
+      operationId: getCoverageSummary
+      responses:
+        '200':
+          description: Territorial overview
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CoverageSummaryResponse'
+
+  /coverage/districts:
+    get:
+      tags: [Coverage]
+      summary: List district statistics in Riau
+      operationId: listDistricts
+      responses:
+        '200':
+          description: 12 Districts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DistrictsResponse'
+
+  /coverage/spectrum-applications:
+    get:
+      tags: [Coverage]
+      summary: List spectrum utilization sectors
+      operationId: listSpectrumApplications
+      responses:
+        '200':
+          description: Spectrum utilization sectors
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpectrumApplicationsResponse'
+
+  /performance:
+    get:
+      tags: [Performance]
+      summary: Get performance metrics and outputs by year
+      operationId: getPerformanceMetrics
+      parameters:
+        - name: year
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 2025
+      responses:
+        '200':
+          description: Annual performance metrics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceResponse'
+
+  /site-content/homepage:
+    get:
+      tags: [Site Content]
+      summary: Get curated homepage content
+      operationId: getHomepageContent
+      responses:
+        '200':
+          description: Curated homepage content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HomepageContentResponse'
+
+components:
+  responses:
+    NotFoundError:
+      description: The requested resource was not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    ApiResponseMeta:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          example: '2026-10-13T12:00:00Z'
+        version:
+          type: string
+          example: '1.0.0'
+        sourceMode:
+          type: string
+          enum: [static_snapshot, live_database]
+          example: 'static_snapshot'
+      required: [timestamp, version, sourceMode]
+
+    SourceReferenceDTO:
+      type: object
+      properties:
+        documentName:
+          type: string
+          example: 'LAKIP Balai Monitor Kelas I Pekanbaru 2025'
+        publisher:
+          type: string
+          example: 'Ditjen Infrastruktur Digital, Kementerian Komunikasi dan Digital RI'
+        url:
+          type: string
+          format: uri
+          example: 'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84'
+        year:
+          type: integer
+          example: 2025
+      required: [documentName, publisher, url, year]
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              example: 'NOT_FOUND'
+            message:
+              type: string
+              example: 'Resource with the given identifier does not exist'
+          required: [code, message]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, error, meta]
+
+    OfficeContactDTO:
+      type: object
+      properties:
+        officeName:
+          type: string
+          example: 'Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru'
+        parentAgency:
+          type: string
+          example: 'Kementerian Komunikasi dan Digital Republik Indonesia'
+        address:
+          type: object
+          properties:
+            street:
+              type: string
+              example: 'Jl. Soekarno - Hatta No. 244, Arengka Atas, Pekanbaru, Riau'
+            city:
+              type: string
+              example: 'Pekanbaru'
+            postalCode:
+              type: string
+              example: '28125'
+            directions:
+              type: string
+              example: 'Berada di jalur utama Soekarno-Hatta (Arengka Atas), dekat persimpangan lampu merah Arifin Achmad.'
+          required: [street, city, postalCode, directions]
+        phone:
+          type: object
+          properties:
+            display:
+              type: string
+              example: '(0761) 65735'
+            uri:
+              type: string
+              example: 'tel:+6276165735'
+          required: [display, uri]
+        whatsapp:
+          type: object
+          properties:
+            display:
+              type: string
+              example: '0811-7512-748'
+            uri:
+              type: string
+              example: 'https://api.whatsapp.com/send/?phone=628117512748&text&type=phone_number&app_absent=0'
+          required: [display, uri]
+        email:
+          type: object
+          properties:
+            display:
+              type: string
+              example: 'upt_pekanbaru@postel.go.id'
+            uri:
+              type: string
+              example: 'mailto:upt_pekanbaru@postel.go.id'
+          required: [display, uri]
+        serviceHours:
+          type: object
+          properties:
+            days:
+              type: string
+              example: 'Senin – Jumat'
+            time:
+              type: string
+              example: '08.00 – 16.00 WIB'
+            note:
+              type: string
+              example: 'Hari Sabtu, Minggu, dan Hari Libur Nasional tutup. Layanan aduan interferensi darurat keselamatan tetap dipantau.'
+          required: [days, time, note]
+        location:
+          type: object
+          properties:
+            latitude:
+              type: number
+              example: 0.4410711688313704
+            longitude:
+              type: number
+              example: 101.42136007621846
+            targetUrl:
+              type: string
+              format: uri
+            embedUrl:
+              type: string
+              format: uri
+          required: [latitude, longitude, targetUrl, embedUrl]
+        socials:
+          type: object
+          properties:
+            instagram:
+              type: object
+              properties:
+                label:
+                  type: string
+                  example: '@balmon_pekanbaru'
+                url:
+                  type: string
+                  format: uri
+                  example: 'https://www.instagram.com/balmon_pekanbaru/'
+              required: [label, url]
+          required: [instagram]
+      required: [officeName, parentAgency, address, phone, whatsapp, email, serviceHours, location, socials]
+
+    OfficeContactResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/OfficeContactDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    ServiceItemDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'pengukuran'
+        slug:
+          type: string
+          example: 'pengukuran'
+        title:
+          type: string
+          example: 'Permohonan Pengukuran Spektrum'
+        summary:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+          example: 'ruler'
+        featured:
+          type: boolean
+          example: true
+        homeOrder:
+          type: integer
+          example: 1
+        active:
+          type: boolean
+          example: true
+        requirements:
+          type: array
+          items:
+            type: string
+        steps:
+          type: array
+          items:
+            type: string
+        officialUrl:
+          type: string
+          format: uri
+          nullable: true
+      required: [id, slug, title, summary, description, icon, featured, homeOrder, active]
+
+    ServiceListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceItemDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    ServiceDetailResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/ServiceItemDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    PortalItemDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'isr'
+        title:
+          type: string
+          example: 'Perizinan Stasiun Radio'
+        category:
+          type: string
+          enum: [panduan, perizinan, pembayaran, pengaduan, nelayan]
+          example: 'perizinan'
+        url:
+          type: string
+          format: uri
+          example: 'https://isr.postel.go.id/'
+        sourceUrl:
+          type: string
+          format: uri
+          example: 'https://linktr.ee/sarpel.balmon.pku'
+      required: [id, title, category, url, sourceUrl]
+
+    PortalListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/PortalItemDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    FaqItemDTO:
+      type: object
+      properties:
+        question:
+          type: string
+        answer:
+          type: string
+      required: [question, answer]
+
+    FaqListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/FaqItemDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    ComplaintInfoDTO:
+      type: object
+      properties:
+        eyebrow:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        actionLabel:
+          type: string
+        requiredInformation:
+          type: array
+          items:
+            type: string
+        steps:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              detail:
+                type: string
+            required: [title, detail]
+        channels:
+          type: object
+          properties:
+            phone:
+              type: string
+            email:
+              type: string
+            office:
+              type: string
+            onlinePortal:
+              type: string
+              format: uri
+          required: [phone, email, office, onlinePortal]
+      required: [eyebrow, title, description, actionLabel, requiredInformation, steps, channels]
+
+    ComplaintResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/ComplaintInfoDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    DocumentDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'lap-lakip-2025'
+        title:
+          type: string
+          example: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025'
+        category:
+          type: string
+          enum: [regulasi, layanan, laporan]
+          example: 'laporan'
+        year:
+          type: string
+          example: '2025'
+        number:
+          type: string
+          nullable: true
+        description:
+          type: string
+        source:
+          type: object
+          properties:
+            label:
+              type: string
+            publisher:
+              type: string
+            url:
+              type: string
+              format: uri
+          required: [label, publisher, url]
+        fileUrl:
+          type: string
+          format: uri
+          nullable: true
+      required: [id, title, category, year, description, source]
+
+    DocumentListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/DocumentDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    DocumentDetailResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/DocumentDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    PpidDTO:
+      type: object
+      properties:
+        eyebrow:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        legalBasis:
+          type: string
+        procedures:
+          type: array
+          items:
+            type: object
+            properties:
+              step:
+                type: string
+              detail:
+                type: string
+            required: [step, detail]
+        rights:
+          type: array
+          items:
+            type: string
+        contact:
+          type: object
+          properties:
+            officer:
+              type: string
+            email:
+              type: string
+            phone:
+              type: string
+            deskLocation:
+              type: string
+          required: [officer, email, phone, deskLocation]
+        source:
+          type: object
+          properties:
+            label:
+              type: string
+            publisher:
+              type: string
+            url:
+              type: string
+              format: uri
+          required: [label, publisher, url]
+      required: [eyebrow, title, description, legalBasis, procedures, rights, contact, source]
+
+    PpidResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/PpidDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    ArticleDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'news-gnss-2026'
+        slug:
+          type: string
+          example: 'mitigasi-gangguan-gnss-keselamatan-penerbangan'
+        title:
+          type: string
+        excerpt:
+          type: string
+        content:
+          type: array
+          items:
+            type: string
+        publishedAt:
+          type: string
+          format: date
+          example: '2026-10-01'
+        category:
+          type: string
+          example: 'Pengendalian Spektrum'
+        source:
+          type: object
+          properties:
+            label:
+              type: string
+            publisher:
+              type: string
+            url:
+              type: string
+              format: uri
+          required: [label, publisher, url]
+        image:
+          type: object
+          properties:
+            url:
+              type: string
+              format: uri
+            alt:
+              type: string
+            width:
+              type: integer
+            height:
+              type: integer
+          required: [url, alt]
+        featured:
+          type: boolean
+          example: true
+        published:
+          type: boolean
+          example: true
+      required: [id, slug, title, excerpt, content, publishedAt, category, source, featured, published]
+
+    ArticleListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArticleDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    ArticleDetailResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/ArticleDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    EducationTopicDTO:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 'edu-spektrum'
+        slug:
+          type: string
+          example: 'mengenal-spektrum-frekuensi-radio'
+        title:
+          type: string
+        summary:
+          type: string
+        content:
+          type: array
+          items:
+            type: string
+        icon:
+          type: string
+          example: 'waves'
+        source:
+          type: object
+          properties:
+            label:
+              type: string
+            publisher:
+              type: string
+            url:
+              type: string
+              format: uri
+          required: [label, publisher, url]
+        image:
+          type: object
+          properties:
+            url:
+              type: string
+              format: uri
+            alt:
+              type: string
+          required: [url, alt]
+      required: [id, slug, title, summary, content, icon, source]
+
+    EducationListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationTopicDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    EducationDetailResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          $ref: '#/components/schemas/EducationTopicDTO'
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    InstitutionResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            name:
+              type: string
+            parentAgency:
+              type: string
+            about:
+              type: string
+            vision:
+              type: string
+            missions:
+              type: array
+              items:
+                type: string
+            quote:
+              type: object
+              properties:
+                text:
+                  type: string
+                accent:
+                  type: string
+                source:
+                  type: string
+              required: [text, accent, source]
+          required: [name, parentAgency, about, vision, missions]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    FunctionsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              code:
+                type: string
+                example: '01'
+              title:
+                type: string
+              description:
+                type: string
+            required: [code, title, description]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    LeadersResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              role:
+                type: string
+              grade:
+                type: string
+            required: [name, role, grade]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    CoverageSummaryResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            province:
+              type: string
+              example: 'Riau'
+            areaKm2:
+              type: number
+              example: 89935.9
+            totalDistricts:
+              type: integer
+              example: 12
+            districtTypes:
+              type: object
+              properties:
+                regencies:
+                  type: integer
+                  example: 10
+                cities:
+                  type: integer
+                  example: 2
+              required: [regencies, cities]
+            monitoringCoveragePercent:
+              type: number
+              example: 100.0
+            infrastructureStations:
+              type: object
+              properties:
+                fixedStations:
+                  type: integer
+                  example: 6
+                transportableStations:
+                  type: integer
+                  example: 2
+                mobileDfStations:
+                  type: integer
+                  example: 1
+              required: [fixedStations, transportableStations, mobileDfStations]
+          required: [province, areaKm2, totalDistricts, districtTypes, monitoringCoveragePercent]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    DistrictsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+                example: 'Kota Pekanbaru'
+              type:
+                type: string
+                enum: [Kabupaten, Kota]
+                example: 'Kota'
+              areaKm2:
+                type: number
+                example: 632.26
+              population:
+                type: integer
+                example: 1036560
+              totalIsr:
+                type: integer
+                example: 193
+              monitoredIsr:
+                type: integer
+                example: 191
+            required: [name, type, areaKm2, population, totalIsr, monitoredIsr]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    SpectrumApplicationsResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                example: 'aeronautical'
+              label:
+                type: string
+                example: 'Keselamatan Penerbangan'
+              serviceCategory:
+                type: string
+              frequencyBand:
+                type: string
+              userSector:
+                type: string
+              criticality:
+                type: string
+                enum: [Standar, Tinggi, Kritis]
+              description:
+                type: string
+              imageUrl:
+                type: string
+                format: uri
+            required: [id, label, serviceCategory, frequencyBand, userSector, criticality, description]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    PerformanceResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            year:
+              type: integer
+              example: 2025
+            metrics:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  value:
+                    type: string
+                  label:
+                    type: string
+                  caption:
+                    type: string
+                  icon:
+                    type: string
+                required: [id, value, label]
+            slaAvailabilityPercent:
+              type: number
+              example: 92.0
+            slaTargetPercent:
+              type: number
+              example: 85.0
+            distribution:
+              type: object
+              properties:
+                total:
+                  type: integer
+                  example: 451
+                items:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      label:
+                        type: string
+                      count:
+                        type: integer
+                      color:
+                        type: string
+                    required: [label, count, color]
+              required: [total, items]
+          required: [year, metrics, slaAvailabilityPercent, distribution]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
+
+    HomepageContentResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: object
+          properties:
+            hero:
+              type: object
+              properties:
+                eyebrow:
+                  type: string
+                title:
+                  type: object
+                  properties:
+                    first:
+                      type: string
+                    second:
+                      type: string
+                  required: [first, second]
+                description:
+                  type: string
+                slogan:
+                  type: object
+                  properties:
+                    label:
+                      type: string
+                    items:
+                      type: array
+                      items:
+                        type: string
+                  required: [label, items]
+              required: [eyebrow, title, description, slogan]
+            quickAccess:
+              type: array
+              items:
+                type: object
+                properties:
+                  label:
+                    type: string
+                  description:
+                    type: string
+                  href:
+                    type: string
+                  icon:
+                    type: string
+                  priority:
+                    type: boolean
+                required: [label, description, href, icon, priority]
+          required: [hero, quickAccess]
+        meta:
+          $ref: '#/components/schemas/ApiResponseMeta'
+      required: [success, data, meta]
