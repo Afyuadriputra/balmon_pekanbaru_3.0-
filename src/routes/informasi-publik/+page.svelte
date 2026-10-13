@@ -1,6 +1,7 @@
 
 <script lang="ts">
   import '$lib/internal.css';
+  import { browser } from '$app/environment';
   import { page } from '$app/state';
   import { Button } from '$lib/components/ui/button';
   import { ArrowRight, ExternalLink, FileSearch, Search } from '@lucide/svelte';
@@ -22,15 +23,18 @@
     categories.some((item) => item.id === value);
 
   const selected = $derived.by(() => {
+    if (!browser) return 'semua';
     const category = page.url.searchParams.get('kategori');
     return isCategory(category) ? category : 'semua';
   });
 
   // 02. SEARCH — SSR-safe and reactive
-  let query = $state(page.url.searchParams.get('q') ?? '');
+  let query = $state('');
 
   $effect(() => {
-    query = page.url.searchParams.get('q') ?? '';
+    if (browser) {
+      query = page.url.searchParams.get('q') ?? '';
+    }
   });
 
   const normalizedQuery = $derived(query.trim().toLocaleLowerCase('id-ID'));
