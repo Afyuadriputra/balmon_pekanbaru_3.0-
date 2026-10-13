@@ -1,0 +1,68 @@
+[
+  {
+    "id": "aeronautical",
+    "label": "Keselamatan Penerbangan",
+    "serviceCategory": "Dinas Penerbangan VHF",
+    "frequencyBand": "108 – 137 MHz",
+    "userSector": "AirNav Indonesia & Bandara SSK II Pekanbaru",
+    "criticality": "Kritis",
+    "description": "Komunikasi navigasi udara dan pemandu lalu lintas pesawat udara yang wajib bebas dari interferensi pancaran ilegal.",
+    "imageUrl": "https://thumb.viva.co.id/media/frontend/thumbs3/2020/01/26/5e2d7f4c8567b-gedung-jakarta-air-traffic-service-center-jatsc-airnav-bandara-soetta_1265_711.jpg",
+    "imageAlt": "Pemandu lalu lintas penerbangan udara"
+  },
+  {
+    "id": "maritime",
+    "label": "Komunikasi Pelayaran & Nelayan",
+    "serviceCategory": "Dinas Maritim VHF/HF & IKRAN",
+    "frequencyBand": "156 – 174 MHz & HF Nelayan",
+    "userSector": "Kapal Niaga, Penjaga Pantai, Nelayan Selat Malaka",
+    "criticality": "Kritis",
+    "description": "Jalur komunikasi keselamatan kapal di perairan internasional Selat Malaka, didukung perizinan radio nelayan terpadu (MOTS/IKRAN).",
+    "imageUrl": "https://gmdsstesters.com/images/radio-survey/marine_radios_1.png",
+    "imageAlt": "Peralatan komunikasi radio maritim kapal"
+  },
+  {
+    "id": "cellular",
+    "label": "Jaringan Bergerak Seluler",
+    "serviceCategory": "IMT & Broadband Data",
+    "frequencyBand": "800, 900, 1800, 2100, 2300 MHz",
+    "userSector": "Telkomsel, Indosat Ooredoo Hutchison, XL Axiata",
+    "criticality": "Tinggi",
+    "description": "Tulang punggung akses data internet broadband masyarakat yang dipantau melalui pengujian kualitas layanan drive test di 12 Kabupaten/Kota.",
+    "imageUrl": "https://dct.co.id/wp-content/uploads/2023/10/9.-Infrastruktur-Telco-Tower-Tips-Manfaat-Cara-Kerja-dan-Pengaplikasiannya-DCT-1.webp",
+    "imageAlt": "Infrastruktur menara telekomunikasi seluler"
+  },
+  {
+    "id": "broadcasting",
+    "label": "Penyiaran Radio FM & TV Digital",
+    "serviceCategory": "Dinas Siaran Terestrial",
+    "frequencyBand": "87 – 108 MHz & 478 – 806 MHz",
+    "userSector": "53 Lembaga Penyiaran Radio & 10 TV Digital Riau",
+    "criticality": "Standar",
+    "description": "Diseminasi informasi publik dan hiburan terestrial yang diukur daya pancar, lebar pita, serta harmonisa frekuensinya.",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/TVRI_Kalimantan_Timur.jpg/250px-TVRI_Kalimantan_Timur.jpg",
+    "imageAlt": "Pemancar siaran televisi dan radio"
+  },
+  {
+    "id": "public-protection",
+    "label": "Layanan Darurat & Kebencanaan",
+    "serviceCategory": "Komrad Instansi Pemerintah & Telsus",
+    "frequencyBand": "137 – 174 MHz & 300 – 470 MHz",
+    "userSector": "BPBD Riau, Basarnas, Kepolisian, Komunitas Radio",
+    "criticality": "Tinggi",
+    "description": "Frekuensi tanggap darurat bencana alam, kebakaran hutan dan lahan, serta koordinasi teknis kepolisian daerah.",
+    "imageUrl": "https://disasterchannel.co/wp-content/uploads/2024/09/HT2.jpg",
+    "imageAlt": "Perangkat radio komunikasi darurat kebencanaan"
+  },
+  {
+    "id": "fixed-transport",
+    "label": "Transmisi Backbone Microwave",
+    "serviceCategory": "Dinas Tetap Point-to-Point",
+    "frequencyBand": "Pita Gelombang Mikro GHz",
+    "userSector": "Penyelenggara Jaringan Telekomunikasi & ISP",
+    "criticality": "Standar",
+    "description": "Jalur transmisi data antar-menara telekomunikasi yang divalidasi koordinatnya melalui Program PrimaAksi.",
+    "imageUrl": "https://static.wixstatic.com/media/2d350d_0add8c97d2914bd29dd11a9403645541~mv2.jpeg/v1/fill/w_568,h_344,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2d350d_0add8c97d2914bd29dd11a9403645541~mv2.jpeg",
+    "imageAlt": "Antena microwave link pada menara komunikasi"
+  }
+]
