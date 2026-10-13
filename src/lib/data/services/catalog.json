@@ -1,0 +1,69 @@
+[
+  {
+    "id": "pengukuran",
+    "slug": "pengukuran",
+    "title": "Permohonan Pengukuran Spektrum",
+    "summary": "Layanan pengukuran dan monitoring spektrum frekuensi radio.",
+    "description": "Layanan pengukuran teknis parameter pancaran gelombang elektromagnetik, level daya, deviasi frekuensi, dan harmonisa untuk memastikan stasiun radio pemancar beroperasi sesuai spesifikasi teknis izin.",
+    "icon": "ruler",
+    "featured": true,
+    "homeOrder": 1,
+    "active": true,
+    "requirements": [
+      "Memiliki Izin Stasiun Radio (ISR) yang masih berlaku",
+      "Surat permohonan resmi dari instansi / badan hukum pemegang izin",
+      "Data teknis perangkat pemancar dan titik koordinat stasiun"
+    ],
+    "steps": [
+      "Pengajuan surat permohonan pengukuran ke Balmon Pekanbaru",
+      "Verifikasi dokumen dan penjadwalan tim teknis lapangan",
+      "Pelaksanaan pengukuran menggunakan alat ukur terkalibrasi",
+      "Penerbitan Berita Acara / Laporan Hasil Pengukuran (LHP)"
+    ]
+  },
+  {
+    "id": "sertifikasi",
+    "slug": "sertifikasi",
+    "title": "Sertifikasi & Standardisasi Perangkat",
+    "summary": "Informasi dan fasilitasi sertifikasi perangkat telekomunikasi.",
+    "description": "Panduan dan verifikasi kepatuhan sertifikasi alat dan perangkat telekomunikasi (Postel/SDPPI) yang beredar atau digunakan di wilayah Riau guna mencegah radiasi interferensi liar.",
+    "icon": "radio",
+    "featured": true,
+    "homeOrder": 2,
+    "active": true,
+    "requirements": [
+      "Dokumen spesifikasi teknis alat / perangkat telekomunikasi",
+      "Sertifikat tipe atau laporan hasil uji laboratorium terakreditasi",
+      "Label sertifikasi SDPPI pada kemasan dan perangkat"
+    ],
+    "officialUrl": "https://sertifikasi.postel.go.id"
+  },
+  {
+    "id": "konsultasi",
+    "slug": "konsultasi",
+    "title": "Konsultasi Spektrum Frekuensi",
+    "summary": "Konsultasi teknis penggunaan spektrum dan koordinasi frekuensi.",
+    "description": "Layanan asistensi bagi instansi pemerintah, BUMN, swasta, dan masyarakat mengenai ketersediaan kanal frekuensi, perencanaan penempatan antena, serta pencegahan interferensi.",
+    "icon": "message-circle",
+    "featured": true,
+    "homeOrder": 3,
+    "active": true,
+    "requirements": [
+      "Identitas pemohon atau perwakilan instansi",
+      "Rincian kebutuhan penggunaan jaringan radio telekomunikasi"
+    ],
+    "officialUrl": "https://api.whatsapp.com/send/?phone=628117512748&text&type=phone_number&app_absent=0"
+  },
+  {
+    "id": "perizinan",
+    "slug": "perizinan",
+    "title": "Informasi Perizinan Stasiun Radio (ISR)",
+    "summary": "Panduan dan alur perizinan frekuensi radio melalui e-Licensing SDPPI.",
+    "description": "Fasilitasi informasi alur penerbitan, perpanjangan, dan pembayaran Biaya Hak Penggunaan (BHP) Frekuensi Radio melalui sistem perizinan terintegrasi e-Licensing / SIMS Ditjen SDPPI.",
+    "icon": "file-text",
+    "featured": true,
+    "homeOrder": 4,
+    "active": true,
+    "officialUrl": "https://isr.postel.go.id/"
+  }
+]

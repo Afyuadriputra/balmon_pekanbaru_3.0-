@@ -1,0 +1,58 @@
+[
+  {
+    "id": "panduan",
+    "title": "Panduan Pelayanan SDPPI",
+    "category": "panduan",
+    "url": "https://pelayanansdppi.postel.go.id/panduan-tutorial",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  },
+  {
+    "id": "telsus",
+    "title": "Perizinan Telekomunikasi Khusus",
+    "category": "perizinan",
+    "url": "https://telsus.komdigi.go.id/login",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  },
+  {
+    "id": "maritim",
+    "title": "Perizinan Service Maritim",
+    "category": "perizinan",
+    "url": "https://isr-maritim.komdigi.go.id/",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  },
+  {
+    "id": "isr",
+    "title": "Perizinan Stasiun Radio",
+    "category": "perizinan",
+    "url": "https://isr.postel.go.id/",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  },
+  {
+    "id": "billing",
+    "title": "Billing Izin Stasiun Radio",
+    "category": "pembayaran",
+    "url": "https://billing-isr.komdigi.go.id/",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  },
+  {
+    "id": "gangguan",
+    "title": "Aplikasi Trouble Ticket Gangguan SFR",
+    "category": "pengaduan",
+    "url": "https://laporgangguansfr.postel.go.id/",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  },
+  {
+    "id": "iar-ikrap",
+    "title": "Perizinan Amatir Radio dan Komunikasi Antar Penduduk",
+    "category": "perizinan",
+    "url": "https://iar-ikrap.postel.go.id/",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  },
+  {
+    "id": "serena",
+    "title": "Perizinan Service Maritime Nelayan",
+    "category": "nelayan",
+    "url": "https://serena.postel.go.id/",
+    "sourceUrl": "https://linktr.ee/sarpel.balmon.pku"
+  }
+]
