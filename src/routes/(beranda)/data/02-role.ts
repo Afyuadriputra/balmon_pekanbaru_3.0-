@@ -1,11 +1,7 @@
 import type { ImageMedia, LinkSource } from '$lib/content/media';
-
-import fungsiImage from '../sections/02-role/asset/MainVisual1.webp';
-import radioTvImage from '../sections/02-role/asset/Radio & TV.webp';
-import selulerImage from '../sections/02-role/asset/Seluler & BTS.webp';
-import microwaveImage from '../sections/02-role/asset/Microwave Link.webp';
-import satelitImage from '../sections/02-role/asset/Satelit.webp';
-import iotRadioImage from '../sections/02-role/asset/IoT & Radio.webp';
+import { staticInstitutionRepository } from '$lib/repositories/static/institution.repository';
+import { staticPublicInformationRepository } from '$lib/repositories/static/public-information.repository';
+import { getLocalAsset } from '$lib/mappers/asset-registry';
 
 type RoleImage = ImageMedia & { width?: number; height?: number };
 
@@ -53,12 +49,28 @@ export type RoleData = {
 	};
 };
 
+const lakipDoc = staticPublicInformationRepository.getDocumentById('lap-lakip-2025');
+const profile = staticInstitutionRepository.getProfile();
+const functionsList = staticInstitutionRepository.getFunctions();
+
+const mainVisualSrc = getLocalAsset('role-main-visual');
+const radioTvSrc = getLocalAsset('role-radio-tv');
+const selulerSrc = getLocalAsset('role-seluler');
+const microwaveSrc = getLocalAsset('role-microwave');
+const satelitSrc = getLocalAsset('role-satelit');
+const iotRadioSrc = getLocalAsset('role-iot-radio');
+
 export const role = {
 	dataSource: {
 		documentName:
+			lakipDoc?.title ??
 			'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025',
-		publisher: 'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital RI',
-		url: 'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
+		publisher:
+			lakipDoc?.source.publisher ??
+			'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital RI',
+		url:
+			lakipDoc?.source.url ??
+			'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
 		year: 2025
 	},
 
@@ -68,8 +80,7 @@ export const role = {
 			first: 'Menjaga Spektrum,',
 			second: 'Menghubungkan Riau.'
 		},
-		description:
-			'Unit Pelaksana Teknis (UPT) di bawah Direktorat Jenderal Infrastruktur Digital (Komdigi) yang bertugas mengawasi dan mengendalikan pemanfaatan spektrum frekuensi radio di Provinsi Riau, mengamankan frekuensi maritim Selat Malaka, serta menjaga kedaulatan komunikasi di wilayah perbatasan Indonesia–Malaysia.',
+		description: profile.about,
 		territoryMetrics: [
 			{ value: '12', label: 'Kabupaten/Kota Termonitor' },
 			{ value: '89.935 km²', label: 'Luas Wilayah Kerja' },
@@ -85,7 +96,7 @@ export const role = {
 		image: {
 			source: {
 				type: 'file',
-				src: fungsiImage
+				src: mainVisualSrc
 			},
 			alt: 'Pengawasan dan Pengendalian Spektrum Frekuensi Radio di Provinsi Riau'
 		},
@@ -98,28 +109,28 @@ export const role = {
 				title: 'Monitoring Spektrum',
 				description:
 					'Pemantauan okupansi 15 subservice pita frekuensi radio menggunakan stasiun tetap, transportable, dan mobile DF.',
-				metric: '784 ISR Teridentifikasi',
+				metric: functionsList.find((f) => f.code === '02')?.metric ?? '784 ISR Teridentifikasi',
 				icon: 'activity'
 			},
 			{
 				title: 'Inspeksi Stasiun Radio',
 				description:
 					'Pemeriksaan kepatuhan teknis Microwave Link metode Remote Site, Open Shelter, dan audit pemancar siaran.',
-				metric: '6.360 ISR & Stasiun Terukur',
+				metric: functionsList.find((f) => f.code === '04')?.metric ?? '6.360 ISR & Stasiun Terukur',
 				icon: 'ruler'
 			},
 			{
 				title: 'Operasi Penertiban',
 				description:
 					'Penindakan frekuensi tanpa izin (ilegal), peredaran jammer/repeater liar, serta pengenaan denda administratif.',
-				metric: '32 Stasiun Ditertibkan (100% Lunas)',
+				metric: functionsList.find((f) => f.code === '03')?.metric ?? '32 Stasiun Ditertibkan (100% Lunas)',
 				icon: 'shield-check'
 			},
 			{
 				title: 'Penanganan Gangguan',
 				description:
 					'Lokalisir dan eliminasi harmful interference dengan SLA respons 1x24 jam untuk dinas keselamatan penerbangan dan pelayaran.',
-				metric: '100% Aduan Selesai (Nihil Insiden)',
+				metric: functionsList.find((f) => f.code === '06')?.metric ?? '100% Aduan Selesai (Nihil Insiden)',
 				icon: 'crosshair'
 			}
 		]
@@ -132,10 +143,7 @@ export const role = {
 			frequencyBand: '87–108 MHz & 478–806 MHz',
 			ratio: '4 : 3',
 			image: {
-				source: {
-					type: 'file',
-					src: radioTvImage
-				},
+				source: { type: 'file', src: radioTvSrc },
 				alt: 'Pengukuran karakteristik teknis 53 stasiun Radio FM dan 10 TV Digital di Riau'
 			}
 		},
@@ -145,10 +153,7 @@ export const role = {
 			frequencyBand: '806–960 MHz, 1.8–2.3 GHz',
 			ratio: '16 : 9',
 			image: {
-				source: {
-					type: 'file',
-					src: selulerImage
-				},
+				source: { type: 'file', src: selulerSrc },
 				alt: 'Audit drive test dan static test kualitas jaringan seluler di 12 Kab/Kota'
 			}
 		},
@@ -158,10 +163,7 @@ export const role = {
 			frequencyBand: 'Pita Transmisi Point-to-Point',
 			ratio: '16 : 9',
 			image: {
-				source: {
-					type: 'file',
-					src: microwaveImage
-				},
+				source: { type: 'file', src: microwaveSrc },
 				alt: 'Validasi kesesuaian koordinat 2.534 site Microwave Link dengan MDRS'
 			}
 		},
@@ -171,10 +173,7 @@ export const role = {
 			frequencyBand: '108–137 MHz & 156–174 MHz',
 			ratio: '21 : 9',
 			image: {
-				source: {
-					type: 'file',
-					src: satelitImage
-				},
+				source: { type: 'file', src: satelitSrc },
 				alt: 'Pengawasan frekuensi maritim Selat Malaka, program MOTS, dan komunikasi bandara'
 			}
 		},
@@ -184,16 +183,13 @@ export const role = {
 			frequencyBand: '137–174 MHz & 430–470 MHz',
 			ratio: '4 : 5',
 			image: {
-				source: {
-					type: 'file',
-					src: iotRadioImage
-				},
+				source: { type: 'file', src: iotRadioSrc },
 				alt: 'Pengawasan radio instansi, sertifikasi perangkat, dan penertiban repeater liar'
 			}
 		}
 	],
 
-	quote: {
+	quote: profile.quote ?? {
 		eyebrow: 'Mandat Transformasi Digital',
 		text: 'Mewujudkan konektivitas digital yang merata, aman, dan bebas interferensi,',
 		accent: 'Mendukung kedaulatan infrastruktur digital di Provinsi Riau.',

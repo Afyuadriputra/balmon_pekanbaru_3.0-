@@ -1,5 +1,8 @@
 import { featuredSpectrumVideo, getHomepageNews } from '$lib/content/publications';
+import { staticSiteContentRepository } from '$lib/repositories/static/site-content.repository';
 import type { LinkSource } from '$lib/content/media';
+
+const editorial = staticSiteContentRepository.getHomepageEditorial();
 
 const formatDate = (date: string) =>
 	new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(
@@ -18,10 +21,9 @@ const items = getHomepageNews(3).map((article) => ({
 
 export const updates = {
 	organization: {
-		eyebrow: 'Organisasi & Berita',
-		title: { first: 'Tim di Balik', second: 'Layanan Publik.' },
-		description:
-			'Didukung oleh SDM yang menjalankan pengawasan, pengendalian, dan pelayanan publik di bidang spektrum frekuensi radio.',
+		eyebrow: editorial.updatesIntro.eyebrow,
+		title: editorial.updatesIntro.title,
+		description: editorial.updatesIntro.description,
 		action: {
 			label: 'Lihat Struktur Organisasi',
 			target: { type: 'internal', href: '/profil#struktur-organisasi' } as LinkSource
