@@ -56,6 +56,12 @@
       "skillPath": "skills/universal/software-architecture-design/SKILL.md",
       "computedHash": "81097daa016d86fe39c68c6300c21f01a2c8154317b76dbdac122f92b7d86876"
     },
+    "solid": {
+      "source": "ramziddin/solid-skills",
+      "sourceType": "github",
+      "skillPath": "skills/solid/SKILL.md",
+      "computedHash": "9f4c0fe1cfbc7b5c480ad492e6b8cc5af52d5531edbabe4dfb359d92f6732f45"
+    },
     "svelte-code-writer": {
       "source": "sveltejs/ai-tools",
       "sourceType": "github",
