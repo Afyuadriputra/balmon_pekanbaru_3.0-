@@ -1,3 +1,4 @@
+import { assertStaticContract } from '$lib/contracts/validator';
 import type {
 	ServiceItemDTO,
 	PortalItemDTO,
@@ -14,6 +15,7 @@ import complaintDataJson from '$lib/data/services/complaint.json';
 
 export class StaticServicesRepository implements ServicesReader {
 	getCatalogSync(featured?: boolean): readonly ServiceItemDTO[] {
+		assertStaticContract(catalogData, 'services/catalog.json');
 		const items = catalogData as readonly ServiceItemDTO[];
 		return featured !== undefined ? items.filter((s) => s.featured === featured) : items;
 	}
@@ -23,6 +25,7 @@ export class StaticServicesRepository implements ServicesReader {
 	}
 
 	getServiceBySlugSync(slug: string): ServiceItemDTO | undefined {
+		assertStaticContract(catalogData, 'services/catalog.json');
 		return (catalogData as readonly ServiceItemDTO[]).find((item) => item.slug === slug);
 	}
 
@@ -31,6 +34,7 @@ export class StaticServicesRepository implements ServicesReader {
 	}
 
 	getPortalsSync(category?: ServicePortalCategory): readonly PortalItemDTO[] {
+		assertStaticContract(portalsData, 'services/portals.json');
 		const portals = portalsData as readonly PortalItemDTO[];
 		return category ? portals.filter((p) => p.category === category) : portals;
 	}
@@ -40,6 +44,7 @@ export class StaticServicesRepository implements ServicesReader {
 	}
 
 	getFaqsSync(): readonly FaqItemDTO[] {
+		assertStaticContract(faqsData, 'services/faqs.json');
 		return faqsData as readonly FaqItemDTO[];
 	}
 
@@ -48,6 +53,7 @@ export class StaticServicesRepository implements ServicesReader {
 	}
 
 	getComplaintInfoSync(): ComplaintInfoDTO {
+		assertStaticContract(complaintDataJson, 'services/complaint.json');
 		return complaintDataJson as ComplaintInfoDTO;
 	}
 

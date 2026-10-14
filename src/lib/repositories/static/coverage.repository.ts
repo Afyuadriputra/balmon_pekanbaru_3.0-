@@ -1,3 +1,4 @@
+import { assertStaticContract } from '$lib/contracts/validator';
 import type {
 	DistrictCoverageDTO,
 	SpectrumApplicationDTO,
@@ -11,6 +12,7 @@ import summaryData from '$lib/data/coverage/summary.json';
 
 export class StaticCoverageRepository implements CoverageReader {
 	getDistrictsSync(): readonly DistrictCoverageDTO[] {
+		assertStaticContract(districtsData, 'coverage/districts.json');
 		return districtsData as readonly DistrictCoverageDTO[];
 	}
 
@@ -19,6 +21,7 @@ export class StaticCoverageRepository implements CoverageReader {
 	}
 
 	getSpectrumApplicationsSync(): readonly SpectrumApplicationDTO[] {
+		assertStaticContract(spectrumAppsData, 'coverage/spectrum-applications.json');
 		return spectrumAppsData as readonly SpectrumApplicationDTO[];
 	}
 
@@ -27,6 +30,7 @@ export class StaticCoverageRepository implements CoverageReader {
 	}
 
 	getSummarySync(): CoverageSummaryDTO {
+		assertStaticContract(summaryData, 'coverage/summary.json');
 		return summaryData as CoverageSummaryDTO;
 	}
 

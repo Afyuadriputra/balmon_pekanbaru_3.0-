@@ -1,3 +1,4 @@
+import { assertStaticContract } from '$lib/contracts/validator';
 import type { NewsArticleDTO, EducationTopicDTO, VideoMediaDTO } from '$lib/contracts';
 import type { PublicationsReader } from '../interfaces';
 
@@ -11,6 +12,7 @@ export class StaticPublicationsRepository implements PublicationsReader {
 		category?: string,
 		featured?: boolean
 	): readonly NewsArticleDTO[] {
+		assertStaticContract(articlesData, 'publications/articles.json');
 		let articles = (articlesData as readonly NewsArticleDTO[]).filter((a) => a.published);
 		if (category) {
 			articles = articles.filter((a) => a.category.toLowerCase() === category.toLowerCase());
@@ -30,6 +32,7 @@ export class StaticPublicationsRepository implements PublicationsReader {
 	}
 
 	getArticleBySlugSync(slug: string): NewsArticleDTO | undefined {
+		assertStaticContract(articlesData, 'publications/articles.json');
 		return (articlesData as readonly NewsArticleDTO[]).find((a) => a.slug === slug && a.published);
 	}
 
@@ -38,6 +41,7 @@ export class StaticPublicationsRepository implements PublicationsReader {
 	}
 
 	getEducationTopicsSync(): readonly EducationTopicDTO[] {
+		assertStaticContract(educationData, 'publications/education.json');
 		return educationData as readonly EducationTopicDTO[];
 	}
 
@@ -46,6 +50,7 @@ export class StaticPublicationsRepository implements PublicationsReader {
 	}
 
 	getEducationTopicBySlugSync(slug: string): EducationTopicDTO | undefined {
+		assertStaticContract(educationData, 'publications/education.json');
 		return (educationData as readonly EducationTopicDTO[]).find((e) => e.slug === slug);
 	}
 
@@ -54,6 +59,7 @@ export class StaticPublicationsRepository implements PublicationsReader {
 	}
 
 	getFeaturedVideoSync(): VideoMediaDTO {
+		assertStaticContract(videoData, 'publications/featured-video.json');
 		return videoData as VideoMediaDTO;
 	}
 

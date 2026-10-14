@@ -17,8 +17,6 @@ import { assertValidContract } from '$lib/contracts/validator';
 import servicesSchema from '$lib/contracts/schemas/services.schema.json';
 
 const serviceItemSchema = servicesSchema.properties.catalog.items;
-const portalItemSchema = servicesSchema.properties.portals.items;
-const faqItemSchema = servicesSchema.properties.faqs.items;
 const complaintSchema = servicesSchema.properties.complaint;
 
 export class ApiServicesRepository implements ServicesReader {
@@ -33,13 +31,7 @@ export class ApiServicesRepository implements ServicesReader {
 			params: { featured }
 		});
 
-		if (!Array.isArray(data)) {
-			assertValidContract(data, { type: 'array' }, 'ServiceItemDTO[]');
-		}
-
-		for (let i = 0; i < data.length; i++) {
-			assertValidContract<ServiceItemDTO>(data[i], serviceItemSchema, `ServiceItemDTO[${i}]`);
-		}
+		assertValidContract<readonly ServiceItemDTO[]>(data, servicesSchema.properties.catalog, 'ServiceItemDTO[]');
 
 		return data;
 	}
@@ -62,13 +54,7 @@ export class ApiServicesRepository implements ServicesReader {
 			params: { category }
 		});
 
-		if (!Array.isArray(data)) {
-			assertValidContract(data, { type: 'array' }, 'PortalItemDTO[]');
-		}
-
-		for (let i = 0; i < data.length; i++) {
-			assertValidContract<PortalItemDTO>(data[i], portalItemSchema, `PortalItemDTO[${i}]`);
-		}
+		assertValidContract<readonly PortalItemDTO[]>(data, servicesSchema.properties.portals, 'PortalItemDTO[]');
 
 		return data;
 	}
@@ -76,13 +62,7 @@ export class ApiServicesRepository implements ServicesReader {
 	async getFaqs(): Promise<readonly FaqItemDTO[]> {
 		const data = await this.client.get<readonly FaqItemDTO[]>('/faqs');
 
-		if (!Array.isArray(data)) {
-			assertValidContract(data, { type: 'array' }, 'FaqItemDTO[]');
-		}
-
-		for (let i = 0; i < data.length; i++) {
-			assertValidContract<FaqItemDTO>(data[i], faqItemSchema, `FaqItemDTO[${i}]`);
-		}
+		assertValidContract<readonly FaqItemDTO[]>(data, servicesSchema.properties.faqs, 'FaqItemDTO[]');
 
 		return data;
 	}

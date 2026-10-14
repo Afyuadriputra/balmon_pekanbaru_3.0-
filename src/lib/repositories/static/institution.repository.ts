@@ -1,3 +1,4 @@
+import { assertStaticContract } from '$lib/contracts/validator';
 import type {
 	InstitutionProfileDTO,
 	OperationalFunctionDTO,
@@ -13,6 +14,7 @@ import legalBasesData from '$lib/data/institution/legal-bases.json';
 
 export class StaticInstitutionRepository implements InstitutionReader {
 	getProfileSync(): InstitutionProfileDTO {
+		assertStaticContract(profileData, 'institution/profile.json');
 		return profileData as InstitutionProfileDTO;
 	}
 
@@ -21,6 +23,7 @@ export class StaticInstitutionRepository implements InstitutionReader {
 	}
 
 	getFunctionsSync(): readonly OperationalFunctionDTO[] {
+		assertStaticContract(functionsData, 'institution/functions.json');
 		return functionsData as readonly OperationalFunctionDTO[];
 	}
 
@@ -29,6 +32,7 @@ export class StaticInstitutionRepository implements InstitutionReader {
 	}
 
 	getLeadersSync(): readonly OrganizationLeaderDTO[] {
+		assertStaticContract(organizationData, 'institution/organization.json');
 		return organizationData.leaders as readonly OrganizationLeaderDTO[];
 	}
 
@@ -37,6 +41,7 @@ export class StaticInstitutionRepository implements InstitutionReader {
 	}
 
 	getLegalBasesSync(): readonly LegalBasisDTO[] {
+		assertStaticContract(legalBasesData, 'institution/legal-bases.json');
 		return legalBasesData as readonly LegalBasisDTO[];
 	}
 

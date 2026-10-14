@@ -1,3 +1,4 @@
+import { assertStaticContract } from '$lib/contracts/validator';
 import type { PerformanceMetricsDTO, PerformanceDistributionDTO } from '$lib/contracts';
 import type { PerformanceReader } from '../interfaces';
 
@@ -6,6 +7,7 @@ import distributionData from '$lib/data/performance/distribution-2025.json';
 
 export class StaticPerformanceRepository implements PerformanceReader {
 	getMetricsSync(_year = 2025): PerformanceMetricsDTO {
+		assertStaticContract(metricsData, 'performance/metrics-2025.json');
 		void _year;
 		return metricsData as PerformanceMetricsDTO;
 	}
@@ -15,6 +17,7 @@ export class StaticPerformanceRepository implements PerformanceReader {
 	}
 
 	getDistributionSync(_year = 2025): PerformanceDistributionDTO {
+		assertStaticContract(distributionData, 'performance/distribution-2025.json');
 		void _year;
 		return distributionData as PerformanceDistributionDTO;
 	}

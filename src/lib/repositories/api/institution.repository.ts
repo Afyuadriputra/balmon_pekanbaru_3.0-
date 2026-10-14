@@ -14,11 +14,8 @@ import type { InstitutionReader } from '../interfaces';
 import { ApiClient } from '$lib/api/client';
 import { assertValidContract } from '$lib/contracts/validator';
 import institutionSchema from '$lib/contracts/schemas/institution.schema.json';
-import fallbackLegalBases from '$lib/data/institution/legal-bases.json';
 
 const profileSchema = institutionSchema.properties.profile;
-const functionItemSchema = institutionSchema.properties.functions.items;
-const leaderItemSchema = institutionSchema.properties.organization.properties.leaders.items;
 
 export class ApiInstitutionRepository implements InstitutionReader {
 	private readonly client: ApiClient;
@@ -28,25 +25,17 @@ export class ApiInstitutionRepository implements InstitutionReader {
 	}
 
 	async getProfile(): Promise<InstitutionProfileDTO> {
-		const data = await this.client.get<InstitutionProfileDTO>('/institution');
-		assertValidContract<InstitutionProfileDTO>(data, profileSchema, 'InstitutionProfileDTO');
-		return data;
+		const data = await this.client.get<unknown>('/institution');
+		assertValidContract<LegacyInstitutionProfile>(data, { anyOf: [profileSchema, institutionSchema.$defs.legacyProfile] }, 'Institution profile response');
+		const profile = { ...data, eyebrow: data.eyebrow ?? 'Profil', quote: data.quote ? { ...data.quote, eyebrow: data.quote.eyebrow ?? '' } : undefined };
+		assertValidContract<InstitutionProfileDTO>(profile, profileSchema, 'InstitutionProfileDTO');
+		return profile;
 	}
 
 	async getFunctions(): Promise<readonly OperationalFunctionDTO[]> {
 		const data = await this.client.get<readonly OperationalFunctionDTO[]>('/institution/functions');
 
-		if (!Array.isArray(data)) {
-			assertValidContract(data, { type: 'array' }, 'OperationalFunctionDTO[]');
-		}
-
-		for (let i = 0; i < data.length; i++) {
-			assertValidContract<OperationalFunctionDTO>(
-				data[i],
-				functionItemSchema,
-				`OperationalFunctionDTO[${i}]`
-			);
-		}
+		assertValidContract<readonly OperationalFunctionDTO[]>(data, institutionSchema.properties.functions, 'OperationalFunctionDTO[]');
 
 		return data;
 	}
@@ -54,27 +43,19 @@ export class ApiInstitutionRepository implements InstitutionReader {
 	async getLeaders(): Promise<readonly OrganizationLeaderDTO[]> {
 		const data = await this.client.get<readonly OrganizationLeaderDTO[]>('/institution/leaders');
 
-		if (!Array.isArray(data)) {
-			assertValidContract(data, { type: 'array' }, 'OrganizationLeaderDTO[]');
-		}
-
-		for (let i = 0; i < data.length; i++) {
-			assertValidContract<OrganizationLeaderDTO>(
-				data[i],
-				leaderItemSchema,
-				`OrganizationLeaderDTO[${i}]`
-			);
-		}
+		assertValidContract<readonly OrganizationLeaderDTO[]>(data, institutionSchema.properties.organization.properties.leaders, 'OrganizationLeaderDTO[]');
 
 		return data;
 	}
 
 	async getLegalBases(): Promise<readonly LegalBasisDTO[]> {
-		try {
-			const data = await this.client.get<readonly LegalBasisDTO[]>('/institution/legal-bases');
-			return data;
-		} catch {
-			return fallbackLegalBases as readonly LegalBasisDTO[];
-		}
+		const data = await this.client.get<unknown>('/institution/legal-bases');
+		assertValidContract<readonly LegalBasisDTO[]>(data, institutionSchema.properties.legalBases, 'LegalBasisDTO[]');
+		return data;
 	}
 }
+
+type LegacyInstitutionProfile = Omit<InstitutionProfileDTO, 'eyebrow' | 'quote'> & {
+ readonly eyebrow?: string;
+ readonly quote?: Omit<NonNullable<InstitutionProfileDTO['quote']>, 'eyebrow'> & { readonly eyebrow?: string };
+};

@@ -1,44 +1,47 @@
-/**
- * API Site Content Repository for Balmon Pekanbaru
- * Consumes /site-content/homepage
- * Validates against site content domain contract.
- */
-
 import type { HeroContentDTO, HomepageEditorialDTO } from '$lib/contracts';
 import type { SiteContentReader } from '../interfaces';
-import { ApiClient } from '$lib/api/client';
-import { assertValidContract } from '$lib/contracts/validator';
-import siteContentSchema from '$lib/contracts/schemas/site-content.schema.json';
-import fallbackHeroData from '$lib/data/site_content/hero.json';
-import fallbackHomepageData from '$lib/data/site_content/homepage.json';
+import { ApiClient, NotFoundError } from '$lib/api/client';
+import { assertValidContract, assertStaticContract } from '$lib/contracts/validator';
+import schema from '$lib/contracts/schemas/site-content.schema.json';
+import heroPresentation from '$lib/data/site_content/hero.json';
+import homepagePresentation from '$lib/data/site_content/homepage.json';
 
-const heroSchema = siteContentSchema.properties.hero;
-const homepageSchema = siteContentSchema.properties.homepage;
+interface LegacyHomepage {
+ readonly hero: Omit<HeroContentDTO, 'action' | 'backgroundAssetKeys'> & Partial<Pick<HeroContentDTO, 'action' | 'backgroundAssetKeys'>>;
+ readonly quickAccess: HomepageEditorialDTO['quickAccess'];
+}
 
 export class ApiSiteContentRepository implements SiteContentReader {
-	private readonly client: ApiClient;
+ constructor(private readonly client: ApiClient) {}
 
-	constructor(client: ApiClient) {
-		this.client = client;
-	}
+ async getHero(): Promise<HeroContentDTO> {
+  // Preserve the dedicated endpoint; only its 404 permits trying the documented homepage endpoint.
+  try {
+   const hero = await this.client.get<unknown>('/site-content/hero');
+   assertValidContract<HeroContentDTO>(hero, schema.properties.hero, 'HeroContentDTO');
+   return hero;
+  } catch (error: unknown) {
+   if (!(error instanceof NotFoundError)) throw error;
+  }
+  const data = await this.client.get<unknown>('/site-content/homepage');
+  assertValidContract<LegacyHomepage>(data, schema.$defs.legacyHomepage, 'Homepage hero response');
+  assertStaticContract<HeroContentDTO>(heroPresentation, 'site_content/hero.json');
+  const hero = { ...heroPresentation, ...data.hero };
+  assertValidContract<HeroContentDTO>(hero, schema.properties.hero, 'HeroContentDTO');
+  return hero;
+ }
 
-	async getHero(): Promise<HeroContentDTO> {
-		try {
-			const data = await this.client.get<HeroContentDTO>('/site-content/hero');
-			assertValidContract<HeroContentDTO>(data, heroSchema, 'HeroContentDTO');
-			return data;
-		} catch {
-			return fallbackHeroData as HeroContentDTO;
-		}
-	}
-
-	async getHomepageEditorial(): Promise<HomepageEditorialDTO> {
-		try {
-			const data = await this.client.get<HomepageEditorialDTO>('/site-content/homepage');
-			assertValidContract<HomepageEditorialDTO>(data, homepageSchema, 'HomepageEditorialDTO');
-			return data;
-		} catch {
-			return fallbackHomepageData as HomepageEditorialDTO;
-		}
-	}
+ async getHomepageEditorial(): Promise<HomepageEditorialDTO> {
+  const data = await this.client.get<unknown>('/site-content/homepage');
+  assertValidContract<HomepageEditorialDTO | LegacyHomepage>(data, schema.$defs.homepageResponse, 'Homepage response');
+  if ('meta' in data) {
+   assertValidContract<HomepageEditorialDTO>(data, schema.properties.homepage, 'HomepageEditorialDTO');
+   return data;
+  }
+  // Explicit compatibility mapping for the original {hero, quickAccess} wire, never an error fallback.
+  assertStaticContract<HomepageEditorialDTO>(homepagePresentation, 'site_content/homepage.json');
+  const editorial = { ...homepagePresentation, quickAccess: data.quickAccess };
+  assertValidContract<HomepageEditorialDTO>(editorial, schema.properties.homepage, 'HomepageEditorialDTO');
+  return editorial;
+ }
 }

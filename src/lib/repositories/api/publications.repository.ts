@@ -4,15 +4,15 @@
  * Adheres strictly to OpenAPI 3.1 contracts and provides runtime validation.
  */
 
-import type { NewsArticleDTO, EducationTopicDTO, VideoMediaDTO } from '$lib/contracts';
+import type { NewsArticleDTO, EducationTopicDTO, VideoMediaDTO, PublicationMediaDTO } from '$lib/contracts';
 import type { PublicationsReader } from '../interfaces';
 import { ApiClient, NotFoundError } from '$lib/api/client';
 import { assertValidContract } from '$lib/contracts/validator';
 import publicationsSchema from '$lib/contracts/schemas/publications.schema.json';
 import fallbackVideoData from '$lib/data/publications/featured-video.json';
 
-const articleItemSchema = publicationsSchema.properties.articles.items;
-const educationItemSchema = publicationsSchema.properties.education.items;
+const articleItemSchema = publicationsSchema.$defs.articlesResponseItem;
+const educationItemSchema = publicationsSchema.$defs.educationResponseItem;
 
 export class ApiPublicationsRepository implements PublicationsReader {
 	private readonly client: ApiClient;
@@ -26,26 +26,24 @@ export class ApiPublicationsRepository implements PublicationsReader {
 		category?: string,
 		featured?: boolean
 	): Promise<readonly NewsArticleDTO[]> {
-		const data = await this.client.get<readonly NewsArticleDTO[]>('/articles', {
+		const data = await this.client.get<unknown>('/articles', {
 			params: { limit, category, featured }
 		});
 
-		if (!Array.isArray(data)) {
-			assertValidContract(data, { type: 'array' }, 'NewsArticleDTO[]');
-		}
+		assertValidContract<readonly LegacyArticle[]>(data, { type: 'array', items: articleItemSchema }, 'NewsArticleDTO[]');
 
-		for (let i = 0; i < data.length; i++) {
-			assertValidContract<NewsArticleDTO>(data[i], articleItemSchema, `NewsArticleDTO[${i}]`);
-		}
-
-		return data;
+		const articles = data.map(normalizeLegacyMedia);
+		assertValidContract<readonly NewsArticleDTO[]>(articles, publicationsSchema.properties.articles, 'NewsArticleDTO[]');
+		return articles;
 	}
 
 	async getArticleBySlug(slug: string): Promise<NewsArticleDTO | undefined> {
 		try {
-			const data = await this.client.get<NewsArticleDTO>(`/articles/${encodeURIComponent(slug)}`);
-			assertValidContract<NewsArticleDTO>(data, articleItemSchema, `NewsArticleDTO(${slug})`);
-			return data;
+			const data = await this.client.get<unknown>(`/articles/${encodeURIComponent(slug)}`);
+			assertValidContract<LegacyArticle>(data, articleItemSchema, `NewsArticleDTO(${slug})`);
+			const article = normalizeLegacyMedia(data);
+			assertValidContract<NewsArticleDTO>(article, publicationsSchema.properties.articles.items, 'NewsArticleDTO');
+			return article;
 		} catch (err: unknown) {
 			if (err instanceof NotFoundError) {
 				return undefined;
@@ -55,34 +53,28 @@ export class ApiPublicationsRepository implements PublicationsReader {
 	}
 
 	async getEducationTopics(): Promise<readonly EducationTopicDTO[]> {
-		const data = await this.client.get<readonly EducationTopicDTO[]>('/education');
+		const data = await this.client.get<unknown>('/education');
 
-		if (!Array.isArray(data)) {
-			assertValidContract(data, { type: 'array' }, 'EducationTopicDTO[]');
-		}
+		assertValidContract<readonly LegacyEducation[]>(data, { type: 'array', items: educationItemSchema }, 'EducationTopicDTO[]');
 
-		for (let i = 0; i < data.length; i++) {
-			assertValidContract<EducationTopicDTO>(
-				data[i],
-				educationItemSchema,
-				`EducationTopicDTO[${i}]`
-			);
-		}
-
-		return data;
+		const topics = data.map(normalizeLegacyMedia);
+		assertValidContract<readonly EducationTopicDTO[]>(topics, publicationsSchema.properties.education, 'EducationTopicDTO[]');
+		return topics;
 	}
 
 	async getEducationTopicBySlug(slug: string): Promise<EducationTopicDTO | undefined> {
 		try {
-			const data = await this.client.get<EducationTopicDTO>(
+			const data = await this.client.get<unknown>(
 				`/education/${encodeURIComponent(slug)}`
 			);
-			assertValidContract<EducationTopicDTO>(
+			assertValidContract<LegacyEducation>(
 				data,
 				educationItemSchema,
 				`EducationTopicDTO(${slug})`
 			);
-			return data;
+			const topic = normalizeLegacyMedia(data);
+			assertValidContract<EducationTopicDTO>(topic, publicationsSchema.properties.education.items, 'EducationTopicDTO');
+			return topic;
 		} catch (err: unknown) {
 			if (err instanceof NotFoundError) {
 				return undefined;
@@ -92,12 +84,29 @@ export class ApiPublicationsRepository implements PublicationsReader {
 	}
 
 	async getFeaturedVideo(): Promise<VideoMediaDTO> {
+		let data: unknown;
 		try {
-			const data = await this.client.get<VideoMediaDTO>('/publications/featured-video');
-			return data;
-		} catch {
-			// If dedicated video endpoint is not exposed in upstream, return official video media
-			return fallbackVideoData as VideoMediaDTO;
+			data = await this.client.get<unknown>('/publications/featured-video');
+		} catch (error: unknown) {
+			if (!(error instanceof NotFoundError)) throw error;
+			data = fallbackVideoData;
 		}
+		assertValidContract<VideoMediaDTO>(data, publicationsSchema.properties.featuredVideo, 'VideoMediaDTO');
+		return data;
 	}
 }
+
+// Original OpenAPI media omitted the discriminator; a URL source has an unambiguous type.
+function normalizeLegacyMedia(data: unknown): unknown {
+ if (data && typeof data === 'object' && 'image' in data) {
+  const image = data.image;
+  if (image && typeof image === 'object' && !('type' in image) && 'url' in image) {
+   return { ...data, image: { ...image, type: 'url' } };
+  }
+ }
+ return data;
+}
+
+type LegacyMedia = Omit<PublicationMediaDTO, 'type'> & { readonly type?: PublicationMediaDTO['type'] };
+type LegacyArticle = Omit<NewsArticleDTO, 'image'> & { readonly image?: LegacyMedia };
+type LegacyEducation = Omit<EducationTopicDTO, 'image'> & { readonly image?: LegacyMedia };

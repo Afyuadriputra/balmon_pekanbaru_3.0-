@@ -1,3 +1,4 @@
+import { assertStaticContract } from '$lib/contracts/validator';
 import type { PublicDocumentDTO, DocumentCategoryDTO, PpidInfoDTO } from '$lib/contracts';
 import type { PublicInformationReader } from '../interfaces';
 
@@ -6,6 +7,7 @@ import ppidDataJson from '$lib/data/public_information/ppid.json';
 
 export class StaticPublicInformationRepository implements PublicInformationReader {
 	getDocumentsSync(category?: DocumentCategoryDTO): readonly PublicDocumentDTO[] {
+		assertStaticContract(documentsData, 'public_information/documents.json');
 		const docs = documentsData as readonly PublicDocumentDTO[];
 		return category ? docs.filter((d) => d.category === category) : docs;
 	}
@@ -15,6 +17,7 @@ export class StaticPublicInformationRepository implements PublicInformationReade
 	}
 
 	getDocumentByIdSync(id: string): PublicDocumentDTO | undefined {
+		assertStaticContract(documentsData, 'public_information/documents.json');
 		return (documentsData as readonly PublicDocumentDTO[]).find((d) => d.id === id);
 	}
 
@@ -23,6 +26,7 @@ export class StaticPublicInformationRepository implements PublicInformationReade
 	}
 
 	getPpidInfoSync(): PpidInfoDTO {
+		assertStaticContract(ppidDataJson, 'public_information/ppid.json');
 		return ppidDataJson as PpidInfoDTO;
 	}
 
