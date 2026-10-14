@@ -6,6 +6,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { staticContracts, validateStaticData } from '../../src/lib/contracts/static-validation.js';
+import { validateStaticReferences } from '../../src/lib/contracts/content-integrity.js';
+import { getContentWarnings } from '../../src/lib/contracts/content-policy.js';
 
 const DATA_DIR = path.resolve('src/lib/data');
 
@@ -78,6 +81,30 @@ for (const file of expectedJsonFiles) {
 
 if (syntaxPassed) {
 	pass('T2', `All ${expectedJsonFiles.length} modular JSON files parsed successfully.`);
+}
+
+// Schema validation is separate from fixed Task 11 baseline parity counts.
+let schemaPassed = true;
+for (const file of expectedJsonFiles) {
+ const issues = validateStaticData(loadedData[file], file);
+ if (issues.length) {
+  schemaPassed = false;
+  issues.forEach(issue => fail('T13-SCHEMA', issue));
+ }
+ for (const warning of getContentWarnings(loadedData[file], file)) {
+  results.warnings.push(warning);
+  console.warn(`[WARNING] ${warning}`);
+ }
+}
+if (Object.keys(staticContracts).length !== expectedJsonFiles.length) {
+ schemaPassed = false;
+ fail('T13-SCHEMA', 'Static contract mapping coverage differs from canonical file inventory');
+}
+if (schemaPassed) pass('T13-SCHEMA', `Validated ${expectedJsonFiles.length}/22 canonical files against exact schemas/subschemas using Ajv 2020-12`);
+for (const issue of validateStaticReferences(loadedData)) fail('T13-REFERENCE', issue);
+
+if (process.argv.includes('--schema-only')) {
+ process.exit(results.errors.length ? 1 : 0);
 }
 
 // -------------------------------------------------------------
