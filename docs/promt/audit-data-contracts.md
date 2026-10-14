@@ -1,0 +1,762 @@
+﻿# Audit Penggunaan Data dan Contracts
+
+- **Project:** `balmon-pekanbaru`
+- **Tanggal:** 2026-10-14 09:21:59
+- **Folder audit:** `src/lib/data/` dan `src/lib/contracts/`
+
+## Ringkasan
+
+- Total file source yang diperiksa: **329**
+- Total baris hasil pencarian: **242**
+
+## Hasil Pencarian
+
+### Pola: `src/lib/data`
+
+- **File:** ``
+  - **Baris:** 216
+  - **Kode:** `\| Office Address, Phone, WA, Email                                            \| `contact.ts`, `services.ts`, `03-services.ts`, `07-connect.ts`, `kontak/+page.ts`                     \| `contacts`             \| `src/lib/data/contacts/office.json`                     \|`
+- **File:** ``
+  - **Baris:** 217
+  - **Kode:** `\| Official Service Portal URLs (ISR, Billing, Gangguan, dll.)                 \| `services.ts`, `03-services.ts`, `layanan/+page.svelte`                                               \| `services`             \| `src/lib/data/services/portals.json`                    \|`
+- **File:** ``
+  - **Baris:** 218
+  - **Kode:** `\| LAKIP 2025 Document Metadata                                                \| `profile.ts`, `public-info.ts`, `02-role.ts`, `03-services.ts`, `04-coverage.ts`, `05-performance.ts` \| `public_information`   \| `src/lib/data/public_information/documents.json`        \|`
+- **File:** ``
+  - **Baris:** 219
+  - **Kode:** `\| Riau Territory & District Stats (12 Kab/Kota, 89.935 km²)                   \| `profile.ts`, `02-role.ts`, `04-coverage.ts`                                                          \| `coverage`             \| `src/lib/data/coverage/summary.json` & `districts.json` \|`
+- **File:** ``
+  - **Baris:** 220
+  - **Kode:** `\| Key 2025 Performance Metrics (784 ISR, 6.360 Inspeksi, IKM 3.92, IPAK 3.96) \| `profile.ts`, `02-role.ts`, `03-services.ts`, `05-performance.ts`                                     \| `performance`          \| `src/lib/data/performance/metrics-2025.json`            \|`
+- **File:** ``
+  - **Baris:** 221
+  - **Kode:** `\| Featured YouTube Video (`j7YUD0ZfuRw`)                                      \| `publications.ts`, `06-updates.ts`                                                                    \| `publications`         \| `src/lib/data/publications/featured-video.json`         \|`
+- **File:** ``
+  - **Baris:** 222
+  - **Kode:** `\| Operational Functions (9 Mandates)                                          \| `profile.ts`, `02-role.ts` (4 pillars)                                                                \| `institution`          \| `src/lib/data/institution/functions.json`               \|`
+- **File:** ``
+  - **Baris:** 17
+  - **Kode:** `\| `contacts`           \| `src/lib/data/contacts/`           \| `office.json`                                                             \| Physical address, phone, email, WhatsApp, maps, service hours, social media                          \|`
+- **File:** ``
+  - **Baris:** 18
+  - **Kode:** `\| `services`           \| `src/lib/data/services/`           \| `catalog.json`, `portals.json`, `faqs.json`, `complaint.json`             \| 4 core service catalog items, 8 external portal links, FAQs, harmful interference complaint workflow \|`
+- **File:** ``
+  - **Baris:** 19
+  - **Kode:** `\| `public_information` \| `src/lib/data/public_information/` \| `documents.json`, `ppid.json`                                             \| Public regulations, legal documents, LAKIP reports, PPID structure and procedures                    \|`
+- **File:** ``
+  - **Baris:** 20
+  - **Kode:** `\| `publications`       \| `src/lib/data/publications/`       \| `articles.json`, `education.json`, `featured-video.json`                  \| News articles, educational spectrum topics, featured YouTube video                                   \|`
+- **File:** ``
+  - **Baris:** 21
+  - **Kode:** `\| `institution`        \| `src/lib/data/institution/`        \| `profile.json`, `functions.json`, `organization.json`, `legal-bases.json` \| Vision, missions, 9 statutory functions, leadership team, legal foundations                          \|`
+- **File:** ``
+  - **Baris:** 22
+  - **Kode:** `\| `coverage`           \| `src/lib/data/coverage/`           \| `districts.json`, `spectrum-applications.json`, `summary.json`            \| 12 Riau districts, spectrum user sectors, territorial metrics                                        \|`
+- **File:** ``
+  - **Baris:** 23
+  - **Kode:** `\| `performance`        \| `src/lib/data/performance/`        \| `metrics-2025.json`, `distribution-2025.json`, `reports.json`             \| LAKIP 2025 metrics, SMFR availability SLA, public service output distribution                        \|`
+- **File:** ``
+  - **Baris:** 24
+  - **Kode:** `\| `site_content`       \| `src/lib/data/site_content/`       \| `hero.json`, `homepage.json`                                              \| Editorial headlines, slogan, quick access tiles, CTAs, navigation cards                              \|`
+- **File:** ``
+  - **Baris:** 17
+  - **Kode:** `JSON[src/lib/data/*/*.json]`
+- **File:** ``
+  - **Baris:** 59
+  - **Kode:** `# 1. Edit modular JSON in src/lib/data/<domain>/`
+- **File:** ``
+  - **Baris:** 98
+  - **Kode:** `Because local canonical modular JSON files are permanently preserved in `src/lib/data/`, the portal immediately restores 100% operational integrity with zero downtime.`
+- **File:** ``
+  - **Baris:** 115
+  - **Kode:** `- Source: `src/lib/data/contacts/office.json``
+- **File:** ``
+  - **Baris:** 125
+  - **Kode:** `- Source: `src/lib/data/publications/articles.json``
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `# Audit Penggunaan `src/lib/data` dan `src/lib/contracts``
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `- `src/lib/data/``
+- **File:** ``
+  - **Baris:** 31
+  - **Kode:** `'src/lib/data',`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `const DATA_DIR = path.resolve('src/lib/data');`
+- **File:** ``
+  - **Baris:** 785
+  - **Kode:** ``src/lib/data/``
+- **File:** ``
+  - **Baris:** 97
+  - **Kode:** ``src/lib/data/``
+
+### Pola: `src/lib/contracts`
+
+- **File:** ``
+  - **Baris:** 16
+  - **Kode:** `2. **Strict OpenAPI 3.1 Conformance**: All response payloads must adhere to the schemas declared in `docs/api/openapi.yaml` and `src/lib/contracts/schemas/*.schema.json`.`
+- **File:** ``
+  - **Baris:** 128
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/contacts.schema.json``
+- **File:** ``
+  - **Baris:** 153
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/services.schema.json``
+- **File:** ``
+  - **Baris:** 170
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/public-information.schema.json``
+- **File:** ``
+  - **Baris:** 195
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/publications.schema.json``
+- **File:** ``
+  - **Baris:** 216
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/institution.schema.json``
+- **File:** ``
+  - **Baris:** 233
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/coverage.schema.json``
+- **File:** ``
+  - **Baris:** 242
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/performance.schema.json``
+- **File:** ``
+  - **Baris:** 255
+  - **Kode:** `- **Contract Schema**: `src/lib/contracts/schemas/site-content.schema.json``
+- **File:** ``
+  - **Baris:** 119
+  - **Kode:** `- Validated by: `src/lib/contracts/schemas/contacts.schema.json``
+- **File:** ``
+  - **Baris:** 129
+  - **Kode:** `- Validated by: `src/lib/contracts/schemas/publications.schema.json``
+- **File:** ``
+  - **Baris:** 63
+  - **Kode:** `\| **T12-08** \| Response Runtime Schema Validation       \| JSON Schema Draft 2020-12 validation & `ContractViolationError` \| **PASS** \| `src/lib/contracts/validator.ts`, rejected malformed payload             \|`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `# Audit Penggunaan `src/lib/data` dan `src/lib/contracts``
+- **File:** ``
+  - **Baris:** 8
+  - **Kode:** `- `src/lib/contracts/``
+- **File:** ``
+  - **Baris:** 32
+  - **Kode:** `'src/lib/contracts',`
+- **File:** ``
+  - **Baris:** 139
+  - **Kode:** `const validatorContent = fs.readFileSync('src/lib/contracts/validator.ts', 'utf-8');`
+- **File:** ``
+  - **Baris:** 790
+  - **Kode:** ``src/lib/contracts/``
+- **File:** ``
+  - **Baris:** 114
+  - **Kode:** ``src/lib/contracts/``
+
+### Pola: `\$lib/data`
+
+- **File:** ``
+  - **Baris:** 33
+  - **Kode:** `'\$lib/data',`
+- **File:** ``
+  - **Baris:** 56
+  - **Kode:** `\| `$lib/data` \| Referensi alias ke modul data \|`
+- **File:** ``
+  - **Baris:** 17
+  - **Kode:** `import fallbackLegalBases from '$lib/data/institution/legal-bases.json';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import fallbackMetricsData from '$lib/data/performance/metrics-2025.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import fallbackDistributionData from '$lib/data/performance/distribution-2025.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import fallbackVideoData from '$lib/data/publications/featured-video.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import fallbackHeroData from '$lib/data/site_content/hero.json';`
+- **File:** ``
+  - **Baris:** 13
+  - **Kode:** `import fallbackHomepageData from '$lib/data/site_content/homepage.json';`
+- **File:** ``
+  - **Baris:** 3
+  - **Kode:** `import officeData from '$lib/data/contacts/office.json';`
+- **File:** ``
+  - **Baris:** 8
+  - **Kode:** `import districtsData from '$lib/data/coverage/districts.json';`
+- **File:** ``
+  - **Baris:** 9
+  - **Kode:** `import spectrumAppsData from '$lib/data/coverage/spectrum-applications.json';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import summaryData from '$lib/data/coverage/summary.json';`
+- **File:** ``
+  - **Baris:** 9
+  - **Kode:** `import profileData from '$lib/data/institution/profile.json';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import functionsData from '$lib/data/institution/functions.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import organizationData from '$lib/data/institution/organization.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import legalBasesData from '$lib/data/institution/legal-bases.json';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import metricsData from '$lib/data/performance/metrics-2025.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import distributionData from '$lib/data/performance/distribution-2025.json';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import documentsData from '$lib/data/public_information/documents.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import ppidDataJson from '$lib/data/public_information/ppid.json';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import articlesData from '$lib/data/publications/articles.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import educationData from '$lib/data/publications/education.json';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `import videoData from '$lib/data/publications/featured-video.json';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import catalogData from '$lib/data/services/catalog.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import portalsData from '$lib/data/services/portals.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import faqsData from '$lib/data/services/faqs.json';`
+- **File:** ``
+  - **Baris:** 13
+  - **Kode:** `import complaintDataJson from '$lib/data/services/complaint.json';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import heroData from '$lib/data/site_content/hero.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import homepageData from '$lib/data/site_content/homepage.json';`
+
+### Pola: `\$lib/contracts`
+
+- **File:** ``
+  - **Baris:** 74
+  - **Kode:** `- **Classification:** `FRONTEND_PRESENTATION` & `CONTRACT_DEFINITION`. Remains as TypeScript contracts in `$lib/contracts/types/media.ts` and `$lib/content/media.ts` for backward compatibility.`
+- **File:** ``
+  - **Baris:** 34
+  - **Kode:** `'\$lib/contracts',`
+- **File:** ``
+  - **Baris:** 57
+  - **Kode:** `\| `$lib/contracts` \| Referensi alias ke modul kontrak \|`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { OfficeContactDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { PublicDocumentDTO, PpidInfoDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 37
+  - **Kode:** `import type { OfficeContactDTO, NewsArticleDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `import type { OfficeContactDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 9
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import contactsSchema from '$lib/contracts/schemas/contacts.schema.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 14
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 15
+  - **Kode:** `import coverageSchema from '$lib/contracts/schemas/coverage.schema.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 15
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 16
+  - **Kode:** `import institutionSchema from '$lib/contracts/schemas/institution.schema.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { PerformanceMetricsDTO, PerformanceDistributionDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { PublicDocumentDTO, DocumentCategoryDTO, PpidInfoDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import publicInfoSchema from '$lib/contracts/schemas/public-information.schema.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { NewsArticleDTO, EducationTopicDTO, VideoMediaDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import publicationsSchema from '$lib/contracts/schemas/publications.schema.json';`
+- **File:** ``
+  - **Baris:** 13
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 16
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 17
+  - **Kode:** `import servicesSchema from '$lib/contracts/schemas/services.schema.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { HeroContentDTO, HomepageEditorialDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import siteContentSchema from '$lib/contracts/schemas/site-content.schema.json';`
+- **File:** ``
+  - **Baris:** 31
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { OfficeContactDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { PerformanceMetricsDTO, PerformanceDistributionDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { PublicDocumentDTO, DocumentCategoryDTO, PpidInfoDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { NewsArticleDTO, EducationTopicDTO, VideoMediaDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { HeroContentDTO, HomepageEditorialDTO } from '$lib/contracts';`
+
+### Pola: `from\s+["'][^"']*(data|contracts)`
+
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { ServiceCardItem } from '../../data/03-services';`
+- **File:** ``
+  - **Baris:** 20
+  - **Kode:** `import type { ConnectData } from '../../data/07-connect';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { OfficeContactDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `} from '../../routes/(beranda)/data/04-coverage';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { PublicDocumentDTO, PpidInfoDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `import type { HeroData, QuickAccessItem } from '../../routes/(beranda)/data/01-intro';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `} from '$lib/config/data-source';`
+- **File:** ``
+  - **Baris:** 37
+  - **Kode:** `import type { OfficeContactDTO, NewsArticleDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import { getDataSourceConfig, type DataSourceConfig } from '$lib/config/data-source';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `import type { OfficeContactDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 9
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import contactsSchema from '$lib/contracts/schemas/contacts.schema.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 14
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 15
+  - **Kode:** `import coverageSchema from '$lib/contracts/schemas/coverage.schema.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 15
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 16
+  - **Kode:** `import institutionSchema from '$lib/contracts/schemas/institution.schema.json';`
+- **File:** ``
+  - **Baris:** 17
+  - **Kode:** `import fallbackLegalBases from '$lib/data/institution/legal-bases.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { PerformanceMetricsDTO, PerformanceDistributionDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import fallbackMetricsData from '$lib/data/performance/metrics-2025.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import fallbackDistributionData from '$lib/data/performance/distribution-2025.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { PublicDocumentDTO, DocumentCategoryDTO, PpidInfoDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import publicInfoSchema from '$lib/contracts/schemas/public-information.schema.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { NewsArticleDTO, EducationTopicDTO, VideoMediaDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import publicationsSchema from '$lib/contracts/schemas/publications.schema.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import fallbackVideoData from '$lib/data/publications/featured-video.json';`
+- **File:** ``
+  - **Baris:** 13
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 16
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 17
+  - **Kode:** `import servicesSchema from '$lib/contracts/schemas/services.schema.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import type { HeroContentDTO, HomepageEditorialDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import { assertValidContract } from '$lib/contracts/validator';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import siteContentSchema from '$lib/contracts/schemas/site-content.schema.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import fallbackHeroData from '$lib/data/site_content/hero.json';`
+- **File:** ``
+  - **Baris:** 13
+  - **Kode:** `import fallbackHomepageData from '$lib/data/site_content/homepage.json';`
+- **File:** ``
+  - **Baris:** 31
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { OfficeContactDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 3
+  - **Kode:** `import officeData from '$lib/data/contacts/office.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 8
+  - **Kode:** `import districtsData from '$lib/data/coverage/districts.json';`
+- **File:** ``
+  - **Baris:** 9
+  - **Kode:** `import spectrumAppsData from '$lib/data/coverage/spectrum-applications.json';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import summaryData from '$lib/data/coverage/summary.json';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 9
+  - **Kode:** `import profileData from '$lib/data/institution/profile.json';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import functionsData from '$lib/data/institution/functions.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import organizationData from '$lib/data/institution/organization.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import legalBasesData from '$lib/data/institution/legal-bases.json';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { PerformanceMetricsDTO, PerformanceDistributionDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import metricsData from '$lib/data/performance/metrics-2025.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import distributionData from '$lib/data/performance/distribution-2025.json';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { PublicDocumentDTO, DocumentCategoryDTO, PpidInfoDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import documentsData from '$lib/data/public_information/documents.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import ppidDataJson from '$lib/data/public_information/ppid.json';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { NewsArticleDTO, EducationTopicDTO, VideoMediaDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import articlesData from '$lib/data/publications/articles.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import educationData from '$lib/data/publications/education.json';`
+- **File:** ``
+  - **Baris:** 6
+  - **Kode:** `import videoData from '$lib/data/publications/featured-video.json';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `} from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 10
+  - **Kode:** `import catalogData from '$lib/data/services/catalog.json';`
+- **File:** ``
+  - **Baris:** 11
+  - **Kode:** `import portalsData from '$lib/data/services/portals.json';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import faqsData from '$lib/data/services/faqs.json';`
+- **File:** ``
+  - **Baris:** 13
+  - **Kode:** `import complaintDataJson from '$lib/data/services/complaint.json';`
+- **File:** ``
+  - **Baris:** 1
+  - **Kode:** `import type { HeroContentDTO, HomepageEditorialDTO } from '$lib/contracts';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import heroData from '$lib/data/site_content/hero.json';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import homepageData from '$lib/data/site_content/homepage.json';`
+- **File:** ``
+  - **Baris:** 21
+  - **Kode:** `} from './data/01-intro';`
+- **File:** ``
+  - **Baris:** 22
+  - **Kode:** `import { role } from './data/02-role';`
+- **File:** ``
+  - **Baris:** 23
+  - **Kode:** `import { services } from './data/03-services';`
+- **File:** ``
+  - **Baris:** 24
+  - **Kode:** `import { coverage } from './data/04-coverage';`
+- **File:** ``
+  - **Baris:** 25
+  - **Kode:** `import { performance } from './data/05-performance';`
+- **File:** ``
+  - **Baris:** 26
+  - **Kode:** `import { updates as baseUpdates } from './data/06-updates';`
+- **File:** ``
+  - **Baris:** 27
+  - **Kode:** `import { connect as baseConnect, type ConnectData } from './data/07-connect';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { HeroData, QuickAccessData } from '../../data/01-intro';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { QuickAccessData } from '../../data/01-intro';`
+- **File:** ``
+  - **Baris:** 2
+  - **Kode:** `import type { HeroData, QuickAccessData } from '../../data/01-intro';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+- **File:** ``
+  - **Baris:** 3
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+- **File:** ``
+  - **Baris:** 3
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+- **File:** ``
+  - **Baris:** 3
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { ServicesData } from '../../data/03-services';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { ServicesData } from '../../data/03-services';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { ServicesData } from '../../data/03-services';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { ServiceCardItem } from '../../data/03-services';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { CoverageData } from '../../data/04-coverage';`
+- **File:** ``
+  - **Baris:** 2
+  - **Kode:** `import type { CoverageData } from '../../data/04-coverage';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { CoverageData } from '../../data/04-coverage';`
+- **File:** ``
+  - **Baris:** 3
+  - **Kode:** `import type { CoverageData } from '../../data/04-coverage';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { CoverageData } from '../../data/04-coverage';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { PerformanceData } from '../../data/05-performance';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { PerformanceData } from '../../data/05-performance';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { PerformanceData } from '../../data/05-performance';`
+- **File:** ``
+  - **Baris:** 2
+  - **Kode:** `import type { PerformanceData } from '../../data/05-performance';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { PerformanceData } from '../../data/05-performance';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { PerformanceData } from '../../data/05-performance';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { UpdatesData } from '../../data/06-updates';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { UpdatesData } from '../../data/06-updates';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { UpdatesData } from '../../data/06-updates';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { UpdatesData } from '../../data/06-updates';`
+- **File:** ``
+  - **Baris:** 2
+  - **Kode:** `import type { UpdatesData } from '../../data/06-updates';`
+- **File:** ``
+  - **Baris:** 12
+  - **Kode:** `import type { ConnectData } from '../../data/07-connect';`
+- **File:** ``
+  - **Baris:** 5
+  - **Kode:** `import type { ConnectData } from '../../data/07-connect';`
+- **File:** ``
+  - **Baris:** 3
+  - **Kode:** `import type { ConnectData } from '../../data/07-connect';`
+- **File:** ``
+  - **Baris:** 2
+  - **Kode:** `import type { ConnectData } from '../../data/07-connect';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import { navigation } from './data/navigation';`
+- **File:** ``
+  - **Baris:** 4
+  - **Kode:** `import type { NavigationItem } from './data/navigation';`
+- **File:** ``
+  - **Baris:** 8
+  - **Kode:** `import { navigation } from './data/navigation';`
+- **File:** ``
+  - **Baris:** 7
+  - **Kode:** `import { navigation } from './data/navigation';`
+- **File:** ``
+  - **Baris:** 486
+  - **Kode:** `} from './data/01-intro';`
+- **File:** ``
+  - **Baris:** 488
+  - **Kode:** `import { role } from './data/02-role';`
+- **File:** ``
+  - **Baris:** 489
+  - **Kode:** `import { services } from './data/03-services';`
+- **File:** ``
+  - **Baris:** 490
+  - **Kode:** `import { coverage } from './data/04-coverage';`
+- **File:** ``
+  - **Baris:** 491
+  - **Kode:** `import { performance } from './data/05-performance';`
+- **File:** ``
+  - **Baris:** 492
+  - **Kode:** `import { updates } from './data/06-updates';`
+- **File:** ``
+  - **Baris:** 493
+  - **Kode:** `import { connect } from './data/07-connect';`
+- **File:** ``
+  - **Baris:** 540
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+- **File:** ``
+  - **Baris:** 559
+  - **Kode:** `import type { RoleData } from '../../data/02-role';`
+
+### Pola: `import\s*\(["'][^"']*(data|contracts)`
+
+Tidak ada hasil.
+
+## Catatan
+
+Hasil ini berdasarkan pencarian teks. Kecocokan belum tentu merupakan import aktif, dan file yang tidak ditemukan belum tentu tidak digunakan.
+

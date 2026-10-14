@@ -1,0 +1,344 @@
+[
+  {
+    "width": 320,
+    "route": "/publikasi/berita",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 6027,
+        "client": 273,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": []
+  },
+  {
+    "width": 320,
+    "route": "/edukasi",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 6630,
+        "client": 6630,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": [
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 373.8374938964844
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 354.5500183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 472.1125183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "route": "/publikasi/berita",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 6027,
+        "client": 328,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": []
+  },
+  {
+    "width": 375,
+    "route": "/edukasi",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 6630,
+        "client": 6630,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": [
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 373.8374938964844
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 354.5500183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 472.1125183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 442.01251220703125
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "route": "/publikasi/berita",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 6027,
+        "client": 343,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": []
+  },
+  {
+    "width": 390,
+    "route": "/edukasi",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 6630,
+        "client": 6630,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": [
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 373.8374938964844
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 354.5500183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 472.1125183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 442.01251220703125
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "route": "/publikasi/berita",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 7232,
+        "client": 705,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": []
+  },
+  {
+    "width": 768,
+    "route": "/edukasi",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 6630,
+        "client": 6630,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": [
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 354.5500183105469
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 472.1125183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 442.01251220703125
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 208.625
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "route": "/publikasi/berita",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 7232,
+        "client": 557,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": []
+  },
+  {
+    "width": 1024,
+    "route": "/edukasi",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 7714,
+        "client": 7714,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": [
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 354.5500183105469
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 472.1125183105469
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 442.01251220703125
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 208.625
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "route": "/publikasi/berita",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 7232,
+        "client": 714,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": []
+  },
+  {
+    "width": 1440,
+    "route": "/edukasi",
+    "page": false,
+    "heading": [
+      {
+        "scroll": 9040,
+        "client": 9040,
+        "wrap": "normal"
+      }
+    ],
+    "offenders": [
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 472.1125183105469
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 442.01251220703125
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 208.625
+      },
+      {
+        "tag": "SPAN",
+        "class": "text-xs text-[#006FB4] svelte-18vo1er",
+        "width": 13.737500190734863
+      },
+      {
+        "tag": "A",
+        "class": "inline-flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border border-[#DCE7EE] bg-white px-4 text-sm font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4] hover:text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100 svelte-18vo1er",
+        "width": 384.0249938964844
+      }
+    ]
+  }
+]

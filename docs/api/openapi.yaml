@@ -392,6 +392,84 @@ paths:
               schema:
                 $ref: '#/components/schemas/HomepageContentResponse'
 
+  /publications/featured-video:
+    get:
+      tags:
+      - Publications
+      operationId: getFeaturedVideo
+      summary: getFeaturedVideo
+      responses:
+        '200':
+          description: Validated domain content
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: ../../src/lib/contracts/schemas/publications.schema.json#/properties/featuredVideo
+                  meta:
+                    $ref: '#/components/schemas/ApiResponseMeta'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /institution/legal-bases:
+    get:
+      tags:
+      - Institution
+      operationId: getLegalBases
+      summary: getLegalBases
+      responses:
+        '200':
+          description: Validated domain content
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: ../../src/lib/contracts/schemas/institution.schema.json#/properties/legalBases
+                  meta:
+                    $ref: '#/components/schemas/ApiResponseMeta'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
+  /site-content/hero:
+    get:
+      tags:
+      - Site Content
+      operationId: getHero
+      summary: getHero
+      responses:
+        '200':
+          description: Validated domain content
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - success
+                - data
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: ../../src/lib/contracts/schemas/site-content.schema.json#/properties/hero
+                  meta:
+                    $ref: '#/components/schemas/ApiResponseMeta'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+
 components:
   responses:
     NotFoundError:
@@ -457,105 +535,7 @@ components:
       required: [success, error, meta]
 
     OfficeContactDTO:
-      type: object
-      properties:
-        officeName:
-          type: string
-          example: 'Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru'
-        parentAgency:
-          type: string
-          example: 'Kementerian Komunikasi dan Digital Republik Indonesia'
-        address:
-          type: object
-          properties:
-            street:
-              type: string
-              example: 'Jl. Soekarno - Hatta No. 244, Arengka Atas, Pekanbaru, Riau'
-            city:
-              type: string
-              example: 'Pekanbaru'
-            postalCode:
-              type: string
-              example: '28125'
-            directions:
-              type: string
-              example: 'Berada di jalur utama Soekarno-Hatta (Arengka Atas), dekat persimpangan lampu merah Arifin Achmad.'
-          required: [street, city, postalCode, directions]
-        phone:
-          type: object
-          properties:
-            display:
-              type: string
-              example: '(0761) 65735'
-            uri:
-              type: string
-              example: 'tel:+6276165735'
-          required: [display, uri]
-        whatsapp:
-          type: object
-          properties:
-            display:
-              type: string
-              example: '0811-7512-748'
-            uri:
-              type: string
-              example: 'https://api.whatsapp.com/send/?phone=628117512748&text&type=phone_number&app_absent=0'
-          required: [display, uri]
-        email:
-          type: object
-          properties:
-            display:
-              type: string
-              example: 'upt_pekanbaru@postel.go.id'
-            uri:
-              type: string
-              example: 'mailto:upt_pekanbaru@postel.go.id'
-          required: [display, uri]
-        serviceHours:
-          type: object
-          properties:
-            days:
-              type: string
-              example: 'Senin – Jumat'
-            time:
-              type: string
-              example: '08.00 – 16.00 WIB'
-            note:
-              type: string
-              example: 'Hari Sabtu, Minggu, dan Hari Libur Nasional tutup. Layanan aduan interferensi darurat keselamatan tetap dipantau.'
-          required: [days, time, note]
-        location:
-          type: object
-          properties:
-            latitude:
-              type: number
-              example: 0.4410711688313704
-            longitude:
-              type: number
-              example: 101.42136007621846
-            targetUrl:
-              type: string
-              format: uri
-            embedUrl:
-              type: string
-              format: uri
-          required: [latitude, longitude, targetUrl, embedUrl]
-        socials:
-          type: object
-          properties:
-            instagram:
-              type: object
-              properties:
-                label:
-                  type: string
-                  example: '@balmon_pekanbaru'
-                url:
-                  type: string
-                  format: uri
-                  example: 'https://www.instagram.com/balmon_pekanbaru/'
-              required: [label, url]
-          required: [instagram]
-      required: [officeName, parentAgency, address, phone, whatsapp, email, serviceHours, location, socials]
+      $ref: ../../src/lib/contracts/schemas/contacts.schema.json#
 
     OfficeContactResponse:
       type: object
@@ -570,46 +550,7 @@ components:
       required: [success, data, meta]
 
     ServiceItemDTO:
-      type: object
-      properties:
-        id:
-          type: string
-          example: 'pengukuran'
-        slug:
-          type: string
-          example: 'pengukuran'
-        title:
-          type: string
-          example: 'Permohonan Pengukuran Spektrum'
-        summary:
-          type: string
-        description:
-          type: string
-        icon:
-          type: string
-          example: 'ruler'
-        featured:
-          type: boolean
-          example: true
-        homeOrder:
-          type: integer
-          example: 1
-        active:
-          type: boolean
-          example: true
-        requirements:
-          type: array
-          items:
-            type: string
-        steps:
-          type: array
-          items:
-            type: string
-        officialUrl:
-          type: string
-          format: uri
-          nullable: true
-      required: [id, slug, title, summary, description, icon, featured, homeOrder, active]
+      $ref: ../../src/lib/contracts/schemas/services.schema.json#/properties/catalog/items
 
     ServiceListResponse:
       type: object
@@ -638,27 +579,7 @@ components:
       required: [success, data, meta]
 
     PortalItemDTO:
-      type: object
-      properties:
-        id:
-          type: string
-          example: 'isr'
-        title:
-          type: string
-          example: 'Perizinan Stasiun Radio'
-        category:
-          type: string
-          enum: [panduan, perizinan, pembayaran, pengaduan, nelayan]
-          example: 'perizinan'
-        url:
-          type: string
-          format: uri
-          example: 'https://isr.postel.go.id/'
-        sourceUrl:
-          type: string
-          format: uri
-          example: 'https://linktr.ee/sarpel.balmon.pku'
-      required: [id, title, category, url, sourceUrl]
+      $ref: ../../src/lib/contracts/schemas/services.schema.json#/properties/portals/items
 
     PortalListResponse:
       type: object
@@ -675,13 +596,7 @@ components:
       required: [success, data, meta]
 
     FaqItemDTO:
-      type: object
-      properties:
-        question:
-          type: string
-        answer:
-          type: string
-      required: [question, answer]
+      $ref: ../../src/lib/contracts/schemas/services.schema.json#/properties/faqs/items
 
     FaqListResponse:
       type: object
@@ -698,44 +613,7 @@ components:
       required: [success, data, meta]
 
     ComplaintInfoDTO:
-      type: object
-      properties:
-        eyebrow:
-          type: string
-        title:
-          type: string
-        description:
-          type: string
-        actionLabel:
-          type: string
-        requiredInformation:
-          type: array
-          items:
-            type: string
-        steps:
-          type: array
-          items:
-            type: object
-            properties:
-              title:
-                type: string
-              detail:
-                type: string
-            required: [title, detail]
-        channels:
-          type: object
-          properties:
-            phone:
-              type: string
-            email:
-              type: string
-            office:
-              type: string
-            onlinePortal:
-              type: string
-              format: uri
-          required: [phone, email, office, onlinePortal]
-      required: [eyebrow, title, description, actionLabel, requiredInformation, steps, channels]
+      $ref: ../../src/lib/contracts/schemas/services.schema.json#/properties/complaint
 
     ComplaintResponse:
       type: object
@@ -750,42 +628,7 @@ components:
       required: [success, data, meta]
 
     DocumentDTO:
-      type: object
-      properties:
-        id:
-          type: string
-          example: 'lap-lakip-2025'
-        title:
-          type: string
-          example: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025'
-        category:
-          type: string
-          enum: [regulasi, layanan, laporan]
-          example: 'laporan'
-        year:
-          type: string
-          example: '2025'
-        number:
-          type: string
-          nullable: true
-        description:
-          type: string
-        source:
-          type: object
-          properties:
-            label:
-              type: string
-            publisher:
-              type: string
-            url:
-              type: string
-              format: uri
-          required: [label, publisher, url]
-        fileUrl:
-          type: string
-          format: uri
-          nullable: true
-      required: [id, title, category, year, description, source]
+      $ref: ../../src/lib/contracts/schemas/public-information.schema.json#/properties/documents/items
 
     DocumentListResponse:
       type: object
@@ -814,54 +657,7 @@ components:
       required: [success, data, meta]
 
     PpidDTO:
-      type: object
-      properties:
-        eyebrow:
-          type: string
-        title:
-          type: string
-        description:
-          type: string
-        legalBasis:
-          type: string
-        procedures:
-          type: array
-          items:
-            type: object
-            properties:
-              step:
-                type: string
-              detail:
-                type: string
-            required: [step, detail]
-        rights:
-          type: array
-          items:
-            type: string
-        contact:
-          type: object
-          properties:
-            officer:
-              type: string
-            email:
-              type: string
-            phone:
-              type: string
-            deskLocation:
-              type: string
-          required: [officer, email, phone, deskLocation]
-        source:
-          type: object
-          properties:
-            label:
-              type: string
-            publisher:
-              type: string
-            url:
-              type: string
-              format: uri
-          required: [label, publisher, url]
-      required: [eyebrow, title, description, legalBasis, procedures, rights, contact, source]
+      $ref: ../../src/lib/contracts/schemas/public-information.schema.json#/properties/ppid
 
     PpidResponse:
       type: object
@@ -876,60 +672,7 @@ components:
       required: [success, data, meta]
 
     ArticleDTO:
-      type: object
-      properties:
-        id:
-          type: string
-          example: 'news-gnss-2026'
-        slug:
-          type: string
-          example: 'mitigasi-gangguan-gnss-keselamatan-penerbangan'
-        title:
-          type: string
-        excerpt:
-          type: string
-        content:
-          type: array
-          items:
-            type: string
-        publishedAt:
-          type: string
-          format: date
-          example: '2026-10-01'
-        category:
-          type: string
-          example: 'Pengendalian Spektrum'
-        source:
-          type: object
-          properties:
-            label:
-              type: string
-            publisher:
-              type: string
-            url:
-              type: string
-              format: uri
-          required: [label, publisher, url]
-        image:
-          type: object
-          properties:
-            url:
-              type: string
-              format: uri
-            alt:
-              type: string
-            width:
-              type: integer
-            height:
-              type: integer
-          required: [url, alt]
-        featured:
-          type: boolean
-          example: true
-        published:
-          type: boolean
-          example: true
-      required: [id, slug, title, excerpt, content, publishedAt, category, source, featured, published]
+      $ref: ../../src/lib/contracts/schemas/publications.schema.json#/$defs/articlesResponseItem
 
     ArticleListResponse:
       type: object
@@ -958,46 +701,7 @@ components:
       required: [success, data, meta]
 
     EducationTopicDTO:
-      type: object
-      properties:
-        id:
-          type: string
-          example: 'edu-spektrum'
-        slug:
-          type: string
-          example: 'mengenal-spektrum-frekuensi-radio'
-        title:
-          type: string
-        summary:
-          type: string
-        content:
-          type: array
-          items:
-            type: string
-        icon:
-          type: string
-          example: 'waves'
-        source:
-          type: object
-          properties:
-            label:
-              type: string
-            publisher:
-              type: string
-            url:
-              type: string
-              format: uri
-          required: [label, publisher, url]
-        image:
-          type: object
-          properties:
-            url:
-              type: string
-              format: uri
-            alt:
-              type: string
-          required: [url, alt]
-      required: [id, slug, title, summary, content, icon, source]
+      $ref: ../../src/lib/contracts/schemas/publications.schema.json#/$defs/educationResponseItem
 
     EducationListResponse:
       type: object
@@ -1027,315 +731,110 @@ components:
 
     InstitutionResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: object
-          properties:
-            name:
-              type: string
-            parentAgency:
-              type: string
-            about:
-              type: string
-            vision:
-              type: string
-            missions:
-              type: array
-              items:
-                type: string
-            quote:
-              type: object
-              properties:
-                text:
-                  type: string
-                accent:
-                  type: string
-                source:
-                  type: string
-              required: [text, accent, source]
-          required: [name, parentAgency, about, vision, missions]
+          anyOf:
+          - $ref: ../../src/lib/contracts/schemas/institution.schema.json#/properties/profile
+          - $ref: ../../src/lib/contracts/schemas/institution.schema.json#/$defs/legacyProfile
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
 
     FunctionsResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: array
-          items:
-            type: object
-            properties:
-              code:
-                type: string
-                example: '01'
-              title:
-                type: string
-              description:
-                type: string
-            required: [code, title, description]
+          $ref: ../../src/lib/contracts/schemas/institution.schema.json#/properties/functions
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
 
     LeadersResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: array
-          items:
-            type: object
-            properties:
-              name:
-                type: string
-              role:
-                type: string
-              grade:
-                type: string
-            required: [name, role, grade]
+          $ref: ../../src/lib/contracts/schemas/institution.schema.json#/properties/organization/properties/leaders
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
 
     CoverageSummaryResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: object
-          properties:
-            province:
-              type: string
-              example: 'Riau'
-            areaKm2:
-              type: number
-              example: 89935.9
-            totalDistricts:
-              type: integer
-              example: 12
-            districtTypes:
-              type: object
-              properties:
-                regencies:
-                  type: integer
-                  example: 10
-                cities:
-                  type: integer
-                  example: 2
-              required: [regencies, cities]
-            monitoringCoveragePercent:
-              type: number
-              example: 100.0
-            infrastructureStations:
-              type: object
-              properties:
-                fixedStations:
-                  type: integer
-                  example: 6
-                transportableStations:
-                  type: integer
-                  example: 2
-                mobileDfStations:
-                  type: integer
-                  example: 1
-              required: [fixedStations, transportableStations, mobileDfStations]
-          required: [province, areaKm2, totalDistricts, districtTypes, monitoringCoveragePercent]
+          anyOf:
+          - $ref: ../../src/lib/contracts/schemas/coverage.schema.json#/properties/summary
+          - $ref: ../../src/lib/contracts/schemas/coverage.schema.json#/$defs/legacySummary
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
 
     DistrictsResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: array
-          items:
-            type: object
-            properties:
-              name:
-                type: string
-                example: 'Kota Pekanbaru'
-              type:
-                type: string
-                enum: [Kabupaten, Kota]
-                example: 'Kota'
-              areaKm2:
-                type: number
-                example: 632.26
-              population:
-                type: integer
-                example: 1036560
-              totalIsr:
-                type: integer
-                example: 193
-              monitoredIsr:
-                type: integer
-                example: 191
-            required: [name, type, areaKm2, population, totalIsr, monitoredIsr]
+          $ref: ../../src/lib/contracts/schemas/coverage.schema.json#/properties/districts
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
 
     SpectrumApplicationsResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: array
-          items:
-            type: object
-            properties:
-              id:
-                type: string
-                example: 'aeronautical'
-              label:
-                type: string
-                example: 'Keselamatan Penerbangan'
-              serviceCategory:
-                type: string
-              frequencyBand:
-                type: string
-              userSector:
-                type: string
-              criticality:
-                type: string
-                enum: [Standar, Tinggi, Kritis]
-              description:
-                type: string
-              imageUrl:
-                type: string
-                format: uri
-            required: [id, label, serviceCategory, frequencyBand, userSector, criticality, description]
+          anyOf:
+          - $ref: ../../src/lib/contracts/schemas/coverage.schema.json#/properties/spectrumApplications
+          - $ref: ../../src/lib/contracts/schemas/coverage.schema.json#/$defs/legacySpectrumApplications
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
 
     PerformanceResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: object
-          properties:
-            year:
-              type: integer
-              example: 2025
-            metrics:
-              type: array
-              items:
-                type: object
-                properties:
-                  id:
-                    type: string
-                  value:
-                    type: string
-                  label:
-                    type: string
-                  caption:
-                    type: string
-                  icon:
-                    type: string
-                required: [id, value, label]
-            slaAvailabilityPercent:
-              type: number
-              example: 92.0
-            slaTargetPercent:
-              type: number
-              example: 85.0
-            distribution:
-              type: object
-              properties:
-                total:
-                  type: integer
-                  example: 451
-                items:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      label:
-                        type: string
-                      count:
-                        type: integer
-                      color:
-                        type: string
-                    required: [label, count, color]
-              required: [total, items]
-          required: [year, metrics, slaAvailabilityPercent, distribution]
+          $ref: ../../src/lib/contracts/schemas/performance.schema.json#/$defs/response
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
 
     HomepageContentResponse:
       type: object
+      required:
+      - success
+      - data
       properties:
         success:
           type: boolean
-          example: true
         data:
-          type: object
-          properties:
-            hero:
-              type: object
-              properties:
-                eyebrow:
-                  type: string
-                title:
-                  type: object
-                  properties:
-                    first:
-                      type: string
-                    second:
-                      type: string
-                  required: [first, second]
-                description:
-                  type: string
-                slogan:
-                  type: object
-                  properties:
-                    label:
-                      type: string
-                    items:
-                      type: array
-                      items:
-                        type: string
-                  required: [label, items]
-              required: [eyebrow, title, description, slogan]
-            quickAccess:
-              type: array
-              items:
-                type: object
-                properties:
-                  label:
-                    type: string
-                  description:
-                    type: string
-                  href:
-                    type: string
-                  icon:
-                    type: string
-                  priority:
-                    type: boolean
-                required: [label, description, href, icon, priority]
-          required: [hero, quickAccess]
+          $ref: ../../src/lib/contracts/schemas/site-content.schema.json#/$defs/homepageResponse
         meta:
           $ref: '#/components/schemas/ApiResponseMeta'
-      required: [success, data, meta]
