@@ -3,79 +3,589 @@
   "$id": "https://balmonpekanbaru.postel.go.id/schemas/performance.schema.json",
   "title": "PerformanceDomainSchema",
   "type": "object",
-  "required": ["version"],
+  "required": [
+    "version"
+  ],
   "properties": {
-    "version": { "type": "string" },
+    "version": {
+      "type": "string"
+    },
     "metrics": {
       "type": "object",
-      "required": ["year", "eyebrow", "title", "description", "metrics", "chart", "documentId"],
+      "required": [
+        "year",
+        "eyebrow",
+        "title",
+        "description",
+        "metrics",
+        "chart",
+        "documentId"
+      ],
       "properties": {
-        "year": { "type": "integer" },
-        "eyebrow": { "type": "string" },
+        "year": {
+          "type": "integer"
+        },
+        "eyebrow": {
+          "type": "string"
+        },
         "title": {
           "type": "object",
-          "required": ["first", "second"],
+          "required": [
+            "first",
+            "second"
+          ],
           "properties": {
-            "first": { "type": "string" },
-            "second": { "type": "string" }
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
           }
         },
-        "description": { "type": "string" },
+        "description": {
+          "type": "string"
+        },
         "metrics": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["id", "value", "label"],
+            "required": [
+              "id",
+              "value",
+              "label"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "value": { "type": "string" },
-              "label": { "type": "string" },
-              "caption": { "type": "string" },
-              "highlight": { "type": "boolean" },
-              "icon": { "type": "string" }
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "highlight": {
+                "type": "boolean"
+              },
+              "icon": {
+                "type": "string"
+              }
             }
           }
         },
         "chart": {
           "type": "object",
-          "required": ["eyebrow", "title", "year", "months", "averageAvailability", "targetAvailability", "areaPath", "linePath"],
+          "required": [
+            "eyebrow",
+            "title",
+            "year",
+            "months",
+            "averageAvailability",
+            "targetAvailability",
+            "areaPath",
+            "linePath"
+          ],
           "properties": {
-            "eyebrow": { "type": "string" },
-            "title": { "type": "string" },
-            "year": { "type": "string" },
-            "months": { "type": "array", "items": { "type": "string" } },
-            "averageAvailability": { "type": "string" },
-            "targetAvailability": { "type": "string" },
-            "areaPath": { "type": "string" },
-            "linePath": { "type": "string" }
+            "eyebrow": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "year": {
+              "type": "string"
+            },
+            "months": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "averageAvailability": {
+              "type": "string"
+            },
+            "targetAvailability": {
+              "type": "string"
+            },
+            "areaPath": {
+              "type": "string"
+            },
+            "linePath": {
+              "type": "string"
+            }
           }
         },
-        "documentId": { "type": "string" }
+        "documentId": {
+          "type": "string"
+        }
       }
     },
     "distribution": {
       "type": "object",
-      "required": ["eyebrow", "title", "year", "totalValue", "totalLabel", "gradient", "items"],
+      "required": [
+        "eyebrow",
+        "title",
+        "year",
+        "totalValue",
+        "totalLabel",
+        "gradient",
+        "items"
+      ],
       "properties": {
-        "eyebrow": { "type": "string" },
-        "title": { "type": "string" },
-        "year": { "type": "string" },
-        "totalValue": { "type": "string" },
-        "totalLabel": { "type": "string" },
-        "gradient": { "type": "string" },
+        "eyebrow": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        },
+        "totalValue": {
+          "type": "string"
+        },
+        "totalLabel": {
+          "type": "string"
+        },
+        "gradient": {
+          "type": "string"
+        },
         "items": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["label", "color"],
+            "required": [
+              "label",
+              "color"
+            ],
             "properties": {
-              "label": { "type": "string" },
-              "color": { "type": "string" },
-              "count": { "type": "integer" }
+              "label": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           }
         }
       }
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "year",
+          "documentId",
+          "title",
+          "ikm",
+          "ipak",
+          "slaAvailability",
+          "totalOutput"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "year": {
+            "type": "integer"
+          },
+          "documentId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "ikm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ipak": {
+            "type": "number",
+            "minimum": 0
+          },
+          "slaAvailability": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "totalOutput": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "legacyResponse": {
+      "type": "object",
+      "required": [
+        "year",
+        "metrics",
+        "slaAvailabilityPercent",
+        "distribution"
+      ],
+      "properties": {
+        "year": {
+          "type": "integer"
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "value",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "highlight": {
+                "type": "boolean"
+              },
+              "icon": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "slaAvailabilityPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "slaTargetPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "distribution": {
+          "type": "object",
+          "required": [
+            "total",
+            "items"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "count",
+                  "color"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "color": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "response": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": [
+            "year",
+            "eyebrow",
+            "title",
+            "description",
+            "metrics",
+            "chart",
+            "documentId"
+          ],
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "eyebrow": {
+              "type": "string"
+            },
+            "title": {
+              "type": "object",
+              "required": [
+                "first",
+                "second"
+              ],
+              "properties": {
+                "first": {
+                  "type": "string"
+                },
+                "second": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": {
+              "type": "string"
+            },
+            "metrics": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "value",
+                  "label"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "caption": {
+                    "type": "string"
+                  },
+                  "highlight": {
+                    "type": "boolean"
+                  },
+                  "icon": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "chart": {
+              "type": "object",
+              "required": [
+                "eyebrow",
+                "title",
+                "year",
+                "months",
+                "averageAvailability",
+                "targetAvailability",
+                "areaPath",
+                "linePath"
+              ],
+              "properties": {
+                "eyebrow": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": "string"
+                },
+                "months": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "averageAvailability": {
+                  "type": "string"
+                },
+                "targetAvailability": {
+                  "type": "string"
+                },
+                "areaPath": {
+                  "type": "string"
+                },
+                "linePath": {
+                  "type": "string"
+                }
+              }
+            },
+            "documentId": {
+              "type": "string"
+            },
+            "distribution": {
+              "type": "object",
+              "required": [
+                "eyebrow",
+                "title",
+                "year",
+                "totalValue",
+                "totalLabel",
+                "gradient",
+                "items"
+              ],
+              "properties": {
+                "eyebrow": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": "string"
+                },
+                "totalValue": {
+                  "type": "string"
+                },
+                "totalLabel": {
+                  "type": "string"
+                },
+                "gradient": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "color"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "color": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "year",
+            "metrics",
+            "slaAvailabilityPercent",
+            "distribution"
+          ],
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "metrics": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "value",
+                  "label"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "value": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "caption": {
+                    "type": "string"
+                  },
+                  "highlight": {
+                    "type": "boolean"
+                  },
+                  "icon": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "slaAvailabilityPercent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "slaTargetPercent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "distribution": {
+              "type": "object",
+              "required": [
+                "total",
+                "items"
+              ],
+              "properties": {
+                "total": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "label",
+                      "count",
+                      "color"
+                    ],
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "color": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }
