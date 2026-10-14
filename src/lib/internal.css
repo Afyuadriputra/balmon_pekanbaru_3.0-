@@ -184,7 +184,7 @@
 	outline: 2px solid #006fb4;
 	outline-offset: 4px;
 }
-.internal-page :is(p, li, dd, a) {
+.internal-page :is(h1, h2, h3, h4, p, li, dd, a, figcaption) {
 	overflow-wrap: anywhere;
 }
 .internal-page .news-image {
@@ -245,6 +245,8 @@
 }
 
 .internal-page :is(h2, h3) > a {
+	min-width: 0;
+	max-width: 100%;
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
