@@ -1,17 +1,34 @@
+export type MobileNavIcon =
+  | 'house'
+  | 'building'
+  | 'services'
+  | 'documents'
+  | 'news'
+  | 'contact';
 
-// 01. NAVIGATION CONTRACT
-export type NavigationChild = { label: string; href: string };
+export type NavigationChild = {
+  label: string;
+  href: string;
+};
+
 export type NavigationItem = {
-  label: string; href: string;
+  label: string;
+  href: string;
+  mobileIcon: MobileNavIcon;
   children?: readonly NavigationChild[];
 };
 
-// 02. MAIN NAVIGATION
 export const navigation = [
-  { label: 'Beranda', href: '/' },
+  {
+    label: 'Beranda',
+    href: '/',
+    mobileIcon: 'house'
+  },
 
   {
-    label: 'Profil', href: '/profil',
+    label: 'Profil',
+    href: '/profil',
+    mobileIcon: 'building',
     children: [
       { label: 'Profil Balmon', href: '/profil' },
       { label: 'Tentang Balmon', href: '/profil#tentang' },
@@ -23,7 +40,9 @@ export const navigation = [
   },
 
   {
-    label: 'Layanan', href: '/layanan',
+    label: 'Layanan',
+    href: '/layanan',
+    mobileIcon: 'services',
     children: [
       { label: 'Semua Layanan', href: '/layanan' },
       { label: 'Portal Layanan Resmi', href: '/layanan#portal-resmi' },
@@ -31,29 +50,64 @@ export const navigation = [
       { label: 'Konsultasi', href: '/layanan#konsultasi' },
       { label: 'Sertifikasi Perangkat', href: '/layanan#sertifikasi' },
       { label: 'FAQ', href: '/layanan#faq' },
-      { label: 'Pengaduan Gangguan', href: '/layanan/pengaduan-gangguan' }
+      {
+        label: 'Pengaduan Gangguan',
+        href: '/layanan/pengaduan-gangguan'
+      }
     ]
   },
 
   {
-    label: 'Informasi Publik', href: '/informasi-publik',
+    label: 'Informasi Publik',
+    href: '/informasi-publik',
+    mobileIcon: 'documents',
     children: [
-      { label: 'Informasi Publik', href: '/informasi-publik' },
-      { label: 'PPID', href: '/informasi-publik/ppid' },
-      { label: 'Regulasi', href: '/informasi-publik?kategori=regulasi' },
-      { label: 'Standar Layanan', href: '/informasi-publik?kategori=layanan' },
-      { label: 'Laporan', href: '/informasi-publik?kategori=laporan' }
+      {
+        label: 'Informasi Publik',
+        href: '/informasi-publik'
+      },
+      {
+        label: 'PPID',
+        href: '/informasi-publik/ppid'
+      },
+      {
+        label: 'Regulasi',
+        href: '/informasi-publik?kategori=regulasi'
+      },
+      {
+        label: 'Standar Layanan',
+        href: '/informasi-publik?kategori=layanan'
+      },
+      {
+        label: 'Laporan',
+        href: '/informasi-publik?kategori=laporan'
+      }
     ]
   },
 
   {
-    label: 'Publikasi', href: '/publikasi',
+    label: 'Publikasi',
+    href: '/publikasi',
+    mobileIcon: 'news',
     children: [
-      { label: 'Portal Publikasi', href: '/publikasi' },
-      { label: 'Berita & Kegiatan', href: '/publikasi/berita' },
-      { label: 'Edukasi Spektrum', href: '/edukasi' }
+      {
+        label: 'Portal Publikasi',
+        href: '/publikasi'
+      },
+      {
+        label: 'Berita & Kegiatan',
+        href: '/publikasi/berita'
+      },
+      {
+        label: 'Edukasi Spektrum',
+        href: '/edukasi'
+      }
     ]
   },
 
-  { label: 'Kontak', href: '/kontak' }
+  {
+    label: 'Kontak',
+    href: '/kontak',
+    mobileIcon: 'contact'
+  }
 ] satisfies readonly NavigationItem[];
