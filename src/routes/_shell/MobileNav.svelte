@@ -2,14 +2,16 @@
 	import { page } from '$app/state';
 	import { browser } from '$app/environment';
 	import { Dialog } from 'bits-ui';
-	import { ArrowRight, ChevronDown, Menu, X } from '@lucide/svelte';
+	import { ArrowRight, ChevronDown, Menu, X, Accessibility } from '@lucide/svelte';
 	import { Separator } from '$lib/components/ui/separator/index.js';
+	import { getAccessibilityContext } from '$lib/accessibility/preferences.svelte';
 
 	import { navigation } from './data/navigation';
 	import Brand from './Brand.svelte';
 	import ComplaintCTA from './ComplaintCTA.svelte';
 
 	let { heroMode = false } = $props<{ heroMode?: boolean }>();
+	const prefs = getAccessibilityContext();
 
 	let menuOpen = $state(false);
 	let openSection = $state<string | null>(null);
@@ -65,6 +67,29 @@
 			<Brand compact {heroMode} />
 		</div>
 
+		<!-- Accessibility Quick Trigger -->
+		<button
+			type="button"
+			onclick={() => prefs.openPanel()}
+			aria-label="Pengaturan Aksesibilitas"
+			aria-haspopup="dialog"
+			aria-expanded={prefs.panelOpen}
+			class={[
+				'relative grid size-11 shrink-0 place-items-center rounded-[10px] border transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(.2,0,0,1)] focus-visible:ring-2 focus-visible:outline-none active:scale-[.97] motion-reduce:transition-none',
+				heroMode
+					? 'border-white/20 bg-white/10 text-white hover:bg-white/15 focus-visible:ring-white/30'
+					: 'border-[#DCE7EE] bg-white text-[#17344A] hover:bg-[#F3F7F9] focus-visible:ring-[#1761A0]/20'
+			]}
+		>
+			<Accessibility size={19} strokeWidth={1.8} aria-hidden="true" />
+			{#if !prefs.isDefault}
+				<span
+					class="absolute top-1.5 right-1.5 size-2 rounded-full bg-[#C7942F]"
+					aria-hidden="true"
+				></span>
+			{/if}
+		</button>
+
 		<!-- Drawer -->
 		<Dialog.Root bind:open={menuOpen}>
 			<Dialog.Trigger
@@ -93,11 +118,11 @@
 					<!-- Header -->
 					<div class="flex min-h-[76px] items-center justify-between gap-4 px-5">
 						<div class="min-w-0">
-							<Dialog.Title class="text-[13px] font-semibold tracking-[-.02em] text-[#17344A]">
+							<Dialog.Title class="text-[0.8125rem] font-semibold tracking-[-.02em] text-[#17344A]">
 								Menu Utama
 							</Dialog.Title>
 
-							<Dialog.Description class="mt-1 text-[9px] text-[#7A8B95]">
+							<Dialog.Description class="mt-1 text-[0.5625rem] text-[#7A8B95]">
 								Balmon Pekanbaru
 							</Dialog.Description>
 						</div>
@@ -126,7 +151,7 @@
 												aria-current={isItemActive(item) ? 'page' : undefined}
 												aria-controls={'mobile-section-' + item.label.replaceAll(' ', '-')}
 												class={[
-													'flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-[13px] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
+													'flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 text-left text-[0.8125rem] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
 
 													isItemActive(item) ? 'bg-[#EDF4F8] text-[#123F69]' : 'text-[#415763]'
 												]}
@@ -176,7 +201,7 @@
 																onclick={closeNavigation}
 																aria-current={isActive(child.href) ? 'page' : undefined}
 																class={[
-																	'flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-[12px] font-medium transition-colors duration-150 hover:bg-[#F4F8FA] hover:text-[#1761A0] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
+																	'flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-xs font-medium transition-colors duration-150 hover:bg-[#F4F8FA] hover:text-[#1761A0] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
 
 																	isActive(child.href)
 																		? 'bg-[#F4F8FA] text-[#1761A0]'
@@ -192,7 +217,7 @@
 														<a
 															href={item.href}
 															onclick={closeNavigation}
-															class="mt-1 flex min-h-11 items-center justify-between rounded-lg px-3 text-[12px] font-semibold text-[#1761A0] transition-colors hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
+															class="mt-1 flex min-h-11 items-center justify-between rounded-lg px-3 text-xs font-semibold text-[#1761A0] transition-colors hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
 														>
 															<span>Lihat Semua</span>
 
@@ -207,7 +232,7 @@
 												onclick={closeNavigation}
 												aria-current={isActive(item.href) ? 'page' : undefined}
 												class={[
-													'flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[13px] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
+													'flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[0.8125rem] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
 
 													isActive(item.href) ? 'bg-[#EDF4F8] text-[#123F69]' : 'text-[#415763]'
 												]}
@@ -226,6 +251,23 @@
 										{/if}
 									</li>
 								{/each}
+
+								<li class="pt-2">
+									<button
+										type="button"
+										onclick={() => { closeNavigation(); prefs.openPanel(); }}
+										aria-label="Buka Pengaturan Aksesibilitas"
+										class="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-[#DCE7EE] bg-[#F8FBFD] px-3.5 text-left text-[0.8125rem] font-semibold text-[#102F46] transition-colors duration-150 hover:bg-[#EDF4F8] hover:text-[#006FB4] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30 focus-visible:outline-none"
+									>
+										<span class="flex items-center gap-3">
+											<Accessibility size={18} strokeWidth={1.8} class="text-[#006FB4]" aria-hidden="true" />
+											<span>Pengaturan Aksesibilitas</span>
+										</span>
+										<span class="rounded-full bg-[#EDF4F8] px-2 py-0.5 text-[0.6875rem] font-bold text-[#006FB4]">
+											{prefs.percentage}%
+										</span>
+									</button>
+								</li>
 							</ul>
 						</nav>
 					</div>

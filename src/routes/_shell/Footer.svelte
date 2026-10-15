@@ -63,7 +63,7 @@
 			<!-- LEFT BRAND STATEMENT -->
 			<div class="hidden shrink-0 md:block md:w-[190px] lg:w-[220px]">
 				<p
-					class="max-w-[150px] text-[10px] leading-[1.45] font-medium text-white/65 lg:text-[11px]"
+					class="max-w-[150px] text-[0.625rem] leading-[1.45] font-medium text-white/65 lg:text-[0.6875rem]"
 				>
 					Spektrum Tertib
 					<span class="block text-white"> Indonesia Terhubung </span>
@@ -83,7 +83,7 @@
 						<li>
 							<a
 								href={item.href}
-								class="text-[9px] font-medium text-white/75 transition-colors duration-160 hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none sm:text-[10px]"
+								class="text-[0.5625rem] font-medium text-white/75 transition-colors duration-160 hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none sm:text-[0.625rem]"
 							>
 								{item.label}
 							</a>
@@ -98,7 +98,7 @@
 			>
 				<!-- Social -->
 				<div class="hidden items-center gap-2 sm:flex">
-					<p class="mr-1 text-[8px] font-medium text-white/75">Ikuti Kami</p>
+					<p class="mr-1 text-[0.5rem] font-medium text-white/75">Ikuti Kami</p>
 
 					{#each socials as social (social.label)}
 						<a
@@ -162,7 +162,7 @@
 
 		<!-- COPYRIGHT -->
 		<div class="border-t border-white/[0.06] px-5 py-3 text-center sm:px-7 lg:px-10">
-			<p class="text-[8px] text-white/75 sm:text-[9px]">
+			<p class="text-[0.5rem] text-white/75 sm:text-[0.5625rem]">
 				© 2026 Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru
 				<span class="mx-1.5 text-white/15">·</span>
 				Kementerian Komunikasi dan Digital Republik Indonesia

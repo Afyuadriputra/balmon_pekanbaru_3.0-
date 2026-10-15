@@ -2,7 +2,8 @@
 	import { page } from '$app/state';
 	import { browser } from '$app/environment';
 	import { NavigationMenu } from 'bits-ui';
-	import { ChevronDown } from '@lucide/svelte';
+	import { ChevronDown, Accessibility } from '@lucide/svelte';
+	import { getAccessibilityContext } from '$lib/accessibility/preferences.svelte';
 
 	import { navigation } from './data/navigation';
 	import Brand from './Brand.svelte';
@@ -10,9 +11,10 @@
 	import ComplaintCTA from './ComplaintCTA.svelte';
 
 	let { heroMode = false } = $props<{ heroMode?: boolean }>();
+	const prefs = getAccessibilityContext();
 
 	const trigger =
-		'group relative inline-flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-[11.5px] font-semibold whitespace-nowrap transition-[color,background-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 2xl:px-3 2xl:text-[12.5px]';
+		'group relative inline-flex h-11 items-center gap-1 rounded-lg px-2 text-[0.6875rem] font-semibold whitespace-nowrap transition-[color,background-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 2xl:gap-1.5 2xl:px-3 2xl:text-[0.78125rem]';
 
 	function isActive(href: string) {
 		const target = new URL(href, page.url);
@@ -39,7 +41,7 @@
 
 <header
 	class={[
-		'sticky top-0 z-50 hidden w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none xl:block',
+		'sticky top-0 z-50 hidden w-full overflow-x-clip border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none xl:block',
 		heroMode
 			? 'border-transparent bg-transparent shadow-none backdrop-blur-none'
 			: 'border-[#E3EBF0] bg-white/95 shadow-[0_4px_18px_rgba(16,47,70,.035)] backdrop-blur-xl'
@@ -48,15 +50,15 @@
 	<nav
 		aria-label="Navigasi utama"
 		data-sveltekit-preload-data="hover"
-		class="mx-auto flex h-[78px] w-full max-w-[1680px] items-center gap-6 px-6 2xl:px-10"
+		class="mx-auto flex h-[78px] w-full max-w-[1680px] items-center gap-3 2xl:gap-6 px-4 2xl:px-10"
 	>
 		<!-- Brand -->
-		<div class="w-[300px] shrink-0">
+		<div class="w-[260px] 2xl:w-[300px] shrink-0">
 			<Brand {heroMode} />
 		</div>
 
 		<!-- Navigation -->
-		<div class="ml-auto flex min-w-0 items-center gap-4">
+		<div class="ml-auto flex min-w-0 items-center gap-2 2xl:gap-4">
 			<NavigationMenu.Root class="relative" delayDuration={120} skipDelayDuration={200}>
 				<NavigationMenu.List class="flex items-center gap-0.5">
 					{#each navigation as item (item.label)}
@@ -136,6 +138,30 @@
 				]}
 				aria-hidden="true"
 			></div>
+
+			<!-- Accessibility Trigger Button -->
+			<button
+				type="button"
+				onclick={() => prefs.togglePanel()}
+				aria-label="Pengaturan Aksesibilitas"
+				aria-haspopup="dialog"
+				aria-expanded={prefs.panelOpen}
+				class={[
+					'relative inline-flex h-11 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-[color,background-color,border-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2',
+					heroMode
+						? 'border-white/20 bg-white/10 text-white hover:bg-white/15 focus-visible:ring-white/30'
+						: 'border-[#DCE7EE] bg-[#F8FBFD] text-[#102F46] hover:border-[#006FB4] hover:bg-[#EDF4F8] hover:text-[#006FB4] focus-visible:ring-[#006FB4]/30'
+				]}
+			>
+				<Accessibility size={16} strokeWidth={2} aria-hidden="true" />
+				<span class="hidden 2xl:inline">Aksesibilitas</span>
+				{#if !prefs.isDefault}
+					<span
+						class="size-2 rounded-full bg-[#C7942F]"
+						title="Preferensi aktif ({prefs.percentage}%)"
+					></span>
+				{/if}
+			</button>
 
 			<!-- Priority -->
 			<ComplaintCTA compact />

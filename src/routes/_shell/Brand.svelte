@@ -45,7 +45,7 @@
 	<span class="min-w-0">
 		<span
 			class={[
-				'block text-[8px] font-bold tracking-[.16em] uppercase transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+				'block text-[0.5rem] font-bold tracking-[.16em] uppercase transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 				heroMode ? 'text-[#6DD2FA]' : 'text-[#1761A0]'
 			]}
 		>
@@ -59,13 +59,13 @@
 					heroMode ? 'text-white' : 'text-[#17344A]'
 				]}
 			>
-				<span class="block text-[10px] font-semibold tracking-[-0.01em]">
+				<span class="block text-[0.625rem] font-semibold tracking-[-0.01em]">
 					Balai Monitor Spektrum Frekuensi Radio
 				</span>
 
 				<span
 					class={[
-						'mt-0.5 block text-[9px] font-medium tracking-[0.01em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+						'mt-0.5 block text-[0.5625rem] font-medium tracking-[0.01em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 						heroMode ? 'text-white/70' : 'text-[#607482]'
 					]}
 				>
@@ -75,7 +75,7 @@
 		{:else}
 			<span
 				class={[
-					'mt-1 block text-[10.5px] leading-[1.35] font-semibold tracking-[-.015em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+					'mt-1 block text-[0.65625rem] leading-[1.35] font-semibold tracking-[-.015em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 					heroMode ? 'text-white' : 'text-[#17344A]'
 				]}
 			>
