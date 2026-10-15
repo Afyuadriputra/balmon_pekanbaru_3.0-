@@ -34,25 +34,25 @@
 				<Icon size={17} strokeWidth={1.8} />
 			</span>
 			<span
-				class={`max-w-full rounded-full px-2 py-1 text-[10px] leading-tight font-semibold ${badgeStyle}`}
+				class={`max-w-full rounded-full px-2 py-1 text-[0.625rem] leading-tight font-semibold ${badgeStyle}`}
 				>{service.badge.text}</span
 			>
 		</div>
 
 		<h3
-			class="mt-2 text-[13px] leading-[1.25] font-semibold tracking-[-.025em] text-[#102F46] sm:text-base"
+			class="mt-2 text-[0.8125rem] leading-[1.25] font-semibold tracking-[-.025em] text-[#102F46] sm:text-base"
 		>
 			{service.label}
 		</h3>
-		<p class="mt-1 text-[11px] leading-snug text-[#607482] sm:text-xs">{service.sublabel}</p>
+		<p class="mt-1 text-[0.6875rem] leading-snug text-[#607482] sm:text-xs">{service.sublabel}</p>
 
-		<p class="mt-3 hidden text-[12px] leading-[1.65] text-[#526977] sm:block">
+		<p class="mt-3 hidden text-xs leading-[1.65] text-[#526977] sm:block">
 			{service.description}
 		</p>
 
 		<details class="mt-1 text-xs text-[#526977] sm:hidden">
 			<summary
-				class="flex min-h-11 cursor-pointer items-center text-[11px] font-semibold text-[#006FB4]"
+				class="flex min-h-11 cursor-pointer items-center text-[0.6875rem] font-semibold text-[#006FB4]"
 				>Lihat rincian layanan</summary
 			>
 			<p class="pb-2 leading-[1.6]">{service.description}</p>
@@ -61,7 +61,7 @@
 		<div
 			class="mt-auto flex items-center justify-between gap-2 border-t border-[#EAF0F4] pt-3 sm:mt-5"
 		>
-			<p class="min-w-0 text-[10px] leading-snug font-semibold text-[#1761A0] sm:text-xs">
+			<p class="min-w-0 text-[0.625rem] leading-snug font-semibold text-[#1761A0] sm:text-xs">
 				{service.sla}
 			</p>
 			<Button

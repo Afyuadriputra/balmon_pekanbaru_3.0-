@@ -21,7 +21,7 @@
 		class="relative z-10 flex min-h-[365px] flex-col justify-between p-5 sm:p-7 lg:min-h-[400px]"
 	>
 		<div>
-			<p class="flex items-center gap-2 text-[11px] font-medium text-white/90">
+			<p class="flex items-center gap-2 text-[0.6875rem] font-medium text-white/90">
 				<RadioTower size={17} strokeWidth={1.8} aria-hidden="true" />
 				{data.eyebrow}
 			</p>
@@ -40,7 +40,7 @@
 		<div class="mt-6 flex items-end justify-between gap-3 border-t border-white/25 pt-4">
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				{#each data.scope.split(' · ') as scope (scope)}
-					<p class="max-w-[22ch] text-[11px] leading-snug font-semibold text-white sm:text-xs">
+					<p class="max-w-[22ch] text-[0.6875rem] leading-snug font-semibold text-white sm:text-xs">
 						{scope}
 					</p>
 				{/each}
