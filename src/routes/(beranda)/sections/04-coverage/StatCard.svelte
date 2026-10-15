@@ -12,7 +12,7 @@
 		>
 			{stat.value}
 		</p>
-		<p class="mt-1 text-[11px] leading-snug font-semibold text-[#102F46]">{stat.label}</p>
-		<p class="mt-1 text-[10px] leading-[1.45] text-[#607482]">{stat.description}</p>
+		<p class="mt-1 text-[0.6875rem] leading-snug font-semibold text-[#102F46]">{stat.label}</p>
+		<p class="mt-1 text-[0.625rem] leading-[1.45] text-[#607482]">{stat.description}</p>
 	</Card.Content>
 </Card.Root>

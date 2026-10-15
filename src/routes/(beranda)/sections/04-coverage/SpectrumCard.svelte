@@ -48,12 +48,12 @@
 			{/if}
 
 			<span
-				class="absolute top-3 left-3 rounded-md bg-[#102F46]/85 px-2 py-1 text-[10px] font-semibold text-white"
+				class="absolute top-3 left-3 rounded-md bg-[#102F46]/85 px-2 py-1 text-[0.625rem] font-semibold text-white"
 			>
 				{number}
 			</span>
 			<span
-				class={`absolute top-3 right-3 rounded-md px-2.5 py-1 text-[10px] font-bold ${badgeClass}`}
+				class={`absolute top-3 right-3 rounded-md px-2.5 py-1 text-[0.625rem] font-bold ${badgeClass}`}
 			>
 				{item.criticality}
 			</span>
@@ -61,7 +61,7 @@
 
 		<Card.Content class="flex min-w-0 flex-1 flex-col gap-2 p-4">
 			<div class="flex items-start justify-between gap-2">
-				<h4 class="text-[15px] leading-[1.3] font-bold tracking-[-.02em] text-[#102F46]">
+				<h4 class="text-[0.9375rem] leading-[1.3] font-bold tracking-[-.02em] text-[#102F46]">
 					{item.label}
 				</h4>
 				<ArrowUpRight
@@ -71,7 +71,7 @@
 				/>
 			</div>
 
-			<div class="space-y-1.5 text-[11px] leading-[1.5] text-[#526977]">
+			<div class="space-y-1.5 text-[0.6875rem] leading-[1.5] text-[#526977]">
 				<p class="flex items-start gap-2">
 					<RadioTower size={14} class="mt-0.5 shrink-0 text-[#006FB4]" aria-hidden="true" />
 					<span>{item.serviceCategory}</span>
