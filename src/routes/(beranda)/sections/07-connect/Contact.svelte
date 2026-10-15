@@ -81,13 +81,13 @@
 
           <div class="min-w-0 pt-5">
             <h3 class={[
-              'text-xs leading-[1.3] font-semibold tracking-[-.02em] sm:text-[13px]',
+              'text-xs leading-[1.3] font-semibold tracking-[-.02em] sm:text-[0.8125rem]',
               action.tone === 'danger' ? 'text-[#831522]' : 'text-[#17344A]'
             ]}>
               {action.label}
             </h3>
 
-            <p class="mt-1 line-clamp-2 text-[10px] leading-[1.45] text-[#526977] sm:text-[11px]">
+            <p class="mt-1 line-clamp-2 text-[0.625rem] leading-[1.45] text-[#526977] sm:text-[0.6875rem]">
               {action.description}
             </p>
           </div>
@@ -108,7 +108,7 @@
           <MapPinned size={16} strokeWidth={1.7} />
         </span>
 
-        <p class="mt-5 text-[10px] font-bold tracking-[.12em] text-[#1761A0] uppercase">
+        <p class="mt-5 text-[0.625rem] font-bold tracking-[.12em] text-[#1761A0] uppercase">
           {data.address.eyebrow}
         </p>
         <p class="mt-2 max-w-[250px] text-xs leading-[1.6] text-[#526977]">
@@ -117,7 +117,7 @@
 
         <Button href={data.googleMapsTarget.href}
           target="_blank" rel="noopener noreferrer" variant="outline"
-          class="group mt-auto min-h-11 w-fit rounded-full border-[#B8C9D4] px-3.5 text-[11px] font-semibold text-[#123F69] shadow-none hover:bg-[#F3F7F9]">
+          class="group mt-auto min-h-11 w-fit rounded-full border-[#B8C9D4] px-3.5 text-[0.6875rem] font-semibold text-[#123F69] shadow-none hover:bg-[#F3F7F9]">
           {data.address.directions}
           <ArrowRight size={12}
             class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-reduce:transition-none"
@@ -145,13 +145,13 @@
               <MapPinned size={22} strokeWidth={1.7} />
             </span>
 
-            <h3 class="mt-4 text-[18px] font-semibold tracking-[-.035em] text-[#123F69]">
+            <h3 class="mt-4 text-lg font-semibold tracking-[-.035em] text-[#123F69]">
               Lokasi kantor
             </h3>
-            <p class="mt-1 text-[11px] text-[#526977]">Pekanbaru, Riau</p>
+            <p class="mt-1 text-[0.6875rem] text-[#526977]">Pekanbaru, Riau</p>
 
             <Button onclick={() => (mapLoaded = true)}
-              class="mt-5 h-11 min-h-11 rounded-full bg-[#123F69] px-4 text-[11px] font-semibold text-white shadow-none hover:bg-[#0B3154]">
+              class="mt-5 h-11 min-h-11 rounded-full bg-[#123F69] px-4 text-[0.6875rem] font-semibold text-white shadow-none hover:bg-[#0B3154]">
               {data.mapAction}
             </Button>
           </div>
@@ -161,13 +161,13 @@
       <!-- Map badge -->
       <div class="pointer-events-none absolute top-3 left-3 flex items-center gap-2 rounded-full border border-white/80 bg-white/90 px-3 py-2">
         <MapPinned size={11} class="text-[#1761A0]" aria-hidden="true" />
-        <span class="text-[10px] font-semibold text-[#17344A]">{data.mapBadge}</span>
+        <span class="text-[0.625rem] font-semibold text-[#17344A]">{data.mapBadge}</span>
       </div>
 
       <!-- External map link -->
       <a href={data.googleMapsTarget.href}
         target="_blank" rel="noopener noreferrer"
-        class="group absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#123F69] px-3.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
+        class="group absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#123F69] px-3.5 text-[0.6875rem] font-semibold text-white transition-colors hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
         {data.openMapLabel}
         <ArrowUpRight size={12}
           class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
@@ -180,7 +180,7 @@
     <Card.Root
       class="order-3 min-w-0 rounded-[18px] border-[#E1E9EE] bg-white py-0 shadow-none">
       <Card.Content class="flex h-full min-h-[210px] flex-col p-5">
-        <p class="text-[10px] font-bold tracking-[.12em] text-[#1761A0] uppercase">
+        <p class="text-[0.625rem] font-bold tracking-[.12em] text-[#1761A0] uppercase">
           {data.contactHeading}
         </p>
 

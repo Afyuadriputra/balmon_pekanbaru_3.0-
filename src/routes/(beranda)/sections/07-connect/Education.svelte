@@ -11,7 +11,7 @@
 	<!-- Label -->
 	<div class="flex items-center gap-3">
 		<span class="h-px w-6 bg-[#C7942F]" aria-hidden="true"></span>
-		<p class="text-[8px] font-bold tracking-[.2em] text-[#1761A0] uppercase sm:text-[9px]">
+		<p class="text-[0.5rem] font-bold tracking-[.2em] text-[#1761A0] uppercase sm:text-[0.5625rem]">
 			{data.eyebrow}
 		</p>
 	</div>
@@ -27,7 +27,7 @@
 
 	<!-- Copy -->
 	<p
-		class="mt-5 max-w-[390px] text-[11px] leading-[1.7] text-[#607482] sm:text-[12px] lg:text-[13px]"
+		class="mt-5 max-w-[390px] text-[0.6875rem] leading-[1.7] text-[#607482] sm:text-xs lg:text-[0.8125rem]"
 	>
 		{data.description}
 	</p>
@@ -36,7 +36,7 @@
 	<Button
 		href={data.action.target.href}
 		variant="outline"
-		class="group mt-6 min-h-11 w-fit rounded-full border-[#B8C9D4] bg-white px-5 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-[#123F69] hover:text-white"
+		class="group mt-6 min-h-11 w-fit rounded-full border-[#B8C9D4] bg-white px-5 text-[0.625rem] font-semibold text-[#123F69] shadow-none hover:bg-[#123F69] hover:text-white"
 	>
 		{data.action.label}
 		<ArrowRight
