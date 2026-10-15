@@ -8,12 +8,21 @@
 	import Navbar from './_shell/Navbar.svelte';
 	import MobileNav from './_shell/MobileNav.svelte';
 	import Footer from './_shell/Footer.svelte';
+	import {
+		accessibilityPreferences,
+		setAccessibilityContext
+	} from '$lib/accessibility/preferences.svelte';
+	import AccessibilityPanel from '$lib/components/accessibility/AccessibilityPanel.svelte';
 
 	let { children } = $props();
 	let heroMode = $state(page.url.pathname === '/');
 	const isErrorPage = $derived(page.status >= 400);
 
+	setAccessibilityContext(accessibilityPreferences);
+
 	onMount(() => {
+		accessibilityPreferences.init();
+
 		const desktop = window.matchMedia(
 			'(min-width: 1024px) and (prefers-reduced-motion: no-preference)'
 		);
@@ -135,3 +144,5 @@
 {#if !isErrorPage}
 	<Footer />
 {/if}
+
+<AccessibilityPanel />

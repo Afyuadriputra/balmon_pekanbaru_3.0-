@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 html {
+	font-size: calc(100% * var(--reading-scale, 1));
 	font-family: var(--font-primary);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
@@ -22,6 +23,7 @@ body {
 }
 
 :root {
+	--reading-scale: 1;
 	--font-primary: 'Noto Sans Variable', ui-sans-serif, system-ui, sans-serif;
 	--background: oklch(1 0 0);
 	--foreground: oklch(0.147 0.004 49.3);
@@ -223,4 +225,51 @@ body {
 		text-indent: 1.4em;
 		line-height: 1.8;
 	}
+}
+
+/* =========================================================================
+   WCAG 2.2 AAA / AA High Contrast Mode System
+   ========================================================================= */
+html[data-high-contrast="true"],
+.high-contrast {
+	--background: #ffffff;
+	--foreground: #050d14;
+	--card: #ffffff;
+	--card-foreground: #050d14;
+	--popover: #ffffff;
+	--popover-foreground: #050d14;
+	--primary: #00375f;
+	--primary-foreground: #ffffff;
+	--secondary: #e6eef5;
+	--secondary-foreground: #001f36;
+	--muted: #edf2f7;
+	--muted-foreground: #102a3d;
+	--border: #1a2c38;
+	--input: #1a2c38;
+	--ring: #00375f;
+
+	--color-primary-navy: #001726;
+	--color-komdigi-blue: #004578;
+	--color-bright-cyan: #005a9c;
+	--color-institutional-gold: #8f6500;
+	--color-section-bg: #f4f8fa;
+	--color-border-subtle: #4d606e;
+	--color-muted-text: #1a2c38;
+}
+
+html[data-high-contrast="true"] :is(a, button, input, select, summary):focus-visible {
+	outline: 3px solid #000000 !important;
+	outline-offset: 3px !important;
+}
+
+html[data-high-contrast="true"] a:not([class*="btn"]):not([role="button"]):hover {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+html[data-high-contrast="true"] .border-[#E3EBF0],
+html[data-high-contrast="true"] .border-[#DCE7EE],
+html[data-high-contrast="true"] .border-[#E2E8F0] {
+	border-color: #4a6170 !important;
 }
