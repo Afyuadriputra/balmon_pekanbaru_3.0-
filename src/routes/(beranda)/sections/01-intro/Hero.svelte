@@ -17,7 +17,7 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[68px] min-h-svh overflow-hidden bg-[#052F5A] pt-[68px] xl:-mt-[78px] xl:h-svh xl:min-h-[720px] xl:pt-[78px]"
+	class="relative isolate -mt-[68px] min-h-svh overflow-hidden bg-[#052F5A] pt-[68px] xl:-mt-[78px] xl:min-h-svh xl:min-h-[720px] xl:pt-[78px]"
 >
 	<!-- Bg -->
 	<picture class="pointer-events-none absolute inset-0 block size-full">
@@ -66,7 +66,7 @@
 					<span class="h-px w-5 shrink-0 bg-[#D8AA43] sm:w-6" aria-hidden="true"></span>
 
 					<p
-						class="truncate text-[7px] font-bold tracking-[.18em] text-white/70 uppercase sm:text-[9px] sm:tracking-[.21em]"
+						class="truncate text-[0.4375rem] font-bold tracking-[.18em] text-white/70 uppercase sm:text-[0.5625rem] sm:tracking-[.21em]"
 					>
 						{data.eyebrow}
 					</p>
@@ -84,7 +84,7 @@
 				</h1>
 
 				<p
-					class="mt-5 max-w-[440px] text-[11px] leading-[1.65] font-medium text-white/72 sm:mt-6 sm:text-[13px] lg:max-w-[480px] lg:text-[14px]"
+					class="mt-5 max-w-[440px] text-[0.6875rem] leading-[1.65] font-medium text-white/72 sm:mt-6 sm:text-[0.8125rem] lg:max-w-[480px] lg:text-sm"
 				>
 					{data.description}
 				</p>
@@ -92,7 +92,7 @@
 				<Button
 					href={data.action.target.href}
 					size="lg"
-					class="group mt-6 h-11 rounded-full bg-white px-5 text-[10px] font-semibold text-[#123F69] shadow-none hover:bg-[#EAF4F9] sm:h-12 sm:px-6 sm:text-[11px]"
+					class="group mt-6 h-11 rounded-full bg-white px-5 text-[0.625rem] font-semibold text-[#123F69] shadow-none hover:bg-[#EAF4F9] sm:h-12 sm:px-6 sm:text-[0.6875rem]"
 				>
 					{data.action.label}
 
@@ -107,7 +107,7 @@
 			<!-- Desktop 3T -->
 			<div class="hidden justify-self-end xl:block">
 				<div class="border-l border-white/20 pl-7">
-					<p class="text-[8px] font-bold tracking-[.21em] text-[#D8AA43] uppercase">
+					<p class="text-[0.5rem] font-bold tracking-[.21em] text-[#D8AA43] uppercase">
 						{data.slogan.label}
 					</p>
 
@@ -128,12 +128,12 @@
 		<div
 			class="mb-3 flex shrink-0 items-center justify-between gap-4 border-t border-white/15 pt-3 sm:mb-4 sm:pt-4 xl:hidden"
 		>
-			<span class="shrink-0 text-[7px] font-bold tracking-[.17em] text-[#D8AA43] uppercase">
+			<span class="shrink-0 text-[0.4375rem] font-bold tracking-[.17em] text-[#D8AA43] uppercase">
 				{data.slogan.label}
 			</span>
 
 			<span
-				class="min-w-0 text-right text-[8px] leading-snug font-medium text-white/70 sm:text-[9px]"
+				class="min-w-0 text-right text-[0.5rem] leading-snug font-medium text-white/70 sm:text-[0.5625rem]"
 			>
 				{data.slogan.items.join(' · ')}
 			</span>

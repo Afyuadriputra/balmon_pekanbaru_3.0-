@@ -52,7 +52,7 @@
 					<span class="min-w-0 flex-1">
 						<span
 							class={[
-								'line-clamp-2 block text-[8.5px] leading-[1.2] font-semibold sm:text-[10px] xl:text-[11px]',
+								'line-clamp-2 block text-[0.53125rem] leading-[1.2] font-semibold sm:text-[0.625rem] xl:text-[0.6875rem]',
 
 								item.priority ? 'text-white' : 'text-white/90'
 							]}
@@ -61,7 +61,7 @@
 						</span>
 
 						<span
-							class="mt-1 line-clamp-1 hidden text-[8px] leading-[1.35] font-normal text-white/52 sm:block"
+							class="mt-1 line-clamp-1 hidden text-[0.5rem] leading-[1.35] font-normal text-white/52 sm:block"
 						>
 							{item.description}
 						</span>
