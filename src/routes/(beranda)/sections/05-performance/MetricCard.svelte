@@ -27,7 +27,7 @@
 			>
 				<Icon size={19} strokeWidth={1.8} />
 			</span>
-			<span class="text-right text-[10px] font-semibold tracking-wide text-[#526977]">{meta}</span>
+			<span class="text-right text-[0.625rem] font-semibold tracking-wide text-[#526977]">{meta}</span>
 		</div>
 
 		<div class="mt-auto pt-4">
@@ -37,7 +37,7 @@
 				{metric.value}
 			</p>
 			<p
-				class="mt-1.5 max-w-[29ch] text-[11px] leading-[1.5] font-medium text-[#526977] sm:text-xs"
+				class="mt-1.5 max-w-[29ch] text-[0.6875rem] leading-[1.5] font-medium text-[#526977] sm:text-xs"
 			>
 				{metric.label}
 			</p>

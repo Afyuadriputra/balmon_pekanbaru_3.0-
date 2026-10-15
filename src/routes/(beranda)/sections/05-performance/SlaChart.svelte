@@ -10,7 +10,7 @@
 	<Card.Content class="flex h-full flex-col p-4 sm:p-6">
 		<div class="flex items-start justify-between gap-3">
 			<div class="min-w-0">
-				<p class="flex items-center gap-2 text-[11px] font-semibold text-[#006FB4]">
+				<p class="flex items-center gap-2 text-[0.6875rem] font-semibold text-[#006FB4]">
 					<Activity size={16} aria-hidden="true" />
 					{data.eyebrow}
 				</p>
@@ -30,7 +30,7 @@
 			<span class="rounded-md bg-[#E7F3FC] px-3 py-2 text-xs font-semibold text-[#006FB4]">
 				{data.placeholder}
 			</span>
-			<span class="text-[11px] text-[#607482]">Kesiapan operasional</span>
+			<span class="text-[0.6875rem] text-[#607482]">Kesiapan operasional</span>
 		</div>
 
 		<figure class="mt-auto min-w-0 pt-6">
@@ -62,7 +62,7 @@
 			</svg>
 
 			<div
-				class="mt-2 grid grid-cols-6 gap-1 text-center text-[10px] text-[#607482] sm:grid-cols-12"
+				class="mt-2 grid grid-cols-6 gap-1 text-center text-[0.625rem] text-[#607482] sm:grid-cols-12"
 			>
 				{#each data.months as month, index (month)}
 					<span class={index % 2 === 1 ? 'hidden sm:block' : ''}>{month}</span>
@@ -70,7 +70,7 @@
 			</div>
 
 			<figcaption
-				class="mt-3 border-t border-[#EDF2F6] pt-3 text-[11px] leading-[1.6] text-[#526977]"
+				class="mt-3 border-t border-[#EDF2F6] pt-3 text-[0.6875rem] leading-[1.6] text-[#526977]"
 			>
 				Ilustrasi visual kurva operasional. Nilai persentase masing-masing bulan belum tersedia pada
 				data grafik ini.

@@ -19,13 +19,13 @@
 	<Card.Content class="p-0">
 		<div class="flex flex-wrap items-end justify-between gap-2 px-4 py-5 sm:px-6">
 			<div>
-				<p class="text-[11px] font-semibold text-[#006FB4]">{data.eyebrow}</p>
+				<p class="text-[0.6875rem] font-semibold text-[#006FB4]">{data.eyebrow}</p>
 				<h3 class="mt-1 text-lg font-bold tracking-[-.025em] text-[#102F46]">
 					Akses Informasi Publik
 				</h3>
 				<p class="mt-1 text-xs leading-[1.6] text-[#607482]">{data.description}</p>
 			</div>
-			<span class="text-[11px] font-medium text-[#526977]"
+			<span class="text-[0.6875rem] font-medium text-[#526977]"
 				>{data.items.length} Sumber Informasi</span
 			>
 		</div>
@@ -58,10 +58,10 @@
 					</div>
 
 					<div class="min-w-0">
-						<p class="text-[12px] leading-snug font-semibold text-[#102F46] sm:text-[13px]">
+						<p class="text-xs leading-snug font-semibold text-[#102F46] sm:text-[0.8125rem]">
 							{item.label}
 						</p>
-						<p class="mt-1 text-[11px] leading-[1.5] text-[#607482]">{item.description}</p>
+						<p class="mt-1 text-[0.6875rem] leading-[1.5] text-[#607482]">{item.description}</p>
 					</div>
 				</a>
 			{/each}

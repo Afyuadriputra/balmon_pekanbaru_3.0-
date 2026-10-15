@@ -10,7 +10,7 @@
 	<Card.Content class="flex h-full flex-col p-4 sm:p-6">
 		<div class="flex items-start justify-between gap-3">
 			<div class="min-w-0">
-				<p class="flex items-center gap-2 text-[11px] font-semibold text-[#006FB4]">
+				<p class="flex items-center gap-2 text-[0.6875rem] font-semibold text-[#006FB4]">
 					<ChartPie size={16} aria-hidden="true" />
 					{data.eyebrow}
 				</p>
@@ -40,7 +40,7 @@
 							>
 								{data.totalValue}
 							</p>
-							<p class="mt-1 text-[10px] font-medium text-[#607482]">{data.totalLabel}</p>
+							<p class="mt-1 text-[0.625rem] font-medium text-[#607482]">{data.totalLabel}</p>
 						</div>
 					</div>
 				</div>
@@ -55,13 +55,13 @@
 								style:background-color={item.color}
 								aria-hidden="true"
 							></span>
-							<p class="text-[11px] leading-[1.5] font-medium text-[#526977]">{item.label}</p>
+							<p class="text-[0.6875rem] leading-[1.5] font-medium text-[#526977]">{item.label}</p>
 						</div>
 					{/each}
 				</div>
 			</div>
 			<figcaption
-				class="mt-5 border-t border-[#EDF2F6] pt-3 text-[11px] leading-[1.6] text-[#526977]"
+				class="mt-5 border-t border-[#EDF2F6] pt-3 text-[0.6875rem] leading-[1.6] text-[#526977]"
 			>
 				Proporsi output layanan publik berdasarkan empat kategori pada LAKIP {data.year}.
 			</figcaption>
