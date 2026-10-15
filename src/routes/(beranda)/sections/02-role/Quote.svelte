@@ -45,7 +45,7 @@
 			</blockquote>
 
 			<!-- Semantic attribution adhering to HTML5 citation standard -->
-			<footer class="mt-2 text-[11px] leading-relaxed text-[#536779] sm:text-xs">
+			<footer class="mt-2 text-[0.6875rem] leading-relaxed text-[#536779] sm:text-xs">
 				<cite class="not-italic">
 					{data.source}
 				</cite>
@@ -68,14 +68,14 @@
 				href={source.url}
 				target="_blank"
 				rel="external noopener noreferrer"
-				class="inline-flex min-h-11 items-center gap-1 py-1 text-xs leading-[1.45] font-semibold text-[#174F82] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] sm:text-[13px]"
+				class="inline-flex min-h-11 items-center gap-1 py-1 text-xs leading-[1.45] font-semibold text-[#174F82] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] sm:text-[0.8125rem]"
 			>
 				Sumber data: {source.documentName}
 
 				<ExternalLink class="mt-0.5 shrink-0" size={13} aria-hidden="true" />
 			</a>
 
-			<p class="mt-1 text-[11px] leading-[1.45] text-[#607486]">
+			<p class="mt-1 text-[0.6875rem] leading-[1.45] text-[#607486]">
 				{source.publisher} · {source.year}
 			</p>
 		</div>

@@ -59,7 +59,7 @@
 			</h2>
 
 			<p
-				class="editorial-paragraph mt-3 max-w-[62ch] text-[13px] text-[#526879] sm:text-[14px] lg:mt-4 lg:max-w-[55ch] lg:text-[15px]"
+				class="editorial-paragraph mt-3 max-w-[62ch] text-[0.8125rem] text-[#526879] sm:text-sm lg:mt-4 lg:max-w-[55ch] lg:text-[0.9375rem]"
 			>
 				{data.description}
 			</p>
@@ -79,7 +79,7 @@
 							{metric.value}
 						</p>
 
-						<p class="mt-1 text-[11px] leading-[1.35] text-[#536779] sm:text-xs">
+						<p class="mt-1 text-[0.6875rem] leading-[1.35] text-[#536779] sm:text-xs">
 							{metric.label}
 						</p>
 					</div>
@@ -89,7 +89,7 @@
 			<!-- Primary CTA -->
 			<a
 				href={data.action.target.href}
-				class="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#006FB4] px-5 py-3 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-[#005B95] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#006FB4] sm:w-auto lg:mt-5"
+				class="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#006FB4] px-5 py-3 text-[0.8125rem] font-semibold text-white transition-colors duration-200 hover:bg-[#005B95] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#006FB4] sm:w-auto lg:mt-5"
 			>
 				{data.action.label}
 

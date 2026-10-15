@@ -60,13 +60,13 @@
 							<Icon size={18} strokeWidth={1.8} aria-hidden="true" />
 						</span>
 
-						<h4 class="min-w-0 text-[12px] leading-[1.3] font-bold text-[#102F46] sm:text-sm">
+						<h4 class="min-w-0 text-xs leading-[1.3] font-bold text-[#102F46] sm:text-sm">
 							{item.title}
 						</h4>
 					</div>
 
 					<!-- Desktop description -->
-					<p class="mt-2 hidden text-[12px] leading-[1.45] text-[#526879] lg:block">
+					<p class="mt-2 hidden text-xs leading-[1.45] text-[#526879] lg:block">
 						{item.description}
 					</p>
 
@@ -80,7 +80,7 @@
 							</strong>
 
 							{#if breakAt > -1}
-								<span class="text-[11px] leading-[1.4] text-[#536779] sm:text-xs">
+								<span class="text-[0.6875rem] leading-[1.4] text-[#536779] sm:text-xs">
 									{item.metric.slice(breakAt + 1)}
 								</span>
 							{/if}

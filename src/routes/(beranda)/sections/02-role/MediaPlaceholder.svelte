@@ -21,7 +21,7 @@
 		{label}
 	</span>
 
-	<span class="text-[11px] text-[#648297]">
+	<span class="text-[0.6875rem] text-[#648297]">
 		{ratio}
 	</span>
 </div>

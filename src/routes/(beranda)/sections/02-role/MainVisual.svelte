@@ -41,7 +41,7 @@
 			{data.image?.alt ?? 'Pengawasan Spektrum Frekuensi Radio'}
 		</p>
 
-		<p class="mt-1.5 text-[11px] leading-snug text-white/85 sm:text-xs">
+		<p class="mt-1.5 text-[0.6875rem] leading-snug text-white/85 sm:text-xs">
 			{data.caption}
 		</p>
 	</figcaption>

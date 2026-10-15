@@ -36,17 +36,17 @@
 		class="flex min-w-0 flex-1 flex-col justify-center py-0.5 lg:min-h-[131px] lg:justify-start lg:px-1 lg:pt-2"
 	>
 		<h4
-			class="text-[12px] leading-[1.3] font-bold tracking-[-.015em] text-[#102F46] sm:text-[13px] lg:min-h-[34px]"
+			class="text-xs leading-[1.3] font-bold tracking-[-.015em] text-[#102F46] sm:text-[0.8125rem] lg:min-h-[34px]"
 		>
 			{item.label}
 		</h4>
 
-		<p class="mt-0.5 text-[11px] leading-[1.4] text-[#536779] sm:text-xs lg:mt-1">
+		<p class="mt-0.5 text-[0.6875rem] leading-[1.4] text-[#536779] sm:text-xs lg:mt-1">
 			{item.subservice}
 		</p>
 
 		<p
-			class="mt-1.5 text-[11px] leading-[1.35] font-medium text-[#2D6396] sm:text-xs lg:mt-auto lg:rounded-md lg:bg-[#EDF5FD] lg:px-2 lg:py-2"
+			class="mt-1.5 text-[0.6875rem] leading-[1.35] font-medium text-[#2D6396] sm:text-xs lg:mt-auto lg:rounded-md lg:bg-[#EDF5FD] lg:px-2 lg:py-2"
 		>
 			{item.frequencyBand}
 		</p>
