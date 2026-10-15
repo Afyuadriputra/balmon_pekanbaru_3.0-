@@ -35,11 +35,11 @@
 			<!-- 02 / CONTENT -->
 			<div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-7 lg:p-8">
 				<div class="flex items-center justify-between gap-4">
-					<p class="text-[10px] font-bold tracking-[.16em] text-white/80 uppercase">
+					<p class="text-[0.625rem] font-bold tracking-[.16em] text-white/80 uppercase">
 						{data.eyebrow}
 					</p>
 
-					<span class="inline-flex items-center gap-1.5 text-[10px] font-medium text-white/75">
+					<span class="inline-flex items-center gap-1.5 text-[0.625rem] font-medium text-white/75">
 						YouTube
 						<ExternalLink size={12} aria-hidden="true" />
 					</span>

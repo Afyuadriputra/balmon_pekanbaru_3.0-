@@ -34,19 +34,19 @@
 		<!-- 02 / CONTENT -->
 		<Card.Content class="flex min-w-0 flex-col justify-between gap-4 p-4">
 			<div class="min-w-0">
-				<p class="text-[9px] font-bold tracking-[.1em] text-[#4E6573] uppercase">
+				<p class="text-[0.5625rem] font-bold tracking-[.1em] text-[#4E6573] uppercase">
 					{item.category} · {item.date}
 				</p>
 
 				<h4
-					class="mt-2 line-clamp-3 text-[13px] leading-[1.35] font-semibold tracking-[-.018em] text-[#17344A]"
+					class="mt-2 line-clamp-3 text-[0.8125rem] leading-[1.35] font-semibold tracking-[-.018em] text-[#17344A]"
 				>
 					{item.title}
 				</h4>
 			</div>
 
 			<div class="flex items-end justify-between gap-3">
-				<p class="line-clamp-1 text-[9px] text-[#4E6573]">
+				<p class="line-clamp-1 text-[0.5625rem] text-[#4E6573]">
 					{item.source.label}
 				</p>
 
