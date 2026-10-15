@@ -207,24 +207,15 @@ body {
 .editorial-copy > p,
 .editorial-paragraph {
 	line-height: 1.75;
-	text-align: left;
-	text-indent: 0.9em;
+	text-align: justify;
+	text-align-last: left;
+	text-indent: 1em;
 	overflow-wrap: break-word;
 	hyphens: auto;
 }
 
 .editorial-copy > p + p {
-	margin-top: 1.25rem;
-}
-
-@media (min-width: 768px) {
-	.editorial-copy > p,
-	.editorial-paragraph {
-		text-align: justify;
-		text-align-last: left;
-		text-indent: 1.4em;
-		line-height: 1.8;
-	}
+	margin-top: 0.75em;
 }
 
 /* =========================================================================

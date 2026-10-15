@@ -137,7 +137,7 @@ Hasil membuktikan konversi token bekerja 100% presisi dan terprediksi, memberika
 
 ## 6. Full-Site 288-Point Route & Viewport Matrix Results
 
-Pengujian otomatis dijalankan melalui script `scripts/data/task14.1-matrix.cjs` pada 12 route, 6 viewport widths, dan 4 text scales:
+Pengujian otomatis dijalankan melalui script `scripts/data/task14.1-matrix.js` (migrasi dari format awal `.cjs` ke ESM) pada 12 route, 6 viewport widths, dan 4 text scales:
 
 | Route Path | Kategori Halaman | 320px | 375px | 390px | 768px | 1024px | 1440px | Status Route (24 Poin) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -192,7 +192,7 @@ Semua gate regresi telah dijalankan ulang secara komprehensif setelah seluruh pe
 | **Git Whitespace Cleanliness** | `git diff --check` | Exited code 0 with 0 whitespace errors. | **PASS** |
 | **Playwright Accessibility Suite** | `npx playwright test scripts/data/task14-a11y.e2e.ts` | 10/10 end-to-end accessibility tests passed. | **PASS** |
 | **Playwright Defect Remediation Suite** | `npx playwright test scripts/data/task14.1-defects.e2e.ts` | 8/8 end-to-end defect tests passed. | **PASS** |
-| **Playwright Full Matrix Suite** | `node scripts/data/task14.1-matrix.cjs` | 288/288 matrix points passed (100%). | **PASS** |
+| **Playwright Full Matrix Suite** | `node scripts/data/task14.1-matrix.js` | 288/288 matrix points passed (100%). | **PASS** |
 
 ---
 

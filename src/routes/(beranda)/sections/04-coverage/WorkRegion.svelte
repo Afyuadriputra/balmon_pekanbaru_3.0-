@@ -35,7 +35,7 @@
 				<span class="block text-[#006FB4]">{data.workRegion.heading.second}</span>
 			</h2>
 
-			<p class="editorial-paragraph mt-4 max-w-[57ch] text-[0.8125rem] text-[#526977] sm:text-sm">
+			<p class="mt-4 max-w-[57ch] text-[0.8125rem] leading-relaxed text-[#526977] sm:text-sm">
 				{data.workRegion.description}
 			</p>
 
