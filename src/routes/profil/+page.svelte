@@ -64,7 +64,7 @@
 		</div>
 	</header>
 
-	<main
+	<div
 		class="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:space-y-14 sm:px-6 sm:py-14 lg:space-y-16 lg:px-8 lg:py-16"
 	>
 		<!-- 01 / TENTANG -->
@@ -357,7 +357,7 @@
 				</div>
 			</div>
 		</footer>
-	</main>
+	</div>
 </div>
 
 <style>
