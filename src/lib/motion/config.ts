@@ -28,3 +28,16 @@ export const motionConfig = {
 };
 
 export const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
+
+/**
+ * Balmon Spectral Page Transition Tokens
+ * Total cycle duration calibrated to 1.0–1.2s
+ */
+export const pageTransitionConfig = {
+	coverDuration: 0.26,
+	drawDuration: 0.42,
+	echoGlowDuration: 0.18,
+	undrawDuration: 0.36,
+	revealDuration: 0.32,
+	maxSafetyTimeoutMs: 4000
+};

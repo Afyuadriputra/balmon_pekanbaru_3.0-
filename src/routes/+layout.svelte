@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
+	import { onNavigate } from '$app/navigation';
 	import type Lenis from 'lenis';
 	import '@fontsource-variable/noto-sans';
 	import '../app.css';
@@ -13,6 +14,11 @@
 		setAccessibilityContext
 	} from '$lib/accessibility/preferences.svelte';
 	import AccessibilityPanel from '$lib/components/accessibility/AccessibilityPanel.svelte';
+	import PageTransitionOverlay from '$lib/components/motion/PageTransitionOverlay.svelte';
+	import {
+		pageTransitionController,
+		isTransitionEligible
+	} from '$lib/motion/page-transition';
 
 	let { children } = $props();
 	let heroMode = $state(page.url.pathname === '/');
@@ -132,6 +138,24 @@
 			};
 		});
 	});
+
+	onNavigate((navigation) => {
+		if (!isTransitionEligible(navigation)) return;
+
+		return new Promise<() => void>((resolve) => {
+			pageTransitionController
+				.cover()
+				.then(() => {
+					resolve(() => {
+						void pageTransitionController.reveal();
+					});
+				})
+				.catch(() => {
+					pageTransitionController.reset();
+					resolve(() => {});
+				});
+		});
+	});
 </script>
 
 <a
@@ -153,3 +177,4 @@
 {/if}
 
 <AccessibilityPanel />
+<PageTransitionOverlay />
