@@ -1,3 +1,5 @@
+import type { SubmenuIconKey } from './navigation-icons';
+
 export type MobileNavIcon =
   | 'house'
   | 'building'
@@ -9,6 +11,7 @@ export type MobileNavIcon =
 export type NavigationChild = {
   label: string;
   href: string;
+  icon: SubmenuIconKey;
 };
 
 export type NavigationItem = {
@@ -30,12 +33,12 @@ export const navigation = [
     href: '/profil',
     mobileIcon: 'building',
     children: [
-      { label: 'Profil Balmon', href: '/profil' },
-      { label: 'Tentang Balmon', href: '/profil#tentang' },
-      { label: 'Visi & Misi', href: '/profil#visi-misi' },
-      { label: 'Tugas & Fungsi', href: '/profil#tugas-fungsi' },
-      { label: 'Struktur Organisasi', href: '/profil#struktur-organisasi' },
-      { label: 'Wilayah Kerja', href: '/#work-region' }
+      { label: 'Profil Balmon', href: '/profil', icon: 'landmark' },
+      { label: 'Tentang Balmon', href: '/profil#tentang', icon: 'info' },
+      { label: 'Visi & Misi', href: '/profil#visi-misi', icon: 'target' },
+      { label: 'Tugas & Fungsi', href: '/profil#tugas-fungsi', icon: 'list-checks' },
+      { label: 'Struktur Organisasi', href: '/profil#struktur-organisasi', icon: 'network' },
+      { label: 'Wilayah Kerja', href: '/#work-region', icon: 'map-pinned' }
     ]
   },
 
@@ -44,15 +47,16 @@ export const navigation = [
     href: '/layanan',
     mobileIcon: 'services',
     children: [
-      { label: 'Semua Layanan', href: '/layanan' },
-      { label: 'Portal Layanan Resmi', href: '/layanan#portal-resmi' },
-      { label: 'Pengukuran Spektrum', href: '/layanan#pengukuran' },
-      { label: 'Konsultasi', href: '/layanan#konsultasi' },
-      { label: 'Sertifikasi Perangkat', href: '/layanan#sertifikasi' },
-      { label: 'FAQ', href: '/layanan#faq' },
+      { label: 'Semua Layanan', href: '/layanan', icon: 'layout-grid' },
+      { label: 'Portal Layanan Resmi', href: '/layanan#portal-resmi', icon: 'app-window' },
+      { label: 'Pengukuran Spektrum', href: '/layanan#pengukuran', icon: 'scan-search' },
+      { label: 'Konsultasi', href: '/layanan#konsultasi', icon: 'messages-square' },
+      { label: 'Sertifikasi Perangkat', href: '/layanan#sertifikasi', icon: 'badge-check' },
+      { label: 'FAQ', href: '/layanan#faq', icon: 'circle-help' },
       {
         label: 'Pengaduan Gangguan',
-        href: '/layanan/pengaduan-gangguan'
+        href: '/layanan/pengaduan-gangguan',
+        icon: 'message-square-warning'
       }
     ]
   },
@@ -64,23 +68,28 @@ export const navigation = [
     children: [
       {
         label: 'Informasi Publik',
-        href: '/informasi-publik'
+        href: '/informasi-publik',
+        icon: 'files'
       },
       {
         label: 'PPID',
-        href: '/informasi-publik/ppid'
+        href: '/informasi-publik/ppid',
+        icon: 'folder-open'
       },
       {
         label: 'Regulasi',
-        href: '/informasi-publik?kategori=regulasi'
+        href: '/informasi-publik?kategori=regulasi',
+        icon: 'scale'
       },
       {
         label: 'Standar Layanan',
-        href: '/informasi-publik?kategori=layanan'
+        href: '/informasi-publik?kategori=layanan',
+        icon: 'clipboard-check'
       },
       {
         label: 'Laporan',
-        href: '/informasi-publik?kategori=laporan'
+        href: '/informasi-publik?kategori=laporan',
+        icon: 'file-text'
       }
     ]
   },
@@ -92,15 +101,18 @@ export const navigation = [
     children: [
       {
         label: 'Portal Publikasi',
-        href: '/publikasi'
+        href: '/publikasi',
+        icon: 'panels-top-left'
       },
       {
         label: 'Berita & Kegiatan',
-        href: '/publikasi/berita'
+        href: '/publikasi/berita',
+        icon: 'newspaper'
       },
       {
         label: 'Edukasi Spektrum',
-        href: '/edukasi'
+        href: '/edukasi',
+        icon: 'book-open'
       }
     ]
   },
