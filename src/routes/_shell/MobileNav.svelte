@@ -22,6 +22,7 @@
   import { getAccessibilityContext } from '$lib/accessibility/preferences.svelte';
 
   import { navigation } from './data/navigation';
+  import { submenuIcons } from './data/navigation-icons';
   import Brand from './Brand.svelte';
   import ComplaintCTA from './ComplaintCTA.svelte';
 
@@ -245,7 +246,7 @@
                               'h-5 w-0.5 shrink-0 rounded-full',
 
                               isItemActive(item)
-                                ? 'bg-[#C7942F]'
+                                ? 'bg-[#9E6910]'
                                 : 'bg-transparent'
                             ]}
                             aria-hidden="true"
@@ -259,7 +260,7 @@
                               'shrink-0 transition-colors duration-150',
 
                               isItemActive(item)
-                                ? 'text-[#1761A0]'
+                                ? 'text-[#006FB4]'
                                 : 'text-[#718591]'
                             ]}
                             aria-hidden="true"
@@ -303,28 +304,44 @@
                           <div class="ml-[22px] border-l border-[#E1E9EE] py-1 pl-3">
 
                             {#each item.children as child (child.href)}
+                              {@const SubIcon = submenuIcons[child.icon]}
                               <a
                                 href={child.href}
                                 onclick={closeNavigation}
                                 aria-current={isActive(child.href) ? 'page' : undefined}
                                 class={[
-                                  'flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-xs font-medium transition-colors duration-150 hover:bg-[#F4F8FA] hover:text-[#1761A0] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
+                                  'flex min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors duration-150 hover:bg-[#F4F8FA] hover:text-[#006FB4] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30 focus-visible:outline-none',
 
                                   isActive(child.href)
-                                    ? 'bg-[#F4F8FA] text-[#1761A0]'
-                                    : 'text-[#657985]'
+                                    ? 'bg-[#EDF4F8] text-[#006FB4] font-semibold'
+                                    : 'text-[#475569]'
                                 ]}
                               >
-                                <span class="min-w-0 break-words">
+                                {#if SubIcon}
+                                  <SubIcon
+                                    size={17}
+                                    strokeWidth={1.8}
+                                    class={[
+                                      'shrink-0 transition-colors duration-150',
+
+                                      isActive(child.href)
+                                        ? 'text-[#006FB4]'
+                                        : 'text-[#64748B]'
+                                    ]}
+                                    aria-hidden="true"
+                                  />
+                                {/if}
+
+                                <span class="min-w-0 flex-1 break-words leading-tight">
                                   {child.label}
                                 </span>
 
-                                <ArrowRight
-                                  size={14}
-                                  strokeWidth={1.8}
-                                  class="shrink-0"
-                                  aria-hidden="true"
-                                />
+                                {#if isActive(child.href)}
+                                  <span
+                                    class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#006FB4]"
+                                    aria-hidden="true"
+                                  ></span>
+                                {/if}
                               </a>
                             {/each}
 
@@ -332,7 +349,7 @@
                             <a
                               href={item.href}
                               onclick={closeNavigation}
-                              class="mt-1 flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-xs font-semibold text-[#1761A0] transition-colors hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none"
+                              class="mt-1 flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-xs font-semibold text-[#006FB4] transition-colors hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30 focus-visible:outline-none"
                             >
                               <span>Lihat Semua</span>
 
@@ -356,7 +373,7 @@
                         onclick={closeNavigation}
                         aria-current={isActive(item.href) ? 'page' : undefined}
                         class={[
-                          'flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[0.8125rem] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#1761A0]/20 focus-visible:outline-none',
+                          'flex min-h-12 items-center gap-3 rounded-xl px-3.5 text-[0.8125rem] font-semibold transition-colors duration-150 hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30 focus-visible:outline-none',
 
                           isActive(item.href)
                             ? 'bg-[#EDF4F8] text-[#123F69]'
@@ -369,7 +386,7 @@
                             'h-5 w-0.5 shrink-0 rounded-full',
 
                             isActive(item.href)
-                              ? 'bg-[#C7942F]'
+                              ? 'bg-[#9E6910]'
                               : 'bg-transparent'
                           ]}
                           aria-hidden="true"
