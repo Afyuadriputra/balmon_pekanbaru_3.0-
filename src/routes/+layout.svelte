@@ -134,10 +134,17 @@
 	});
 </script>
 
+<a
+	href="#main-content"
+	class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:inline-flex focus:items-center focus:rounded-lg focus:bg-[#006FB4] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-xl focus:ring-2 focus:ring-[#C7942F] focus:ring-offset-2 focus:outline-none"
+>
+	Lewati ke konten utama
+</a>
+
 <Navbar {heroMode} />
 <MobileNav {heroMode} />
 
-<main class="min-w-0 overflow-x-clip">
+<main id="main-content" tabindex="-1" class="min-w-0 overflow-x-clip outline-none">
 	{@render children()}
 </main>
 

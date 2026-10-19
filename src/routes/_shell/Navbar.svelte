@@ -14,7 +14,7 @@
 	const prefs = getAccessibilityContext();
 
 	const trigger =
-		'group relative inline-flex h-11 items-center gap-1 rounded-lg px-2 text-[0.6875rem] font-semibold whitespace-nowrap transition-[color,background-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 2xl:gap-1.5 2xl:px-3 2xl:text-[0.78125rem]';
+		'group relative inline-flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap transition-[color,background-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 2xl:px-3.5 2xl:text-sm';
 
 	function isActive(href: string) {
 		const target = new URL(href, page.url);
@@ -86,7 +86,10 @@
 
 									{#if isItemActive(item)}
 										<span
-											class="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-[#C7942F]"
+											class={[
+												'absolute inset-x-2.5 bottom-0 h-0.5 rounded-full transition-colors duration-200',
+												heroMode ? 'bg-[#E5A93C]' : 'bg-[#9E6910]'
+											]}
 											aria-hidden="true"
 										></span>
 									{/if}
@@ -103,7 +106,7 @@
 
 										heroMode
 											? 'text-white/85 hover:bg-white/10 hover:text-white focus-visible:ring-white/30'
-											: 'text-[#526775] hover:bg-[#F3F7F9] hover:text-[#123F69] focus-visible:ring-[#1761A0]/20',
+											: 'text-[#526775] hover:bg-[#F3F7F9] hover:text-[#123F69] focus-visible:ring-[#006FB4]/30',
 
 										isActive(item.href) ? (heroMode ? 'text-white' : 'text-[#123F69]') : ''
 									]}
@@ -112,7 +115,10 @@
 
 									{#if isActive(item.href)}
 										<span
-											class="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-[#C7942F]"
+											class={[
+												'absolute inset-x-2.5 bottom-0 h-0.5 rounded-full transition-colors duration-200',
+												heroMode ? 'bg-[#E5A93C]' : 'bg-[#9E6910]'
+											]}
 											aria-hidden="true"
 										></span>
 									{/if}
@@ -123,7 +129,7 @@
 				</NavigationMenu.List>
 
 				<!-- Mega viewport -->
-				<div class="absolute top-full left-1/2 z-[70] -translate-x-1/2 pt-2">
+				<div class="absolute top-full right-0 z-[70] pt-2">
 					<NavigationMenu.Viewport
 						class="relative h-[var(--bits-navigation-menu-viewport-height)] w-[var(--bits-navigation-menu-viewport-width)] origin-top overflow-hidden rounded-[20px] transition-[width,height] duration-200"
 					/>
