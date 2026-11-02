@@ -17,6 +17,9 @@
 		name="description"
 		content="Berita dan publikasi resmi terkait spektrum frekuensi radio dan layanan infrastruktur digital."
 	/>
+	{#if data.articles[0]?.image?.source?.src}
+		<link rel="preload" as="image" href={data.articles[0].image.source.src} fetchpriority="high" />
+	{/if}
 </svelte:head>
 
 <div class="internal-page">
