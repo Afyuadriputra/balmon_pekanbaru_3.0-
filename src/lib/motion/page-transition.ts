@@ -5,9 +5,14 @@
  * Phase B (Full Cover): SvelteKit route DOM update synchronization
  * Phase C (Run-After Exit): Wave undrawn B->N with tracer, curtain reveals new page
  * Phase D (Reset): Full cleanup and return to idle state
+ *
+ * Performance Optimized:
+ * - GSAP dynamically imported off critical initial SSR/hydration bundle
+ * - 300-point LUT pre-computation deferred to requestIdleCallback
+ * - Fallback instant cleanup without requiring GSAP to be parsed
  */
 
-import { gsap } from 'gsap';
+import type { gsap as GsapType } from 'gsap';
 
 export type TransitionPhase = 'idle' | 'covering' | 'covered' | 'revealing';
 
@@ -30,12 +35,38 @@ interface LUTPoint {
 
 const SAMPLES = 300;
 
+let gsapPromise: Promise<typeof GsapType> | null = null;
+let gsapInstance: typeof GsapType | null = null;
+
+export async function getGsap(): Promise<typeof GsapType> {
+	if (gsapInstance) return gsapInstance;
+	if (!gsapPromise) {
+		gsapPromise = import('gsap').then((m) => {
+			gsapInstance = (m.gsap || m.default || m) as typeof GsapType;
+			return gsapInstance;
+		});
+	}
+	return gsapPromise;
+}
+
+/**
+ * Preloads GSAP engine in background when user signals navigation intent (hover/focus/touch).
+ */
+export function preloadTransitionEngine(): void {
+	if (typeof window !== 'undefined') {
+		void getGsap();
+	}
+}
+
+type GsapInstance = typeof GsapType;
+type GsapTimeline = ReturnType<GsapInstance['timeline']>;
+
 export class PageTransitionController {
 	#elements: TransitionElements | null = null;
 	#phase: TransitionPhase = 'idle';
 	#pathLength = 0;
 	#pathLUT: LUTPoint[] = [];
-	#activeTimeline: gsap.core.Timeline | null = null;
+	#activeTimeline: GsapTimeline | null = null;
 	#safetyTimer: ReturnType<typeof setTimeout> | null = null;
 
 	get phase(): TransitionPhase {
@@ -48,17 +79,36 @@ export class PageTransitionController {
 
 	init(elements: TransitionElements): void {
 		this.#elements = elements;
+		this.#pathLength = 2600;
 
-		// Calculate total length and pre-compute 300-point LUT once
+		// Defer 300-point LUT computation and GSAP preloading to idle callback
+		// This keeps critical path hydration and First Contentful Paint free of SVG geometry work
+		if (typeof window !== 'undefined') {
+			const schedule =
+				typeof window.requestIdleCallback === 'function'
+					? window.requestIdleCallback
+					: (cb: () => void) => setTimeout(cb, 200);
+
+			schedule(() => {
+				this.#ensureLUT();
+				void getGsap();
+			});
+		}
+	}
+
+	#ensureLUT(): void {
+		if (this.#pathLUT.length > 0 || !this.#elements) return;
+
 		try {
-			this.#pathLength = elements.mainWave.getTotalLength();
-			elements.mainWave.style.strokeDasharray = `${this.#pathLength}`;
-			elements.mainWave.style.strokeDashoffset = `${this.#pathLength}`;
+			const { mainWave } = this.#elements;
+			this.#pathLength = mainWave.getTotalLength();
+			mainWave.style.strokeDasharray = `${this.#pathLength}`;
+			mainWave.style.strokeDashoffset = `${this.#pathLength}`;
 
 			this.#pathLUT = new Array(SAMPLES + 1);
 			for (let i = 0; i <= SAMPLES; i++) {
 				const distance = (i / SAMPLES) * this.#pathLength;
-				const pt = elements.mainWave.getPointAtLength(distance);
+				const pt = mainWave.getPointAtLength(distance);
 				const ratio = i / SAMPLES;
 				let color = '#0077c8';
 				if (ratio > 0.65) color = '#f5a623';
@@ -67,23 +117,19 @@ export class PageTransitionController {
 				this.#pathLUT[i] = { x: pt.x, y: pt.y, color };
 			}
 		} catch {
-			// Fallback if SVG geometry calculation fails during SSR or test
 			this.#pathLength = 2600;
 		}
-
-		// Initial idle state
-		gsap.set(elements.curtain, { autoAlpha: 0, clipPath: 'inset(0% 100% 0% 0%)' });
-		gsap.set([elements.crestIn, elements.crestOut], { opacity: 0, x: 0 });
-		gsap.set([elements.tracerGlow, elements.tracerCore], { opacity: 0 });
-		gsap.set(elements.echoGlow, { opacity: 0 });
 	}
 
 	/**
 	 * Phase 1: Curtain sweeps in and Balmon SVG draws from B to N with spectral tracer.
 	 * Resolves once the screen is fully covered and peak bloom has occurred.
 	 */
-	cover(): Promise<void> {
-		if (!this.#elements) return Promise.resolve();
+	async cover(): Promise<void> {
+		if (!this.#elements) return;
+
+		this.#ensureLUT();
+		const gsap = await getGsap();
 
 		// If already transitioning, reset first
 		if (this.#activeTimeline) {
@@ -197,11 +243,14 @@ export class PageTransitionController {
 	 * Phase 2: Run-After Exit & Curtain Reveal.
 	 * Undraws Balmon wave following tracer, and wipes curtain out to reveal new page.
 	 */
-	reveal(): Promise<void> {
+	async reveal(): Promise<void> {
 		if (!this.#elements) {
 			this.#phase = 'idle';
-			return Promise.resolve();
+			return;
 		}
+
+		this.#ensureLUT();
+		const gsap = await getGsap();
 
 		this.#clearSafetyTimer();
 		this.#phase = 'revealing';
@@ -238,7 +287,6 @@ export class PageTransitionController {
 			);
 
 			// KUNCI: Run-After Exit — wave line is drawn away from B to N (360ms)
-			// Negative strokeDashoffset un-draws line in forward direction
 			tl.to(
 				animStateOut,
 				{
@@ -320,10 +368,25 @@ export class PageTransitionController {
 		if (this.#elements) {
 			const { curtain, crestIn, crestOut, mainWave, echoGlow, tracerGlow, tracerCore } =
 				this.#elements;
-			gsap.set(curtain, { autoAlpha: 0, clipPath: 'inset(0% 100% 0% 0%)' });
-			gsap.set([crestIn, crestOut], { opacity: 0, x: 0 });
-			gsap.set([tracerGlow, tracerCore], { opacity: 0 });
-			gsap.set(echoGlow, { opacity: 0 });
+
+			if (gsapInstance) {
+				gsapInstance.set(curtain, { autoAlpha: 0, clipPath: 'inset(0% 100% 0% 0%)' });
+				gsapInstance.set([crestIn, crestOut], { opacity: 0, x: 0 });
+				gsapInstance.set([tracerGlow, tracerCore], { opacity: 0 });
+				gsapInstance.set(echoGlow, { opacity: 0 });
+			} else {
+				curtain.style.opacity = '0';
+				curtain.style.visibility = 'hidden';
+				curtain.style.clipPath = 'inset(0% 100% 0% 0%)';
+				crestIn.style.opacity = '0';
+				crestIn.style.transform = 'translate3d(0, 0, 0)';
+				crestOut.style.opacity = '0';
+				crestOut.style.transform = 'translate3d(0, 0, 0)';
+				tracerGlow.style.opacity = '0';
+				tracerCore.style.opacity = '0';
+				echoGlow.style.opacity = '0';
+			}
+
 			mainWave.style.strokeDashoffset = `${this.#pathLength}`;
 		}
 	}
@@ -374,4 +437,3 @@ export function isTransitionEligible(navigation: {
 
 	return true;
 }
-
