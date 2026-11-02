@@ -17,7 +17,8 @@
 	import PageTransitionOverlay from '$lib/components/motion/PageTransitionOverlay.svelte';
 	import {
 		pageTransitionController,
-		isTransitionEligible
+		isTransitionEligible,
+		preloadTransitionEngine
 	} from '$lib/motion/page-transition';
 
 	let { children } = $props();
@@ -28,6 +29,15 @@
 
 	onMount(() => {
 		accessibilityPreferences.init();
+
+		// Preload transition engine on first user interaction intent
+		const onUserIntent = () => {
+			preloadTransitionEngine();
+			window.removeEventListener('pointerdown', onUserIntent);
+			window.removeEventListener('touchstart', onUserIntent);
+		};
+		window.addEventListener('pointerdown', onUserIntent, { passive: true, once: true });
+		window.addEventListener('touchstart', onUserIntent, { passive: true, once: true });
 
 		const desktop = window.matchMedia(
 			'(min-width: 1024px) and (prefers-reduced-motion: no-preference)'
@@ -67,6 +77,8 @@
 
 		return () => {
 			disposed = true;
+			window.removeEventListener('pointerdown', onUserIntent);
+			window.removeEventListener('touchstart', onUserIntent);
 			desktop.removeEventListener('change', onChange);
 			lenis?.destroy();
 		};
@@ -91,19 +103,15 @@
 				return;
 			}
 
-			const getNavHeight = () => {
-				const desktopNav = document.querySelector<HTMLElement>('header.xl\\:block');
-				const mobileNav = document.querySelector<HTMLElement>('header.xl\\:hidden');
-				if (desktopNav && desktopNav.offsetHeight > 0) return desktopNav.offsetHeight;
-				if (mobileNav && mobileNav.offsetHeight > 0) return mobileNav.offsetHeight;
-				return window.innerWidth >= 1280 ? 78 : 68;
-			};
+			const getNavHeight = () => (window.innerWidth >= 1280 ? 78 : 68);
 
-			const navHeight = getNavHeight();
-			const heroRect = hero.getBoundingClientRect();
-			const initiallyInHero = heroRect.bottom > navHeight;
-			if (heroMode !== initiallyInHero) {
-				heroMode = initiallyInHero;
+			// Avoid forced synchronous reflow on initial mount
+			if (window.scrollY === 0) {
+				heroMode = true;
+			} else {
+				const navHeight = getNavHeight();
+				const heroRect = hero.getBoundingClientRect();
+				heroMode = heroRect.bottom > navHeight;
 			}
 
 			let observer: IntersectionObserver | undefined;
