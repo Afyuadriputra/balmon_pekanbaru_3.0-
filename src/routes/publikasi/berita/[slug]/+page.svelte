@@ -21,7 +21,10 @@
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={article.title} />
 	<meta property="og:description" content={article.excerpt} />
-	{#if article.image}<meta property="og:image" content={article.image.source.src} />{/if}
+	{#if article.image}
+		<meta property="og:image" content={article.image.source.src} />
+		<link rel="preload" as="image" href={article.image.source.src} fetchpriority="high" />
+	{/if}
 </svelte:head>
 
 <div class="internal-page">
