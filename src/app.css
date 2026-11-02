@@ -259,8 +259,8 @@ html[data-high-contrast="true"] a:not([class*="btn"]):not([role="button"]):hover
 	text-underline-offset: 3px;
 }
 
-html[data-high-contrast="true"] .border-[#E3EBF0],
-html[data-high-contrast="true"] .border-[#DCE7EE],
-html[data-high-contrast="true"] .border-[#E2E8F0] {
+html[data-high-contrast="true"] .border-\[\#E3EBF0\],
+html[data-high-contrast="true"] .border-\[\#DCE7EE\],
+html[data-high-contrast="true"] .border-\[\#E2E8F0\] {
 	border-color: #4a6170 !important;
 }
