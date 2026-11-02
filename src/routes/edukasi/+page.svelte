@@ -97,7 +97,8 @@
 								<img
 									src={topic.image.source.src}
 									alt={topic.image.alt}
-									loading="lazy"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									fetchpriority={index === 0 ? 'high' : 'auto'}
 									decoding="async"
 									class="aspect-[16/9] w-full object-cover"
 								/>
