@@ -6,7 +6,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 	// =========================================================================
 	// DEF-01: Hero Vertical Containment & QuickAccess Visibility
 	// =========================================================================
-	test('DEF-01: Hero expands naturally and QuickAccess is not clipped at 1280x800 under 150% text scale', async ({ page }) => {
+	test('DEF-01: Hero expands naturally and QuickAccess is not clipped at 1280x800 under 150% text scale', async ({
+		page
+	}) => {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
 		await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
@@ -86,7 +88,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 		});
 	});
 
-	test('DEF-01: Hero handles 200% text scale without vertical clipping on short viewport (1280x800)', async ({ page }) => {
+	test('DEF-01: Hero handles 200% text scale without vertical clipping on short viewport (1280x800)', async ({
+		page
+	}) => {
 		await page.setViewportSize({ width: 1280, height: 800 });
 		await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
 		await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
@@ -143,7 +147,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 	// =========================================================================
 	// DEF-03: MegaMenu Viewport Boundary & Dropdown Containment
 	// =========================================================================
-	test('DEF-03: MegaMenu does not clip on right side at 1280px and 1440px viewports', async ({ page }) => {
+	test('DEF-03: MegaMenu does not clip on right side at 1280px and 1440px viewports', async ({
+		page
+	}) => {
 		for (const width of [1280, 1440]) {
 			await page.setViewportSize({ width, height: 900 });
 			await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
@@ -182,7 +188,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 		}
 	});
 
-	test('DEF-03: MegaMenu under 150% text scale at 1280px stays within viewport boundaries', async ({ page }) => {
+	test('DEF-03: MegaMenu under 150% text scale at 1280px stays within viewport boundaries', async ({
+		page
+	}) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
 
@@ -270,7 +278,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 	// =========================================================================
 	// DEF-02: Computed Typography Scaling Verification
 	// =========================================================================
-	test('DEF-02: Migrated font-size tokens scale proportionally with --reading-scale', async ({ page }) => {
+	test('DEF-02: Migrated font-size tokens scale proportionally with --reading-scale', async ({
+		page
+	}) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
 		await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
@@ -284,7 +294,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 			document.documentElement.style.setProperty('--reading-scale', '1.0');
 		});
 		await page.waitForTimeout(100);
-		const fs100 = await navTrigger.evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+		const fs100 = await navTrigger.evaluate((el) =>
+			parseFloat(window.getComputedStyle(el).fontSize)
+		);
 		expect(Math.abs(fs100 - 11.0)).toBeLessThanOrEqual(0.5);
 
 		// Scale 115%: 0.6875rem * (16 * 1.15) = 12.65px
@@ -292,7 +304,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 			document.documentElement.style.setProperty('--reading-scale', '1.15');
 		});
 		await page.waitForTimeout(100);
-		const fs115 = await navTrigger.evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+		const fs115 = await navTrigger.evaluate((el) =>
+			parseFloat(window.getComputedStyle(el).fontSize)
+		);
 		expect(fs115).toBeGreaterThan(fs100);
 		expect(Math.abs(fs115 - 12.65)).toBeLessThanOrEqual(0.5);
 
@@ -301,7 +315,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 			document.documentElement.style.setProperty('--reading-scale', '1.3');
 		});
 		await page.waitForTimeout(100);
-		const fs130 = await navTrigger.evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+		const fs130 = await navTrigger.evaluate((el) =>
+			parseFloat(window.getComputedStyle(el).fontSize)
+		);
 		expect(fs130).toBeGreaterThan(fs115);
 		expect(Math.abs(fs130 - 14.3)).toBeLessThanOrEqual(0.5);
 
@@ -310,7 +326,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 			document.documentElement.style.setProperty('--reading-scale', '1.5');
 		});
 		await page.waitForTimeout(100);
-		const fs150 = await navTrigger.evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+		const fs150 = await navTrigger.evaluate((el) =>
+			parseFloat(window.getComputedStyle(el).fontSize)
+		);
 		expect(fs150).toBeGreaterThan(fs130);
 		expect(Math.abs(fs150 - 16.5)).toBeLessThanOrEqual(0.5);
 
@@ -319,7 +337,9 @@ test.describe('Task 14.1 — Targeted Adaptive Typography Remediation (Defects)'
 			document.documentElement.style.setProperty('--reading-scale', '2.0');
 		});
 		await page.waitForTimeout(100);
-		const fs200 = await navTrigger.evaluate((el) => parseFloat(window.getComputedStyle(el).fontSize));
+		const fs200 = await navTrigger.evaluate((el) =>
+			parseFloat(window.getComputedStyle(el).fontSize)
+		);
 		expect(fs200).toBeGreaterThan(fs150);
 		expect(Math.abs(fs200 - 22.0)).toBeLessThanOrEqual(0.5);
 	});
