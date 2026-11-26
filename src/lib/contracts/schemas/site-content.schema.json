@@ -1,729 +1,564 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://balmonpekanbaru.postel.go.id/schemas/site-content.schema.json",
-  "title": "SiteContentDomainSchema",
-  "type": "object",
-  "required": [
-    "version"
-  ],
-  "properties": {
-    "version": {
-      "type": "string"
-    },
-    "hero": {
-      "type": "object",
-      "required": [
-        "eyebrow",
-        "title",
-        "description",
-        "action",
-        "slogan",
-        "backgroundAssetKeys"
-      ],
-      "properties": {
-        "eyebrow": {
-          "type": "string"
-        },
-        "title": {
-          "type": "object",
-          "required": [
-            "first",
-            "second"
-          ],
-          "properties": {
-            "first": {
-              "type": "string"
-            },
-            "second": {
-              "type": "string"
-            }
-          }
-        },
-        "description": {
-          "type": "string"
-        },
-        "action": {
-          "type": "object",
-          "required": [
-            "label",
-            "href"
-          ],
-          "properties": {
-            "label": {
-              "type": "string"
-            },
-            "href": {
-              "type": "string",
-              "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-            }
-          }
-        },
-        "slogan": {
-          "type": "object",
-          "required": [
-            "label",
-            "items"
-          ],
-          "properties": {
-            "label": {
-              "type": "string"
-            },
-            "items": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        "backgroundAssetKeys": {
-          "type": "object",
-          "required": [
-            "desktop",
-            "mobile"
-          ],
-          "properties": {
-            "desktop": {
-              "type": "string"
-            },
-            "mobile": {
-              "type": "string"
-            }
-          }
-        }
-      }
-    },
-    "homepage": {
-      "type": "object",
-      "required": [
-        "meta",
-        "quickAccess",
-        "servicesIntro",
-        "updatesIntro",
-        "connectIntro",
-        "finalCTA"
-      ],
-      "properties": {
-        "meta": {
-          "type": "object",
-          "required": [
-            "title",
-            "description"
-          ],
-          "properties": {
-            "title": {
-              "type": "string"
-            },
-            "description": {
-              "type": "string"
-            }
-          }
-        },
-        "quickAccess": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "label",
-              "description",
-              "href",
-              "icon",
-              "priority"
-            ],
-            "properties": {
-              "label": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              },
-              "href": {
-                "type": "string",
-                "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-              },
-              "icon": {
-                "type": "string",
-                "enum": [
-                  "waves",
-                  "shield-check",
-                  "radio-tower",
-                  "circle-help"
-                ]
-              },
-              "priority": {
-                "type": "boolean"
-              }
-            }
-          }
-        },
-        "servicesIntro": {
-          "type": "object",
-          "required": [
-            "heading",
-            "description"
-          ],
-          "properties": {
-            "heading": {
-              "type": "object",
-              "required": [
-                "first",
-                "second",
-                "prefix",
-                "accent"
-              ],
-              "properties": {
-                "first": {
-                  "type": "string"
-                },
-                "second": {
-                  "type": "string"
-                },
-                "prefix": {
-                  "type": "string"
-                },
-                "accent": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": {
-              "type": "string"
-            }
-          }
-        },
-        "updatesIntro": {
-          "type": "object",
-          "required": [
-            "eyebrow",
-            "title",
-            "description"
-          ],
-          "properties": {
-            "eyebrow": {
-              "type": "string"
-            },
-            "title": {
-              "type": "object",
-              "required": [
-                "first",
-                "second"
-              ],
-              "properties": {
-                "first": {
-                  "type": "string"
-                },
-                "second": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": {
-              "type": "string"
-            }
-          }
-        },
-        "connectIntro": {
-          "type": "object",
-          "required": [
-            "eyebrow",
-            "title",
-            "description"
-          ],
-          "properties": {
-            "eyebrow": {
-              "type": "string"
-            },
-            "title": {
-              "type": "object",
-              "required": [
-                "first",
-                "second"
-              ],
-              "properties": {
-                "first": {
-                  "type": "string"
-                },
-                "second": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": {
-              "type": "string"
-            }
-          }
-        },
-        "finalCTA": {
-          "type": "object",
-          "required": [
-            "brand",
-            "title",
-            "actionLabel",
-            "actionHref"
-          ],
-          "properties": {
-            "brand": {
-              "type": "string"
-            },
-            "title": {
-              "type": "string"
-            },
-            "actionLabel": {
-              "type": "string"
-            },
-            "actionHref": {
-              "type": "string",
-              "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-            }
-          }
-        }
-      }
-    }
-  },
-  "$defs": {
-    "legacyHomepage": {
-      "type": "object",
-      "required": [
-        "hero",
-        "quickAccess"
-      ],
-      "properties": {
-        "hero": {
-          "type": "object",
-          "required": [
-            "eyebrow",
-            "title",
-            "description",
-            "slogan"
-          ],
-          "properties": {
-            "eyebrow": {
-              "type": "string"
-            },
-            "title": {
-              "type": "object",
-              "required": [
-                "first",
-                "second"
-              ],
-              "properties": {
-                "first": {
-                  "type": "string"
-                },
-                "second": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": {
-              "type": "string"
-            },
-            "action": {
-              "type": "object",
-              "required": [
-                "label",
-                "href"
-              ],
-              "properties": {
-                "label": {
-                  "type": "string"
-                },
-                "href": {
-                  "type": "string",
-                  "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-                }
-              }
-            },
-            "slogan": {
-              "type": "object",
-              "required": [
-                "label",
-                "items"
-              ],
-              "properties": {
-                "label": {
-                  "type": "string"
-                },
-                "items": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            },
-            "backgroundAssetKeys": {
-              "type": "object",
-              "required": [
-                "desktop",
-                "mobile"
-              ],
-              "properties": {
-                "desktop": {
-                  "type": "string"
-                },
-                "mobile": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        },
-        "quickAccess": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "label",
-              "description",
-              "href",
-              "icon",
-              "priority"
-            ],
-            "properties": {
-              "label": {
-                "type": "string"
-              },
-              "description": {
-                "type": "string"
-              },
-              "href": {
-                "type": "string",
-                "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-              },
-              "icon": {
-                "type": "string",
-                "enum": [
-                  "waves",
-                  "shield-check",
-                  "radio-tower",
-                  "circle-help"
-                ]
-              },
-              "priority": {
-                "type": "boolean"
-              }
-            }
-          }
-        }
-      }
-    },
-    "homepageResponse": {
-      "anyOf": [
-        {
-          "type": "object",
-          "required": [
-            "meta",
-            "quickAccess",
-            "servicesIntro",
-            "updatesIntro",
-            "connectIntro",
-            "finalCTA"
-          ],
-          "properties": {
-            "meta": {
-              "type": "object",
-              "required": [
-                "title",
-                "description"
-              ],
-              "properties": {
-                "title": {
-                  "type": "string"
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
-            },
-            "quickAccess": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "required": [
-                  "label",
-                  "description",
-                  "href",
-                  "icon",
-                  "priority"
-                ],
-                "properties": {
-                  "label": {
-                    "type": "string"
-                  },
-                  "description": {
-                    "type": "string"
-                  },
-                  "href": {
-                    "type": "string",
-                    "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-                  },
-                  "icon": {
-                    "type": "string",
-                    "enum": [
-                      "waves",
-                      "shield-check",
-                      "radio-tower",
-                      "circle-help"
-                    ]
-                  },
-                  "priority": {
-                    "type": "boolean"
-                  }
-                }
-              }
-            },
-            "servicesIntro": {
-              "type": "object",
-              "required": [
-                "heading",
-                "description"
-              ],
-              "properties": {
-                "heading": {
-                  "type": "object",
-                  "required": [
-                    "first",
-                    "second",
-                    "prefix",
-                    "accent"
-                  ],
-                  "properties": {
-                    "first": {
-                      "type": "string"
-                    },
-                    "second": {
-                      "type": "string"
-                    },
-                    "prefix": {
-                      "type": "string"
-                    },
-                    "accent": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
-            },
-            "updatesIntro": {
-              "type": "object",
-              "required": [
-                "eyebrow",
-                "title",
-                "description"
-              ],
-              "properties": {
-                "eyebrow": {
-                  "type": "string"
-                },
-                "title": {
-                  "type": "object",
-                  "required": [
-                    "first",
-                    "second"
-                  ],
-                  "properties": {
-                    "first": {
-                      "type": "string"
-                    },
-                    "second": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
-            },
-            "connectIntro": {
-              "type": "object",
-              "required": [
-                "eyebrow",
-                "title",
-                "description"
-              ],
-              "properties": {
-                "eyebrow": {
-                  "type": "string"
-                },
-                "title": {
-                  "type": "object",
-                  "required": [
-                    "first",
-                    "second"
-                  ],
-                  "properties": {
-                    "first": {
-                      "type": "string"
-                    },
-                    "second": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
-            },
-            "finalCTA": {
-              "type": "object",
-              "required": [
-                "brand",
-                "title",
-                "actionLabel",
-                "actionHref"
-              ],
-              "properties": {
-                "brand": {
-                  "type": "string"
-                },
-                "title": {
-                  "type": "string"
-                },
-                "actionLabel": {
-                  "type": "string"
-                },
-                "actionHref": {
-                  "type": "string",
-                  "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-                }
-              }
-            }
-          }
-        },
-        {
-          "type": "object",
-          "required": [
-            "hero",
-            "quickAccess"
-          ],
-          "properties": {
-            "hero": {
-              "type": "object",
-              "required": [
-                "eyebrow",
-                "title",
-                "description",
-                "slogan"
-              ],
-              "properties": {
-                "eyebrow": {
-                  "type": "string"
-                },
-                "title": {
-                  "type": "object",
-                  "required": [
-                    "first",
-                    "second"
-                  ],
-                  "properties": {
-                    "first": {
-                      "type": "string"
-                    },
-                    "second": {
-                      "type": "string"
-                    }
-                  }
-                },
-                "description": {
-                  "type": "string"
-                },
-                "action": {
-                  "type": "object",
-                  "required": [
-                    "label",
-                    "href"
-                  ],
-                  "properties": {
-                    "label": {
-                      "type": "string"
-                    },
-                    "href": {
-                      "type": "string",
-                      "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-                    }
-                  }
-                },
-                "slogan": {
-                  "type": "object",
-                  "required": [
-                    "label",
-                    "items"
-                  ],
-                  "properties": {
-                    "label": {
-                      "type": "string"
-                    },
-                    "items": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    }
-                  }
-                },
-                "backgroundAssetKeys": {
-                  "type": "object",
-                  "required": [
-                    "desktop",
-                    "mobile"
-                  ],
-                  "properties": {
-                    "desktop": {
-                      "type": "string"
-                    },
-                    "mobile": {
-                      "type": "string"
-                    }
-                  }
-                }
-              }
-            },
-            "quickAccess": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "required": [
-                  "label",
-                  "description",
-                  "href",
-                  "icon",
-                  "priority"
-                ],
-                "properties": {
-                  "label": {
-                    "type": "string"
-                  },
-                  "description": {
-                    "type": "string"
-                  },
-                  "href": {
-                    "type": "string",
-                    "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-                  },
-                  "icon": {
-                    "type": "string",
-                    "enum": [
-                      "waves",
-                      "shield-check",
-                      "radio-tower",
-                      "circle-help"
-                    ]
-                  },
-                  "priority": {
-                    "type": "boolean"
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  }
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://balmonpekanbaru.postel.go.id/schemas/site-content.schema.json",
+	"title": "SiteContentDomainSchema",
+	"type": "object",
+	"required": ["version"],
+	"properties": {
+		"version": {
+			"type": "string"
+		},
+		"hero": {
+			"type": "object",
+			"required": ["eyebrow", "title", "description", "action", "slogan", "backgroundAssetKeys"],
+			"properties": {
+				"eyebrow": {
+					"type": "string"
+				},
+				"title": {
+					"type": "object",
+					"required": ["first", "second"],
+					"properties": {
+						"first": {
+							"type": "string"
+						},
+						"second": {
+							"type": "string"
+						}
+					}
+				},
+				"description": {
+					"type": "string"
+				},
+				"action": {
+					"type": "object",
+					"required": ["label", "href"],
+					"properties": {
+						"label": {
+							"type": "string"
+						},
+						"href": {
+							"type": "string",
+							"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+						}
+					}
+				},
+				"slogan": {
+					"type": "object",
+					"required": ["label", "items"],
+					"properties": {
+						"label": {
+							"type": "string"
+						},
+						"items": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"backgroundAssetKeys": {
+					"type": "object",
+					"required": ["desktop", "mobile"],
+					"properties": {
+						"desktop": {
+							"type": "string"
+						},
+						"mobile": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"homepage": {
+			"type": "object",
+			"required": [
+				"meta",
+				"quickAccess",
+				"servicesIntro",
+				"updatesIntro",
+				"connectIntro",
+				"finalCTA"
+			],
+			"properties": {
+				"meta": {
+					"type": "object",
+					"required": ["title", "description"],
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"description": {
+							"type": "string"
+						}
+					}
+				},
+				"quickAccess": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": ["label", "description", "href", "icon", "priority"],
+						"properties": {
+							"label": {
+								"type": "string"
+							},
+							"description": {
+								"type": "string"
+							},
+							"href": {
+								"type": "string",
+								"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+							},
+							"icon": {
+								"type": "string",
+								"enum": ["waves", "shield-check", "radio-tower", "circle-help"]
+							},
+							"priority": {
+								"type": "boolean"
+							}
+						}
+					}
+				},
+				"servicesIntro": {
+					"type": "object",
+					"required": ["heading", "description"],
+					"properties": {
+						"heading": {
+							"type": "object",
+							"required": ["first", "second", "prefix", "accent"],
+							"properties": {
+								"first": {
+									"type": "string"
+								},
+								"second": {
+									"type": "string"
+								},
+								"prefix": {
+									"type": "string"
+								},
+								"accent": {
+									"type": "string"
+								}
+							}
+						},
+						"description": {
+							"type": "string"
+						}
+					}
+				},
+				"updatesIntro": {
+					"type": "object",
+					"required": ["eyebrow", "title", "description"],
+					"properties": {
+						"eyebrow": {
+							"type": "string"
+						},
+						"title": {
+							"type": "object",
+							"required": ["first", "second"],
+							"properties": {
+								"first": {
+									"type": "string"
+								},
+								"second": {
+									"type": "string"
+								}
+							}
+						},
+						"description": {
+							"type": "string"
+						}
+					}
+				},
+				"connectIntro": {
+					"type": "object",
+					"required": ["eyebrow", "title", "description"],
+					"properties": {
+						"eyebrow": {
+							"type": "string"
+						},
+						"title": {
+							"type": "object",
+							"required": ["first", "second"],
+							"properties": {
+								"first": {
+									"type": "string"
+								},
+								"second": {
+									"type": "string"
+								}
+							}
+						},
+						"description": {
+							"type": "string"
+						}
+					}
+				},
+				"finalCTA": {
+					"type": "object",
+					"required": ["brand", "title", "actionLabel", "actionHref"],
+					"properties": {
+						"brand": {
+							"type": "string"
+						},
+						"title": {
+							"type": "string"
+						},
+						"actionLabel": {
+							"type": "string"
+						},
+						"actionHref": {
+							"type": "string",
+							"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+						}
+					}
+				}
+			}
+		}
+	},
+	"$defs": {
+		"legacyHomepage": {
+			"type": "object",
+			"required": ["hero", "quickAccess"],
+			"properties": {
+				"hero": {
+					"type": "object",
+					"required": ["eyebrow", "title", "description", "slogan"],
+					"properties": {
+						"eyebrow": {
+							"type": "string"
+						},
+						"title": {
+							"type": "object",
+							"required": ["first", "second"],
+							"properties": {
+								"first": {
+									"type": "string"
+								},
+								"second": {
+									"type": "string"
+								}
+							}
+						},
+						"description": {
+							"type": "string"
+						},
+						"action": {
+							"type": "object",
+							"required": ["label", "href"],
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"href": {
+									"type": "string",
+									"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+								}
+							}
+						},
+						"slogan": {
+							"type": "object",
+							"required": ["label", "items"],
+							"properties": {
+								"label": {
+									"type": "string"
+								},
+								"items": {
+									"type": "array",
+									"items": {
+										"type": "string"
+									}
+								}
+							}
+						},
+						"backgroundAssetKeys": {
+							"type": "object",
+							"required": ["desktop", "mobile"],
+							"properties": {
+								"desktop": {
+									"type": "string"
+								},
+								"mobile": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				},
+				"quickAccess": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": ["label", "description", "href", "icon", "priority"],
+						"properties": {
+							"label": {
+								"type": "string"
+							},
+							"description": {
+								"type": "string"
+							},
+							"href": {
+								"type": "string",
+								"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+							},
+							"icon": {
+								"type": "string",
+								"enum": ["waves", "shield-check", "radio-tower", "circle-help"]
+							},
+							"priority": {
+								"type": "boolean"
+							}
+						}
+					}
+				}
+			}
+		},
+		"homepageResponse": {
+			"anyOf": [
+				{
+					"type": "object",
+					"required": [
+						"meta",
+						"quickAccess",
+						"servicesIntro",
+						"updatesIntro",
+						"connectIntro",
+						"finalCTA"
+					],
+					"properties": {
+						"meta": {
+							"type": "object",
+							"required": ["title", "description"],
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								}
+							}
+						},
+						"quickAccess": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"required": ["label", "description", "href", "icon", "priority"],
+								"properties": {
+									"label": {
+										"type": "string"
+									},
+									"description": {
+										"type": "string"
+									},
+									"href": {
+										"type": "string",
+										"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+									},
+									"icon": {
+										"type": "string",
+										"enum": ["waves", "shield-check", "radio-tower", "circle-help"]
+									},
+									"priority": {
+										"type": "boolean"
+									}
+								}
+							}
+						},
+						"servicesIntro": {
+							"type": "object",
+							"required": ["heading", "description"],
+							"properties": {
+								"heading": {
+									"type": "object",
+									"required": ["first", "second", "prefix", "accent"],
+									"properties": {
+										"first": {
+											"type": "string"
+										},
+										"second": {
+											"type": "string"
+										},
+										"prefix": {
+											"type": "string"
+										},
+										"accent": {
+											"type": "string"
+										}
+									}
+								},
+								"description": {
+									"type": "string"
+								}
+							}
+						},
+						"updatesIntro": {
+							"type": "object",
+							"required": ["eyebrow", "title", "description"],
+							"properties": {
+								"eyebrow": {
+									"type": "string"
+								},
+								"title": {
+									"type": "object",
+									"required": ["first", "second"],
+									"properties": {
+										"first": {
+											"type": "string"
+										},
+										"second": {
+											"type": "string"
+										}
+									}
+								},
+								"description": {
+									"type": "string"
+								}
+							}
+						},
+						"connectIntro": {
+							"type": "object",
+							"required": ["eyebrow", "title", "description"],
+							"properties": {
+								"eyebrow": {
+									"type": "string"
+								},
+								"title": {
+									"type": "object",
+									"required": ["first", "second"],
+									"properties": {
+										"first": {
+											"type": "string"
+										},
+										"second": {
+											"type": "string"
+										}
+									}
+								},
+								"description": {
+									"type": "string"
+								}
+							}
+						},
+						"finalCTA": {
+							"type": "object",
+							"required": ["brand", "title", "actionLabel", "actionHref"],
+							"properties": {
+								"brand": {
+									"type": "string"
+								},
+								"title": {
+									"type": "string"
+								},
+								"actionLabel": {
+									"type": "string"
+								},
+								"actionHref": {
+									"type": "string",
+									"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+								}
+							}
+						}
+					}
+				},
+				{
+					"type": "object",
+					"required": ["hero", "quickAccess"],
+					"properties": {
+						"hero": {
+							"type": "object",
+							"required": ["eyebrow", "title", "description", "slogan"],
+							"properties": {
+								"eyebrow": {
+									"type": "string"
+								},
+								"title": {
+									"type": "object",
+									"required": ["first", "second"],
+									"properties": {
+										"first": {
+											"type": "string"
+										},
+										"second": {
+											"type": "string"
+										}
+									}
+								},
+								"description": {
+									"type": "string"
+								},
+								"action": {
+									"type": "object",
+									"required": ["label", "href"],
+									"properties": {
+										"label": {
+											"type": "string"
+										},
+										"href": {
+											"type": "string",
+											"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+										}
+									}
+								},
+								"slogan": {
+									"type": "object",
+									"required": ["label", "items"],
+									"properties": {
+										"label": {
+											"type": "string"
+										},
+										"items": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										}
+									}
+								},
+								"backgroundAssetKeys": {
+									"type": "object",
+									"required": ["desktop", "mobile"],
+									"properties": {
+										"desktop": {
+											"type": "string"
+										},
+										"mobile": {
+											"type": "string"
+										}
+									}
+								}
+							}
+						},
+						"quickAccess": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"required": ["label", "description", "href", "icon", "priority"],
+								"properties": {
+									"label": {
+										"type": "string"
+									},
+									"description": {
+										"type": "string"
+									},
+									"href": {
+										"type": "string",
+										"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+									},
+									"icon": {
+										"type": "string",
+										"enum": ["waves", "shield-check", "radio-tower", "circle-help"]
+									},
+									"priority": {
+										"type": "boolean"
+									}
+								}
+							}
+						}
+					}
+				}
+			]
+		}
+	}
 }
