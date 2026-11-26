@@ -6,7 +6,9 @@ test.describe('Task 15 — Selective Formal Editorial Typography Implementation'
 	// =========================================================================
 	// 1. DETAIL BERITA: Editorial Paragraphs on Mobile and Desktop
 	// =========================================================================
-	test('Detail Berita applies text-align: justify and text-indent: 1em consistently on mobile (375px) and desktop (1280px)', async ({ page }) => {
+	test('Detail Berita applies text-align: justify and text-indent: 1em consistently on mobile (375px) and desktop (1280px)', async ({
+		page
+	}) => {
 		const slugUrl = `${baseURL}/publikasi/berita/mitigasi-gangguan-gnss-keselamatan-penerbangan`;
 
 		for (const width of [375, 768, 1280]) {
@@ -59,7 +61,9 @@ test.describe('Task 15 — Selective Formal Editorial Typography Implementation'
 	// =========================================================================
 	// 2. EDUKASI: Multi-Paragraph Educational Narrative
 	// =========================================================================
-	test('Edukasi section paragraphs apply text-align: justify and text-indent: 1em across breakpoints', async ({ page }) => {
+	test('Edukasi section paragraphs apply text-align: justify and text-indent: 1em across breakpoints', async ({
+		page
+	}) => {
 		for (const width of [375, 1280]) {
 			await page.setViewportSize({ width, height: 900 });
 			await page.goto(`${baseURL}/edukasi`, { waitUntil: 'domcontentloaded' });
@@ -98,7 +102,9 @@ test.describe('Task 15 — Selective Formal Editorial Typography Implementation'
 	// =========================================================================
 	// 3. PROFIL & HOMEPAGE INTRO PARAGRAPHS: Selective Scoping (Task 15.1)
 	// =========================================================================
-	test('Profil, About, and WorkRegion single introductory paragraphs strictly preserve left alignment and zero indent', async ({ page }) => {
+	test('Profil, About, and WorkRegion single introductory paragraphs strictly preserve left alignment and zero indent', async ({
+		page
+	}) => {
 		for (const width of [375, 1280]) {
 			await page.setViewportSize({ width, height: 900 });
 
@@ -106,7 +112,10 @@ test.describe('Task 15 — Selective Formal Editorial Typography Implementation'
 			await page.goto(`${baseURL}/profil`, { waitUntil: 'domcontentloaded' });
 			await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
 
-			const profileParagraph = page.locator('#tentang p').filter({ hasText: 'Unit Pelaksana Teknis' }).first();
+			const profileParagraph = page
+				.locator('#tentang p')
+				.filter({ hasText: 'Unit Pelaksana Teknis' })
+				.first();
 			await expect(profileParagraph).toBeVisible();
 
 			const profileMetrics = await profileParagraph.evaluate((el) => {
@@ -158,7 +167,9 @@ test.describe('Task 15 — Selective Formal Editorial Typography Implementation'
 	// =========================================================================
 	// 4. NON-EDITORIAL COPY PROTECTION: Microcopy, Cards, Buttons, and Lists remain untouched
 	// =========================================================================
-	test('UI microcopy, buttons, card descriptions, and lists strictly preserve left alignment and zero indent', async ({ page }) => {
+	test('UI microcopy, buttons, card descriptions, and lists strictly preserve left alignment and zero indent', async ({
+		page
+	}) => {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.goto(`${baseURL}/`, { waitUntil: 'domcontentloaded' });
 		await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
@@ -196,9 +207,13 @@ test.describe('Task 15 — Selective Formal Editorial Typography Implementation'
 	// =========================================================================
 	// 5. TEXT SCALING COMPATIBILITY: Task 14 & 14.1 reading-scale 150% and 200%
 	// =========================================================================
-	test('Text scaling to 150% and 200% on justified narrative scales textIndent proportionally without horizontal overflow', async ({ page }) => {
+	test('Text scaling to 150% and 200% on justified narrative scales textIndent proportionally without horizontal overflow', async ({
+		page
+	}) => {
 		await page.setViewportSize({ width: 375, height: 900 });
-		await page.goto(`${baseURL}/publikasi/berita/mitigasi-gangguan-gnss-keselamatan-penerbangan`, { waitUntil: 'domcontentloaded' });
+		await page.goto(`${baseURL}/publikasi/berita/mitigasi-gangguan-gnss-keselamatan-penerbangan`, {
+			waitUntil: 'domcontentloaded'
+		});
 		await page.locator('#svelte-announcer').waitFor({ state: 'attached' });
 
 		// Scale 150%
@@ -260,4 +275,3 @@ test.describe('Task 15 — Selective Formal Editorial Typography Implementation'
 		});
 	});
 });
-
