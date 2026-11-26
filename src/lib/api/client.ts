@@ -96,54 +96,93 @@ export class ApiClient {
 		const controller = new AbortController();
 		let timedOut = false;
 		const abort = () => controller.abort();
-		const abortError = () => timedOut
-			? new TimeoutError(`Request to ${endpoint} timed out after ${timeoutMs}ms`)
-			: new NetworkError(`Request to ${endpoint} was aborted`);
+		const abortError = () =>
+			timedOut
+				? new TimeoutError(`Request to ${endpoint} timed out after ${timeoutMs}ms`)
+				: new NetworkError(`Request to ${endpoint} was aborted`);
 		let rejectAbort: (error: Error) => void = () => {};
-		const aborted = new Promise<never>((_, reject) => { rejectAbort = reject; });
+		const aborted = new Promise<never>((_, reject) => {
+			rejectAbort = reject;
+		});
 		const onAbort = () => rejectAbort(abortError());
 		controller.signal.addEventListener('abort', onAbort, { once: true });
 		options?.signal?.addEventListener('abort', abort, { once: true });
-		const timer = timeoutMs > 0 ? setTimeout(() => {
-			timedOut = true;
-			controller.abort();
-		}, timeoutMs) : undefined;
+		const timer =
+			timeoutMs > 0
+				? setTimeout(() => {
+						timedOut = true;
+						controller.abort();
+					}, timeoutMs)
+				: undefined;
 
 		try {
 			if (options?.signal?.aborted) throw abortError();
 			let response: Response;
 			try {
-				response = await Promise.race([fetchFn(url, {
-					method: 'GET', headers: { Accept: 'application/json', ...options?.headers },
-					signal: controller.signal
-				}), aborted]);
+				response = await Promise.race([
+					fetchFn(url, {
+						method: 'GET',
+						headers: { Accept: 'application/json', ...options?.headers },
+						signal: controller.signal
+					}),
+					aborted
+				]);
 			} catch (error: unknown) {
 				if (controller.signal.aborted) throw abortError();
 				const message = error instanceof Error ? error.message : 'Unknown network failure';
 				throw new NetworkError(`Network error while requesting ${endpoint}: ${message}`, error);
 			}
-			if (response.status === 404) throw new NotFoundError(`Resource at ${endpoint} was not found (404)`);
-			if (!response.ok) throw new HttpError(response.status, `Upstream HTTP error from ${endpoint}: ${response.status} ${response.statusText}`);
+			if (response.status === 404)
+				throw new NotFoundError(`Resource at ${endpoint} was not found (404)`);
+			if (!response.ok)
+				throw new HttpError(
+					response.status,
+					`Upstream HTTP error from ${endpoint}: ${response.status} ${response.statusText}`
+				);
 
 			let rawJson: unknown;
 			try {
 				rawJson = await Promise.race([response.json(), aborted]);
 			} catch (error: unknown) {
 				if (controller.signal.aborted) throw abortError();
-				throw new InvalidJsonError(`Failed to parse JSON response from ${endpoint} (HTTP ${response.status})`, error);
+				throw new InvalidJsonError(
+					`Failed to parse JSON response from ${endpoint} (HTTP ${response.status})`,
+					error
+				);
 			}
 			if (rawJson && typeof rawJson === 'object' && ('success' in rawJson || 'data' in rawJson)) {
-				assertValidContract<ApiResponseEnvelope<T>>(rawJson, {
-					type: 'object', required: ['success', 'data'],
-					properties: {
-						success: { type: 'boolean' }, data: {},
-						meta: { type: 'object', required: ['timestamp', 'version', 'sourceMode'], properties: {
-							timestamp: { type: 'string', format: 'date-time' }, version: { type: 'string' }, sourceMode: { type: 'string' }
-						} },
-						error: { type: 'object', required: ['code', 'message'], properties: { code: { type: 'string' }, message: { type: 'string' } } }
-					}
-				}, 'API response envelope');
-				if (!rawJson.success) throw new HttpError(response.status, rawJson.error?.message ?? 'API returned unsuccessful status', rawJson);
+				assertValidContract<ApiResponseEnvelope<T>>(
+					rawJson,
+					{
+						type: 'object',
+						required: ['success', 'data'],
+						properties: {
+							success: { type: 'boolean' },
+							data: {},
+							meta: {
+								type: 'object',
+								required: ['timestamp', 'version', 'sourceMode'],
+								properties: {
+									timestamp: { type: 'string', format: 'date-time' },
+									version: { type: 'string' },
+									sourceMode: { type: 'string' }
+								}
+							},
+							error: {
+								type: 'object',
+								required: ['code', 'message'],
+								properties: { code: { type: 'string' }, message: { type: 'string' } }
+							}
+						}
+					},
+					'API response envelope'
+				);
+				if (!rawJson.success)
+					throw new HttpError(
+						response.status,
+						rawJson.error?.message ?? 'API returned unsuccessful status',
+						rawJson
+					);
 				return rawJson;
 			}
 			// Compatibility: Task 12 also accepts bare DTOs; repositories validate their actual schemas.
