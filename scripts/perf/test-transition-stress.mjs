@@ -21,7 +21,9 @@ async function runTransitionTests() {
 
 		const curtainInitial = await page.locator('#transition-curtain');
 		await curtainInitial.waitFor({ state: 'attached' });
-		const initialOpacity = await curtainInitial.evaluate((el) => window.getComputedStyle(el).opacity);
+		const initialOpacity = await curtainInitial.evaluate(
+			(el) => window.getComputedStyle(el).opacity
+		);
 		const initialPointer = await curtainInitial.evaluate(
 			(el) => window.getComputedStyle(el).pointerEvents
 		);
@@ -52,10 +54,13 @@ async function runTransitionTests() {
 			await page.waitForURL(`**${nav.to}`);
 
 			// Wait for curtain to complete reveal and return to idle opacity 0
-			await page.waitForFunction(() => {
-				const el = document.querySelector('#transition-curtain');
-				return el && window.getComputedStyle(el).opacity === '0';
-			}, { timeout: 3000 });
+			await page.waitForFunction(
+				() => {
+					const el = document.querySelector('#transition-curtain');
+					return el && window.getComputedStyle(el).opacity === '0';
+				},
+				{ timeout: 3000 }
+			);
 
 			const duration = Date.now() - start;
 			console.log(`PASS! Completed in ${duration}ms, overlay returned to idle.`);
@@ -87,17 +92,22 @@ async function runTransitionTests() {
 			await page.evaluate((t) => window.history.pushState({}, '', t), target);
 			// Trigger SvelteKit client-side navigation via link click
 			const link = await page.locator(`a[href="${target}"]`).first();
-			if (await link.count() > 0) {
+			if ((await link.count()) > 0) {
 				await link.click({ timeout: 2000 }).catch(() => {});
 			}
 
 			// Ensure overlay is never stuck
-			await page.waitForFunction(() => {
-				const el = document.querySelector('#transition-curtain');
-				return el && window.getComputedStyle(el).pointerEvents === 'none';
-			}, { timeout: 4500 }).catch(() => {
-				rapidFailures++;
-			});
+			await page
+				.waitForFunction(
+					() => {
+						const el = document.querySelector('#transition-curtain');
+						return el && window.getComputedStyle(el).pointerEvents === 'none';
+					},
+					{ timeout: 4500 }
+				)
+				.catch(() => {
+					rapidFailures++;
+				});
 
 			const cycleTime = Date.now() - start;
 			console.log(`OK (${cycleTime}ms)`);
@@ -184,4 +194,3 @@ runTransitionTests().catch((err) => {
 	console.error('\nTEST SUITE FAILED:', err);
 	process.exit(1);
 });
-
