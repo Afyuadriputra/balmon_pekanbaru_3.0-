@@ -4,11 +4,7 @@
  */
 
 export type VerificationStatus =
-	| 'verified'
-	| 'source_listed'
-	| 'pending_review'
-	| 'conflict'
-	| 'unverified';
+	'verified' | 'source_listed' | 'pending_review' | 'conflict' | 'unverified';
 
 export type PublicationStatus = 'published' | 'draft' | 'archived';
 
