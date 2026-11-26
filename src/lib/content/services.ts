@@ -5,6 +5,21 @@ import {
 	mapComplaintInfoToLegacy,
 	mapFaqItemToLegacy
 } from '$lib/mappers/services.mapper';
+import type {
+	OfficialServiceCategory,
+	OfficialServiceLink,
+	ServiceItem,
+	ComplaintInfo,
+	ServiceFaqItem
+} from '$lib/types/services';
+
+export type {
+	OfficialServiceCategory,
+	OfficialServiceLink,
+	ServiceItem,
+	ComplaintInfo,
+	ServiceFaqItem
+};
 
 // 01. OFFICIAL REGISTRY — tautan dari Linktree Sarpel
 export const sarpelSource = {
@@ -22,49 +37,6 @@ export const officialServiceUrls = {
 	iarIkrap: 'https://iar-ikrap.postel.go.id/',
 	serena: 'https://serena.postel.go.id/'
 } as const;
-
-export type OfficialServiceCategory =
-	| 'panduan'
-	| 'perizinan'
-	| 'pembayaran'
-	| 'pengaduan'
-	| 'nelayan';
-
-export type OfficialServiceLink = {
-	id: string;
-	title: string;
-	category: OfficialServiceCategory;
-	url: string;
-	sourceUrl: string;
-};
-
-// 02. TYPES — kontrak lama dipertahankan
-export type ServiceItem = {
-	id: string;
-	slug: string;
-	title: string;
-	summary: string;
-	description: string;
-	icon: string;
-	featured: boolean;
-	homeOrder: number;
-	active: boolean;
-	requirements?: readonly string[];
-	steps?: readonly string[];
-	officialUrl?: string;
-};
-
-export type ComplaintInfo = {
-	title: string;
-	eyebrow: string;
-	description: string;
-	actionLabel: string;
-	requiredInformation: readonly string[];
-	steps: readonly { title: string; detail: string }[];
-	channels: { phone: string; email: string; office: string; onlinePortal: string };
-};
-
-export type ServiceFaqItem = { question: string; answer: string };
 
 // 03. REPOSITORY INSTANCES — backed by canonical modular JSON
 export const officialServiceLinks: readonly OfficialServiceLink[] = staticServicesRepository
