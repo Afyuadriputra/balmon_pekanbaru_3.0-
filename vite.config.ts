@@ -42,11 +42,7 @@ export default defineConfig({
 		sveltekit({
 			prerender: {
 				handleHttpError: ({ status, path, referrer, message }) => {
-					if (
-						status === 404 &&
-						referrer === '/' &&
-						placeholderRoutes.has(path)
-					) {
+					if (status === 404 && referrer === '/' && placeholderRoutes.has(path)) {
 						return;
 					}
 
@@ -56,22 +52,20 @@ export default defineConfig({
 
 			compilerOptions: {
 				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules')
-						? undefined
-						: true
+					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
 			adapter: adapter()
 		}),
 
-visualizer({
-	filename: 'bundle-stats.json',
-	template: 'raw-data',
-	gzipSize: true,
-	brotliSize: true,
-	emitFile: true,
-	open: false
-})
+		visualizer({
+			filename: 'bundle-stats.json',
+			template: 'raw-data',
+			gzipSize: true,
+			brotliSize: true,
+			emitFile: true,
+			open: false
+		})
 	],
 
 	test: {
