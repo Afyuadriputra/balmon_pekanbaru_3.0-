@@ -1,63 +1,63 @@
 {
-  "year": 2025,
-  "eyebrow": "Akuntabilitas Kinerja",
-  "title": {
-    "first": "Kinerja Nyata",
-    "second": "untuk Publik."
-  },
-  "description": "Data capaian pengawasan spektrum frekuensi radio, pengukuran kualitas layanan, dan sertifikasi publik berdasarkan LAKIP 2025 Balmon Kelas I Pekanbaru.",
-  "documentId": "lap-lakip-2025",
-  "metrics": [
-    {
-      "id": "monitored-spectrum",
-      "value": "784 ISR",
-      "label": "Spektrum Termonitor (12 Kab/Kota)",
-      "caption": "Termonitor di 12 Kabupaten/Kota",
-      "icon": "radio-tower"
-    },
-    {
-      "id": "inspections",
-      "value": "6.360",
-      "label": "Inspeksi Stasiun Radio & Siaran",
-      "caption": "Inspeksi & pengukuran teknis",
-      "icon": "bar-chart-3"
-    },
-    {
-      "id": "complaint-resolution",
-      "value": "100%",
-      "label": "Penanganan Gangguan Radio (SLA 24 Jam)",
-      "caption": "Tuntas (SLA Respons Cepat 1x24 Jam)",
-      "icon": "triangle-alert"
-    },
-    {
-      "id": "ikm",
-      "value": "3.92 / 4",
-      "label": "Indeks Kepuasan Masyarakat (IKM A)",
-      "caption": "Mutu Pelayanan A (Sangat Baik)",
-      "icon": "file-check-2"
-    },
-    {
-      "id": "ipak",
-      "value": "3.96 / 4.00",
-      "label": "Indeks Integritas (IIPP/IPAK)",
-      "caption": "Bebas Pungli & Anti Percaloan",
-      "highlight": true
-    },
-    {
-      "id": "prima-aksi",
-      "value": "2.534 Site",
-      "label": "Verifikasi Site PrimaAksi",
-      "caption": "Tercapai 100% Validasi Koordinat"
-    }
-  ],
-  "chart": {
-    "eyebrow": "Kesiapan Sarana SMFR",
-    "title": "Ketersediaan Operasional Stasiun Monitor (SLA)",
-    "year": "2025",
-    "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
-    "averageAvailability": "Rata-rata 92% (Target 85%)",
-    "targetAvailability": "85%",
-    "areaPath": "M0 25 C30 25 50 25 63 25 S100 36 127 36 S170 40 190 40 S230 75 254 75 S290 48 318 48 S360 34 382 34 S420 50 445 50 S490 68 509 68 S550 68 572 68 S615 42 700 40 L700 180 L0 180 Z",
-    "linePath": "M0 25 C30 25 50 25 63 25 S100 36 127 36 S170 40 190 40 S230 75 254 75 S290 48 318 48 S360 34 382 34 S420 50 445 50 S490 68 509 68 S550 68 572 68 S615 42 700 40"
-  }
+	"year": 2025,
+	"eyebrow": "Akuntabilitas Kinerja",
+	"title": {
+		"first": "Kinerja Nyata",
+		"second": "untuk Publik."
+	},
+	"description": "Data capaian pengawasan spektrum frekuensi radio, pengukuran kualitas layanan, dan sertifikasi publik berdasarkan LAKIP 2025 Balmon Kelas I Pekanbaru.",
+	"documentId": "lap-lakip-2025",
+	"metrics": [
+		{
+			"id": "monitored-spectrum",
+			"value": "784 ISR",
+			"label": "Spektrum Termonitor (12 Kab/Kota)",
+			"caption": "Termonitor di 12 Kabupaten/Kota",
+			"icon": "radio-tower"
+		},
+		{
+			"id": "inspections",
+			"value": "6.360",
+			"label": "Inspeksi Stasiun Radio & Siaran",
+			"caption": "Inspeksi & pengukuran teknis",
+			"icon": "bar-chart-3"
+		},
+		{
+			"id": "complaint-resolution",
+			"value": "100%",
+			"label": "Penanganan Gangguan Radio (SLA 24 Jam)",
+			"caption": "Tuntas (SLA Respons Cepat 1x24 Jam)",
+			"icon": "triangle-alert"
+		},
+		{
+			"id": "ikm",
+			"value": "3.92 / 4",
+			"label": "Indeks Kepuasan Masyarakat (IKM A)",
+			"caption": "Mutu Pelayanan A (Sangat Baik)",
+			"icon": "file-check-2"
+		},
+		{
+			"id": "ipak",
+			"value": "3.96 / 4.00",
+			"label": "Indeks Integritas (IIPP/IPAK)",
+			"caption": "Bebas Pungli & Anti Percaloan",
+			"highlight": true
+		},
+		{
+			"id": "prima-aksi",
+			"value": "2.534 Site",
+			"label": "Verifikasi Site PrimaAksi",
+			"caption": "Tercapai 100% Validasi Koordinat"
+		}
+	],
+	"chart": {
+		"eyebrow": "Kesiapan Sarana SMFR",
+		"title": "Ketersediaan Operasional Stasiun Monitor (SLA)",
+		"year": "2025",
+		"months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
+		"averageAvailability": "Rata-rata 92% (Target 85%)",
+		"targetAvailability": "85%",
+		"areaPath": "M0 25 C30 25 50 25 63 25 S100 36 127 36 S170 40 190 40 S230 75 254 75 S290 48 318 48 S360 34 382 34 S420 50 445 50 S490 68 509 68 S550 68 572 68 S615 42 700 40 L700 180 L0 180 Z",
+		"linePath": "M0 25 C30 25 50 25 63 25 S100 36 127 36 S170 40 190 40 S230 75 254 75 S290 48 318 48 S360 34 382 34 S420 50 445 50 S490 68 509 68 S550 68 572 68 S615 42 700 40"
+	}
 }
