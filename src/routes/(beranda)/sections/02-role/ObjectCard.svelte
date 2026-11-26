@@ -1,7 +1,7 @@
 <script lang="ts">
 	// 01. DEPENDENCIES & TYPES
 	import type { RoleData } from '../../data/02-role';
-	import MediaPlaceholder from './MediaPlaceholder.svelte';
+	import MediaPlaceholder from '$lib/components/molecules/MediaPlaceholder.svelte';
 
 	interface ObjectCardProps {
 		item: RoleData['monitoredObjects'][number];
