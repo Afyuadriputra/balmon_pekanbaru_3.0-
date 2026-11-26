@@ -1,9 +1,5 @@
-import type {
-	HeroContentDTO,
-	SiteMetaDTO,
-	QuickAccessItemDTO
-} from '$lib/contracts';
-import type { HeroData, QuickAccessItem } from '../../routes/(beranda)/data/01-intro';
+import type { HeroContentDTO, SiteMetaDTO, QuickAccessItemDTO } from '$lib/contracts';
+import type { HeroData, QuickAccessItem } from '$lib/types/site-content';
 import { getLocalAsset } from './asset-registry';
 
 export function mapHeroToLegacy(dto: HeroContentDTO): HeroData {
