@@ -3,9 +3,9 @@ import { isTransitionEligible, PageTransitionController } from './page-transitio
 
 describe('Task 17 — Balmon Spectral Page Transition: Eligibility Policy', () => {
 	it('skips transition when from or to is missing', () => {
-		expect(isTransitionEligible({ from: null, to: { url: new URL('http://localhost/profil') } })).toBe(
-			false
-		);
+		expect(
+			isTransitionEligible({ from: null, to: { url: new URL('http://localhost/profil') } })
+		).toBe(false);
 		expect(isTransitionEligible({ from: { url: new URL('http://localhost/') }, to: null })).toBe(
 			false
 		);
@@ -109,4 +109,3 @@ describe('Task 17 — Balmon Spectral Page Transition: Controller State', () => 
 		expect(controller.isTransitioning).toBe(false);
 	});
 });
-
