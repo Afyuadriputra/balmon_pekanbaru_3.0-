@@ -1,31 +1,31 @@
 {
-  "title": "Pimpinan & Tim Kerja Strategis",
-  "description": "Berdasarkan Keputusan Penataan SOTK Ditjen Infrastruktur Digital, Balmon Pekanbaru dijalankan oleh pejabat definitif dan fungsional ahli:",
-  "leaders": [
-    {
-      "name": "Nikolas, S.T., M.H.",
-      "role": "Kepala Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas I Pekanbaru",
-      "grade": ""
-    },
-    {
-      "name": "Wan Fachrurazi, S.T., M.M.",
-      "role": "Kepala Subbagian Umum",
-      "grade": ""
-    },
-    {
-      "name": "Mulyadi, S.Kom., M.H.",
-      "role": "Ketua Tim Monitoring & Penertiban SFR/APT",
-      "grade": ""
-    },
-    {
-      "name": "Nofriadi, S.Kom., M.Kom.",
-      "role": "Ketua Tim Sarpras Monitoring & Layanan",
-      "grade": ""
-    },
-    {
-      "name": "Hatopan Panjaitan, S.T.",
-      "role": "Ketua Tim Kualitas Layanan Infrastruktur Digital",
-      "grade": ""
-    }
-  ]
+	"title": "Pimpinan & Tim Kerja Strategis",
+	"description": "Berdasarkan Keputusan Penataan SOTK Ditjen Infrastruktur Digital, Balmon Pekanbaru dijalankan oleh pejabat definitif dan fungsional ahli:",
+	"leaders": [
+		{
+			"name": "Nikolas, S.T., M.H.",
+			"role": "Kepala Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas I Pekanbaru",
+			"grade": ""
+		},
+		{
+			"name": "Wan Fachrurazi, S.T., M.M.",
+			"role": "Kepala Subbagian Umum",
+			"grade": ""
+		},
+		{
+			"name": "Mulyadi, S.Kom., M.H.",
+			"role": "Ketua Tim Monitoring & Penertiban SFR/APT",
+			"grade": ""
+		},
+		{
+			"name": "Nofriadi, S.Kom., M.Kom.",
+			"role": "Ketua Tim Sarpras Monitoring & Layanan",
+			"grade": ""
+		},
+		{
+			"name": "Hatopan Panjaitan, S.T.",
+			"role": "Ketua Tim Kualitas Layanan Infrastruktur Digital",
+			"grade": ""
+		}
+	]
 }
