@@ -1,90 +1,24 @@
 {
-  "contacts/office.json": [
-    "contacts",
-    null
-  ],
-  "institution/profile.json": [
-    "institution",
-    "profile"
-  ],
-  "institution/functions.json": [
-    "institution",
-    "functions"
-  ],
-  "institution/organization.json": [
-    "institution",
-    "organization"
-  ],
-  "institution/legal-bases.json": [
-    "institution",
-    "legalBases"
-  ],
-  "services/catalog.json": [
-    "services",
-    "catalog"
-  ],
-  "services/portals.json": [
-    "services",
-    "portals"
-  ],
-  "services/faqs.json": [
-    "services",
-    "faqs"
-  ],
-  "services/complaint.json": [
-    "services",
-    "complaint"
-  ],
-  "public_information/documents.json": [
-    "public-information",
-    "documents"
-  ],
-  "public_information/ppid.json": [
-    "public-information",
-    "ppid"
-  ],
-  "publications/articles.json": [
-    "publications",
-    "articles"
-  ],
-  "publications/education.json": [
-    "publications",
-    "education"
-  ],
-  "publications/featured-video.json": [
-    "publications",
-    "featuredVideo"
-  ],
-  "coverage/districts.json": [
-    "coverage",
-    "districts"
-  ],
-  "coverage/spectrum-applications.json": [
-    "coverage",
-    "spectrumApplications"
-  ],
-  "coverage/summary.json": [
-    "coverage",
-    "summary"
-  ],
-  "performance/metrics-2025.json": [
-    "performance",
-    "metrics"
-  ],
-  "performance/distribution-2025.json": [
-    "performance",
-    "distribution"
-  ],
-  "performance/reports.json": [
-    "performance",
-    "reports"
-  ],
-  "site_content/hero.json": [
-    "site-content",
-    "hero"
-  ],
-  "site_content/homepage.json": [
-    "site-content",
-    "homepage"
-  ]
+	"contacts/office.json": ["contacts", null],
+	"institution/profile.json": ["institution", "profile"],
+	"institution/functions.json": ["institution", "functions"],
+	"institution/organization.json": ["institution", "organization"],
+	"institution/legal-bases.json": ["institution", "legalBases"],
+	"services/catalog.json": ["services", "catalog"],
+	"services/portals.json": ["services", "portals"],
+	"services/faqs.json": ["services", "faqs"],
+	"services/complaint.json": ["services", "complaint"],
+	"public_information/documents.json": ["public-information", "documents"],
+	"public_information/ppid.json": ["public-information", "ppid"],
+	"publications/articles.json": ["publications", "articles"],
+	"publications/education.json": ["publications", "education"],
+	"publications/featured-video.json": ["publications", "featuredVideo"],
+	"coverage/districts.json": ["coverage", "districts"],
+	"coverage/spectrum-applications.json": ["coverage", "spectrumApplications"],
+	"coverage/summary.json": ["coverage", "summary"],
+	"performance/metrics-2025.json": ["performance", "metrics"],
+	"performance/distribution-2025.json": ["performance", "distribution"],
+	"performance/reports.json": ["performance", "reports"],
+	"site_content/hero.json": ["site-content", "hero"],
+	"site_content/homepage.json": ["site-content", "homepage"]
 }
