@@ -1,4 +1,3 @@
-import { animate, inView } from 'motion';
 import { motionConfig, reducedMotionQuery } from '../motion/config';
 
 type StaggerOptions = {
@@ -19,8 +18,7 @@ export function stagger(node: HTMLElement, options: StaggerOptions = {}) {
 	const originals = items.map(
 		({ style }) => [style.opacity, style.transform, style.transition] as const
 	);
-	let animations: ReturnType<typeof animate>[] = [];
-	let stopObserving = () => {};
+	let animations: Array<{ stop: () => void }> = [];
 	let disposed = false;
 
 	const restore = () => {
@@ -32,8 +30,8 @@ export function stagger(node: HTMLElement, options: StaggerOptions = {}) {
 	};
 
 	const revealNow = () => {
+		observer.disconnect();
 		animations.forEach((animation) => animation.stop());
-		stopObserving();
 		restore();
 	};
 	const onPreferenceChange = (event: MediaQueryListEvent) => {
@@ -42,40 +40,47 @@ export function stagger(node: HTMLElement, options: StaggerOptions = {}) {
 	media.addEventListener('change', onPreferenceChange);
 	node.addEventListener('focusin', revealNow);
 
-	items.forEach((item) => {
-		item.style.opacity = '0';
-		item.style.transform = `translateY(${options.distance ?? motionConfig.distance}px)`;
-		item.style.transition = 'none';
-	});
+	const observer = new IntersectionObserver(
+		async ([entry]) => {
+			if (!entry?.isIntersecting) return;
+			observer.disconnect();
+			if (disposed) return;
 
-	stopObserving = inView(
-		node,
-		() => {
-			animations = items.map((item, index) =>
-				animate(
-					item,
-					{ opacity: 1, transform: 'translateY(0px)' },
-					{
-						duration: motionConfig.duration,
-						delay: (options.delay ?? motionConfig.stagger) * index,
-						ease: motionConfig.ease
-					}
-				)
-			);
-			void Promise.all(animations).then(
-				() => {
-					if (!disposed) restore();
-				},
-				() => {}
-			);
+			items.forEach((item) => {
+				item.style.opacity = '0';
+				item.style.transform = `translateY(${options.distance ?? motionConfig.distance}px)`;
+				item.style.transition = 'none';
+			});
+
+			try {
+				const { animate } = await import('motion');
+				if (disposed) return;
+				animations = items.map((item, index) =>
+					animate(
+						item,
+						{ opacity: 1, transform: 'translateY(0px)' },
+						{
+							duration: motionConfig.duration,
+							delay: (options.delay ?? motionConfig.stagger) * index,
+							ease: motionConfig.ease
+						}
+					)
+				);
+				await Promise.all(animations);
+				if (!disposed) restore();
+			} catch {
+				restore();
+			}
 		},
-		{ amount: 0.15 }
+		{ threshold: 0.15, rootMargin: '50px' }
 	);
+
+	observer.observe(node);
 
 	return {
 		destroy() {
 			disposed = true;
-			stopObserving();
+			observer.disconnect();
 			animations.forEach((animation) => animation.stop());
 			media.removeEventListener('change', onPreferenceChange);
 			node.removeEventListener('focusin', revealNow);
