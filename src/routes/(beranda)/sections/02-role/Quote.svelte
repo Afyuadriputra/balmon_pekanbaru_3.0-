@@ -2,7 +2,7 @@
 	// 01. DEPENDENCIES & TYPES
 	import { FileText, ExternalLink } from '@lucide/svelte';
 	import type { RoleData } from '../../data/02-role';
-	import Eyebrow from './Eyebrow.svelte';
+	import Eyebrow from '$lib/components/atoms/Eyebrow.svelte';
 
 	interface QuoteProps {
 		data: RoleData['quote'];
