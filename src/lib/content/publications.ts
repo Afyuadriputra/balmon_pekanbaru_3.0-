@@ -5,41 +5,10 @@ import {
 	mapNewsArticleToLegacy,
 	mapEducationTopicToLegacy
 } from '$lib/mappers/publications.mapper';
+import type { OfficialSource } from '$lib/types/public-information';
+import type { NewsArticle, EducationTopic, NewsArticleWithImage } from '$lib/types/publications';
 
-export type OfficialSource = {
-	label: string;
-	publisher: string;
-	url: string;
-};
-
-export type NewsArticle = {
-	id: string;
-	slug: string;
-	title: string;
-	excerpt: string;
-	content: readonly string[];
-	publishedAt: string;
-	category: string;
-	source: OfficialSource;
-	image?: ImageMedia;
-	video?: VideoMedia;
-	featured: boolean;
-	published: boolean;
-};
-
-export type EducationTopic = {
-	id: string;
-	slug: string;
-	title: string;
-	summary: string;
-	content: readonly string[];
-	icon: string;
-	source: OfficialSource;
-	image?: ImageMedia;
-	video?: VideoMedia;
-};
-
-export type NewsArticleWithImage = NewsArticle & { image: ImageMedia };
+export type { OfficialSource, NewsArticle, EducationTopic, NewsArticleWithImage };
 
 const PLACEHOLDER_16_9 = '/images/placeholders/publication-16x9.svg';
 
