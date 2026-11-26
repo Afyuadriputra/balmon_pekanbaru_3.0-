@@ -17,7 +17,7 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[68px] min-h-svh overflow-hidden bg-[#052F5A] pt-[68px] xl:-mt-[78px] xl:min-h-svh xl:min-h-[720px] xl:pt-[78px]"
+	class="relative isolate -mt-[68px] min-h-svh overflow-hidden bg-[#052F5A] pt-[68px] xl:-mt-[78px] xl:min-h-[720px] xl:min-h-svh xl:pt-[78px]"
 >
 	<!-- Bg -->
 	<picture class="pointer-events-none absolute inset-0 block size-full">
