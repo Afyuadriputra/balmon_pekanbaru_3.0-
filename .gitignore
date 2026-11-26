@@ -1,31 +1,58 @@
+# Dependencies
 node_modules
+.pnpm-store
 
-# Output
+# Build & Framework Output
 .output
 .vercel
 .netlify
 .wrangler
 /.svelte-kit
 /build
+/dist
+bundle-stats.json
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Env
+# Environment & Secrets (keep public templates)
 .env
 .env.*
 !.env.example
 !.env.test
 
-# Vite
+# Vite & TypeScript
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
-# Playwright
-test-results
+*.tsbuildinfo
 
-# Image backups
+# Testing, Coverage & Reports
+test-results/
+playwright-report/
+blob-report/
+coverage/
+.nyc_output/
+lighthouse-*.json
+lighthouse-*.html
+*.report.html
+*.report.json
+
+# Logs & Caches
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+
+# AI & Local Indexing Tooling
+.agents/
+.codex/
+.codegraph/
+.trail/cache/
+
+# Image & Local Backups
 *.orig
-
-.agents
 backup-*
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
