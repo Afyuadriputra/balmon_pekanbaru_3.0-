@@ -1,28 +1,28 @@
 {
-  "province": "Riau",
-  "coverageArea": "12 Kabupaten/Kota (100% Termonitor)",
-  "areaKm2": "89.935,90 km²",
-  "infrastructure": "6 Stasiun Tetap, 2 Transportable (Rumbai, Tenayan, Bengkalis, Dumai, Bagansiapiapi), 1 Mobile DF",
-  "statistics": [
-    {
-      "value": "10",
-      "label": "Kabupaten",
-      "description": "Wilayah administratif kabupaten daratan dan pesisir"
-    },
-    {
-      "value": "2",
-      "label": "Kota",
-      "description": "Pusat aktivitas Kota Pekanbaru dan Kota Dumai"
-    },
-    {
-      "value": "100%",
-      "label": "Capaian Monitoring",
-      "description": "12 Kabupaten/Kota termonitor penuh (Target 80%)"
-    },
-    {
-      "value": "89.936 km²",
-      "label": "Luas Wilayah Kerja",
-      "description": "Meliputi 144 pulau dan pesisir Selat Malaka"
-    }
-  ]
+	"province": "Riau",
+	"coverageArea": "12 Kabupaten/Kota (100% Termonitor)",
+	"areaKm2": "89.935,90 km²",
+	"infrastructure": "6 Stasiun Tetap, 2 Transportable (Rumbai, Tenayan, Bengkalis, Dumai, Bagansiapiapi), 1 Mobile DF",
+	"statistics": [
+		{
+			"value": "10",
+			"label": "Kabupaten",
+			"description": "Wilayah administratif kabupaten daratan dan pesisir"
+		},
+		{
+			"value": "2",
+			"label": "Kota",
+			"description": "Pusat aktivitas Kota Pekanbaru dan Kota Dumai"
+		},
+		{
+			"value": "100%",
+			"label": "Capaian Monitoring",
+			"description": "12 Kabupaten/Kota termonitor penuh (Target 80%)"
+		},
+		{
+			"value": "89.936 km²",
+			"label": "Luas Wilayah Kerja",
+			"description": "Meliputi 144 pulau dan pesisir Selat Malaka"
+		}
+	]
 }
