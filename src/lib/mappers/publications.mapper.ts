@@ -5,7 +5,7 @@ import type {
 	PublicationMediaDTO
 } from '$lib/contracts';
 import type { ImageMedia, VideoMedia } from '$lib/content/media';
-import type { NewsArticle, EducationTopic } from '$lib/content/publications';
+import type { NewsArticle, EducationTopic } from '$lib/types/publications';
 import { getLocalAsset } from './asset-registry';
 
 function mapMedia(dto?: PublicationMediaDTO): ImageMedia | undefined {
