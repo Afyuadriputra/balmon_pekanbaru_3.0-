@@ -1,45 +1,54 @@
-import { featuredSpectrumVideo, getHomepageNews } from '$lib/content/publications';
-import { staticSiteContentRepository } from '$lib/repositories/static/site-content.repository';
-import type { LinkSource } from '$lib/content/media';
-
-const editorial = staticSiteContentRepository.getHomepageEditorialSync();
+import type { LinkSource, VideoMedia } from '$lib/content/media';
+import type { HomepageEditorialDTO } from '$lib/contracts';
+import type { NewsArticle } from '$lib/types/publications';
 
 const formatDate = (date: string) =>
 	new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(
 		new Date(`${date}T00:00:00`)
 	);
 
-const items = getHomepageNews(3).map((article) => ({
-	date: formatDate(article.publishedAt),
-	title: article.title,
-	category: article.category,
-	source: article.source,
-	ratio: '16 : 6',
-	target: { type: 'internal', href: `/publikasi/berita/${article.slug}` } as LinkSource,
-	image: article.image
-}));
+export function buildUpdatesData(params: {
+	editorial: HomepageEditorialDTO;
+	video: VideoMedia & { id: string; eyebrow: string };
+	articles: readonly NewsArticle[];
+}) {
+	const { editorial, video, articles } = params;
 
-export const updates = {
-	organization: {
-		eyebrow: editorial.updatesIntro.eyebrow,
-		title: editorial.updatesIntro.title,
-		description: editorial.updatesIntro.description,
-		action: {
-			label: 'Lihat Struktur Organisasi',
-			target: { type: 'internal', href: '/profil#struktur-organisasi' } as LinkSource
-		}
-	},
+	const items = articles
+		.filter((article) => Boolean(article.image))
+		.slice(0, 3)
+		.map((article) => ({
+			date: formatDate(article.publishedAt),
+			title: article.title,
+			category: article.category,
+			source: article.source,
+			ratio: '16 : 6',
+			target: { type: 'internal', href: `/publikasi/berita/${article.slug}` } as LinkSource,
+			image: article.image!
+		}));
 
-	news: {
-		video: featuredSpectrumVideo,
-		eyebrow: 'Publikasi Resmi',
-		title: 'Berita & Kegiatan',
-		allNews: {
-			label: 'Lihat Semua Berita',
-			target: { type: 'internal', href: '/publikasi/berita' } as LinkSource
+	return {
+		organization: {
+			eyebrow: editorial.updatesIntro.eyebrow,
+			title: editorial.updatesIntro.title,
+			description: editorial.updatesIntro.description,
+			action: {
+				label: 'Lihat Struktur Organisasi',
+				target: { type: 'internal', href: '/profil#struktur-organisasi' } as LinkSource
+			}
 		},
-		items
-	}
-};
 
-export type UpdatesData = typeof updates;
+		news: {
+			video,
+			eyebrow: 'Publikasi Resmi',
+			title: 'Berita & Kegiatan',
+			allNews: {
+				label: 'Lihat Semua Berita',
+				target: { type: 'internal', href: '/publikasi/berita' } as LinkSource
+			},
+			items
+		}
+	};
+}
+
+export type UpdatesData = ReturnType<typeof buildUpdatesData>;
