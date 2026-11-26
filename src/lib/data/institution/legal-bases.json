@@ -1,26 +1,26 @@
 [
-  {
-    "id": "uu-36-1999",
-    "title": "Undang-Undang RI No. 36 Tahun 1999 tentang Telekomunikasi."
-  },
-  {
-    "id": "uu-25-2009",
-    "title": "Undang-Undang RI No. 25 Tahun 2009 tentang Pelayanan Publik."
-  },
-  {
-    "id": "perppu-2-2022",
-    "title": "Peraturan Pemerintah Pengganti Undang-Undang No. 2 Tahun 2022 tentang Cipta Kerja."
-  },
-  {
-    "id": "permen-1-2022",
-    "title": "Peraturan Menteri Kominfo No. 1 Tahun 2022 tentang Organisasi dan Tata Kerja UPT Bidang Monitor SFR."
-  },
-  {
-    "id": "permen-1-2025",
-    "title": "Peraturan Menteri Komunikasi dan Digital No. 1 Tahun 2025 tentang Organisasi & Tata Kerja Komdigi."
-  },
-  {
-    "id": "perdirjen-3-2025",
-    "title": "Peraturan Direktur Jenderal SDPPI No. 3 Tahun 2025 tentang Tata Cara Pembinaan, Pengawasan, dan Sanksi SFR/APT."
-  }
+	{
+		"id": "uu-36-1999",
+		"title": "Undang-Undang RI No. 36 Tahun 1999 tentang Telekomunikasi."
+	},
+	{
+		"id": "uu-25-2009",
+		"title": "Undang-Undang RI No. 25 Tahun 2009 tentang Pelayanan Publik."
+	},
+	{
+		"id": "perppu-2-2022",
+		"title": "Peraturan Pemerintah Pengganti Undang-Undang No. 2 Tahun 2022 tentang Cipta Kerja."
+	},
+	{
+		"id": "permen-1-2022",
+		"title": "Peraturan Menteri Kominfo No. 1 Tahun 2022 tentang Organisasi dan Tata Kerja UPT Bidang Monitor SFR."
+	},
+	{
+		"id": "permen-1-2025",
+		"title": "Peraturan Menteri Komunikasi dan Digital No. 1 Tahun 2025 tentang Organisasi & Tata Kerja Komdigi."
+	},
+	{
+		"id": "perdirjen-3-2025",
+		"title": "Peraturan Direktur Jenderal SDPPI No. 3 Tahun 2025 tentang Tata Cara Pembinaan, Pengawasan, dan Sanksi SFR/APT."
+	}
 ]
