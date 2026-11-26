@@ -39,7 +39,7 @@
 	aria-hidden="true"
 	role="presentation"
 	tabindex="-1"
-	class="curtain-backdrop curtain-dark gpu-accelerated pointer-events-none fixed inset-0 z-[120] flex items-center justify-center opacity-0 invisible"
+	class="curtain-backdrop curtain-dark gpu-accelerated pointer-events-none invisible fixed inset-0 z-[120] flex items-center justify-center opacity-0"
 >
 	<!-- Bilah Ujung Tirai Masuk (Sweep In) -->
 	<div
@@ -142,4 +142,3 @@
 		background: rgba(2, 6, 23, 0.88);
 	}
 </style>
-
