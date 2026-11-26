@@ -92,9 +92,7 @@
 		{/if}
 
 		<!-- ARTICLE BODY -->
-		<div
-			class="editorial-copy mx-auto max-w-[65ch] text-[1rem] text-[#17344A] sm:text-[1.05rem]"
-		>
+		<div class="editorial-copy mx-auto max-w-[65ch] text-[1rem] text-[#17344A] sm:text-[1.05rem]">
 			{#each article.content as paragraph, index (index)}
 				<p>{paragraph}</p>
 			{/each}
