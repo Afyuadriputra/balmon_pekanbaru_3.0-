@@ -6,9 +6,9 @@
 	import '@fontsource-variable/noto-sans';
 	import '../app.css';
 
-	import Navbar from './_shell/Navbar.svelte';
-	import MobileNav from './_shell/MobileNav.svelte';
-	import Footer from './_shell/Footer.svelte';
+	import Navbar from '$lib/components/organisms/shell/Navbar.svelte';
+	import MobileNav from '$lib/components/organisms/shell/MobileNav.svelte';
+	import Footer from '$lib/components/organisms/shell/Footer.svelte';
 	import {
 		accessibilityPreferences,
 		setAccessibilityContext
