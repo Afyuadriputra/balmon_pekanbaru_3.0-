@@ -4,7 +4,7 @@
 	import * as Card from '$lib/components/ui/card/index.js';
 	import type { CoverageData } from '../../data/04-coverage';
 	import RiauMap from './RiauMap.svelte';
-	import StatCard from './StatCard.svelte';
+	import MetricCard from '$lib/components/molecules/MetricCard.svelte';
 	import SpectrumCard from './SpectrumCard.svelte';
 
 	let { data }: { data: CoverageData } = $props();
@@ -50,7 +50,7 @@
 
 			<div class="mt-4 grid grid-cols-2 gap-2">
 				{#each data.workRegion.statistics as stat (stat.label)}
-					<StatCard {stat} />
+					<MetricCard value={stat.value} label={stat.label} description={stat.description} />
 				{/each}
 			</div>
 
@@ -214,7 +214,9 @@
 	</div>
 
 	<!-- 04. OFFICIAL SOURCE -->
-	<div class="relative isolate flex items-start gap-3 rounded-xl border border-[#DCE7EE] bg-white p-4">
+	<div
+		class="relative isolate flex items-start gap-3 rounded-xl border border-[#DCE7EE] bg-white p-4"
+	>
 		<FileText size={20} class="mt-0.5 shrink-0 text-[#006FB4]" aria-hidden="true" />
 		<div class="min-w-0 text-[0.6875rem] leading-[1.6] text-[#526977]">
 			<p>
