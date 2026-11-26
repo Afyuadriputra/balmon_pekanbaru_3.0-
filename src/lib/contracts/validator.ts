@@ -8,20 +8,20 @@ export type SchemaNode = SchemaObject;
 export { validateSchema };
 
 export function assertValidContract<T>(
- data: unknown,
- schema: SchemaNode,
- contextName = 'Contract'
+	data: unknown,
+	schema: SchemaNode,
+	contextName = 'Contract'
 ): asserts data is T {
- const issues = validateSchema(data, schema, contextName);
- if (issues.length === 0) issues.push(...validateCollectionIdentity(data, contextName));
- if (issues.length > 0) {
-  throw new ContractViolationError(
-   `Contract validation failure for ${contextName}: ${issues[0]} (total ${issues.length} issues)`,
-   issues
-  );
- }
+	const issues = validateSchema(data, schema, contextName);
+	if (issues.length === 0) issues.push(...validateCollectionIdentity(data, contextName));
+	if (issues.length > 0) {
+		throw new ContractViolationError(
+			`Contract validation failure for ${contextName}: ${issues[0]} (total ${issues.length} issues)`,
+			issues
+		);
+	}
 }
 
 export function assertStaticContract<T>(data: unknown, file: string): asserts data is T {
- assertValidContract<T>(data, getStaticSchema(file), file);
+	assertValidContract<T>(data, getStaticSchema(file), file);
 }
