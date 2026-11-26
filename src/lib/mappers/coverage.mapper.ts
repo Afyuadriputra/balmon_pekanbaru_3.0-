@@ -4,11 +4,7 @@ import type {
 	CoverageSummaryDTO
 } from '$lib/contracts';
 import type { LinkSource } from '$lib/content/media';
-import type {
-	DistrictCoverage,
-	SpectrumApplication,
-	CoverageData
-} from '../../routes/(beranda)/data/04-coverage';
+import type { DistrictCoverage, SpectrumApplication, CoverageData } from '$lib/types/coverage';
 import { getLocalAsset } from './asset-registry';
 
 const internal = (href: string): LinkSource => ({ type: 'internal', href });
@@ -24,9 +20,7 @@ export function mapDistrictCoverageToLegacy(dto: DistrictCoverageDTO): DistrictC
 	};
 }
 
-export function mapSpectrumApplicationToLegacy(
-	dto: SpectrumApplicationDTO
-): SpectrumApplication {
+export function mapSpectrumApplicationToLegacy(dto: SpectrumApplicationDTO): SpectrumApplication {
 	return {
 		id: dto.id,
 		label: dto.label,
