@@ -86,25 +86,29 @@ if (syntaxPassed) {
 // Schema validation is separate from fixed Task 11 baseline parity counts.
 let schemaPassed = true;
 for (const file of expectedJsonFiles) {
- const issues = validateStaticData(loadedData[file], file);
- if (issues.length) {
-  schemaPassed = false;
-  issues.forEach(issue => fail('T13-SCHEMA', issue));
- }
- for (const warning of getContentWarnings(loadedData[file], file)) {
-  results.warnings.push(warning);
-  console.warn(`[WARNING] ${warning}`);
- }
+	const issues = validateStaticData(loadedData[file], file);
+	if (issues.length) {
+		schemaPassed = false;
+		issues.forEach((issue) => fail('T13-SCHEMA', issue));
+	}
+	for (const warning of getContentWarnings(loadedData[file], file)) {
+		results.warnings.push(warning);
+		console.warn(`[WARNING] ${warning}`);
+	}
 }
 if (Object.keys(staticContracts).length !== expectedJsonFiles.length) {
- schemaPassed = false;
- fail('T13-SCHEMA', 'Static contract mapping coverage differs from canonical file inventory');
+	schemaPassed = false;
+	fail('T13-SCHEMA', 'Static contract mapping coverage differs from canonical file inventory');
 }
-if (schemaPassed) pass('T13-SCHEMA', `Validated ${expectedJsonFiles.length}/22 canonical files against exact schemas/subschemas using Ajv 2020-12`);
+if (schemaPassed)
+	pass(
+		'T13-SCHEMA',
+		`Validated ${expectedJsonFiles.length}/22 canonical files against exact schemas/subschemas using Ajv 2020-12`
+	);
 for (const issue of validateStaticReferences(loadedData)) fail('T13-REFERENCE', issue);
 
 if (process.argv.includes('--schema-only')) {
- process.exit(results.errors.length ? 1 : 0);
+	process.exit(results.errors.length ? 1 : 0);
 }
 
 // -------------------------------------------------------------
@@ -139,7 +143,11 @@ if (loadedData['services/portals.json']) {
 }
 
 if (loadedData['public_information/documents.json']) {
-	checkUniqueness(loadedData['public_information/documents.json'], 'id', 'public_information/documents (id)');
+	checkUniqueness(
+		loadedData['public_information/documents.json'],
+		'id',
+		'public_information/documents (id)'
+	);
 }
 
 if (loadedData['publications/articles.json']) {
@@ -149,7 +157,11 @@ if (loadedData['publications/articles.json']) {
 
 if (loadedData['publications/education.json']) {
 	checkUniqueness(loadedData['publications/education.json'], 'id', 'publications/education (id)');
-	checkUniqueness(loadedData['publications/education.json'], 'slug', 'publications/education (slug)');
+	checkUniqueness(
+		loadedData['publications/education.json'],
+		'slug',
+		'publications/education (slug)'
+	);
 }
 
 if (loadedData['coverage/districts.json']) {
@@ -157,7 +169,11 @@ if (loadedData['coverage/districts.json']) {
 }
 
 if (loadedData['coverage/spectrum-applications.json']) {
-	checkUniqueness(loadedData['coverage/spectrum-applications.json'], 'id', 'coverage/spectrum-applications (id)');
+	checkUniqueness(
+		loadedData['coverage/spectrum-applications.json'],
+		'id',
+		'coverage/spectrum-applications (id)'
+	);
 }
 
 if (identityPassed) {
@@ -182,9 +198,7 @@ if (loadedData['publications/education.json']) {
 }
 
 // Verify document reference in performance
-const docIds = new Set(
-	loadedData['public_information/documents.json']?.map((d) => d.id) || []
-);
+const docIds = new Set(loadedData['public_information/documents.json']?.map((d) => d.id) || []);
 const perfDocId = loadedData['performance/metrics-2025.json']?.documentId;
 if (perfDocId && !docIds.has(perfDocId)) {
 	referencePassed = false;
