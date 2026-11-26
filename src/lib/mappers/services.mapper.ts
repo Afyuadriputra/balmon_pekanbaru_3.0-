@@ -1,15 +1,10 @@
-import type {
-	ServiceItemDTO,
-	PortalItemDTO,
-	FaqItemDTO,
-	ComplaintInfoDTO
-} from '$lib/contracts';
+import type { ServiceItemDTO, PortalItemDTO, FaqItemDTO, ComplaintInfoDTO } from '$lib/contracts';
 import type {
 	ServiceItem,
 	OfficialServiceLink,
 	ComplaintInfo,
 	ServiceFaqItem
-} from '$lib/content/services';
+} from '$lib/types/services';
 
 export function mapPortalItemToLegacy(dto: PortalItemDTO): OfficialServiceLink {
 	return {
