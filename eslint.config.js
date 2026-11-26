@@ -34,6 +34,23 @@ export default defineConfig(
 		}
 	},
 	{
+		files: ['src/lib/**/*.{ts,js,svelte}'],
+		rules: {
+			'no-restricted-imports': [
+				'error',
+				{
+					patterns: [
+						{
+							group: ['**/routes/**', '$app/stores'],
+							message:
+								'src/lib/** must not import from src/routes/** (reverse dependency forbidden).'
+						}
+					]
+				}
+			]
+		}
+	},
+	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
 		rules: {
