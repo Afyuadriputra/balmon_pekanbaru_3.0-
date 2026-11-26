@@ -3,11 +3,7 @@
  */
 
 export type ServicePortalCategory =
-	| 'panduan'
-	| 'perizinan'
-	| 'pembayaran'
-	| 'pengaduan'
-	| 'nelayan';
+	'panduan' | 'perizinan' | 'pembayaran' | 'pengaduan' | 'nelayan';
 
 export interface PortalItemDTO {
 	readonly id: string;
