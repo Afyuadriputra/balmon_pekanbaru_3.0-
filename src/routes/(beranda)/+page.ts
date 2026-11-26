@@ -1,11 +1,19 @@
 import type { PageLoad } from './$types';
 import type { LinkSource } from '$lib/content/media';
+import type { QuickAccessItem } from '$lib/types/site-content';
 import {
 	getContactsRepository,
+	getCoverageRepository,
+	getInstitutionRepository,
+	getPerformanceRepository,
+	getPublicInformationRepository,
 	getPublicationsRepository,
+	getServicesRepository,
 	getSiteContentRepository
 } from '$lib/repositories';
 import { mapOfficeContactToLegacy } from '$lib/mappers/contacts.mapper';
+import { mapCoverageToLegacy } from '$lib/mappers/coverage.mapper';
+import { mapPerformanceToLegacy } from '$lib/mappers/performance.mapper';
 import { mapNewsArticleToLegacy, mapFeaturedVideoToLegacy } from '$lib/mappers/publications.mapper';
 import {
 	mapHeroToLegacy,
@@ -13,122 +21,125 @@ import {
 	mapSiteMetaToLegacy
 } from '$lib/mappers/site-content.mapper';
 
-import {
-	hero as staticHero,
-	homeMeta as staticHomeMeta,
-	quickAccess as staticQuickAccess,
-	type QuickAccessItem
-} from './data/01-intro';
-import { role } from './data/02-role';
-import { services } from './data/03-services';
-import { coverage } from './data/04-coverage';
-import { performance } from './data/05-performance';
-import { updates as baseUpdates } from './data/06-updates';
-import { connect as baseConnect, type ConnectData } from './data/07-connect';
+import { buildRoleData } from './data/02-role';
+import { buildServicesData } from './data/03-services';
+import { buildUpdatesData } from './data/06-updates';
+import { buildConnectData } from './data/07-connect';
 
 export const prerender = true;
 
+const internal = (href: string): LinkSource => ({ type: 'internal', href });
 const external = (href: string): LinkSource => ({ type: 'external', href });
-
-const formatDate = (date: string) =>
-	new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(
-		new Date(`${date}T00:00:00`)
-	);
 
 export const load: PageLoad = async ({ fetch }) => {
 	const contactsRepo = getContactsRepository({ fetch });
+	const coverageRepo = getCoverageRepository({ fetch });
+	const institutionRepo = getInstitutionRepository({ fetch });
+	const performanceRepo = getPerformanceRepository({ fetch });
+	const publicInfoRepo = getPublicInformationRepository({ fetch });
 	const publicationsRepo = getPublicationsRepository({ fetch });
+	const servicesRepo = getServicesRepository({ fetch });
 	const siteContentRepo = getSiteContentRepository({ fetch });
 
-	const [officeContactDto, articleDtos, featuredVideoDto, heroDto, editorialDto] =
-		await Promise.all([
-			contactsRepo.getOfficeContact(),
-			publicationsRepo.getArticles(3),
-			publicationsRepo.getFeaturedVideo(),
-			siteContentRepo.getHero(),
-			siteContentRepo.getHomepageEditorial()
-		]);
+	const [
+		officeContactDto,
+		coverageSummaryDto,
+		districtDtos,
+		spectrumAppDtos,
+		profileDto,
+		functionsListDto,
+		metricsDto,
+		distributionDto,
+		lakipDoc,
+		ppidDto,
+		articleDtos,
+		featuredVideoDto,
+		portalDtos,
+		heroDto,
+		editorialDto
+	] = await Promise.all([
+		contactsRepo.getOfficeContact(),
+		coverageRepo.getSummary(),
+		coverageRepo.getDistricts(),
+		coverageRepo.getSpectrumApplications(),
+		institutionRepo.getProfile(),
+		institutionRepo.getFunctions(),
+		performanceRepo.getMetrics(2025),
+		performanceRepo.getDistribution(2025),
+		publicInfoRepo.getDocumentById('lap-lakip-2025'),
+		publicInfoRepo.getPpidInfo(),
+		publicationsRepo.getArticles(3),
+		publicationsRepo.getFeaturedVideo(),
+		servicesRepo.getPortals(),
+		siteContentRepo.getHero(),
+		siteContentRepo.getHomepageEditorial()
+	]);
 
-	// 1. Dynamic Contact Resolution (Pilot A)
 	const contactData = mapOfficeContactToLegacy(officeContactDto);
-	const address = `${contactData.address.text} ${contactData.address.postalCode}`;
 
-	const connect: ConnectData = {
-		...baseConnect,
-		contact: {
-			coordinates: {
-				latitude: contactData.map.latitude,
-				longitude: contactData.map.longitude
-			},
-			googleMapsTarget: external(contactData.map.googleMapsTarget),
-			googleMapsEmbedUrl: contactData.map.googleMapsEmbedUrl,
-			mapTitle: baseConnect.contact.mapTitle,
-			mapAction: baseConnect.contact.mapAction,
-			mapBadge: baseConnect.contact.mapBadge,
-			openMapLabel: baseConnect.contact.openMapLabel,
-			address: {
-				eyebrow: 'Alamat Kantor',
-				text: address,
-				directions: 'Petunjuk Lokasi',
-				ariaLabel: 'Buka lokasi Balmon Pekanbaru di Google Maps'
-			},
-			actions: baseConnect.contact.actions,
-			contactHeading: baseConnect.contact.contactHeading,
-			phone: { ...contactData.phone },
-			email: { ...contactData.email },
-			whatsapp: {
-				label: contactData.whatsapp.label,
-				target: external(contactData.whatsapp.href)
-			},
-			instagram: {
-				label: contactData.socials.instagram.label,
-				target: external(contactData.socials.instagram.url)
-			},
-			hours: {
-				days: contactData.serviceHours.days,
-				time: contactData.serviceHours.time
-			}
+	const meta = mapSiteMetaToLegacy(editorialDto.meta);
+	const hero = mapHeroToLegacy(heroDto);
+	const quickAccess = editorialDto.quickAccess.map(
+		mapQuickAccessItemToLegacy
+	) as readonly QuickAccessItem[];
+
+	const role = buildRoleData({
+		profile: profileDto,
+		functionsList: functionsListDto,
+		lakipDoc
+	});
+
+	const services = buildServicesData({
+		editorial: editorialDto,
+		contact: officeContactDto,
+		portals: portalDtos,
+		lakipDoc
+	});
+
+	const coverage = mapCoverageToLegacy({
+		summary: coverageSummaryDto,
+		districts: districtDtos,
+		spectrumApplications: spectrumAppDtos,
+		dataSource: {
+			documentName:
+				lakipDoc?.title ??
+				'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025',
+			publisher:
+				lakipDoc?.source.publisher ??
+				'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital RI',
+			url:
+				lakipDoc?.source.url ??
+				'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
+			year: 2025
 		}
-	};
+	});
 
-	// 2. Dynamic Publications Resolution (Pilot B)
-	const video = mapFeaturedVideoToLegacy(featuredVideoDto);
-	const mappedArticles = articleDtos.map(mapNewsArticleToLegacy);
-	const newsItems = mappedArticles
-		.filter((article) => Boolean(article.image))
-		.slice(0, 3)
-		.map((article) => ({
-			date: formatDate(article.publishedAt),
-			title: article.title,
-			category: article.category,
-			source: article.source,
-			ratio: '16 : 6',
-			target: { type: 'internal', href: `/publikasi/berita/${article.slug}` } as LinkSource,
-			image: article.image!
-		}));
+	const lakipTarget = lakipDoc
+		? external(lakipDoc.source.url)
+		: internal('/informasi-publik?kategori=laporan');
+	const ppidTarget = external(ppidDto.source.url);
 
-	const updates = {
-		...baseUpdates,
-		news: {
-			...baseUpdates.news,
-			video,
-			items: newsItems
-		}
-	};
+	const performance = mapPerformanceToLegacy({
+		metricsDto,
+		distributionDto,
+		lakipTarget,
+		ppidTarget
+	});
 
-	// 3. Dynamic Site Content (Hero & Quick Access)
-	const hero = heroDto ? mapHeroToLegacy(heroDto) : staticHero;
-	const meta = editorialDto ? mapSiteMetaToLegacy(editorialDto.meta) : staticHomeMeta;
-	const quickAccess = editorialDto?.quickAccess
-		? (editorialDto.quickAccess.map(mapQuickAccessItemToLegacy) as readonly QuickAccessItem[])
-		: staticQuickAccess;
+	const updates = buildUpdatesData({
+		editorial: editorialDto,
+		video: mapFeaturedVideoToLegacy(featuredVideoDto),
+		articles: articleDtos.map(mapNewsArticleToLegacy)
+	});
+
+	const connect = buildConnectData({
+		editorial: editorialDto,
+		contactData
+	});
 
 	return {
 		meta,
-		intro: {
-			hero,
-			quickAccess
-		},
+		intro: { hero, quickAccess },
 		role,
 		services,
 		coverage,
