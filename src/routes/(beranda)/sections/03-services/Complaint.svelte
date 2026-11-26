@@ -3,7 +3,7 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Card from '$lib/components/ui/card/index.js';
 	import type { ServicesData } from '../../data/03-services';
-	import ServiceMedia from './ServiceMedia.svelte';
+	import MediaFrame from '$lib/components/molecules/MediaFrame.svelte';
 
 	let { data }: { data: ServicesData['complaint'] } = $props();
 </script>
@@ -11,7 +11,7 @@
 <Card.Root
 	class="group relative isolate overflow-hidden rounded-2xl border-0 bg-[#102F46] py-0 shadow-none"
 >
-	<ServiceMedia image={data.image} ratio={data.ratio} label={data.label} fill />
+	<MediaFrame image={data.image} ratio={data.ratio} label={data.label} fill />
 	<div
 		class="absolute inset-0 bg-linear-to-r from-[#061F36]/95 via-[#092E4B]/85 to-[#092E4B]/35"
 		aria-hidden="true"
@@ -26,7 +26,8 @@
 					<Headphones size={17} aria-hidden="true" />
 					{data.eyebrow}
 				</p>
-				<span class="rounded-full bg-[#FFF0BD] px-3 py-1 text-[0.625rem] font-semibold text-[#76540E]"
+				<span
+					class="rounded-full bg-[#FFF0BD] px-3 py-1 text-[0.625rem] font-semibold text-[#76540E]"
 					>{data.badge}</span
 				>
 			</div>
