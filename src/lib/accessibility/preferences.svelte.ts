@@ -152,9 +152,7 @@ export class AccessibilityPreferencesState {
 			if (!raw) return null;
 
 			const parsed = JSON.parse(raw) as Record<string, unknown>;
-			const textSize = isValidTextSizeLevel(parsed.textSize)
-				? parsed.textSize
-				: DEFAULT_TEXT_SIZE;
+			const textSize = isValidTextSizeLevel(parsed.textSize) ? parsed.textSize : DEFAULT_TEXT_SIZE;
 			const highContrast = typeof parsed.highContrast === 'boolean' ? parsed.highContrast : false;
 
 			return { textSize, highContrast };
@@ -198,12 +196,15 @@ export class AccessibilityPreferencesState {
 // Global singleton instance for easy cross-component access
 export const accessibilityPreferences = new AccessibilityPreferencesState();
 
-export function setAccessibilityContext(state: AccessibilityPreferencesState = accessibilityPreferences): AccessibilityPreferencesState {
+export function setAccessibilityContext(
+	state: AccessibilityPreferencesState = accessibilityPreferences
+): AccessibilityPreferencesState {
 	setContext(ACCESSIBILITY_CONTEXT_KEY, state);
 	return state;
 }
 
 export function getAccessibilityContext(): AccessibilityPreferencesState {
-	return getContext<AccessibilityPreferencesState>(ACCESSIBILITY_CONTEXT_KEY) ?? accessibilityPreferences;
+	return (
+		getContext<AccessibilityPreferencesState>(ACCESSIBILITY_CONTEXT_KEY) ?? accessibilityPreferences
+	);
 }
-
