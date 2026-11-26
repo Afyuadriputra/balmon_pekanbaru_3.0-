@@ -24,14 +24,23 @@ for (const width of [320, 375, 390, 768, 1024, 1440]) {
 			}));
 			expect(metrics.scroll).toBeLessThanOrEqual(metrics.width + 1);
 			expect(metrics.right).toBeLessThanOrEqual(metrics.viewport + 1);
-			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-			await page.screenshot({ path: `docs/architecture/task13-evidence/after-${route.replaceAll('/', '_')}-${width}.png`, fullPage: true });
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+				width
+			);
+			await page.screenshot({
+				path: `docs/architecture/task13-evidence/after-${route.replaceAll('/', '_')}-${width}.png`,
+				fullPage: true
+			});
 			const link = page.locator('.internal-page a').first();
 			await link.focus();
 			await expect(link).toBeFocused();
-			expect(await link.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe('none');
+			expect(await link.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe(
+				'none'
+			);
 			await page.keyboard.press('Tab');
-			expect(await page.evaluate(() => document.activeElement?.tagName)).toMatch(/A|BUTTON|SUMMARY|INPUT/);
+			expect(await page.evaluate(() => document.activeElement?.tagName)).toMatch(
+				/A|BUTTON|SUMMARY|INPUT/
+			);
 		});
 	}
 }
