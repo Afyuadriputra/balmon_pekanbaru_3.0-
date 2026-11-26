@@ -2,12 +2,12 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
 const ajv = new Ajv2020({
- allErrors: true,
- strict: true,
- strictRequired: false,
- coerceTypes: false,
- useDefaults: false,
- removeAdditional: false
+	allErrors: true,
+	strict: true,
+	strictRequired: false,
+	coerceTypes: false,
+	useDefaults: false,
+	removeAdditional: false
 });
 addFormats(ajv);
 
@@ -22,13 +22,14 @@ const compiled = new WeakMap();
  * @returns {string[]}
  */
 export function validateSchema(data, schema, path = 'root') {
- let validate = compiled.get(schema);
- if (!validate) {
-  validate = ajv.compile(schema);
-  compiled.set(schema, validate);
- }
- if (validate(data)) return [];
- return (validate.errors ?? []).map(error =>
-  `${path}${error.instancePath}: ${error.message} (${error.keyword}; ${JSON.stringify(error.params)})`
- );
+	let validate = compiled.get(schema);
+	if (!validate) {
+		validate = ajv.compile(schema);
+		compiled.set(schema, validate);
+	}
+	if (validate(data)) return [];
+	return (validate.errors ?? []).map(
+		(error) =>
+			`${path}${error.instancePath}: ${error.message} (${error.keyword}; ${JSON.stringify(error.params)})`
+	);
 }
