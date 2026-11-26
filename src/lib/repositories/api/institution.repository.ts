@@ -26,8 +26,16 @@ export class ApiInstitutionRepository implements InstitutionReader {
 
 	async getProfile(): Promise<InstitutionProfileDTO> {
 		const data = await this.client.get<unknown>('/institution');
-		assertValidContract<LegacyInstitutionProfile>(data, { anyOf: [profileSchema, institutionSchema.$defs.legacyProfile] }, 'Institution profile response');
-		const profile = { ...data, eyebrow: data.eyebrow ?? 'Profil', quote: data.quote ? { ...data.quote, eyebrow: data.quote.eyebrow ?? '' } : undefined };
+		assertValidContract<LegacyInstitutionProfile>(
+			data,
+			{ anyOf: [profileSchema, institutionSchema.$defs.legacyProfile] },
+			'Institution profile response'
+		);
+		const profile = {
+			...data,
+			eyebrow: data.eyebrow ?? 'Profil',
+			quote: data.quote ? { ...data.quote, eyebrow: data.quote.eyebrow ?? '' } : undefined
+		};
 		assertValidContract<InstitutionProfileDTO>(profile, profileSchema, 'InstitutionProfileDTO');
 		return profile;
 	}
@@ -35,7 +43,11 @@ export class ApiInstitutionRepository implements InstitutionReader {
 	async getFunctions(): Promise<readonly OperationalFunctionDTO[]> {
 		const data = await this.client.get<readonly OperationalFunctionDTO[]>('/institution/functions');
 
-		assertValidContract<readonly OperationalFunctionDTO[]>(data, institutionSchema.properties.functions, 'OperationalFunctionDTO[]');
+		assertValidContract<readonly OperationalFunctionDTO[]>(
+			data,
+			institutionSchema.properties.functions,
+			'OperationalFunctionDTO[]'
+		);
 
 		return data;
 	}
@@ -43,19 +55,29 @@ export class ApiInstitutionRepository implements InstitutionReader {
 	async getLeaders(): Promise<readonly OrganizationLeaderDTO[]> {
 		const data = await this.client.get<readonly OrganizationLeaderDTO[]>('/institution/leaders');
 
-		assertValidContract<readonly OrganizationLeaderDTO[]>(data, institutionSchema.properties.organization.properties.leaders, 'OrganizationLeaderDTO[]');
+		assertValidContract<readonly OrganizationLeaderDTO[]>(
+			data,
+			institutionSchema.properties.organization.properties.leaders,
+			'OrganizationLeaderDTO[]'
+		);
 
 		return data;
 	}
 
 	async getLegalBases(): Promise<readonly LegalBasisDTO[]> {
 		const data = await this.client.get<unknown>('/institution/legal-bases');
-		assertValidContract<readonly LegalBasisDTO[]>(data, institutionSchema.properties.legalBases, 'LegalBasisDTO[]');
+		assertValidContract<readonly LegalBasisDTO[]>(
+			data,
+			institutionSchema.properties.legalBases,
+			'LegalBasisDTO[]'
+		);
 		return data;
 	}
 }
 
 type LegacyInstitutionProfile = Omit<InstitutionProfileDTO, 'eyebrow' | 'quote'> & {
- readonly eyebrow?: string;
- readonly quote?: Omit<NonNullable<InstitutionProfileDTO['quote']>, 'eyebrow'> & { readonly eyebrow?: string };
+	readonly eyebrow?: string;
+	readonly quote?: Omit<NonNullable<InstitutionProfileDTO['quote']>, 'eyebrow'> & {
+		readonly eyebrow?: string;
+	};
 };
