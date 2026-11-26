@@ -1,5 +1,5 @@
 import type { PublicDocumentDTO, PpidInfoDTO } from '$lib/contracts';
-import type { PublicDocument, PpidInfo } from '$lib/content/public-info';
+import type { PublicDocument, PpidInfo } from '$lib/types/public-information';
 
 export function mapPublicDocumentToLegacy(dto: PublicDocumentDTO): PublicDocument {
 	return {
