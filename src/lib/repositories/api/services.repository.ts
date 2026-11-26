@@ -31,7 +31,11 @@ export class ApiServicesRepository implements ServicesReader {
 			params: { featured }
 		});
 
-		assertValidContract<readonly ServiceItemDTO[]>(data, servicesSchema.properties.catalog, 'ServiceItemDTO[]');
+		assertValidContract<readonly ServiceItemDTO[]>(
+			data,
+			servicesSchema.properties.catalog,
+			'ServiceItemDTO[]'
+		);
 
 		return data;
 	}
@@ -54,7 +58,11 @@ export class ApiServicesRepository implements ServicesReader {
 			params: { category }
 		});
 
-		assertValidContract<readonly PortalItemDTO[]>(data, servicesSchema.properties.portals, 'PortalItemDTO[]');
+		assertValidContract<readonly PortalItemDTO[]>(
+			data,
+			servicesSchema.properties.portals,
+			'PortalItemDTO[]'
+		);
 
 		return data;
 	}
@@ -62,7 +70,11 @@ export class ApiServicesRepository implements ServicesReader {
 	async getFaqs(): Promise<readonly FaqItemDTO[]> {
 		const data = await this.client.get<readonly FaqItemDTO[]>('/faqs');
 
-		assertValidContract<readonly FaqItemDTO[]>(data, servicesSchema.properties.faqs, 'FaqItemDTO[]');
+		assertValidContract<readonly FaqItemDTO[]>(
+			data,
+			servicesSchema.properties.faqs,
+			'FaqItemDTO[]'
+		);
 
 		return data;
 	}
