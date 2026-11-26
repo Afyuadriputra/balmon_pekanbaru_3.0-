@@ -2,57 +2,15 @@ import { staticInstitutionRepository } from '$lib/repositories/static/institutio
 import { staticCoverageRepository } from '$lib/repositories/static/coverage.repository';
 import { staticPublicInformationRepository } from '$lib/repositories/static/public-information.repository';
 import { mapInstitutionProfileToLegacy } from '$lib/mappers/institution.mapper';
+import type {
+	DataSource,
+	OrganizationLeader,
+	PublicMetric,
+	OperationalFunction,
+	ProfileData
+} from '$lib/types/institution';
 
-export type DataSource = {
-	title: string;
-	documentName: string;
-	url: string;
-	year: number;
-	publisher: string;
-};
-
-export type OrganizationLeader = {
-	name: string;
-	role: string;
-	grade: string;
-};
-
-export type PublicMetric = {
-	label: string;
-	value: string;
-	caption: string;
-	highlight?: boolean;
-};
-
-export type OperationalFunction = {
-	code: string;
-	title: string;
-	description: string;
-};
-
-export type ProfileData = {
-	eyebrow: string;
-	name: string;
-	parentAgency: string;
-	about: string;
-	vision: string;
-	missions: readonly string[];
-	dataSource: DataSource;
-	territory: {
-		province: string;
-		coverage: string;
-		areaKm2: string;
-		infrastructure: string;
-	};
-	metrics: readonly PublicMetric[];
-	functions: readonly OperationalFunction[];
-	legalBasis: readonly string[];
-	organization: {
-		title: string;
-		description: string;
-		leaders: readonly OrganizationLeader[];
-	};
-};
+export type { DataSource, OrganizationLeader, PublicMetric, OperationalFunction, ProfileData };
 
 const lakipDoc = staticPublicInformationRepository.getDocumentByIdSync('lap-lakip-2025');
 const coverageSummary = staticCoverageRepository.getSummarySync();
@@ -66,9 +24,13 @@ export const profileData: ProfileData = mapInstitutionProfileToLegacy({
 	dataSource: {
 		title: 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru',
 		documentName: lakipDoc?.title ?? 'LAKIP Balai Monitor Kelas I Pekanbaru 2025',
-		url: lakipDoc?.source.url ?? 'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
+		url:
+			lakipDoc?.source.url ??
+			'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
 		year: 2025,
-		publisher: lakipDoc?.source.publisher ?? 'Ditjen Infrastruktur Digital, Kementerian Komunikasi dan Digital RI'
+		publisher:
+			lakipDoc?.source.publisher ??
+			'Ditjen Infrastruktur Digital, Kementerian Komunikasi dan Digital RI'
 	},
 	territory: {
 		province: coverageSummary.province,
