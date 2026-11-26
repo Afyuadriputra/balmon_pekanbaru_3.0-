@@ -1,5 +1,5 @@
 import type { OfficeContactDTO } from '$lib/contracts';
-import type { ContactData } from '$lib/content/contact';
+import type { ContactData } from '$lib/types/contacts';
 
 export function mapOfficeContactToLegacy(dto: OfficeContactDTO): ContactData {
 	return {
