@@ -1,174 +1,145 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://balmonpekanbaru.postel.go.id/schemas/public-information.schema.json",
-  "title": "PublicInformationDomainSchema",
-  "type": "object",
-  "required": [
-    "version"
-  ],
-  "properties": {
-    "version": {
-      "type": "string"
-    },
-    "documents": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "id",
-          "title",
-          "category",
-          "year",
-          "description",
-          "source"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "minLength": 1
-          },
-          "title": {
-            "type": "string"
-          },
-          "category": {
-            "type": "string",
-            "enum": [
-              "regulasi",
-              "layanan",
-              "laporan"
-            ]
-          },
-          "year": {
-            "type": "string"
-          },
-          "number": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "source": {
-            "type": "object",
-            "required": [
-              "label",
-              "publisher",
-              "url"
-            ],
-            "properties": {
-              "label": {
-                "type": "string"
-              },
-              "publisher": {
-                "type": "string"
-              },
-              "url": {
-                "type": "string",
-                "format": "uri",
-                "pattern": "^https?://[^\\s]+$"
-              }
-            }
-          },
-          "fileUrl": {
-            "type": "string",
-            "pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
-          }
-        }
-      }
-    },
-    "ppid": {
-      "type": "object",
-      "required": [
-        "eyebrow",
-        "title",
-        "description",
-        "legalBasis",
-        "procedures",
-        "rights",
-        "contact",
-        "source"
-      ],
-      "properties": {
-        "eyebrow": {
-          "type": "string"
-        },
-        "title": {
-          "type": "string"
-        },
-        "description": {
-          "type": "string"
-        },
-        "legalBasis": {
-          "type": "string"
-        },
-        "procedures": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": [
-              "step",
-              "detail"
-            ],
-            "properties": {
-              "step": {
-                "type": "string"
-              },
-              "detail": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        "rights": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "contact": {
-          "type": "object",
-          "required": [
-            "officer",
-            "email",
-            "phone",
-            "deskLocation"
-          ],
-          "properties": {
-            "officer": {
-              "type": "string"
-            },
-            "email": {
-              "type": "string"
-            },
-            "phone": {
-              "type": "string"
-            },
-            "deskLocation": {
-              "type": "string"
-            }
-          }
-        },
-        "source": {
-          "type": "object",
-          "required": [
-            "label",
-            "publisher",
-            "url"
-          ],
-          "properties": {
-            "label": {
-              "type": "string"
-            },
-            "publisher": {
-              "type": "string"
-            },
-            "url": {
-              "type": "string",
-              "format": "uri",
-              "pattern": "^https?://[^\\s]+$"
-            }
-          }
-        }
-      }
-    }
-  }
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://balmonpekanbaru.postel.go.id/schemas/public-information.schema.json",
+	"title": "PublicInformationDomainSchema",
+	"type": "object",
+	"required": ["version"],
+	"properties": {
+		"version": {
+			"type": "string"
+		},
+		"documents": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"required": ["id", "title", "category", "year", "description", "source"],
+				"properties": {
+					"id": {
+						"type": "string",
+						"minLength": 1
+					},
+					"title": {
+						"type": "string"
+					},
+					"category": {
+						"type": "string",
+						"enum": ["regulasi", "layanan", "laporan"]
+					},
+					"year": {
+						"type": "string"
+					},
+					"number": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string"
+					},
+					"source": {
+						"type": "object",
+						"required": ["label", "publisher", "url"],
+						"properties": {
+							"label": {
+								"type": "string"
+							},
+							"publisher": {
+								"type": "string"
+							},
+							"url": {
+								"type": "string",
+								"format": "uri",
+								"pattern": "^https?://[^\\s]+$"
+							}
+						}
+					},
+					"fileUrl": {
+						"type": "string",
+						"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*|#[^\\s]*)$"
+					}
+				}
+			}
+		},
+		"ppid": {
+			"type": "object",
+			"required": [
+				"eyebrow",
+				"title",
+				"description",
+				"legalBasis",
+				"procedures",
+				"rights",
+				"contact",
+				"source"
+			],
+			"properties": {
+				"eyebrow": {
+					"type": "string"
+				},
+				"title": {
+					"type": "string"
+				},
+				"description": {
+					"type": "string"
+				},
+				"legalBasis": {
+					"type": "string"
+				},
+				"procedures": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": ["step", "detail"],
+						"properties": {
+							"step": {
+								"type": "string"
+							},
+							"detail": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"rights": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"contact": {
+					"type": "object",
+					"required": ["officer", "email", "phone", "deskLocation"],
+					"properties": {
+						"officer": {
+							"type": "string"
+						},
+						"email": {
+							"type": "string"
+						},
+						"phone": {
+							"type": "string"
+						},
+						"deskLocation": {
+							"type": "string"
+						}
+					}
+				},
+				"source": {
+					"type": "object",
+					"required": ["label", "publisher", "url"],
+					"properties": {
+						"label": {
+							"type": "string"
+						},
+						"publisher": {
+							"type": "string"
+						},
+						"url": {
+							"type": "string",
+							"format": "uri",
+							"pattern": "^https?://[^\\s]+$"
+						}
+					}
+				}
+			}
+		}
+	}
 }
