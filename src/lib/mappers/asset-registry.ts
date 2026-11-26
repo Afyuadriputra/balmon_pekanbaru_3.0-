@@ -3,23 +3,23 @@
  * Bridges semantic asset keys from modular JSON/DTOs to Vite bundler imports
  */
 
-import heroDesktop from '../../routes/(beranda)/sections/01-intro/asset/backround-1.webp';
-import heroMobile from '../../routes/(beranda)/sections/01-intro/asset/backroundmobile-1.webp';
+import heroDesktop from '$lib/assets/hero/hero-desktop.webp';
+import heroMobile from '$lib/assets/hero/hero-mobile.webp';
 
-import roleMainVisual from '../../routes/(beranda)/sections/02-role/asset/MainVisual1.webp';
-import roleRadioTv from '../../routes/(beranda)/sections/02-role/asset/Radio & TV.webp';
-import roleSeluler from '../../routes/(beranda)/sections/02-role/asset/Seluler & BTS.webp';
-import roleMicrowave from '../../routes/(beranda)/sections/02-role/asset/Microwave Link.webp';
-import roleSatelit from '../../routes/(beranda)/sections/02-role/asset/Satelit.webp';
-import roleIotRadio from '../../routes/(beranda)/sections/02-role/asset/IoT & Radio.webp';
+import roleMainVisual from '$lib/assets/institution/main-visual.webp';
+import roleRadioTv from '$lib/assets/institution/radio-tv.webp';
+import roleSeluler from '$lib/assets/institution/seluler-bts.webp';
+import roleMicrowave from '$lib/assets/institution/microwave-link.webp';
+import roleSatelit from '$lib/assets/institution/satelit.webp';
+import roleIotRadio from '$lib/assets/institution/iot-radio.webp';
 
-import servicesMeasurement from '../../routes/(beranda)/sections/03-services/asset/Measurement.webp';
-import servicesCertification from '../../routes/(beranda)/sections/03-services/asset/Certification.webp';
-import servicesConsultation from '../../routes/(beranda)/sections/03-services/asset/Consultation.webp';
-import servicesLicensing from '../../routes/(beranda)/sections/03-services/asset/Licensing.webp';
-import servicesComplaint from '../../routes/(beranda)/sections/03-services/asset/Complaint.webp';
+import servicesMeasurement from '$lib/assets/services/measurement.webp';
+import servicesCertification from '$lib/assets/services/certification.webp';
+import servicesConsultation from '$lib/assets/services/consultation.webp';
+import servicesLicensing from '$lib/assets/services/licensing.webp';
+import servicesComplaint from '$lib/assets/services/complaint.webp';
 
-import coverageMapRiau from '../../routes/(beranda)/assets/Peta Infografis Provinsi Riau.webp';
+import coverageMapRiau from '$lib/assets/coverage/peta-riau.webp';
 
 export const localAssets: Record<string, string> = {
 	'hero-desktop': heroDesktop,
