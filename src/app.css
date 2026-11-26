@@ -60,10 +60,17 @@ body {
 
 	/* Institutional Design System Tokens */
 	--color-primary-navy: #102f46;
+	--color-navy-deep: #07345c;
+	--color-komdigi-navy-mid: #123f69;
+	--color-komdigi-royal: #174f82;
 	--color-komdigi-blue: #006fb4;
+	--color-komdigi-link: #1761a0;
 	--color-bright-cyan: #01afee;
 	--color-institutional-gold: #c7942f;
+	--color-alert-red: #9b0010;
 	--color-section-bg: #f8fbfd;
+	--color-surface-muted: #f7fafc;
+	--color-surface-soft: #eaf3fa;
 	--color-border-subtle: #dce7ee;
 	--color-muted-text: #526977;
 
@@ -158,10 +165,17 @@ body {
 	--radius-4xl: calc(var(--radius) * 2.6);
 
 	--color-primary-navy: var(--color-primary-navy);
+	--color-navy-deep: var(--color-navy-deep);
+	--color-komdigi-navy-mid: var(--color-komdigi-navy-mid);
+	--color-komdigi-royal: var(--color-komdigi-royal);
 	--color-komdigi-blue: var(--color-komdigi-blue);
+	--color-komdigi-link: var(--color-komdigi-link);
 	--color-bright-cyan: var(--color-bright-cyan);
 	--color-institutional-gold: var(--color-institutional-gold);
+	--color-alert-red: var(--color-alert-red);
 	--color-section-bg: var(--color-section-bg);
+	--color-surface-muted: var(--color-surface-muted);
+	--color-surface-soft: var(--color-surface-soft);
 	--color-border-subtle: var(--color-border-subtle);
 	--color-muted-text: var(--color-muted-text);
 }
@@ -221,7 +235,7 @@ body {
 /* =========================================================================
    WCAG 2.2 AAA / AA High Contrast Mode System
    ========================================================================= */
-html[data-high-contrast="true"],
+html[data-high-contrast='true'],
 .high-contrast {
 	--background: #ffffff;
 	--foreground: #050d14;
@@ -248,19 +262,19 @@ html[data-high-contrast="true"],
 	--color-muted-text: #1a2c38;
 }
 
-html[data-high-contrast="true"] :is(a, button, input, select, summary):focus-visible {
+html[data-high-contrast='true'] :is(a, button, input, select, summary):focus-visible {
 	outline: 3px solid #000000 !important;
 	outline-offset: 3px !important;
 }
 
-html[data-high-contrast="true"] a:not([class*="btn"]):not([role="button"]):hover {
+html[data-high-contrast='true'] a:not([class*='btn']):not([role='button']):hover {
 	text-decoration: underline;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 3px;
 }
 
-html[data-high-contrast="true"] .border-\[\#E3EBF0\],
-html[data-high-contrast="true"] .border-\[\#DCE7EE\],
-html[data-high-contrast="true"] .border-\[\#E2E8F0\] {
+html[data-high-contrast='true'] .border-\[\#E3EBF0\],
+html[data-high-contrast='true'] .border-\[\#DCE7EE\],
+html[data-high-contrast='true'] .border-\[\#E2E8F0\] {
 	border-color: #4a6170 !important;
 }
