@@ -5,5 +5,26 @@ yarn.lock
 bun.lock
 bun.lockb
 
-# Miscellaneous
+# Generated & Tooling Artifacts
+/.svelte-kit/
+/build/
 /static/
+/.trail/
+/.codegraph/
+/.codex/
+/.vscode/
+/backup-*/
+/graft/
+/reports/
+/docs/
+/doc/
+/task/
+/test-results/
+lighthouse-*.json
+lighthouse-*.html
+*.report.html
+*.report.json
+bundle-stats.json
+code.html
+AGENTS.md
+components.json
