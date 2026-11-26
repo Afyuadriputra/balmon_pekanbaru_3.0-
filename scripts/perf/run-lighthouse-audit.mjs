@@ -28,10 +28,7 @@ const DEVICES = ['mobile', 'desktop'];
 // Parse CLI flags
 const args = process.argv.slice(2);
 const phase = args.find((a) => a.startsWith('--phase='))?.split('=')[1] || 'baseline';
-const runsCount = parseInt(
-	args.find((a) => a.startsWith('--runs='))?.split('=')[1] || '3',
-	10
-);
+const runsCount = parseInt(args.find((a) => a.startsWith('--runs='))?.split('=')[1] || '3', 10);
 const filterRoute = args.find((a) => a.startsWith('--route='))?.split('=')[1];
 
 const targetRoutes = filterRoute
@@ -181,4 +178,3 @@ for (const res of mergedResults) {
 		`| \`${res.path}\` | **${res.device}** | **${m.performance}** | ${m.accessibility} | ${m.bestPractices} | ${m.seo} | ${m.fcpDisplay} | ${m.lcpDisplay} | ${m.tbtDisplay} | ${m.clsDisplay} | ${m.speedIndexDisplay} | ${m.mainthreadWorkDisplay} |`
 	);
 }
-
