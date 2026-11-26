@@ -1,19 +1,19 @@
 {
-  "eyebrow": "Profil Instansi Resmi",
-  "name": "Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
-  "parentAgency": "Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital Republik Indonesia",
-  "about": "Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru merupakan Unit Pelaksana Teknis (UPT) di lingkungan Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital. Balmon Pekanbaru bertindak sebagai perpanjangan tangan pemerintah di Provinsi Riau yang bertugas melaksanakan pengawasan dan pengendalian spektrum frekuensi radio guna memastikan layanan telekomunikasi yang andal, tertib, aman, dan berkualitas.",
-  "vision": "Terwujudnya Infrastruktur Digital Nasional yang Inklusif, berkualitas, efektif dan efisien serta Berkelanjutan untuk Mendukung Transformasi Digital dalam rangka mewujudkan Asta Cita.",
-  "missions": [
-    "Mendukung percepatan konektivitas digital yang inklusif, berkualitas, dan terjangkau termasuk ekosistem digital yang aman dan berkelanjutan.",
-    "Mendorong pertumbuhan industri yang berkelanjutan dalam mempercepat tersedianya konektivitas digital.",
-    "Meningkatkan pengawasan dan pengendalian dalam rangka mengurangi gangguan, marabahaya, serta peredaran perangkat digital ilegal.",
-    "Meningkatkan profesionalitas dan kapasitas SDM Ditjen Infrastruktur Digital dalam tata kelola yang adaptif dan berintegritas."
-  ],
-  "quote": {
-    "eyebrow": "Mandat Transformasi Digital",
-    "text": "Mewujudkan konektivitas digital yang merata, aman, dan bebas interferensi,",
-    "accent": "Mendukung kedaulatan infrastruktur digital di Provinsi Riau.",
-    "source": "Renstra Kementerian Komunikasi dan Digital 2025–2029"
-  }
+	"eyebrow": "Profil Instansi Resmi",
+	"name": "Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru",
+	"parentAgency": "Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital Republik Indonesia",
+	"about": "Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru merupakan Unit Pelaksana Teknis (UPT) di lingkungan Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital. Balmon Pekanbaru bertindak sebagai perpanjangan tangan pemerintah di Provinsi Riau yang bertugas melaksanakan pengawasan dan pengendalian spektrum frekuensi radio guna memastikan layanan telekomunikasi yang andal, tertib, aman, dan berkualitas.",
+	"vision": "Terwujudnya Infrastruktur Digital Nasional yang Inklusif, berkualitas, efektif dan efisien serta Berkelanjutan untuk Mendukung Transformasi Digital dalam rangka mewujudkan Asta Cita.",
+	"missions": [
+		"Mendukung percepatan konektivitas digital yang inklusif, berkualitas, dan terjangkau termasuk ekosistem digital yang aman dan berkelanjutan.",
+		"Mendorong pertumbuhan industri yang berkelanjutan dalam mempercepat tersedianya konektivitas digital.",
+		"Meningkatkan pengawasan dan pengendalian dalam rangka mengurangi gangguan, marabahaya, serta peredaran perangkat digital ilegal.",
+		"Meningkatkan profesionalitas dan kapasitas SDM Ditjen Infrastruktur Digital dalam tata kelola yang adaptif dan berintegritas."
+	],
+	"quote": {
+		"eyebrow": "Mandat Transformasi Digital",
+		"text": "Mewujudkan konektivitas digital yang merata, aman, dan bebas interferensi,",
+		"accent": "Mendukung kedaulatan infrastruktur digital di Provinsi Riau.",
+		"source": "Renstra Kementerian Komunikasi dan Digital 2025–2029"
+	}
 }
