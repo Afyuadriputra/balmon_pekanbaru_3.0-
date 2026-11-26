@@ -3,7 +3,7 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Card from '$lib/components/ui/card/index.js';
 	import type { ServiceCardItem } from '../../data/03-services';
-	import ServiceMedia from './ServiceMedia.svelte';
+	import MediaFrame from '$lib/components/molecules/MediaFrame.svelte';
 
 	let { service }: { service: ServiceCardItem } = $props();
 
@@ -22,7 +22,7 @@
 	class="group grid min-w-0 grid-cols-[96px_minmax(0,1fr)] gap-0 overflow-hidden rounded-2xl border border-[#DCE7EE] bg-white py-0 shadow-none transition-[border-color,box-shadow,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#B9D5E7] active:scale-[0.995] motion-reduce:transition-none sm:flex sm:h-full sm:flex-col sm:hover:-translate-y-0.5"
 >
 	<div class="relative min-h-[130px] overflow-hidden sm:h-[165px] sm:min-h-0">
-		<ServiceMedia image={service.image} ratio={service.ratio} label={service.label} />
+		<MediaFrame image={service.image} ratio={service.ratio} label={service.label} />
 	</div>
 
 	<Card.Content class="flex min-w-0 flex-col p-3 sm:flex-1 sm:p-5">
