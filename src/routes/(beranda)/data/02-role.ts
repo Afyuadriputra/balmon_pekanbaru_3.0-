@@ -1,6 +1,9 @@
 import type { ImageMedia, LinkSource } from '$lib/content/media';
-import { staticInstitutionRepository } from '$lib/repositories/static/institution.repository';
-import { staticPublicInformationRepository } from '$lib/repositories/static/public-information.repository';
+import type {
+	InstitutionProfileDTO,
+	OperationalFunctionDTO,
+	PublicDocumentDTO
+} from '$lib/contracts';
 import { getLocalAsset } from '$lib/mappers/asset-registry';
 
 type RoleImage = ImageMedia & { width?: number; height?: number };
@@ -49,150 +52,152 @@ export type RoleData = {
 	};
 };
 
-const lakipDoc = staticPublicInformationRepository.getDocumentByIdSync('lap-lakip-2025');
-const profile = staticInstitutionRepository.getProfileSync();
-const functionsList = staticInstitutionRepository.getFunctionsSync();
+export function buildRoleData(params: {
+	profile: InstitutionProfileDTO;
+	functionsList: readonly OperationalFunctionDTO[];
+	lakipDoc?: PublicDocumentDTO;
+}): RoleData {
+	const { profile, functionsList, lakipDoc } = params;
 
-const mainVisualSrc = getLocalAsset('role-main-visual');
-const radioTvSrc = getLocalAsset('role-radio-tv');
-const selulerSrc = getLocalAsset('role-seluler');
-const microwaveSrc = getLocalAsset('role-microwave');
-const satelitSrc = getLocalAsset('role-satelit');
-const iotRadioSrc = getLocalAsset('role-iot-radio');
-
-export const role = {
-	dataSource: {
-		documentName:
-			lakipDoc?.title ??
-			'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025',
-		publisher:
-			lakipDoc?.source.publisher ??
-			'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital RI',
-		url:
-			lakipDoc?.source.url ??
-			'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
-		year: 2025
-	},
-
-	about: {
-		eyebrow: 'Tentang Balmon Pekanbaru',
-		title: {
-			first: 'Menjaga Spektrum,',
-			second: 'Menghubungkan Riau.'
+	return {
+		dataSource: {
+			documentName:
+				lakipDoc?.title ??
+				'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025',
+			publisher:
+				lakipDoc?.source.publisher ??
+				'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital RI',
+			url:
+				lakipDoc?.source.url ??
+				'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
+			year: 2025
 		},
-		description: profile.about,
-		territoryMetrics: [
-			{ value: '12', label: 'Kabupaten/Kota Termonitor' },
-			{ value: '89.935 km²', label: 'Luas Wilayah Kerja' },
-			{ value: '9 Unit', label: 'Infrastruktur SMFR Terpasang' }
+
+		about: {
+			eyebrow: 'Tentang Balmon Pekanbaru',
+			title: {
+				first: 'Menjaga Spektrum,',
+				second: 'Menghubungkan Riau.'
+			},
+			description: profile.about,
+			territoryMetrics: [
+				{ value: '12', label: 'Kabupaten/Kota Termonitor' },
+				{ value: '89.935 km²', label: 'Luas Wilayah Kerja' },
+				{ value: '9 Unit', label: 'Infrastruktur SMFR Terpasang' }
+			],
+			action: {
+				label: 'Pelajari Profil Lembaga',
+				target: internal('/profil#tentang')
+			}
+		},
+
+		functions: {
+			image: {
+				source: {
+					type: 'file',
+					src: getLocalAsset('role-main-visual')
+				},
+				alt: 'Pengawasan dan Pengendalian Spektrum Frekuensi Radio di Provinsi Riau'
+			},
+			imageRatio: '4 : 3',
+			caption: 'Pengawasan Spektrum BerAKHLAK · Bebas Gangguan Merugikan',
+			eyebrow: '4 Pilar Mandat Utama',
+			rangeLabel: '01—04',
+			items: [
+				{
+					title: 'Monitoring Spektrum',
+					description:
+						'Pemantauan okupansi 15 subservice pita frekuensi radio menggunakan stasiun tetap, transportable, dan mobile DF.',
+					metric: functionsList.find((f) => f.code === '02')?.metric ?? '784 ISR Teridentifikasi',
+					icon: 'activity'
+				},
+				{
+					title: 'Inspeksi Stasiun Radio',
+					description:
+						'Pemeriksaan kepatuhan teknis Microwave Link metode Remote Site, Open Shelter, dan audit pemancar siaran.',
+					metric:
+						functionsList.find((f) => f.code === '04')?.metric ?? '6.360 ISR & Stasiun Terukur',
+					icon: 'ruler'
+				},
+				{
+					title: 'Operasi Penertiban',
+					description:
+						'Penindakan frekuensi tanpa izin (ilegal), peredaran jammer/repeater liar, serta pengenaan denda administratif.',
+					metric:
+						functionsList.find((f) => f.code === '03')?.metric ??
+						'32 Stasiun Ditertibkan (100% Lunas)',
+					icon: 'shield-check'
+				},
+				{
+					title: 'Penanganan Gangguan',
+					description:
+						'Lokalisir dan eliminasi harmful interference dengan SLA respons 1x24 jam untuk dinas keselamatan penerbangan dan pelayaran.',
+					metric:
+						functionsList.find((f) => f.code === '06')?.metric ??
+						'100% Aduan Selesai (Nihil Insiden)',
+					icon: 'crosshair'
+				}
+			]
+		},
+
+		monitoredObjects: [
+			{
+				label: 'Radio FM & TV Digital',
+				subservice: 'Dinas Penyiaran Terestrial',
+				frequencyBand: '87–108 MHz & 478–806 MHz',
+				ratio: '4 : 3',
+				image: {
+					source: { type: 'file', src: getLocalAsset('role-radio-tv') },
+					alt: 'Pengukuran karakteristik teknis 53 stasiun Radio FM dan 10 TV Digital di Riau'
+				}
+			},
+			{
+				label: 'Jaringan Bergerak Seluler',
+				subservice: 'IMT & Pengukuran Kualitas (QoS)',
+				frequencyBand: '806–960 MHz, 1.8–2.3 GHz',
+				ratio: '16 : 9',
+				image: {
+					source: { type: 'file', src: getLocalAsset('role-seluler') },
+					alt: 'Audit drive test dan static test kualitas jaringan seluler di 12 Kab/Kota'
+				}
+			},
+			{
+				label: 'Microwave Link',
+				subservice: 'Dinas Tetap (Program PrimaAksi)',
+				frequencyBand: 'Pita Transmisi Point-to-Point',
+				ratio: '16 : 9',
+				image: {
+					source: { type: 'file', src: getLocalAsset('role-microwave') },
+					alt: 'Validasi kesesuaian koordinat 2.534 site Microwave Link dengan MDRS'
+				}
+			},
+			{
+				label: 'Keselamatan Maritim & Penerbangan',
+				subservice: 'Maritim VHF/HF & Aeronautical VHF',
+				frequencyBand: '108–137 MHz & 156–174 MHz',
+				ratio: '21 : 9',
+				image: {
+					source: { type: 'file', src: getLocalAsset('role-satelit') },
+					alt: 'Pengawasan frekuensi maritim Selat Malaka, program MOTS, dan komunikasi bandara'
+				}
+			},
+			{
+				label: 'Komunikasi Radio & Perangkat Digital',
+				subservice: 'Dinas Bergerak Darat & Standardisasi APT',
+				frequencyBand: '137–174 MHz & 430–470 MHz',
+				ratio: '4 : 5',
+				image: {
+					source: { type: 'file', src: getLocalAsset('role-iot-radio') },
+					alt: 'Pengawasan radio instansi, sertifikasi perangkat, dan penertiban repeater liar'
+				}
+			}
 		],
-		action: {
-			label: 'Pelajari Profil Lembaga',
-			target: internal('/profil#tentang')
+
+		quote: profile.quote ?? {
+			eyebrow: 'Mandat Transformasi Digital',
+			text: 'Mewujudkan konektivitas digital yang merata, aman, dan bebas interferensi,',
+			accent: 'Mendukung kedaulatan infrastruktur digital di Provinsi Riau.',
+			source: 'Renstra Kementerian Komunikasi dan Digital 2025–2029'
 		}
-	},
-
-	functions: {
-		image: {
-			source: {
-				type: 'file',
-				src: mainVisualSrc
-			},
-			alt: 'Pengawasan dan Pengendalian Spektrum Frekuensi Radio di Provinsi Riau'
-		},
-		imageRatio: '4 : 3',
-		caption: 'Pengawasan Spektrum BerAKHLAK · Bebas Gangguan Merugikan',
-		eyebrow: '4 Pilar Mandat Utama',
-		rangeLabel: '01—04',
-		items: [
-			{
-				title: 'Monitoring Spektrum',
-				description:
-					'Pemantauan okupansi 15 subservice pita frekuensi radio menggunakan stasiun tetap, transportable, dan mobile DF.',
-				metric: functionsList.find((f) => f.code === '02')?.metric ?? '784 ISR Teridentifikasi',
-				icon: 'activity'
-			},
-			{
-				title: 'Inspeksi Stasiun Radio',
-				description:
-					'Pemeriksaan kepatuhan teknis Microwave Link metode Remote Site, Open Shelter, dan audit pemancar siaran.',
-				metric: functionsList.find((f) => f.code === '04')?.metric ?? '6.360 ISR & Stasiun Terukur',
-				icon: 'ruler'
-			},
-			{
-				title: 'Operasi Penertiban',
-				description:
-					'Penindakan frekuensi tanpa izin (ilegal), peredaran jammer/repeater liar, serta pengenaan denda administratif.',
-				metric: functionsList.find((f) => f.code === '03')?.metric ?? '32 Stasiun Ditertibkan (100% Lunas)',
-				icon: 'shield-check'
-			},
-			{
-				title: 'Penanganan Gangguan',
-				description:
-					'Lokalisir dan eliminasi harmful interference dengan SLA respons 1x24 jam untuk dinas keselamatan penerbangan dan pelayaran.',
-				metric: functionsList.find((f) => f.code === '06')?.metric ?? '100% Aduan Selesai (Nihil Insiden)',
-				icon: 'crosshair'
-			}
-		]
-	},
-
-	monitoredObjects: [
-		{
-			label: 'Radio FM & TV Digital',
-			subservice: 'Dinas Penyiaran Terestrial',
-			frequencyBand: '87–108 MHz & 478–806 MHz',
-			ratio: '4 : 3',
-			image: {
-				source: { type: 'file', src: radioTvSrc },
-				alt: 'Pengukuran karakteristik teknis 53 stasiun Radio FM dan 10 TV Digital di Riau'
-			}
-		},
-		{
-			label: 'Jaringan Bergerak Seluler',
-			subservice: 'IMT & Pengukuran Kualitas (QoS)',
-			frequencyBand: '806–960 MHz, 1.8–2.3 GHz',
-			ratio: '16 : 9',
-			image: {
-				source: { type: 'file', src: selulerSrc },
-				alt: 'Audit drive test dan static test kualitas jaringan seluler di 12 Kab/Kota'
-			}
-		},
-		{
-			label: 'Microwave Link',
-			subservice: 'Dinas Tetap (Program PrimaAksi)',
-			frequencyBand: 'Pita Transmisi Point-to-Point',
-			ratio: '16 : 9',
-			image: {
-				source: { type: 'file', src: microwaveSrc },
-				alt: 'Validasi kesesuaian koordinat 2.534 site Microwave Link dengan MDRS'
-			}
-		},
-		{
-			label: 'Keselamatan Maritim & Penerbangan',
-			subservice: 'Maritim VHF/HF & Aeronautical VHF',
-			frequencyBand: '108–137 MHz & 156–174 MHz',
-			ratio: '21 : 9',
-			image: {
-				source: { type: 'file', src: satelitSrc },
-				alt: 'Pengawasan frekuensi maritim Selat Malaka, program MOTS, dan komunikasi bandara'
-			}
-		},
-		{
-			label: 'Komunikasi Radio & Perangkat Digital',
-			subservice: 'Dinas Bergerak Darat & Standardisasi APT',
-			frequencyBand: '137–174 MHz & 430–470 MHz',
-			ratio: '4 : 5',
-			image: {
-				source: { type: 'file', src: iotRadioSrc },
-				alt: 'Pengawasan radio instansi, sertifikasi perangkat, dan penertiban repeater liar'
-			}
-		}
-	],
-
-	quote: profile.quote ?? {
-		eyebrow: 'Mandat Transformasi Digital',
-		text: 'Mewujudkan konektivitas digital yang merata, aman, dan bebas interferensi,',
-		accent: 'Mendukung kedaulatan infrastruktur digital di Provinsi Riau.',
-		source: 'Renstra Kementerian Komunikasi dan Digital 2025–2029'
-	}
-} as const satisfies RoleData;
+	};
+}
