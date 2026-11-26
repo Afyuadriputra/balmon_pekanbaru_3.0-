@@ -3,7 +3,7 @@
 	import { Button } from '$lib/components/ui/button/index.js';
 	import * as Card from '$lib/components/ui/card/index.js';
 	import type { ServicesData } from '../../data/03-services';
-	import ServiceMedia from './ServiceMedia.svelte';
+	import MediaFrame from '$lib/components/molecules/MediaFrame.svelte';
 
 	let { data }: { data: ServicesData['services']['measurement'] } = $props();
 </script>
@@ -11,7 +11,7 @@
 <Card.Root
 	class="group relative isolate min-h-[365px] overflow-hidden rounded-2xl border border-[#DCE7EE] bg-[#102F46] py-0 shadow-none lg:min-h-[400px]"
 >
-	<ServiceMedia image={data.image} ratio={data.ratio} label={data.title} fill />
+	<MediaFrame image={data.image} ratio={data.ratio} label={data.title} fill />
 	<div
 		class="absolute inset-0 bg-linear-to-r from-[#071F33]/95 via-[#071F33]/70 to-[#071F33]/25"
 		aria-hidden="true"
