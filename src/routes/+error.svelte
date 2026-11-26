@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import UnderMaintenance from './_shell/UnderMaintenance.svelte';
+	import UnderMaintenance from '$lib/components/organisms/shell/UnderMaintenance.svelte';
 
 	const is404 = $derived(page.status === 404);
 </script>
