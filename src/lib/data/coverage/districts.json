@@ -1,98 +1,98 @@
 [
-  {
-    "name": "Kota Pekanbaru",
-    "type": "Kota",
-    "areaKm2": 632.26,
-    "population": 1036560,
-    "totalIsr": 193,
-    "monitoredIsr": 191
-  },
-  {
-    "name": "Kota Dumai",
-    "type": "Kota",
-    "areaKm2": 2065.59,
-    "population": 349389,
-    "totalIsr": 134,
-    "monitoredIsr": 128
-  },
-  {
-    "name": "Kab. Pelalawan",
-    "type": "Kabupaten",
-    "areaKm2": 13408.72,
-    "population": 434590,
-    "totalIsr": 145,
-    "monitoredIsr": 91
-  },
-  {
-    "name": "Kab. Bengkalis",
-    "type": "Kabupaten",
-    "areaKm2": 8612.56,
-    "population": 591800,
-    "totalIsr": 117,
-    "monitoredIsr": 66
-  },
-  {
-    "name": "Kab. Siak",
-    "type": "Kabupaten",
-    "areaKm2": 8556.09,
-    "population": 495760,
-    "totalIsr": 78,
-    "monitoredIsr": 70
-  },
-  {
-    "name": "Kab. Rokan Hilir",
-    "type": "Kabupaten",
-    "areaKm2": 9068.63,
-    "population": 688073,
-    "totalIsr": 70,
-    "monitoredIsr": 55
-  },
-  {
-    "name": "Kab. Kampar",
-    "type": "Kabupaten",
-    "areaKm2": 11289.28,
-    "population": 908390,
-    "totalIsr": 55,
-    "monitoredIsr": 54
-  },
-  {
-    "name": "Kab. Indragiri Hilir",
-    "type": "Kabupaten",
-    "areaKm2": 13136.14,
-    "population": 692190,
-    "totalIsr": 46,
-    "monitoredIsr": 32
-  },
-  {
-    "name": "Kab. Indragiri Hulu",
-    "type": "Kabupaten",
-    "areaKm2": 8198.21,
-    "population": 487039,
-    "totalIsr": 40,
-    "monitoredIsr": 25
-  },
-  {
-    "name": "Kab. Rokan Hulu",
-    "type": "Kabupaten",
-    "areaKm2": 7588.13,
-    "population": 586994,
-    "totalIsr": 33,
-    "monitoredIsr": 33
-  },
-  {
-    "name": "Kab. Kuantan Singingi",
-    "type": "Kabupaten",
-    "areaKm2": 7656.03,
-    "population": 365989,
-    "totalIsr": 32,
-    "monitoredIsr": 25
-  },
-  {
-    "name": "Kab. Kepulauan Meranti",
-    "type": "Kabupaten",
-    "areaKm2": 3144.18,
-    "population": 212000,
-    "totalIsr": 15,
-    "monitoredIsr": 14
-  }
+	{
+		"name": "Kota Pekanbaru",
+		"type": "Kota",
+		"areaKm2": 632.26,
+		"population": 1036560,
+		"totalIsr": 193,
+		"monitoredIsr": 191
+	},
+	{
+		"name": "Kota Dumai",
+		"type": "Kota",
+		"areaKm2": 2065.59,
+		"population": 349389,
+		"totalIsr": 134,
+		"monitoredIsr": 128
+	},
+	{
+		"name": "Kab. Pelalawan",
+		"type": "Kabupaten",
+		"areaKm2": 13408.72,
+		"population": 434590,
+		"totalIsr": 145,
+		"monitoredIsr": 91
+	},
+	{
+		"name": "Kab. Bengkalis",
+		"type": "Kabupaten",
+		"areaKm2": 8612.56,
+		"population": 591800,
+		"totalIsr": 117,
+		"monitoredIsr": 66
+	},
+	{
+		"name": "Kab. Siak",
+		"type": "Kabupaten",
+		"areaKm2": 8556.09,
+		"population": 495760,
+		"totalIsr": 78,
+		"monitoredIsr": 70
+	},
+	{
+		"name": "Kab. Rokan Hilir",
+		"type": "Kabupaten",
+		"areaKm2": 9068.63,
+		"population": 688073,
+		"totalIsr": 70,
+		"monitoredIsr": 55
+	},
+	{
+		"name": "Kab. Kampar",
+		"type": "Kabupaten",
+		"areaKm2": 11289.28,
+		"population": 908390,
+		"totalIsr": 55,
+		"monitoredIsr": 54
+	},
+	{
+		"name": "Kab. Indragiri Hilir",
+		"type": "Kabupaten",
+		"areaKm2": 13136.14,
+		"population": 692190,
+		"totalIsr": 46,
+		"monitoredIsr": 32
+	},
+	{
+		"name": "Kab. Indragiri Hulu",
+		"type": "Kabupaten",
+		"areaKm2": 8198.21,
+		"population": 487039,
+		"totalIsr": 40,
+		"monitoredIsr": 25
+	},
+	{
+		"name": "Kab. Rokan Hulu",
+		"type": "Kabupaten",
+		"areaKm2": 7588.13,
+		"population": 586994,
+		"totalIsr": 33,
+		"monitoredIsr": 33
+	},
+	{
+		"name": "Kab. Kuantan Singingi",
+		"type": "Kabupaten",
+		"areaKm2": 7656.03,
+		"population": 365989,
+		"totalIsr": 32,
+		"monitoredIsr": 25
+	},
+	{
+		"name": "Kab. Kepulauan Meranti",
+		"type": "Kabupaten",
+		"areaKm2": 3144.18,
+		"population": 212000,
+		"totalIsr": 15,
+		"monitoredIsr": 14
+	}
 ]
