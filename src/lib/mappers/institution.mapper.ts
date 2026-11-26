@@ -10,11 +10,9 @@ import type {
 	OrganizationLeader,
 	DataSource,
 	PublicMetric
-} from '$lib/content/profile';
+} from '$lib/types/institution';
 
-export function mapOperationalFunctionToLegacy(
-	dto: OperationalFunctionDTO
-): OperationalFunction {
+export function mapOperationalFunctionToLegacy(dto: OperationalFunctionDTO): OperationalFunction {
 	return {
 		code: dto.code,
 		title: dto.title,
@@ -22,9 +20,7 @@ export function mapOperationalFunctionToLegacy(
 	};
 }
 
-export function mapOrganizationLeaderToLegacy(
-	dto: OrganizationLeaderDTO
-): OrganizationLeader {
+export function mapOrganizationLeaderToLegacy(dto: OrganizationLeaderDTO): OrganizationLeader {
 	return {
 		name: dto.name,
 		role: dto.role,
