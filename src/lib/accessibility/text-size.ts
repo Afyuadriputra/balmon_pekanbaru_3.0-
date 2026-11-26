@@ -39,7 +39,8 @@ export const TEXT_SIZE_OPTIONS: readonly TextSizeOption[] = [
 		scale: 1.3,
 		percentage: 130,
 		label: 'Sangat Besar',
-		description: 'Ukuran font diperbesar 30% (130%) untuk pengguna dengan gangguan penglihatan ringan'
+		description:
+			'Ukuran font diperbesar 30% (130%) untuk pengguna dengan gangguan penglihatan ringan'
 	},
 	{
 		level: 'max',
@@ -81,4 +82,3 @@ export function getPrevTextSize(current: TextSizeLevel): TextSizeLevel {
 	}
 	return LEVEL_ORDER[currentIndex - 1];
 }
-
