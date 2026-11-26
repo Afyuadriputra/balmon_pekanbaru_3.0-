@@ -7,10 +7,7 @@ import {
 	getNextTextSize,
 	getPrevTextSize
 } from './text-size';
-import {
-	AccessibilityPreferencesState,
-	ACCESSIBILITY_STORAGE_KEY
-} from './preferences.svelte';
+import { AccessibilityPreferencesState, ACCESSIBILITY_STORAGE_KEY } from './preferences.svelte';
 
 describe('Text Size Scaling Domain Logic', () => {
 	it('defines exactly 4 progressive scaling tiers', () => {
@@ -148,7 +145,10 @@ describe('Accessibility Preferences State & Lifecycle', () => {
 		state.toggleHighContrast();
 
 		expect(state.highContrast).toBe(true);
-		expect(document.documentElement.setAttribute).toHaveBeenCalledWith('data-high-contrast', 'true');
+		expect(document.documentElement.setAttribute).toHaveBeenCalledWith(
+			'data-high-contrast',
+			'true'
+		);
 		expect(document.documentElement.classList.add).toHaveBeenCalledWith('high-contrast');
 
 		state.toggleHighContrast();
@@ -169,10 +169,7 @@ describe('Accessibility Preferences State & Lifecycle', () => {
 		expect(state.scale).toBe(1.0);
 		expect(state.highContrast).toBe(false);
 		expect(state.isDefault).toBe(true);
-		expect(document.documentElement.style.setProperty).toHaveBeenCalledWith(
-			'--reading-scale',
-			'1'
-		);
+		expect(document.documentElement.style.setProperty).toHaveBeenCalledWith('--reading-scale', '1');
 	});
 
 	it('handles invalid stored values gracefully (Postel Law)', () => {
@@ -210,4 +207,3 @@ describe('Accessibility Preferences State & Lifecycle', () => {
 		expect(state.panelOpen).toBe(true);
 	});
 });
-
