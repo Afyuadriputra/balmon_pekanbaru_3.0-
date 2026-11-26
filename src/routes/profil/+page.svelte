@@ -125,7 +125,10 @@
 					</h2>
 				</div>
 
-				<Badge variant="secondary" class="bg-[#EFF6FF] text-[0.625rem] font-semibold text-[#1D4ED8]">
+				<Badge
+					variant="secondary"
+					class="bg-[#EFF6FF] text-[0.625rem] font-semibold text-[#1D4ED8]"
+				>
 					LAKIP 2025 Terverifikasi
 				</Badge>
 			</div>
@@ -138,7 +141,9 @@
 							metric.highlight ? 'border-[#D8AA43] bg-[#FAF5EB]' : 'border-[#E2E8F0] bg-white'
 						]}
 					>
-						<span class="text-[0.625rem] leading-snug font-medium text-[#64748B]">{metric.label}</span>
+						<span class="text-[0.625rem] leading-snug font-medium text-[#64748B]"
+							>{metric.label}</span
+						>
 						<p
 							class={[
 								'my-2 text-2xl font-bold tracking-[-.04em] sm:text-3xl',
@@ -167,7 +172,9 @@
 
 			<div class="space-y-5">
 				<div class="border-l-[3px] border-[#C7942F] pl-4 sm:pl-5">
-					<span class="text-[0.625rem] font-bold tracking-[.12em] text-[#936611] uppercase">Visi</span>
+					<span class="text-[0.625rem] font-bold tracking-[.12em] text-[#936611] uppercase"
+						>Visi</span
+					>
 					<p class="mt-2 text-base leading-relaxed font-medium text-[#102F46] sm:text-lg">
 						"{profile.vision}"
 					</p>
@@ -239,42 +246,51 @@
 
 		<!-- 05 / ORGANISASI -->
 
-<section id="struktur-organisasi" class="grid scroll-mt-28 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14">
-	<header class="min-w-0">
-		<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase">05 / Tata Kelola</span>
-		<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
-			{profile.organization.title}
-		</h2>
-		<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#64748B] sm:text-sm">
-			{profile.organization.description}
-		</p>
-	</header>
-
-	<div class="min-w-0 divide-y divide-[#DCE7EE] border-y border-[#DCE7EE]">
-		{#each profile.organization.leaders as leader (leader.role)}
-			<div class="grid min-w-0 grid-cols-1 items-start gap-2 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-5">
-				<div class="min-w-0">
-					<p class="block max-w-full whitespace-normal wrap-break-word text-[0.6875rem] leading-[1.6] font-semibold text-[#C7942F] sm:text-xs">
-						{leader.role}
-					</p>
-
-					<h3 class="mt-1 max-w-full whitespace-normal wrap-break-word text-sm leading-[1.5] font-semibold text-[#102F46] sm:text-base">
-						{leader.name}
-					</h3>
-				</div>
-
-				<Badge
-					variant="secondary"
-					class="w-fit max-w-full justify-self-start whitespace-normal wrap-break-word rounded-md bg-[#F1F5F9] px-2.5 py-1 text-center text-[0.625rem] leading-[1.5] font-medium text-[#475569] sm:max-w-[10rem] sm:justify-self-end"
+		<section
+			id="struktur-organisasi"
+			class="grid scroll-mt-28 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14"
+		>
+			<header class="min-w-0">
+				<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase"
+					>05 / Tata Kelola</span
 				>
-					{leader.grade}
-				</Badge>
+				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
+					{profile.organization.title}
+				</h2>
+				<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#64748B] sm:text-sm">
+					{profile.organization.description}
+				</p>
+			</header>
+
+			<div class="min-w-0 divide-y divide-[#DCE7EE] border-y border-[#DCE7EE]">
+				{#each profile.organization.leaders as leader (leader.role)}
+					<div
+						class="grid min-w-0 grid-cols-1 items-start gap-2 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-5"
+					>
+						<div class="min-w-0">
+							<p
+								class="block max-w-full text-[0.6875rem] leading-[1.6] font-semibold wrap-break-word whitespace-normal text-[#C7942F] sm:text-xs"
+							>
+								{leader.role}
+							</p>
+
+							<h3
+								class="mt-1 max-w-full text-sm leading-[1.5] font-semibold wrap-break-word whitespace-normal text-[#102F46] sm:text-base"
+							>
+								{leader.name}
+							</h3>
+						</div>
+
+						<Badge
+							variant="secondary"
+							class="w-fit max-w-full justify-self-start rounded-md bg-[#F1F5F9] px-2.5 py-1 text-center text-[0.625rem] leading-[1.5] font-medium wrap-break-word whitespace-normal text-[#475569] sm:max-w-[10rem] sm:justify-self-end"
+						>
+							{leader.grade}
+						</Badge>
+					</div>
+				{/each}
 			</div>
-		{/each}
-	</div>
-</section>
-
-
+		</section>
 
 		<!-- 06 / REGULASI -->
 		<section id="regulasi" class="scroll-mt-28 border-y border-[#DCE7EE] py-8 sm:py-10">
