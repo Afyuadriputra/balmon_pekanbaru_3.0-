@@ -1,210 +1,210 @@
 [
-  {
-    "id": "news-gnss-2026",
-    "slug": "mitigasi-gangguan-gnss-keselamatan-penerbangan",
-    "title": "Komdigi, Kemhan, dan TNI AU Perkuat Mitigasi Gangguan GNSS untuk Keselamatan Penerbangan",
-    "excerpt": "Komdigi bersama Kemhan dan TNI AU melakukan pengujian teknis untuk memperkuat mitigasi gangguan spektrum pada layanan GNSS.",
-    "content": [
-      "Pengujian dilakukan untuk mengetahui karakteristik pancaran perangkat anti-drone atau jammer serta dampaknya terhadap penerimaan sinyal GNSS yang digunakan dalam berbagai kebutuhan navigasi.",
-      "Hasil pengukuran digunakan sebagai bahan analisis untuk memperkuat koordinasi dan menentukan langkah mitigasi gangguan, khususnya yang berkaitan dengan keselamatan penerbangan."
-    ],
-    "publishedAt": "2026-10-01",
-    "category": "Pengendalian Spektrum",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-komdigi-kemhan-dan-tni-au-perkuat-mitigasi-gangguan-gnss-untuk-keselamatan-penerbangan-27-6862"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://postel.go.id/uploads/pages/20261006080955-GNSS_1.jpg",
-      "alt": "Mitigasi gangguan GNSS untuk keselamatan penerbangan",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "news-tertib-spektrum-2026",
-    "slug": "spektrum-tertib-komunikasi-lancar",
-    "title": "Spektrum Tertib, Komunikasi Lancar: Jaga Frekuensi Radio untuk Layanan Masyarakat",
-    "excerpt": "Ketertiban penggunaan spektrum dan kepatuhan sertifikasi perangkat menjadi bagian penting dalam menjaga layanan komunikasi tetap andal.",
-    "content": [
-      "Spektrum frekuensi radio merupakan sumber daya yang terbatas dan strategis serta digunakan untuk berbagai kebutuhan, termasuk transportasi, logistik, industri, keamanan, dan penanggulangan bencana.",
-      "Penggunaan frekuensi tanpa izin, tidak sesuai ISR, atau menggunakan perangkat yang belum memenuhi ketentuan dapat meningkatkan risiko interferensi dan menurunkan kualitas layanan komunikasi."
-    ],
-    "publishedAt": "2026-09-22",
-    "category": "Edukasi & Kepatuhan",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-spektrum-tertib-komunikasi-lancar-jaga-frekuensi-radio-untuk-layanan-masyarakat-27-6855"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://www.postel.go.id/uploads/pages/20240323114127-IMG_2745.JPG",
-      "alt": "Ketertiban penggunaan spektrum frekuensi radio",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "news-jcc-2026",
-    "slug": "koordinasi-spektrum-indonesia-malaysia-2026",
-    "title": "Indonesia–Malaysia Perkuat Koordinasi Spektrum Frekuensi Radio",
-    "excerpt": "Indonesia dan Malaysia memperkuat koordinasi pengelolaan spektrum untuk meminimalkan interferensi di wilayah perbatasan.",
-    "content": [
-      "The 23rd Meeting of the Joint Committee on Communications membahas koordinasi penggunaan spektrum, registrasi dan notifikasi frekuensi, serta sejumlah pita yang digunakan untuk layanan komunikasi.",
-      "Koordinasi lintas batas diperlukan agar pemanfaatan spektrum tetap efisien sekaligus meminimalkan potensi interferensi yang dapat memengaruhi kualitas komunikasi masyarakat."
-    ],
-    "publishedAt": "2026-09-18",
-    "category": "Koordinasi Spektrum",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-jaga-kualitas-komunikasi-di-perbatasan-indonesia-malaysia-perkuat-koordinasi-spektrum-frekuensi-radio-27-6852"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://postel.go.id/uploads/pages/20240820111751-IWN07996.JPG",
-      "alt": "Koordinasi spektrum frekuensi radio Indonesia dan Malaysia",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "news-kabalmon-pekanbaru-2026",
-    "slug": "pelantikan-kepala-balmon-pekanbaru-2026",
-    "title": "Nikolas, S.T., M.H. Dilantik sebagai Kepala Balai Monitor Pekanbaru",
-    "excerpt": "Pelantikan Kepala UPT Ditjen Infrastruktur Digital menetapkan Nikolas, S.T., M.H. sebagai Kepala Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas I Pekanbaru.",
-    "content": [
-      "Menteri Komunikasi dan Digital melantik pejabat administrator dan pengawas di lingkungan Kemkomdigi pada Agustus 2026.",
-      "Dalam daftar 35 Kepala UPT yang menerima amanah, Nikolas, S.T., M.H. ditetapkan sebagai Kepala Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas I Pekanbaru."
-    ],
-    "publishedAt": "2026-08-27",
-    "category": "Organisasi",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-menkomdigi-lantik-pejabat-administrator-dan-pengawas-perkuat-kinerja-kemkomdigi-27-6829"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRcoiMPyBLsL8N8QQ5ljbpyF5JJ0dpru09yndMlFR9pnrCMMqPlJ_zTe0&s=10",
-      "alt": "Pelantikan Kepala Balai Monitor Pekanbaru",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": false,
-    "published": true
-  },
-  {
-    "id": "news-standar-layanan-2026",
-    "slug": "konsultasi-standar-layanan-pengawasan-telekomunikasi",
-    "title": "Komdigi Libatkan Publik untuk Perkuat Standar Layanan Pengawasan Telekomunikasi",
-    "excerpt": "DJID melibatkan pemangku kepentingan dalam forum konsultasi publik mengenai standar pelayanan pengawasan telekomunikasi dan spektrum.",
-    "content": [
-      "Forum membahas rancangan standar untuk layanan pengawasan kualitas telekomunikasi serta pengawasan dan pengendalian spektrum frekuensi radio.",
-      "Rancangan tersebut dibahas bersama berbagai pemangku kepentingan sebelum disempurnakan dan ditetapkan untuk pelaksanaan pelayanan."
-    ],
-    "publishedAt": "2026-08-07",
-    "category": "Pelayanan Publik",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-komdigi-libatkan-publik-untuk-perkuat-standar-layanan-pengawasan-telekomunikasi-27-6793"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://postel.go.id/uploads/pages/20260807173032-DSC04990.JPG",
-      "alt": "Konsultasi publik standar layanan pengawasan telekomunikasi",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": false,
-    "published": true
-  },
-  {
-    "id": "news-tertib-frekuensi-2026",
-    "slug": "tertib-frekuensi-fondasi-infrastruktur-digital",
-    "title": "Tertib Frekuensi, Fondasi Infrastruktur Digital Indonesia yang Andal",
-    "excerpt": "Komdigi memperkuat pengawasan penggunaan spektrum dan perangkat telekomunikasi untuk menjaga layanan komunikasi tetap andal.",
-    "content": [
-      "Penggunaan frekuensi tanpa ISR, parameter teknis yang tidak sesuai, dan perangkat yang belum memenuhi standar dapat memicu harmful interference.",
-      "Pengawasan dan penegakan ketentuan diarahkan untuk mendorong kepatuhan serta menjaga kualitas layanan telekomunikasi masyarakat."
-    ],
-    "publishedAt": "2026-07-24",
-    "category": "Pengendalian Spektrum",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-tertib-frekuensi-fondasi-infrastruktur-digital-indonesia-yang-andal-27-6789"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://jdih.komdigi.go.id/storage/infografis/1706174712-Penggunaan_Spektrum_Frekuensi_Radio.png",
-      "alt": "Ilustrasi tertib penggunaan spektrum frekuensi radio",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": false,
-    "published": true
-  },
-  {
-    "id": "news-pemusnahan-balmon-2024",
-    "slug": "balmon-pekanbaru-musnahkan-62-perangkat",
-    "title": "Balmon Pekanbaru Musnahkan 62 Perangkat Telekomunikasi Tidak Bersertifikat",
-    "excerpt": "Balmon Pekanbaru memusnahkan 62 alat dan perangkat telekomunikasi hasil penertiban dan pengawasan periode 2022–2023.",
-    "content": [
-      "Perangkat yang dimusnahkan terdiri atas pemancar FM rakitan, handy talky, RLAN, serta wireless outdoor 5,8 GHz.",
-      "Kegiatan dilakukan setelah proses pendataan, verifikasi dokumen, gelar perkara, serta tahapan administratif terhadap perangkat yang diamankan."
-    ],
-    "publishedAt": "2024-12-17",
-    "category": "Penertiban",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-balmon-pekanbaru-musnahkan-62-perangkat-telekomunikasi-tidak-bersertifikat-27-6386"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://www.postel.go.id/uploads/pages/20241217123938-p9.jpg",
-      "alt": "Pemusnahan perangkat telekomunikasi oleh Balmon Pekanbaru",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "news-k3-balmon-2024",
-    "slug": "pelatihan-k3-upt-balmon-2024",
-    "title": "Ditjen SDPPI Bekali Pegawai UPT dengan Pelatihan K3 Ketinggian",
-    "excerpt": "Pegawai dari berbagai UPT termasuk Balmon Pekanbaru mengikuti pelatihan keselamatan kerja untuk mendukung pekerjaan teknis lapangan.",
-    "content": [
-      "Pelatihan berlangsung pada September 2024 dan diikuti perwakilan UPT monitoring spektrum dari sejumlah wilayah, termasuk Pekanbaru.",
-      "Materi berfokus pada keselamatan bekerja di ketinggian, penggunaan perangkat akses tali, serta praktik keselamatan yang relevan untuk pekerjaan teknis UPT."
-    ],
-    "publishedAt": "2024-10-01",
-    "category": "SDM",
-    "source": {
-      "label": "Direktorat Jenderal Infrastruktur Digital",
-      "publisher": "Kementerian Komunikasi dan Digital",
-      "url": "https://infradigital.komdigi.go.id/berita-miliki-tugas-dan-fungsi-teknis-lapangan-ditjen-sdppi-bekali-ilmu-k3-pada-pegawai-27-6316"
-    },
-    "image": {
-      "type": "url",
-      "url": "https://www.postel.go.id/uploads/pages/20241009154629-k3.jpg",
-      "alt": "Pelatihan K3 ketinggian bagi pegawai UPT monitoring spektrum",
-      "width": 1600,
-      "height": 900
-    },
-    "featured": false,
-    "published": true
-  }
+	{
+		"id": "news-gnss-2026",
+		"slug": "mitigasi-gangguan-gnss-keselamatan-penerbangan",
+		"title": "Komdigi, Kemhan, dan TNI AU Perkuat Mitigasi Gangguan GNSS untuk Keselamatan Penerbangan",
+		"excerpt": "Komdigi bersama Kemhan dan TNI AU melakukan pengujian teknis untuk memperkuat mitigasi gangguan spektrum pada layanan GNSS.",
+		"content": [
+			"Pengujian dilakukan untuk mengetahui karakteristik pancaran perangkat anti-drone atau jammer serta dampaknya terhadap penerimaan sinyal GNSS yang digunakan dalam berbagai kebutuhan navigasi.",
+			"Hasil pengukuran digunakan sebagai bahan analisis untuk memperkuat koordinasi dan menentukan langkah mitigasi gangguan, khususnya yang berkaitan dengan keselamatan penerbangan."
+		],
+		"publishedAt": "2026-10-01",
+		"category": "Pengendalian Spektrum",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-komdigi-kemhan-dan-tni-au-perkuat-mitigasi-gangguan-gnss-untuk-keselamatan-penerbangan-27-6862"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://postel.go.id/uploads/pages/20261006080955-GNSS_1.jpg",
+			"alt": "Mitigasi gangguan GNSS untuk keselamatan penerbangan",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": true,
+		"published": true
+	},
+	{
+		"id": "news-tertib-spektrum-2026",
+		"slug": "spektrum-tertib-komunikasi-lancar",
+		"title": "Spektrum Tertib, Komunikasi Lancar: Jaga Frekuensi Radio untuk Layanan Masyarakat",
+		"excerpt": "Ketertiban penggunaan spektrum dan kepatuhan sertifikasi perangkat menjadi bagian penting dalam menjaga layanan komunikasi tetap andal.",
+		"content": [
+			"Spektrum frekuensi radio merupakan sumber daya yang terbatas dan strategis serta digunakan untuk berbagai kebutuhan, termasuk transportasi, logistik, industri, keamanan, dan penanggulangan bencana.",
+			"Penggunaan frekuensi tanpa izin, tidak sesuai ISR, atau menggunakan perangkat yang belum memenuhi ketentuan dapat meningkatkan risiko interferensi dan menurunkan kualitas layanan komunikasi."
+		],
+		"publishedAt": "2026-09-22",
+		"category": "Edukasi & Kepatuhan",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-spektrum-tertib-komunikasi-lancar-jaga-frekuensi-radio-untuk-layanan-masyarakat-27-6855"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://www.postel.go.id/uploads/pages/20240323114127-IMG_2745.JPG",
+			"alt": "Ketertiban penggunaan spektrum frekuensi radio",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": true,
+		"published": true
+	},
+	{
+		"id": "news-jcc-2026",
+		"slug": "koordinasi-spektrum-indonesia-malaysia-2026",
+		"title": "Indonesia–Malaysia Perkuat Koordinasi Spektrum Frekuensi Radio",
+		"excerpt": "Indonesia dan Malaysia memperkuat koordinasi pengelolaan spektrum untuk meminimalkan interferensi di wilayah perbatasan.",
+		"content": [
+			"The 23rd Meeting of the Joint Committee on Communications membahas koordinasi penggunaan spektrum, registrasi dan notifikasi frekuensi, serta sejumlah pita yang digunakan untuk layanan komunikasi.",
+			"Koordinasi lintas batas diperlukan agar pemanfaatan spektrum tetap efisien sekaligus meminimalkan potensi interferensi yang dapat memengaruhi kualitas komunikasi masyarakat."
+		],
+		"publishedAt": "2026-09-18",
+		"category": "Koordinasi Spektrum",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-jaga-kualitas-komunikasi-di-perbatasan-indonesia-malaysia-perkuat-koordinasi-spektrum-frekuensi-radio-27-6852"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://postel.go.id/uploads/pages/20240820111751-IWN07996.JPG",
+			"alt": "Koordinasi spektrum frekuensi radio Indonesia dan Malaysia",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": true,
+		"published": true
+	},
+	{
+		"id": "news-kabalmon-pekanbaru-2026",
+		"slug": "pelantikan-kepala-balmon-pekanbaru-2026",
+		"title": "Nikolas, S.T., M.H. Dilantik sebagai Kepala Balai Monitor Pekanbaru",
+		"excerpt": "Pelantikan Kepala UPT Ditjen Infrastruktur Digital menetapkan Nikolas, S.T., M.H. sebagai Kepala Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas I Pekanbaru.",
+		"content": [
+			"Menteri Komunikasi dan Digital melantik pejabat administrator dan pengawas di lingkungan Kemkomdigi pada Agustus 2026.",
+			"Dalam daftar 35 Kepala UPT yang menerima amanah, Nikolas, S.T., M.H. ditetapkan sebagai Kepala Balai Monitor Spektrum Frekuensi Radio dan Infrastruktur Digital Kelas I Pekanbaru."
+		],
+		"publishedAt": "2026-08-27",
+		"category": "Organisasi",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-menkomdigi-lantik-pejabat-administrator-dan-pengawas-perkuat-kinerja-kemkomdigi-27-6829"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRcoiMPyBLsL8N8QQ5ljbpyF5JJ0dpru09yndMlFR9pnrCMMqPlJ_zTe0&s=10",
+			"alt": "Pelantikan Kepala Balai Monitor Pekanbaru",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": false,
+		"published": true
+	},
+	{
+		"id": "news-standar-layanan-2026",
+		"slug": "konsultasi-standar-layanan-pengawasan-telekomunikasi",
+		"title": "Komdigi Libatkan Publik untuk Perkuat Standar Layanan Pengawasan Telekomunikasi",
+		"excerpt": "DJID melibatkan pemangku kepentingan dalam forum konsultasi publik mengenai standar pelayanan pengawasan telekomunikasi dan spektrum.",
+		"content": [
+			"Forum membahas rancangan standar untuk layanan pengawasan kualitas telekomunikasi serta pengawasan dan pengendalian spektrum frekuensi radio.",
+			"Rancangan tersebut dibahas bersama berbagai pemangku kepentingan sebelum disempurnakan dan ditetapkan untuk pelaksanaan pelayanan."
+		],
+		"publishedAt": "2026-08-07",
+		"category": "Pelayanan Publik",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-komdigi-libatkan-publik-untuk-perkuat-standar-layanan-pengawasan-telekomunikasi-27-6793"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://postel.go.id/uploads/pages/20260807173032-DSC04990.JPG",
+			"alt": "Konsultasi publik standar layanan pengawasan telekomunikasi",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": false,
+		"published": true
+	},
+	{
+		"id": "news-tertib-frekuensi-2026",
+		"slug": "tertib-frekuensi-fondasi-infrastruktur-digital",
+		"title": "Tertib Frekuensi, Fondasi Infrastruktur Digital Indonesia yang Andal",
+		"excerpt": "Komdigi memperkuat pengawasan penggunaan spektrum dan perangkat telekomunikasi untuk menjaga layanan komunikasi tetap andal.",
+		"content": [
+			"Penggunaan frekuensi tanpa ISR, parameter teknis yang tidak sesuai, dan perangkat yang belum memenuhi standar dapat memicu harmful interference.",
+			"Pengawasan dan penegakan ketentuan diarahkan untuk mendorong kepatuhan serta menjaga kualitas layanan telekomunikasi masyarakat."
+		],
+		"publishedAt": "2026-07-24",
+		"category": "Pengendalian Spektrum",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-tertib-frekuensi-fondasi-infrastruktur-digital-indonesia-yang-andal-27-6789"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://jdih.komdigi.go.id/storage/infografis/1706174712-Penggunaan_Spektrum_Frekuensi_Radio.png",
+			"alt": "Ilustrasi tertib penggunaan spektrum frekuensi radio",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": false,
+		"published": true
+	},
+	{
+		"id": "news-pemusnahan-balmon-2024",
+		"slug": "balmon-pekanbaru-musnahkan-62-perangkat",
+		"title": "Balmon Pekanbaru Musnahkan 62 Perangkat Telekomunikasi Tidak Bersertifikat",
+		"excerpt": "Balmon Pekanbaru memusnahkan 62 alat dan perangkat telekomunikasi hasil penertiban dan pengawasan periode 2022–2023.",
+		"content": [
+			"Perangkat yang dimusnahkan terdiri atas pemancar FM rakitan, handy talky, RLAN, serta wireless outdoor 5,8 GHz.",
+			"Kegiatan dilakukan setelah proses pendataan, verifikasi dokumen, gelar perkara, serta tahapan administratif terhadap perangkat yang diamankan."
+		],
+		"publishedAt": "2024-12-17",
+		"category": "Penertiban",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-balmon-pekanbaru-musnahkan-62-perangkat-telekomunikasi-tidak-bersertifikat-27-6386"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://www.postel.go.id/uploads/pages/20241217123938-p9.jpg",
+			"alt": "Pemusnahan perangkat telekomunikasi oleh Balmon Pekanbaru",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": true,
+		"published": true
+	},
+	{
+		"id": "news-k3-balmon-2024",
+		"slug": "pelatihan-k3-upt-balmon-2024",
+		"title": "Ditjen SDPPI Bekali Pegawai UPT dengan Pelatihan K3 Ketinggian",
+		"excerpt": "Pegawai dari berbagai UPT termasuk Balmon Pekanbaru mengikuti pelatihan keselamatan kerja untuk mendukung pekerjaan teknis lapangan.",
+		"content": [
+			"Pelatihan berlangsung pada September 2024 dan diikuti perwakilan UPT monitoring spektrum dari sejumlah wilayah, termasuk Pekanbaru.",
+			"Materi berfokus pada keselamatan bekerja di ketinggian, penggunaan perangkat akses tali, serta praktik keselamatan yang relevan untuk pekerjaan teknis UPT."
+		],
+		"publishedAt": "2024-10-01",
+		"category": "SDM",
+		"source": {
+			"label": "Direktorat Jenderal Infrastruktur Digital",
+			"publisher": "Kementerian Komunikasi dan Digital",
+			"url": "https://infradigital.komdigi.go.id/berita-miliki-tugas-dan-fungsi-teknis-lapangan-ditjen-sdppi-bekali-ilmu-k3-pada-pegawai-27-6316"
+		},
+		"image": {
+			"type": "url",
+			"url": "https://www.postel.go.id/uploads/pages/20241009154629-k3.jpg",
+			"alt": "Pelatihan K3 ketinggian bagi pegawai UPT monitoring spektrum",
+			"width": 1600,
+			"height": 900
+		},
+		"featured": false,
+		"published": true
+	}
 ]
