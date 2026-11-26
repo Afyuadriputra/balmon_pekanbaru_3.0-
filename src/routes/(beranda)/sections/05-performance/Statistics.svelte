@@ -1,12 +1,19 @@
 <script lang="ts">
-	import { ArrowUpRight } from '@lucide/svelte';
+	import { ArrowUpRight, BarChart3, FileCheck2, RadioTower, TriangleAlert } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
 	import type { PerformanceData } from '../../data/05-performance';
-	import MetricCard from './MetricCard.svelte';
+	import MetricCard from '$lib/components/molecules/MetricCard.svelte';
 	import SlaChart from './SlaChart.svelte';
 	import DistributionChart from './DistributionChart.svelte';
 
 	let { data }: { data: PerformanceData['statistics'] } = $props();
+
+	const icons = {
+		'radio-tower': RadioTower,
+		'bar-chart-3': BarChart3,
+		'triangle-alert': TriangleAlert,
+		'file-check-2': FileCheck2
+	} as const;
 </script>
 
 <div class="min-w-0 space-y-5 lg:space-y-6">
@@ -50,7 +57,13 @@
 			class="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3"
 		>
 			{#each data.metrics as metric (metric.label)}
-				<MetricCard {metric} meta={data.metricMetaLabel} />
+				<MetricCard
+					variant="detailed"
+					icon={icons[metric.icon]}
+					value={metric.value}
+					label={metric.label}
+					meta={data.metricMetaLabel}
+				/>
 			{/each}
 		</div>
 	</div>
