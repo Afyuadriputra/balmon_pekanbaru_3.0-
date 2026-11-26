@@ -134,7 +134,9 @@
 				<MapPinned size={17} class="shrink-0 text-[#006FB4]" aria-hidden="true" />
 				<div>
 					<p class="text-xs font-semibold text-[#102F46]">Peta Wilayah Administratif</p>
-					<p class="text-[0.625rem] text-[#607482]">{shapes.length} wilayah memiliki batas geometri</p>
+					<p class="text-[0.625rem] text-[#607482]">
+						{shapes.length} wilayah memiliki batas geometri
+					</p>
 				</div>
 			</div>
 
