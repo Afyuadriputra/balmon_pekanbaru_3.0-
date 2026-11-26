@@ -35,8 +35,12 @@ async function runMatrix() {
 	console.log('======================================================================');
 	console.log('TASK 14.1 — FULL-SITE TYPOGRAPHY & REFLOW AUDIT MATRIX (288 POINTS)');
 	console.log('======================================================================');
-	console.log(`Routes: ${routes.length} | Viewports: ${viewports.length} | Text Scales: ${scales.length}`);
-	console.log(`Total Matrix Execution Points: ${routes.length * viewports.length * scales.length}\n`);
+	console.log(
+		`Routes: ${routes.length} | Viewports: ${viewports.length} | Text Scales: ${scales.length}`
+	);
+	console.log(
+		`Total Matrix Execution Points: ${routes.length * viewports.length * scales.length}\n`
+	);
 
 	const browser = await chromium.launch();
 	const context = await browser.newContext();
@@ -63,7 +67,10 @@ async function runMatrix() {
 			for (const scale of scales) {
 				try {
 					await page.goto(`${baseURL}${route}`, { waitUntil: 'domcontentloaded', timeout: 15000 });
-					await page.locator('#svelte-announcer').waitFor({ state: 'attached', timeout: 5000 }).catch(() => {});
+					await page
+						.locator('#svelte-announcer')
+						.waitFor({ state: 'attached', timeout: 5000 })
+						.catch(() => {});
 
 					// Set reading scale
 					await page.evaluate((val) => {
@@ -121,7 +128,10 @@ async function runMatrix() {
 	for (const route of keyRoutes200) {
 		await page.setViewportSize({ width: 1280, height: 900 });
 		await page.goto(`${baseURL}${route}`, { waitUntil: 'domcontentloaded' });
-		await page.locator('#svelte-announcer').waitFor({ state: 'attached', timeout: 5000 }).catch(() => {});
+		await page
+			.locator('#svelte-announcer')
+			.waitFor({ state: 'attached', timeout: 5000 })
+			.catch(() => {});
 
 		await page.evaluate(() => {
 			document.documentElement.style.setProperty('--reading-scale', '2.0');
@@ -138,7 +148,9 @@ async function runMatrix() {
 			fullPage: false
 		});
 
-		console.log(`Route [${route.padEnd(20)}] @ 200% Scale: ${pass ? 'PASS' : 'FAIL'} (scrollWidth: ${scrollWidth}px / 1280px)`);
+		console.log(
+			`Route [${route.padEnd(20)}] @ 200% Scale: ${pass ? 'PASS' : 'FAIL'} (scrollWidth: ${scrollWidth}px / 1280px)`
+		);
 	}
 
 	await browser.close();
@@ -147,7 +159,9 @@ async function runMatrix() {
 	console.log('\n======================================================================');
 	console.log('TASK 14.1 MATRIX AUDIT SUMMARY');
 	console.log('======================================================================');
-	console.log(`Total 288-Point Matrix Passed : ${passedPoints} / 288 (${((passedPoints / 288) * 100).toFixed(1)}%)`);
+	console.log(
+		`Total 288-Point Matrix Passed : ${passedPoints} / 288 (${((passedPoints / 288) * 100).toFixed(1)}%)`
+	);
 	console.log(`Failed Points                 : ${failedPoints}`);
 	console.log(`200% Category Tests Passed    : ${pass200} / ${keyRoutes200.length}`);
 	console.log(`Execution Duration            : ${durationSec}s`);
@@ -166,4 +180,3 @@ runMatrix().catch((err) => {
 	console.error('Fatal error running matrix:', err);
 	process.exit(1);
 });
-
