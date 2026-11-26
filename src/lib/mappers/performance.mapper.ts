@@ -1,20 +1,10 @@
-import type {
-	PerformanceMetricsDTO,
-	PerformanceDistributionDTO
-} from '$lib/contracts';
+import type { PerformanceMetricsDTO, PerformanceDistributionDTO } from '$lib/contracts';
 import type { LinkSource } from '$lib/content/media';
 
 export type PerformanceMetricIcon =
-	| 'radio-tower'
-	| 'bar-chart-3'
-	| 'triangle-alert'
-	| 'file-check-2';
+	'radio-tower' | 'bar-chart-3' | 'triangle-alert' | 'file-check-2';
 
-export type PublicInfoItemIcon =
-	| 'file-check-2'
-	| 'file-text'
-	| 'landmark'
-	| 'scroll-text';
+export type PublicInfoItemIcon = 'file-check-2' | 'file-text' | 'landmark' | 'scroll-text';
 
 export function mapPerformanceToLegacy(params: {
 	metricsDto: PerformanceMetricsDTO;
@@ -33,10 +23,9 @@ export function mapPerformanceToLegacy(params: {
 
 	const mappedMetrics = metricsDto.metrics.slice(0, 4).map((m, index) => {
 		const icon = (
-			m.icon &&
-			['radio-tower', 'bar-chart-3', 'triangle-alert', 'file-check-2'].includes(m.icon)
+			m.icon && ['radio-tower', 'bar-chart-3', 'triangle-alert', 'file-check-2'].includes(m.icon)
 				? m.icon
-				: defaultIcons[index] ?? 'bar-chart-3'
+				: (defaultIcons[index] ?? 'bar-chart-3')
 		) as PerformanceMetricIcon;
 
 		return {
