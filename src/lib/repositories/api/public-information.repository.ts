@@ -25,7 +25,11 @@ export class ApiPublicInformationRepository implements PublicInformationReader {
 			params: { category }
 		});
 
-		assertValidContract<readonly PublicDocumentDTO[]>(data, publicInfoSchema.properties.documents, 'PublicDocumentDTO[]');
+		assertValidContract<readonly PublicDocumentDTO[]>(
+			data,
+			publicInfoSchema.properties.documents,
+			'PublicDocumentDTO[]'
+		);
 
 		return data;
 	}
