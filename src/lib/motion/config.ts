@@ -31,13 +31,13 @@ export const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 
 /**
  * Balmon Spectral Page Transition Tokens
- * Total cycle duration calibrated to 1.0–1.2s
+ * UX-M8: Calibrated under 250ms total cycle (Doherty Threshold & Motion Frequency Gate)
  */
 export const pageTransitionConfig = {
-	coverDuration: 0.26,
-	drawDuration: 0.42,
-	echoGlowDuration: 0.18,
-	undrawDuration: 0.36,
-	revealDuration: 0.32,
-	maxSafetyTimeoutMs: 4000
+	coverDuration: 0.08,
+	drawDuration: 0.08,
+	echoGlowDuration: 0.04,
+	undrawDuration: 0.06,
+	revealDuration: 0.1,
+	maxSafetyTimeoutMs: 1200
 };
