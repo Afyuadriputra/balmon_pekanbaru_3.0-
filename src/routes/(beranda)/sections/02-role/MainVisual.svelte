@@ -19,6 +19,8 @@
 		<img
 			src={data.image.source.src}
 			alt={data.image.alt}
+			width={data.image.width ?? 800}
+			height={data.image.height ?? 600}
 			loading="lazy"
 			decoding="async"
 			class="absolute inset-0 size-full object-cover object-center transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.015]"
@@ -41,7 +43,7 @@
 			{data.image?.alt ?? 'Pengawasan Spektrum Frekuensi Radio'}
 		</p>
 
-		<p class="mt-1.5 text-[0.6875rem] leading-snug text-white/85 sm:text-xs">
+		<p class="mt-1.5 text-xs leading-snug text-white/85 sm:text-xs">
 			{data.caption}
 		</p>
 	</figcaption>
