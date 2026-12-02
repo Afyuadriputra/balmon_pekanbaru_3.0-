@@ -251,3 +251,28 @@
 	align-items: center;
 	min-height: 44px;
 }
+
+.internal-page .breadcrumb-nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem;
+	margin-bottom: 1rem;
+	font-size: 0.875rem;
+	color: var(--color-ink-muted, #526977);
+}
+
+.internal-page .breadcrumb-nav a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: 0.25rem;
+	color: var(--color-komdigi-royal, #174f82);
+	font-weight: 550;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.internal-page .breadcrumb-nav a:hover {
+	color: var(--color-komdigi-blue, #006fb4);
+}
