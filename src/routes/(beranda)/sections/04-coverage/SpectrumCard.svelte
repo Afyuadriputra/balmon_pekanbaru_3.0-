@@ -33,8 +33,8 @@
 				<img
 					src={item.image.source.src}
 					alt={item.image.alt}
-					width={item.image.width}
-					height={item.image.height}
+					width={item.image.width ?? 640}
+					height={item.image.height ?? 360}
 					loading="lazy"
 					decoding="async"
 					onerror={() => (imageFailed = true)}
@@ -48,13 +48,11 @@
 			{/if}
 
 			<span
-				class="absolute top-3 left-3 rounded-md bg-[#102F46]/85 px-2 py-1 text-[0.625rem] font-semibold text-white"
+				class="absolute top-3 left-3 rounded-md bg-[#102F46]/85 px-2 py-1 text-xs font-semibold text-white"
 			>
 				{number}
 			</span>
-			<span
-				class={`absolute top-3 right-3 rounded-md px-2.5 py-1 text-[0.625rem] font-bold ${badgeClass}`}
-			>
+			<span class={`absolute top-3 right-3 rounded-md px-2.5 py-1 text-xs font-bold ${badgeClass}`}>
 				{item.criticality}
 			</span>
 		</div>
@@ -71,7 +69,7 @@
 				/>
 			</div>
 
-			<div class="space-y-1.5 text-[0.6875rem] leading-[1.5] text-[#526977]">
+			<div class="space-y-1.5 text-xs leading-[1.5] text-[#526977]">
 				<p class="flex items-start gap-2">
 					<RadioTower size={14} class="mt-0.5 shrink-0 text-[#006FB4]" aria-hidden="true" />
 					<span>{item.serviceCategory}</span>
