@@ -16,7 +16,7 @@
 
 <nav
 	aria-label="Akses cepat"
-	class="w-full shrink-0 overflow-hidden rounded-[16px] border border-white/15 bg-[#052D52]/94 sm:rounded-[18px]"
+	class="w-full shrink-0 overflow-hidden rounded-[16px] border border-white/15 bg-hero-quick-bg/95 sm:rounded-[18px]"
 >
 	<div class="grid grid-cols-2 xl:grid-cols-4">
 		{#each data as item, index (item.label)}
@@ -52,16 +52,16 @@
 					<span class="min-w-0 flex-1">
 						<span
 							class={[
-								'line-clamp-2 block text-[0.53125rem] leading-[1.2] font-semibold sm:text-[0.625rem] xl:text-[0.6875rem]',
+								'line-clamp-2 block text-xs leading-[1.3] font-semibold sm:text-sm',
 
-								item.priority ? 'text-white' : 'text-white/90'
+								item.priority ? 'text-white' : 'text-white/95'
 							]}
 						>
 							{item.label}
 						</span>
 
 						<span
-							class="mt-1 line-clamp-1 hidden text-[0.5rem] leading-[1.35] font-normal text-white/52 sm:block"
+							class="mt-1 line-clamp-1 hidden text-xs leading-[1.35] font-normal text-white/70 sm:block"
 						>
 							{item.description}
 						</span>
