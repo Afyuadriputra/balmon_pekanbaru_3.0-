@@ -74,10 +74,24 @@ body {
 	--color-border-subtle: #dce7ee;
 	--color-muted-text: #526977;
 
+	/* Semantic Ink, Surface & Ergonomic Tokens (UX-M2) */
+	--color-ink-primary: #102f46;
+	--color-ink-secondary: #17344a;
+	--color-ink-body: #415763;
+	--color-ink-muted: #526977;
+	--color-hero-bg: #052f5a;
+	--color-hero-quick-bg: #052d52;
+	--color-border-light: #e3ebf0;
+	--color-surface-ice: #edf4f8;
+	--color-surface-gold-soft: #faf5eb;
+	--color-gold-accessible: #936611;
+	--size-touch-min: 2.75rem; /* 44px ergonomic touch target */
+
 	/* Motion Tokens: Apple × Swiss Precision */
 	--duration-instant: 100ms;
 	--duration-fast: 160ms;
 	--duration-base: 220ms;
+	--duration-route: 180ms;
 	--duration-smooth: 400ms;
 
 	--ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -178,6 +192,16 @@ body {
 	--color-surface-soft: var(--color-surface-soft);
 	--color-border-subtle: var(--color-border-subtle);
 	--color-muted-text: var(--color-muted-text);
+	--color-ink-primary: var(--color-ink-primary);
+	--color-ink-secondary: var(--color-ink-secondary);
+	--color-ink-body: var(--color-ink-body);
+	--color-ink-muted: var(--color-ink-muted);
+	--color-hero-bg: var(--color-hero-bg);
+	--color-hero-quick-bg: var(--color-hero-quick-bg);
+	--color-border-light: var(--color-border-light);
+	--color-surface-ice: var(--color-surface-ice);
+	--color-surface-gold-soft: var(--color-surface-gold-soft);
+	--color-gold-accessible: var(--color-gold-accessible);
 }
 
 @layer base {
@@ -260,6 +284,13 @@ html[data-high-contrast='true'],
 	--color-section-bg: #f4f8fa;
 	--color-border-subtle: #4d606e;
 	--color-muted-text: #1a2c38;
+	--color-ink-primary: #001726;
+	--color-ink-secondary: #050d14;
+	--color-ink-body: #050d14;
+	--color-ink-muted: #1a2c38;
+	--color-border-light: #4a6170;
+	--color-surface-ice: #e6eef5;
+	--color-gold-accessible: #6e4d00;
 }
 
 html[data-high-contrast='true'] :is(a, button, input, select, summary):focus-visible {
