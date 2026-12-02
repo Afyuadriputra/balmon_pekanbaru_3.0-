@@ -80,7 +80,7 @@
 							</strong>
 
 							{#if breakAt > -1}
-								<span class="text-[0.6875rem] leading-[1.4] text-[#536779] sm:text-xs">
+								<span class="text-xs leading-[1.4] text-[#536779] sm:text-xs">
 									{item.metric.slice(breakAt + 1)}
 								</span>
 							{/if}
