@@ -42,6 +42,11 @@
 
 <div class="internal-page">
 	<div class="page-width">
+		<nav aria-label="Jejak halaman" class="breadcrumb-nav">
+			<a href="/">Beranda</a>
+			<span aria-hidden="true">/</span>
+			<span aria-current="page">Layanan Publik</span>
+		</nav>
 		<!-- 01. HEADER & SECTION NAVIGATION -->
 		<header class="page-header">
 			<p class="eyebrow">Layanan publik</p>
