@@ -16,8 +16,8 @@
 {#if is404}
 	<UnderMaintenance
 		variant="404"
-		title="Ups, Halamannya Masih Menyelam."
-		description="Halaman yang Anda cari belum tersedia atau masih dalam pengembangan. Silakan kembali ke Beranda atau gunakan navigasi untuk menemukan informasi lainnya."
+		title="Halaman Belum Tersedia."
+		description="Halaman yang Anda cari belum tersedia atau telah dipindahkan. Silakan kembali ke Beranda, jelajahi Layanan Publik, atau gunakan navigasi utama."
 	/>
 {:else}
 	<UnderMaintenance
