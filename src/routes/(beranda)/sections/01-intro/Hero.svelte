@@ -17,7 +17,7 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[68px] min-h-svh overflow-hidden bg-[#052F5A] pt-[68px] xl:-mt-[78px] xl:min-h-[720px] xl:min-h-svh xl:pt-[78px]"
+	class="relative isolate -mt-[68px] min-h-fit overflow-hidden bg-hero-bg pt-[68px] md:min-h-[680px] xl:-mt-[78px] xl:min-h-[calc(100svh)] xl:pt-[78px]"
 >
 	<!-- Bg -->
 	<picture class="pointer-events-none absolute inset-0 block size-full">
@@ -26,6 +26,8 @@
 		<img
 			src={data.background.mobile.source.src}
 			alt=""
+			width="1200"
+			height="800"
 			aria-hidden="true"
 			loading="eager"
 			fetchpriority="high"
@@ -54,11 +56,11 @@
 
 	<!-- Layout -->
 	<div
-		class="relative z-10 mx-auto flex min-h-[calc(100svh-68px)] w-full max-w-[1760px] flex-col px-4 pt-7 pb-4 sm:px-6 sm:pt-9 sm:pb-5 lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
+		class="relative z-10 mx-auto flex min-h-fit w-full max-w-[1760px] flex-col px-4 pt-5 pb-4 sm:px-6 sm:pt-9 sm:pb-5 md:min-h-[calc(680px-68px)] lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
 	>
 		<!-- Main -->
 		<div
-			class="grid min-h-0 flex-1 content-center py-5 sm:py-7 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10 xl:py-8"
+			class="grid min-h-0 flex-1 content-center py-4 sm:py-7 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10 xl:py-8"
 		>
 			<!-- Editorial -->
 			<div class="max-w-[690px] min-w-0">
@@ -66,7 +68,7 @@
 					<span class="h-px w-5 shrink-0 bg-[#D8AA43] sm:w-6" aria-hidden="true"></span>
 
 					<p
-						class="truncate text-[0.4375rem] font-bold tracking-[.18em] text-white/70 uppercase sm:text-[0.5625rem] sm:tracking-[.21em]"
+						class="truncate text-xs font-bold tracking-[.14em] text-white/80 uppercase sm:tracking-[.18em]"
 					>
 						{data.eyebrow}
 					</p>
@@ -74,7 +76,7 @@
 
 				<h1
 					id="hero-title"
-					class="mt-5 max-w-[620px] text-[clamp(2.75rem,13vw,5rem)] leading-[.9] font-semibold tracking-[-.06em] text-white sm:mt-6 sm:text-[clamp(3.2rem,10vw,5.4rem)] lg:text-[clamp(4rem,5vw,6.3rem)]"
+					class="mt-4 max-w-[620px] text-[clamp(2.25rem,9.5vw,3.5rem)] leading-[.95] font-semibold tracking-[-.05em] text-white sm:mt-6 sm:text-[clamp(3rem,8vw,4.5rem)] lg:text-[clamp(3.75rem,4.8vw,5.5rem)]"
 				>
 					{data.title.first}
 
@@ -84,7 +86,7 @@
 				</h1>
 
 				<p
-					class="mt-5 max-w-[440px] text-[0.6875rem] leading-[1.65] font-medium text-white/72 sm:mt-6 sm:text-[0.8125rem] lg:max-w-[480px] lg:text-sm"
+					class="mt-4 max-w-[460px] text-sm leading-[1.6] font-medium text-white/80 sm:mt-6 sm:text-base lg:max-w-[500px]"
 				>
 					{data.description}
 				</p>
@@ -92,12 +94,12 @@
 				<Button
 					href={data.action.target.href}
 					size="lg"
-					class="group mt-6 h-11 rounded-full bg-white px-5 text-[0.625rem] font-semibold text-[#123F69] shadow-none hover:bg-[#EAF4F9] sm:h-12 sm:px-6 sm:text-[0.6875rem]"
+					class="group mt-5 h-11 rounded-full bg-white px-5 text-xs font-semibold text-komdigi-navy-mid shadow-none hover:bg-[#EAF4F9] sm:mt-6 sm:h-12 sm:px-6 sm:text-sm"
 				>
 					{data.action.label}
 
 					<ArrowRight
-						size={14}
+						size={15}
 						strokeWidth={1.8}
 						class="transition-transform duration-150 group-hover:translate-x-0.5"
 					/>
@@ -107,7 +109,7 @@
 			<!-- Desktop 3T -->
 			<div class="hidden justify-self-end xl:block">
 				<div class="border-l border-white/20 pl-7">
-					<p class="text-[0.5rem] font-bold tracking-[.21em] text-[#D8AA43] uppercase">
+					<p class="text-xs font-bold tracking-[.18em] text-[#D8AA43] uppercase">
 						{data.slogan.label}
 					</p>
 
@@ -128,13 +130,11 @@
 		<div
 			class="mb-3 flex shrink-0 items-center justify-between gap-4 border-t border-white/15 pt-3 sm:mb-4 sm:pt-4 xl:hidden"
 		>
-			<span class="shrink-0 text-[0.4375rem] font-bold tracking-[.17em] text-[#D8AA43] uppercase">
+			<span class="shrink-0 text-xs font-bold tracking-[.14em] text-[#D8AA43] uppercase">
 				{data.slogan.label}
 			</span>
 
-			<span
-				class="min-w-0 text-right text-[0.5rem] leading-snug font-medium text-white/70 sm:text-[0.5625rem]"
-			>
+			<span class="min-w-0 text-right text-xs leading-snug font-medium text-white/80">
 				{data.slogan.items.join(' · ')}
 			</span>
 		</div>
