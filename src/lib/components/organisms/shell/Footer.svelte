@@ -6,19 +6,9 @@
 
 	const socials = [
 		{
-			label: 'YouTube',
-			href: '#',
-			type: 'youtube'
-		},
-		{
 			label: 'Instagram',
 			href: 'https://www.instagram.com/balmon_pekanbaru/',
 			type: 'instagram'
-		},
-		{
-			label: 'Facebook',
-			href: '#',
-			type: 'facebook'
 		}
 	] as const;
 
@@ -46,6 +36,8 @@
 		<img
 			src={footerImage}
 			alt="Banner Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru"
+			width="1920"
+			height="300"
 			loading="lazy"
 			decoding="async"
 			class="absolute inset-0 size-full object-contain"
@@ -62,9 +54,7 @@
 		>
 			<!-- LEFT BRAND STATEMENT -->
 			<div class="hidden shrink-0 md:block md:w-[190px] lg:w-[220px]">
-				<p
-					class="max-w-[150px] text-[0.625rem] leading-[1.45] font-medium text-white/65 lg:text-[0.6875rem]"
-				>
+				<p class="max-w-[170px] text-xs leading-[1.45] font-medium text-white/75">
 					Spektrum Tertib
 					<span class="block text-white"> Indonesia Terhubung </span>
 				</p>
@@ -77,13 +67,13 @@
 				class="flex min-w-0 flex-1 items-center justify-center"
 			>
 				<ul
-					class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5 lg:gap-x-7"
+					class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 sm:gap-x-5 lg:gap-x-6"
 				>
 					{#each navigation as item (item.label)}
 						<li>
 							<a
 								href={item.href}
-								class="text-[0.5625rem] font-medium text-white/75 transition-colors duration-160 hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none sm:text-[0.625rem]"
+								class="inline-flex min-h-11 items-center px-1.5 text-xs font-medium text-white/80 transition-colors duration-160 hover:text-white focus-visible:rounded focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none sm:text-sm"
 							>
 								{item.label}
 							</a>
@@ -98,7 +88,7 @@
 			>
 				<!-- Social -->
 				<div class="hidden items-center gap-2 sm:flex">
-					<p class="mr-1 text-[0.5rem] font-medium text-white/75">Ikuti Kami</p>
+					<p class="mr-1 text-xs font-medium text-white/80">Ikuti Kami</p>
 
 					{#each socials as social (social.label)}
 						<a
@@ -106,7 +96,7 @@
 							target={social.href.startsWith('http') ? '_blank' : undefined}
 							rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
 							aria-label={social.label}
-							class="grid size-10 place-items-center rounded-full text-white/65 transition-[background-color,color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none"
+							class="grid size-11 place-items-center rounded-full text-white/75 transition-[background-color,color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:outline-none active:scale-[0.985] motion-reduce:transition-none"
 						>
 							{#if social.type === 'instagram'}
 								<!-- Instagram SVG -->
@@ -162,9 +152,9 @@
 
 		<!-- COPYRIGHT -->
 		<div class="border-t border-white/[0.06] px-5 py-3 text-center sm:px-7 lg:px-10">
-			<p class="text-[0.5rem] text-white/75 sm:text-[0.5625rem]">
+			<p class="text-xs text-white/80">
 				© 2026 Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru
-				<span class="mx-1.5 text-white/15">·</span>
+				<span class="mx-1.5 text-white/25">·</span>
 				Kementerian Komunikasi dan Digital Republik Indonesia
 			</p>
 		</div>
