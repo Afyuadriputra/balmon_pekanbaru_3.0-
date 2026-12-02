@@ -116,9 +116,7 @@
 							{action.label}
 						</h3>
 
-						<p
-							class="mt-1 line-clamp-2 text-[0.625rem] leading-[1.45] text-[#526977] sm:text-[0.6875rem]"
-						>
+						<p class="mt-1 line-clamp-2 text-xs leading-[1.45] text-[#526977] sm:text-xs">
 							{action.description}
 						</p>
 					</div>
@@ -141,7 +139,7 @@
 					<MapPinned size={16} strokeWidth={1.7} />
 				</span>
 
-				<p class="mt-5 text-[0.625rem] font-bold tracking-[.12em] text-[#1761A0] uppercase">
+				<p class="mt-5 text-xs font-bold tracking-[.12em] text-[#1761A0] uppercase">
 					{data.address.eyebrow}
 				</p>
 				<p class="mt-2 max-w-[250px] text-xs leading-[1.6] text-[#526977]">
@@ -153,7 +151,7 @@
 					target="_blank"
 					rel="noopener noreferrer"
 					variant="outline"
-					class="group mt-auto min-h-11 w-fit rounded-full border-[#B8C9D4] px-3.5 text-[0.6875rem] font-semibold text-[#123F69] shadow-none hover:bg-[#F3F7F9]"
+					class="group mt-auto min-h-11 w-fit rounded-full border-[#B8C9D4] px-3.5 text-xs font-semibold text-[#123F69] shadow-none hover:bg-[#F3F7F9]"
 				>
 					{data.address.directions}
 					<ArrowRight
@@ -178,7 +176,7 @@
 		<!-- Contact channels -->
 		<Card.Root class="order-3 min-w-0 rounded-[18px] border-[#E1E9EE] bg-white py-0 shadow-none">
 			<Card.Content class="flex h-full min-h-[210px] flex-col p-5">
-				<p class="text-[0.625rem] font-bold tracking-[.12em] text-[#1761A0] uppercase">
+				<p class="text-xs font-bold tracking-[.12em] text-[#1761A0] uppercase">
 					{data.contactHeading}
 				</p>
 
