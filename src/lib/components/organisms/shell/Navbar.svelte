@@ -14,7 +14,7 @@
 	const prefs = getAccessibilityContext();
 
 	const trigger =
-		'group relative inline-flex h-11 items-center gap-1.5 rounded-lg px-2.5 text-[0.8125rem] font-semibold whitespace-nowrap transition-[color,background-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 2xl:px-3.5 2xl:text-sm';
+		'group relative inline-flex h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-semibold whitespace-nowrap transition-[color,background-color] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 2xl:px-3.5';
 
 	function isActive(href: string) {
 		const target = new URL(href, page.url);
