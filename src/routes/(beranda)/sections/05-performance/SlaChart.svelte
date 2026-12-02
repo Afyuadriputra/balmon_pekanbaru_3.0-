@@ -10,27 +10,27 @@
 	<Card.Content class="flex h-full flex-col p-4 sm:p-6">
 		<div class="flex items-start justify-between gap-3">
 			<div class="min-w-0">
-				<p class="flex items-center gap-2 text-[0.6875rem] font-semibold text-[#006FB4]">
+				<p class="flex items-center gap-2 text-xs font-semibold text-komdigi-blue">
 					<Activity size={16} aria-hidden="true" />
 					{data.eyebrow}
 				</p>
 				<h3
-					class="mt-1.5 max-w-[37ch] text-base leading-snug font-bold tracking-[-.025em] text-[#102F46] sm:text-lg"
+					class="mt-1.5 max-w-[37ch] text-base leading-snug font-bold tracking-[-.025em] text-primary-navy sm:text-lg"
 				>
 					{data.title}
 				</h3>
 			</div>
 			<span
-				class="shrink-0 rounded-md bg-[#EAF3FA] px-2.5 py-1.5 text-xs font-semibold text-[#1761A0]"
+				class="shrink-0 rounded-md bg-surface-soft px-2.5 py-1.5 text-xs font-semibold text-komdigi-link"
 				>{data.year}</span
 			>
 		</div>
 
 		<div class="mt-4 flex flex-wrap items-center gap-2">
-			<span class="rounded-md bg-[#E7F3FC] px-3 py-2 text-xs font-semibold text-[#006FB4]">
+			<span class="rounded-md bg-[#E7F3FC] px-3 py-2 text-xs font-semibold text-komdigi-blue">
 				{data.placeholder}
 			</span>
-			<span class="text-[0.6875rem] text-[#607482]">Kesiapan operasional</span>
+			<span class="text-xs text-ink-muted">Kesiapan operasional</span>
 		</div>
 
 		<figure class="mt-auto min-w-0 pt-6">
@@ -61,17 +61,13 @@
 				/>
 			</svg>
 
-			<div
-				class="mt-2 grid grid-cols-6 gap-1 text-center text-[0.625rem] text-[#607482] sm:grid-cols-12"
-			>
+			<div class="mt-2 grid grid-cols-6 gap-1 text-center text-xs text-ink-muted sm:grid-cols-12">
 				{#each data.months as month, index (month)}
 					<span class={index % 2 === 1 ? 'hidden sm:block' : ''}>{month}</span>
 				{/each}
 			</div>
 
-			<figcaption
-				class="mt-3 border-t border-[#EDF2F6] pt-3 text-[0.6875rem] leading-[1.6] text-[#526977]"
-			>
+			<figcaption class="mt-3 border-t border-[#EDF2F6] pt-3 text-xs leading-[1.6] text-ink-muted">
 				Ilustrasi visual kurva operasional. Nilai persentase masing-masing bulan belum tersedia pada
 				data grafik ini.
 			</figcaption>
