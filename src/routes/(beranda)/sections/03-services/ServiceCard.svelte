@@ -34,34 +34,32 @@
 				<Icon size={17} strokeWidth={1.8} />
 			</span>
 			<span
-				class={`max-w-full rounded-full px-2 py-1 text-[0.625rem] leading-tight font-semibold ${badgeStyle}`}
+				class={`max-w-full rounded-full px-2.5 py-1 text-xs leading-tight font-semibold ${badgeStyle}`}
 				>{service.badge.text}</span
 			>
 		</div>
 
-		<h3
-			class="mt-2 text-[0.8125rem] leading-[1.25] font-semibold tracking-[-.025em] text-[#102F46] sm:text-base"
-		>
+		<h3 class="mt-2 text-base leading-[1.3] font-semibold tracking-[-.025em] text-primary-navy">
 			{service.label}
 		</h3>
-		<p class="mt-1 text-[0.6875rem] leading-snug text-[#607482] sm:text-xs">{service.sublabel}</p>
+		<p class="mt-1 text-xs leading-snug text-ink-muted sm:text-sm">{service.sublabel}</p>
 
-		<p class="mt-3 hidden text-xs leading-[1.65] text-[#526977] sm:block">
+		<p class="mt-3 hidden text-sm leading-[1.65] text-ink-muted sm:block">
 			{service.description}
 		</p>
 
-		<details class="mt-1 text-xs text-[#526977] sm:hidden">
+		<details class="mt-1 text-xs text-ink-muted sm:hidden">
 			<summary
-				class="flex min-h-11 cursor-pointer items-center text-[0.6875rem] font-semibold text-[#006FB4]"
+				class="flex min-h-11 cursor-pointer items-center text-xs font-semibold text-komdigi-blue"
 				>Lihat rincian layanan</summary
 			>
-			<p class="pb-2 leading-[1.6]">{service.description}</p>
+			<p class="pb-2 text-sm leading-[1.6]">{service.description}</p>
 		</details>
 
 		<div
 			class="mt-auto flex items-center justify-between gap-2 border-t border-[#EAF0F4] pt-3 sm:mt-5"
 		>
-			<p class="min-w-0 text-[0.625rem] leading-snug font-semibold text-[#1761A0] sm:text-xs">
+			<p class="min-w-0 text-xs leading-snug font-semibold text-komdigi-link">
 				{service.sla}
 			</p>
 			<Button
