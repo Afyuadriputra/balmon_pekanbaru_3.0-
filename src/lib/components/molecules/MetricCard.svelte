@@ -35,7 +35,7 @@
 						</span>
 					{/if}
 					{#if meta}
-						<span class="text-right text-[0.625rem] font-semibold tracking-wide text-muted-text"
+						<span class="text-right text-xs font-semibold tracking-wide text-muted-text"
 							>{meta}</span
 						>
 					{/if}
@@ -48,9 +48,7 @@
 				>
 					{value}
 				</p>
-				<p
-					class="mt-1.5 max-w-[29ch] text-[0.6875rem] leading-[1.5] font-medium text-muted-text sm:text-xs"
-				>
+				<p class="mt-1.5 max-w-[29ch] text-xs leading-[1.5] font-medium text-muted-text sm:text-xs">
 					{label}
 				</p>
 			</div>
@@ -64,9 +62,9 @@
 			>
 				{value}
 			</p>
-			<p class="mt-1 text-[0.6875rem] leading-snug font-semibold text-primary-navy">{label}</p>
+			<p class="mt-1 text-xs leading-snug font-semibold text-primary-navy">{label}</p>
 			{#if description}
-				<p class="mt-1 text-[0.625rem] leading-[1.45] text-[#607482]">{description}</p>
+				<p class="mt-1 text-xs leading-[1.45] text-[#607482]">{description}</p>
 			{/if}
 		</Card.Content>
 	</Card.Root>
