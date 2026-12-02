@@ -20,7 +20,7 @@
 				<div class="min-w-0">
 					<div class="flex items-center gap-3">
 						<span class="h-px w-5 shrink-0 bg-[#C7942F]" aria-hidden="true"></span>
-						<p class="text-[0.625rem] font-bold tracking-[.16em] text-[#1761A0] uppercase">
+						<p class="text-xs font-bold tracking-[.16em] text-[#1761A0] uppercase">
 							{data.eyebrow}
 						</p>
 					</div>
