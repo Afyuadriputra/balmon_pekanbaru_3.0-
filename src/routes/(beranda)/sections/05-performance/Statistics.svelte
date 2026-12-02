@@ -20,7 +20,7 @@
 	<!-- INTRO + KPI: GOLDEN RATIO -->
 	<div class="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-8">
 		<header class="min-w-0">
-			<p class="flex items-center gap-2 text-[0.6875rem] font-semibold text-[#006FB4]">
+			<p class="flex items-center gap-2 text-xs font-semibold text-[#006FB4]">
 				<span class="h-3 w-1 rounded-full bg-[#006FB4]" aria-hidden="true"></span>
 				{data.eyebrow}
 			</p>
