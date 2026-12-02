@@ -23,11 +23,24 @@
 	<!-- HERO -->
 	<header class="border-b border-[#E2E8F0] bg-white">
 		<div class="mx-auto max-w-6xl px-4 pt-7 pb-5 sm:px-6 sm:pt-10 sm:pb-7 lg:px-8 lg:py-12">
+			<nav
+				aria-label="Jejak halaman"
+				class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-ink-muted"
+			>
+				<a
+					href="/"
+					class="inline-flex min-h-11 items-center font-medium text-komdigi-royal underline underline-offset-4 hover:text-komdigi-blue"
+				>
+					Beranda
+				</a>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page">Profil Instansi</span>
+			</nav>
 			<div class="grid gap-5 lg:grid-cols-[5fr_8fr] lg:items-end lg:gap-14">
 				<div>
 					<Badge
 						variant="outline"
-						class="border-[#C7942F] bg-[#FAF5EB] px-3 py-1 text-[0.625rem] font-semibold tracking-[.12em] text-[#936611] uppercase"
+						class="border-[#C7942F] bg-[#FAF5EB] px-3 py-1 text-xs font-semibold tracking-[.12em] text-[#936611] uppercase"
 					>
 						{profile.eyebrow}
 					</Badge>
@@ -70,8 +83,7 @@
 		<!-- 01 / TENTANG -->
 		<section id="tentang" class="grid scroll-mt-28 gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<header>
-				<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase"
-					>01 / Entitas</span
+				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase">01 / Entitas</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
 					Tentang Balmon Pekanbaru
@@ -90,19 +102,19 @@
 					class="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#DCE7EE] bg-white p-4 sm:gap-6 sm:p-5"
 				>
 					<div class="min-w-0">
-						<p class="text-[0.625rem] font-semibold tracking-[.08em] text-[#64748B] uppercase">
+						<p class="text-xs font-semibold tracking-[.08em] text-[#64748B] uppercase">
 							Cakupan Teritori
 						</p>
 						<p class="mt-2 text-sm leading-snug font-semibold text-[#102F46]">
 							{profile.territory.coverage}
 						</p>
-						<span class="mt-1 block text-[0.625rem] leading-relaxed text-[#94A3B8]"
+						<span class="mt-1 block text-xs leading-relaxed text-[#94A3B8]"
 							>Luas Wilayah Kerja: {profile.territory.areaKm2}</span
 						>
 					</div>
 
 					<div class="min-w-0 border-l border-[#E2E8F0] pl-3 sm:pl-6">
-						<p class="text-[0.625rem] font-semibold tracking-[.08em] text-[#64748B] uppercase">
+						<p class="text-xs font-semibold tracking-[.08em] text-[#64748B] uppercase">
 							Sarana SMFR Aktif
 						</p>
 						<p class="mt-2 text-xs leading-relaxed font-semibold text-[#102F46]">
@@ -117,7 +129,7 @@
 		<section id="kinerja" class="scroll-mt-28 border-y border-[#DCE7EE] py-8 sm:py-10">
 			<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
 				<div>
-					<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase"
+					<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
 						>02 / Akuntabilitas</span
 					>
 					<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46]">
@@ -125,10 +137,7 @@
 					</h2>
 				</div>
 
-				<Badge
-					variant="secondary"
-					class="bg-[#EFF6FF] text-[0.625rem] font-semibold text-[#1D4ED8]"
-				>
+				<Badge variant="secondary" class="bg-[#EFF6FF] text-xs font-semibold text-[#1D4ED8]">
 					LAKIP 2025 Terverifikasi
 				</Badge>
 			</div>
@@ -141,9 +150,7 @@
 							metric.highlight ? 'border-[#D8AA43] bg-[#FAF5EB]' : 'border-[#E2E8F0] bg-white'
 						]}
 					>
-						<span class="text-[0.625rem] leading-snug font-medium text-[#64748B]"
-							>{metric.label}</span
-						>
+						<span class="text-xs leading-snug font-medium text-[#64748B]">{metric.label}</span>
 						<p
 							class={[
 								'my-2 text-2xl font-bold tracking-[-.04em] sm:text-3xl',
@@ -152,7 +159,7 @@
 						>
 							{metric.value}
 						</p>
-						<span class="text-[0.625rem] leading-snug text-[#475569]">{metric.caption}</span>
+						<span class="text-xs leading-snug text-[#475569]">{metric.caption}</span>
 					</div>
 				{/each}
 			</div>
@@ -161,7 +168,7 @@
 		<!-- 03 / VISI MISI -->
 		<section id="visi-misi" class="grid scroll-mt-28 gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<header>
-				<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase"
+				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
 					>03 / Arah Strategis</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
@@ -172,9 +179,7 @@
 
 			<div class="space-y-5">
 				<div class="border-l-[3px] border-[#C7942F] pl-4 sm:pl-5">
-					<span class="text-[0.625rem] font-bold tracking-[.12em] text-[#936611] uppercase"
-						>Visi</span
-					>
+					<span class="text-xs font-bold tracking-[.12em] text-[#936611] uppercase">Visi</span>
 					<p class="mt-2 text-base leading-relaxed font-medium text-[#102F46] sm:text-lg">
 						"{profile.vision}"
 					</p>
@@ -204,7 +209,7 @@
 		<!-- 04 / TUGAS FUNGSI -->
 		<section id="tugas-fungsi" class="scroll-mt-28">
 			<header class="border-b border-[#E2E8F0] pb-4">
-				<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase"
+				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
 					>04 / Mandat Operasional</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
@@ -227,7 +232,7 @@
 							<Card.Header class="pb-2">
 								<Badge
 									variant="outline"
-									class="w-fit border-[#102F46]/15 bg-[#F1F6F9] text-[0.5625rem] font-bold text-[#102F46]"
+									class="w-fit border-[#102F46]/15 bg-[#F1F6F9] text-xs font-bold text-[#102F46]"
 								>
 									FUNGSI {item.code}
 								</Badge>
@@ -251,7 +256,7 @@
 			class="grid scroll-mt-28 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14"
 		>
 			<header class="min-w-0">
-				<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase"
+				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
 					>05 / Tata Kelola</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
@@ -269,7 +274,7 @@
 					>
 						<div class="min-w-0">
 							<p
-								class="block max-w-full text-[0.6875rem] leading-[1.6] font-semibold wrap-break-word whitespace-normal text-[#C7942F] sm:text-xs"
+								class="block max-w-full text-xs leading-[1.6] font-semibold wrap-break-word whitespace-normal text-[#C7942F] sm:text-xs"
 							>
 								{leader.role}
 							</p>
@@ -283,7 +288,7 @@
 
 						<Badge
 							variant="secondary"
-							class="w-fit max-w-full justify-self-start rounded-md bg-[#F1F5F9] px-2.5 py-1 text-center text-[0.625rem] leading-[1.5] font-medium wrap-break-word whitespace-normal text-[#475569] sm:max-w-[10rem] sm:justify-self-end"
+							class="w-fit max-w-full justify-self-start rounded-md bg-[#F1F5F9] px-2.5 py-1 text-center text-xs leading-[1.5] font-medium wrap-break-word whitespace-normal text-[#475569] sm:max-w-[10rem] sm:justify-self-end"
 						>
 							{leader.grade}
 						</Badge>
@@ -296,7 +301,7 @@
 		<section id="regulasi" class="scroll-mt-28 border-y border-[#DCE7EE] py-8 sm:py-10">
 			<div class="grid gap-5 lg:grid-cols-[5fr_8fr] lg:gap-14">
 				<header>
-					<span class="text-[0.625rem] font-bold tracking-[.16em] text-[#C7942F] uppercase"
+					<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
 						>06 / Landasan Yuridis</span
 					>
 					<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46]">
@@ -331,7 +336,7 @@
 		<footer class="overflow-hidden rounded-[22px] bg-[#102F46] p-5 text-white sm:p-7 lg:p-8">
 			<div class="grid gap-7 lg:grid-cols-[8fr_5fr] lg:items-end lg:gap-12">
 				<div class="max-w-2xl">
-					<Badge class="bg-[#C7942F] text-[0.625rem] font-semibold text-white"
+					<Badge class="bg-[#C7942F] text-xs font-semibold text-white"
 						>Transparansi Data Publik</Badge
 					>
 
