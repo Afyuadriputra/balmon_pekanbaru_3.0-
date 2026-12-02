@@ -131,17 +131,17 @@
 			class="flex flex-col gap-3 border-b border-[#E6EDF3] p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4"
 		>
 			<div class="flex items-center gap-2">
-				<MapPinned size={17} class="shrink-0 text-[#006FB4]" aria-hidden="true" />
+				<MapPinned size={17} class="shrink-0 text-komdigi-blue" aria-hidden="true" />
 				<div>
-					<p class="text-xs font-semibold text-[#102F46]">Peta Wilayah Administratif</p>
-					<p class="text-[0.625rem] text-[#607482]">
+					<p class="text-xs font-semibold text-primary-navy">Peta Wilayah Administratif</p>
+					<p class="text-xs text-ink-muted">
 						{shapes.length} wilayah memiliki batas geometri
 					</p>
 				</div>
 			</div>
 
 			<div class="flex items-center gap-2">
-				<label for="riau-map-select" class="shrink-0 text-[0.6875rem] font-medium text-[#526977]"
+				<label for="riau-map-select" class="shrink-0 text-xs font-medium text-ink-muted"
 					>Wilayah</label
 				>
 				<select
@@ -198,7 +198,7 @@
 		</div>
 
 		<div
-			class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6EDF3] bg-[#F8FBFD] px-4 py-2.5 text-[0.625rem] text-[#526977]"
+			class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6EDF3] bg-section-bg px-4 py-2.5 text-xs text-ink-muted"
 		>
 			<p>Pilih wilayah pada peta atau melalui daftar.</p>
 			<div class="flex items-center gap-3">
@@ -206,7 +206,7 @@
 					><span class="size-2.5 rounded-sm bg-[#B8D9F4]"></span>Wilayah</span
 				>
 				<span class="flex items-center gap-1.5"
-					><span class="size-2.5 rounded-sm bg-[#006FB4]"></span>Dipilih</span
+					><span class="size-2.5 rounded-sm bg-komdigi-blue"></span>Dipilih</span
 				>
 			</div>
 		</div>
@@ -216,64 +216,62 @@
 			{#if selectedDistrict}
 				<div class="flex flex-wrap items-start justify-between gap-2">
 					<div>
-						<p class="text-[0.625rem] font-semibold tracking-wide text-[#006FB4] uppercase">
+						<p class="text-xs font-semibold tracking-wide text-komdigi-blue uppercase">
 							Informasi Wilayah
 						</p>
-						<h4 class="mt-1 text-base font-bold tracking-[-.025em] text-[#102F46]">
+						<h4 class="mt-1 text-base font-bold tracking-[-.025em] text-primary-navy">
 							{selectedDistrict.name}
 						</h4>
 					</div>
-					<span
-						class="rounded-md bg-[#E7F2FC] px-2.5 py-1 text-[0.625rem] font-semibold text-[#006FB4]"
-					>
+					<span class="rounded-md bg-[#E7F2FC] px-2.5 py-1 text-xs font-semibold text-komdigi-blue">
 						{selectedDistrict.type}
 					</span>
 				</div>
 
 				<div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
 					<div class="rounded-lg bg-[#F0F7FC] p-3">
-						<p class="text-[0.625rem] text-[#526977]">ISR Termonitor</p>
-						<p class="mt-1 text-base font-bold text-[#006FB4] tabular-nums">
+						<p class="text-xs text-ink-muted">ISR Termonitor</p>
+						<p class="mt-1 text-base font-bold text-komdigi-blue tabular-nums">
 							{format.format(selectedDistrict.monitoredIsr)} / {format.format(
 								selectedDistrict.totalIsr
 							)}
 						</p>
 					</div>
 					<div class="rounded-lg bg-[#F0F7FC] p-3">
-						<p class="text-[0.625rem] text-[#526977]">Persentase ISR</p>
-						<p class="mt-1 text-base font-bold text-[#006FB4] tabular-nums">
+						<p class="text-xs text-ink-muted">Persentase ISR</p>
+						<p class="mt-1 text-base font-bold text-komdigi-blue tabular-nums">
 							{percentage(selectedDistrict)}%
 						</p>
 					</div>
 					<div class="rounded-lg bg-[#F8FAFC] p-3">
-						<p class="text-[0.625rem] text-[#526977]">Luas Wilayah</p>
-						<p class="mt-1 text-base font-bold text-[#102F46]">
+						<p class="text-xs text-ink-muted">Luas Wilayah</p>
+						<p class="mt-1 text-base font-bold text-primary-navy">
 							{format.format(selectedDistrict.areaKm2)} <span class="text-xs">km²</span>
 						</p>
 					</div>
 					<div class="rounded-lg bg-[#F8FAFC] p-3">
-						<p class="text-[0.625rem] text-[#526977]">Populasi</p>
-						<p class="mt-1 text-base font-bold text-[#102F46] tabular-nums">
+						<p class="text-xs text-ink-muted">Populasi</p>
+						<p class="mt-1 text-base font-bold text-primary-navy tabular-nums">
 							{format.format(selectedDistrict.population)}
 						</p>
 					</div>
 				</div>
 
 				{#if !selectedMapped}
-					<p class="mt-3 text-[0.6875rem] leading-relaxed text-[#805C20]">
+					<p class="mt-3 text-xs leading-relaxed text-[#805C20]">
 						Batas geometri {selectedDistrict.name} belum tersedia dalam GeoJSON. Statistik wilayah tetap
 						dapat dilihat.
 					</p>
 				{/if}
 			{:else}
-				<div class="flex min-h-[84px] items-center gap-3 text-[#607482]">
+				<div class="flex min-h-[84px] items-center gap-3 text-ink-muted">
 					<RadioTower
 						size={21}
 						strokeWidth={1.5}
-						class="shrink-0 text-[#006FB4]"
+						class="shrink-0 text-komdigi-blue"
 						aria-hidden="true"
 					/>
-					<p class="text-xs leading-relaxed">
+					<p class="text-xs leading-relaxed sm:text-sm">
 						Pilih kabupaten atau kota untuk melihat informasi ISR, luas wilayah, dan populasi.
 					</p>
 				</div>
@@ -284,7 +282,7 @@
 		{#if missingDistricts.length}
 			<div class="flex items-start gap-2 border-t border-[#F1E2BD] bg-[#FFF9EC] px-4 py-3">
 				<AlertCircle size={16} class="mt-0.5 shrink-0 text-[#A87313]" aria-hidden="true" />
-				<p class="text-[0.6875rem] leading-relaxed text-[#805C20]">
+				<p class="text-xs leading-relaxed text-[#805C20]">
 					Batas wilayah belum tersedia pada GeoJSON: {missingDistricts
 						.map((d) => d.name)
 						.join(', ')}.
