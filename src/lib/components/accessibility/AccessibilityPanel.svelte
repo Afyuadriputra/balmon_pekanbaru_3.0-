@@ -72,7 +72,7 @@
 
 				<Dialog.Close
 					aria-label="Tutup pengaturan aksesibilitas"
-					class="grid size-9 shrink-0 place-items-center rounded-lg text-[#526977] transition-colors hover:bg-[#F3F7F9] hover:text-[#102F46] focus-visible:outline-2 focus-visible:outline-[#006FB4]"
+					class="grid size-11 shrink-0 place-items-center rounded-lg text-ink-muted transition-colors hover:bg-[#F3F7F9] hover:text-primary-navy focus-visible:outline-2 focus-visible:outline-komdigi-blue"
 				>
 					<X size={18} strokeWidth={2} aria-hidden="true" />
 				</Dialog.Close>
@@ -138,7 +138,7 @@
 								]}
 							>
 								<span class="text-xs">{opt.label}</span>
-								<span class="text-[0.625rem] opacity-80">{opt.percentage}%</span>
+								<span class="text-xs opacity-80">{opt.percentage}%</span>
 							</button>
 						{/each}
 					</div>
