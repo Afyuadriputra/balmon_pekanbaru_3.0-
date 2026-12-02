@@ -25,6 +25,8 @@
 			<img
 				src={item.image.source.src}
 				alt={item.image.alt}
+				width="640"
+				height="360"
 				loading="lazy"
 				decoding="async"
 				class="size-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.015]"
@@ -34,26 +36,26 @@
 		<!-- 02 / CONTENT -->
 		<Card.Content class="flex min-w-0 flex-col justify-between gap-4 p-4">
 			<div class="min-w-0">
-				<p class="text-[0.5625rem] font-bold tracking-[.1em] text-[#4E6573] uppercase">
+				<p class="text-xs font-bold tracking-[.06em] text-ink-muted uppercase">
 					{item.category} · {item.date}
 				</p>
 
 				<h4
-					class="mt-2 line-clamp-3 text-[0.8125rem] leading-[1.35] font-semibold tracking-[-.018em] text-[#17344A]"
+					class="mt-2 line-clamp-3 text-sm leading-[1.4] font-semibold tracking-[-.018em] text-ink-secondary sm:text-base"
 				>
 					{item.title}
 				</h4>
 			</div>
 
 			<div class="flex items-end justify-between gap-3">
-				<p class="line-clamp-1 text-[0.5625rem] text-[#4E6573]">
+				<p class="line-clamp-1 text-xs text-ink-muted">
 					{item.source.label}
 				</p>
 
 				<span
 					aria-hidden="true"
-					class="grid size-9 shrink-0 place-items-center rounded-full bg-[#F1F6F8] text-[#1761A0]
-						transition-colors duration-160 group-hover:bg-[#123F69] group-hover:text-white"
+					class="grid size-11 shrink-0 place-items-center rounded-full bg-[#F1F6F8] text-komdigi-link
+						transition-colors duration-160 group-hover:bg-komdigi-navy-mid group-hover:text-white"
 				>
 					<ArrowUpRight
 						size={14}
