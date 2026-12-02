@@ -45,7 +45,7 @@
 			</blockquote>
 
 			<!-- Semantic attribution adhering to HTML5 citation standard -->
-			<footer class="mt-2 text-[0.6875rem] leading-relaxed text-[#536779] sm:text-xs">
+			<footer class="mt-2 text-xs leading-relaxed text-[#536779] sm:text-xs">
 				<cite class="not-italic">
 					{data.source}
 				</cite>
@@ -75,7 +75,7 @@
 				<ExternalLink class="mt-0.5 shrink-0" size={13} aria-hidden="true" />
 			</a>
 
-			<p class="mt-1 text-[0.6875rem] leading-[1.45] text-[#607486]">
+			<p class="mt-1 text-xs leading-[1.45] text-[#607486]">
 				{source.publisher} · {source.year}
 			</p>
 		</div>
