@@ -25,6 +25,11 @@
 
 <div class="internal-page">
 	<div class="page-width">
+		<nav aria-label="Jejak halaman" class="breadcrumb-nav">
+			<a href="/">Beranda</a>
+			<span aria-hidden="true">/</span>
+			<span aria-current="page">Publikasi</span>
+		</nav>
 		<!-- HEADER -->
 		<header class="page-header grid gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<div><p class="eyebrow">Publikasi</p></div>
