@@ -25,6 +25,8 @@
 			<img
 				src={visual.source.src}
 				alt=""
+				width="1200"
+				height="800"
 				loading="lazy"
 				decoding="async"
 				class="size-full object-cover object-center"
@@ -66,20 +68,20 @@
 
 			<!-- Territorial metrics -->
 			<div
-				class="mt-5 grid grid-cols-3 gap-2 sm:mt-6 sm:gap-2.5"
+				class="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3 sm:mt-6"
 				aria-label="Cakupan dan infrastruktur Balmon"
 			>
 				{#each data.territoryMetrics as metric (metric.label)}
 					<div
-						class="min-w-0 rounded-xl border border-[#E0EAF2] bg-white/95 px-2.5 py-3 shadow-[0_2px_10px_rgba(16,47,70,0.035)] sm:px-3"
+						class="min-w-0 rounded-xl border border-[#E0EAF2] bg-white/95 px-3 py-3 shadow-[0_2px_10px_rgba(16,47,70,0.035)]"
 					>
 						<p
-							class="text-[clamp(.88rem,3.4vw,1.1rem)] leading-tight font-bold tracking-[-.035em] text-[#006FB4] tabular-nums"
+							class="text-[clamp(1rem,3.4vw,1.25rem)] leading-tight font-bold tracking-[-.035em] text-komdigi-blue tabular-nums"
 						>
 							{metric.value}
 						</p>
 
-						<p class="mt-1 text-[0.6875rem] leading-[1.35] text-[#536779] sm:text-xs">
+						<p class="mt-1 text-xs leading-[1.4] text-ink-muted">
 							{metric.label}
 						</p>
 					</div>
