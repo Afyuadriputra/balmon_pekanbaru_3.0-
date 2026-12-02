@@ -22,12 +22,11 @@
 	>
 		<div class="max-w-[790px] min-w-0">
 			<div class="flex flex-wrap items-center gap-2">
-				<p class="flex items-center gap-2 text-[0.6875rem] font-medium text-white/90">
+				<p class="flex items-center gap-2 text-xs font-medium text-white/90">
 					<Headphones size={17} aria-hidden="true" />
 					{data.eyebrow}
 				</p>
-				<span
-					class="rounded-full bg-[#FFF0BD] px-3 py-1 text-[0.625rem] font-semibold text-[#76540E]"
+				<span class="rounded-full bg-[#FFF0BD] px-3 py-1 text-xs font-semibold text-[#76540E]"
 					>{data.badge}</span
 				>
 			</div>
@@ -46,7 +45,7 @@
 				class="mt-4 flex w-fit max-w-full items-start gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2.5 text-[#FFF0BD]"
 			>
 				<Clock3 size={16} class="mt-0.5 shrink-0" aria-hidden="true" />
-				<p class="text-[0.6875rem] leading-[1.5] font-medium">{data.slaNotice}</p>
+				<p class="text-xs leading-[1.5] font-medium">{data.slaNotice}</p>
 			</div>
 		</div>
 
