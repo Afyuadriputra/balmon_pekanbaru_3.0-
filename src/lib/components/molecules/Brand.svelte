@@ -42,8 +42,8 @@
 	<span class="min-w-0">
 		<span
 			class={[
-				'block text-[0.5rem] font-bold tracking-[.16em] uppercase transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
-				heroMode ? 'text-[#6DD2FA]' : 'text-komdigi-link'
+				'block text-[0.6875rem] font-bold tracking-[.16em] uppercase transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+				heroMode ? 'text-[#9BE4FF]' : 'text-komdigi-link'
 			]}
 		>
 			KOMDIGI
@@ -56,13 +56,13 @@
 					heroMode ? 'text-white' : 'text-[#17344A]'
 				]}
 			>
-				<span class="block text-[0.625rem] font-semibold tracking-[-0.01em]">
+				<span class="block text-xs font-semibold tracking-[-0.01em]">
 					Balai Monitor Spektrum Frekuensi Radio
 				</span>
 
 				<span
 					class={[
-						'mt-0.5 block text-[0.5625rem] font-medium tracking-[0.01em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+						'mt-0.5 block text-xs font-medium tracking-[0.01em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 						heroMode ? 'text-white/70' : 'text-[#607482]'
 					]}
 				>
@@ -72,7 +72,7 @@
 		{:else}
 			<span
 				class={[
-					'mt-1 block text-[0.65625rem] leading-[1.35] font-semibold tracking-[-.015em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+					'mt-1 block text-xs leading-[1.35] font-semibold tracking-[-.015em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 					heroMode ? 'text-white' : 'text-[#17344A]'
 				]}
 			>
