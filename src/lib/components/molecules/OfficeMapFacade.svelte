@@ -70,11 +70,11 @@
 					<h3 class="mt-4 text-lg font-semibold tracking-[-.035em] text-komdigi-navy-mid">
 						Lokasi kantor
 					</h3>
-					<p class="mt-1 text-[0.6875rem] text-muted-text">Pekanbaru, Riau</p>
+					<p class="mt-1 text-xs text-muted-text">Pekanbaru, Riau</p>
 
 					<Button
 						onclick={() => (loaded = true)}
-						class="mt-5 h-11 min-h-11 rounded-full bg-komdigi-navy-mid px-4 text-[0.6875rem] font-semibold text-white shadow-none hover:bg-[#0B3154]"
+						class="mt-5 h-11 min-h-11 rounded-full bg-komdigi-navy-mid px-4 text-xs font-semibold text-white shadow-none hover:bg-[#0B3154]"
 					>
 						{actionLabel}
 					</Button>
@@ -85,8 +85,8 @@
 		<div
 			class="pointer-events-none absolute top-3 left-3 flex items-center gap-2 rounded-full border border-white/80 bg-white/90 px-3 py-2"
 		>
-			<MapPinned size={11} class="text-komdigi-link" aria-hidden="true" />
-			<span class="text-[0.625rem] font-semibold text-[#17344A]">{badge}</span>
+			<MapPinned size={12} class="text-komdigi-link" aria-hidden="true" />
+			<span class="text-xs font-semibold text-ink-secondary">{badge}</span>
 		</div>
 
 		{#if externalUrl}
@@ -94,7 +94,7 @@
 				href={externalUrl}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="group absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-komdigi-navy-mid px-3.5 text-[0.6875rem] font-semibold text-white transition-colors hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+				class="group absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-komdigi-navy-mid px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
 			>
 				{openLabel}
 				<ArrowUpRight
