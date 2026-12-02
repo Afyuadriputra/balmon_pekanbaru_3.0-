@@ -18,6 +18,11 @@
 
 <div class="internal-page">
 	<div class="page-width">
+		<nav aria-label="Jejak halaman" class="breadcrumb-nav">
+			<a href="/">Beranda</a>
+			<span aria-hidden="true">/</span>
+			<span aria-current="page">Edukasi</span>
+		</nav>
 		<!-- HEADER -->
 		<header class="page-header grid gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<div>
@@ -97,6 +102,8 @@
 								<img
 									src={topic.image.source.src}
 									alt={topic.image.alt}
+									width={topic.image.width ?? 960}
+									height={topic.image.height ?? 540}
 									loading={index === 0 ? 'eager' : 'lazy'}
 									fetchpriority={index === 0 ? 'high' : 'auto'}
 									decoding="async"
@@ -127,6 +134,8 @@
 										<img
 											src={topic.video.source.thumbnail.source.src}
 											alt={topic.video.source.thumbnail.alt}
+											width="480"
+											height="360"
 											loading="lazy"
 											decoding="async"
 											class="size-full object-cover opacity-80 transition-opacity duration-200 group-hover:opacity-65"
