@@ -22,7 +22,7 @@
 		class="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-stretch lg:gap-6"
 	>
 		<div class="flex min-w-0 flex-col justify-center">
-			<p class="flex items-center gap-2 text-[0.6875rem] font-semibold text-[#006FB4]">
+			<p class="flex items-center gap-2 text-xs font-semibold text-[#006FB4]">
 				<span class="h-3 w-1 rounded-full bg-[#006FB4]" aria-hidden="true"></span>
 				{data.workRegion.eyebrow}
 			</p>
@@ -79,7 +79,7 @@
 						<MapPinned size={18} class="shrink-0 text-[#006FB4]" aria-hidden="true" />
 						<div class="min-w-0">
 							<p class="text-xs font-semibold text-[#102F46]">{data.workRegion.map.regionLabel}</p>
-							<p class="mt-0.5 text-[0.625rem] text-[#607482]">
+							<p class="mt-0.5 text-xs text-[#607482]">
 								{mapMode === 'geojson'
 									? 'Peta administratif interaktif'
 									: 'Infografis wilayah kerja'}
@@ -91,7 +91,7 @@
 						type="button"
 						variant="outline"
 						onclick={() => (mapMode = mapMode === 'geojson' ? 'infographic' : 'geojson')}
-						class="min-h-11 rounded-lg border-[#DCE7EE] bg-white px-3 text-[0.6875rem] font-semibold text-[#006FB4] shadow-none hover:bg-[#EAF3FA]"
+						class="min-h-11 rounded-lg border-[#DCE7EE] bg-white px-3 text-xs font-semibold text-[#006FB4] shadow-none hover:bg-[#EAF3FA]"
 					>
 						{mapMode === 'geojson' ? 'Lihat Infografis' : 'Peta Interaktif'}
 					</Button>
@@ -124,12 +124,12 @@
 		<Card.Content class="p-4 sm:p-5">
 			<div class="mb-4 flex flex-wrap items-end justify-between gap-2">
 				<div>
-					<p class="text-[0.6875rem] font-semibold text-[#006FB4]">Wilayah Pengawasan</p>
+					<p class="text-xs font-semibold text-[#006FB4]">Wilayah Pengawasan</p>
 					<h3 class="mt-1 text-base font-bold tracking-[-.025em] text-[#102F46]">
 						Daftar Kabupaten/Kota ({data.workRegion.districts.length})
 					</h3>
 				</div>
-				<p class="text-[0.6875rem] text-[#607482]">Pilih wilayah untuk melihat rincian</p>
+				<p class="text-xs text-[#607482]">Pilih wilayah untuk melihat rincian</p>
 			</div>
 
 			<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
@@ -141,7 +141,7 @@
 							class="flex min-h-[82px] cursor-pointer list-none flex-col justify-center gap-2 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] [&::-webkit-details-marker]:hidden"
 						>
 							<div class="flex items-start justify-between gap-1">
-								<span class="text-[0.6875rem] leading-snug font-semibold text-[#102F46]"
+								<span class="text-xs leading-snug font-semibold text-[#102F46]"
 									>{district.name}</span
 								>
 								<ChevronDown
@@ -150,7 +150,7 @@
 									aria-hidden="true"
 								/>
 							</div>
-							<div class="flex flex-wrap items-center gap-1.5 text-[0.625rem] text-[#526977]">
+							<div class="flex flex-wrap items-center gap-1.5 text-xs text-[#526977]">
 								<span>{district.monitoredIsr}/{district.totalIsr} ISR</span>
 								<span class="rounded bg-[#E6F1FC] px-1.5 py-0.5 font-semibold text-[#006FB4]"
 									>{percent(district)}%</span
@@ -159,7 +159,7 @@
 						</summary>
 
 						<div
-							class="space-y-1 border-t border-[#E6EDF3] px-3 py-3 text-[0.6875rem] leading-relaxed text-[#526977]"
+							class="space-y-1 border-t border-[#E6EDF3] px-3 py-3 text-xs leading-relaxed text-[#526977]"
 						>
 							<p>Jenis: {district.type}</p>
 							<p>Luas: {format.format(district.areaKm2)} km²</p>
@@ -176,7 +176,7 @@
 	<div class="min-w-0">
 		<div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 			<div class="max-w-[780px]">
-				<p class="flex items-center gap-2 text-[0.6875rem] font-semibold text-[#006FB4]">
+				<p class="flex items-center gap-2 text-xs font-semibold text-[#006FB4]">
 					<span class="h-3 w-1 rounded-full bg-[#006FB4]" aria-hidden="true"></span>
 					{data.spectrumContext.eyebrow}
 				</p>
@@ -218,7 +218,7 @@
 		class="relative isolate flex items-start gap-3 rounded-xl border border-[#DCE7EE] bg-white p-4"
 	>
 		<FileText size={20} class="mt-0.5 shrink-0 text-[#006FB4]" aria-hidden="true" />
-		<div class="min-w-0 text-[0.6875rem] leading-[1.6] text-[#526977]">
+		<div class="min-w-0 text-xs leading-[1.6] text-[#526977]">
 			<p>
 				<strong>Sumber data: </strong>
 				<a
