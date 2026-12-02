@@ -107,6 +107,14 @@
 			<Brand compact {heroMode} />
 		</div>
 
+		<!-- Priority Pengaduan Quick Trigger (400px+ header) -->
+		<a
+			href="/layanan/pengaduan-gangguan"
+			class="hidden min-h-11 shrink-0 items-center justify-center rounded-[10px] bg-alert-red px-3 text-xs font-semibold text-white transition-colors hover:bg-[#7D000D] focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none min-[400px]:inline-flex"
+		>
+			Pengaduan
+		</a>
+
 		<!-- Accessibility Quick Trigger -->
 		<button
 			type="button"
@@ -158,11 +166,11 @@
 					<!-- Drawer Header -->
 					<div class="flex min-h-[76px] items-center justify-between gap-4 px-5">
 						<div class="min-w-0">
-							<Dialog.Title class="text-[0.8125rem] font-semibold tracking-[-.02em] text-[#17344A]">
+							<Dialog.Title class="text-base font-semibold tracking-[-.02em] text-ink-secondary">
 								Menu Utama
 							</Dialog.Title>
 
-							<Dialog.Description class="mt-1 text-[0.5625rem] text-[#7A8B95]">
+							<Dialog.Description class="mt-1 text-xs text-ink-muted">
 								Balmon Pekanbaru
 							</Dialog.Description>
 						</div>
@@ -379,7 +387,7 @@
 										</span>
 
 										<span
-											class="shrink-0 rounded-full bg-[#EDF4F8] px-2 py-0.5 text-[0.6875rem] font-bold text-[#006FB4]"
+											class="shrink-0 rounded-full bg-[#EDF4F8] px-2 py-0.5 text-xs font-bold text-[#006FB4]"
 										>
 											{prefs.percentage}%
 										</span>
