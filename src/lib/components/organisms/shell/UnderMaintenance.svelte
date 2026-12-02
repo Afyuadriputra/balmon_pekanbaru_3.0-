@@ -48,48 +48,53 @@
 
 		<div class="order-2 lg:order-1">
 			<!-- Eyebrow -->
-			<p
-				class="text-[0.5625rem] font-bold tracking-[0.16em] text-[#174F82] uppercase sm:text-[0.625rem]"
-			>
+			<p class="text-xs font-bold tracking-[0.14em] text-komdigi-royal uppercase">
 				{statusLabel}
 			</p>
 
 			<!-- Heading -->
 			<h1
 				id="maintenance-title"
-				class="mt-4 max-w-[560px] text-[clamp(2.7rem,5vw,5.4rem)] leading-[0.9] font-semibold tracking-[-0.07em] text-[#102F46]"
+				class="mt-4 max-w-[560px] text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.02] font-semibold tracking-[-0.05em] text-primary-navy"
 			>
 				{title}
 			</h1>
 
 			<!-- Description -->
-			<p class="mt-5 max-w-[440px] text-[0.8125rem] leading-6 text-[#657985] sm:text-sm">
+			<p class="mt-5 max-w-[460px] text-sm leading-6 text-ink-muted sm:text-base">
 				{description}
 			</p>
 
 			<!-- Divider -->
-			<div class="mt-7 h-px w-12 bg-[#C7942F]"></div>
+			<div class="mt-7 h-px w-12 bg-institutional-gold"></div>
 
 			<!-- Actions -->
 			<div class="mt-6 flex flex-wrap items-center gap-3">
 				<a
 					href="/"
-					class="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#123F69] px-5 text-xs font-semibold text-white transition duration-200 hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-[#01AFEE]/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12 sm:text-[0.8125rem]"
+					class="inline-flex min-h-11 items-center justify-center rounded-lg bg-komdigi-navy-mid px-5 text-sm font-semibold text-white transition duration-200 hover:bg-[#0B3154] focus-visible:ring-2 focus-visible:ring-[#01AFEE]/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12"
 				>
 					Kembali ke Beranda
+				</a>
+
+				<a
+					href="/layanan"
+					class="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-subtle bg-white px-5 text-sm font-semibold text-komdigi-navy-mid transition duration-200 hover:border-komdigi-royal hover:text-komdigi-royal focus-visible:ring-2 focus-visible:ring-[#01AFEE]/25 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12"
+				>
+					Layanan Publik
 				</a>
 
 				<button
 					type="button"
 					onclick={goBack}
-					class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#CCD9E0] bg-transparent px-5 text-xs font-semibold text-[#536671] transition duration-200 hover:border-[#174F82] hover:text-[#174F82] focus-visible:ring-2 focus-visible:ring-[#01AFEE]/25 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12 sm:text-[0.8125rem]"
+					class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#CCD9E0] bg-transparent px-5 text-sm font-semibold text-ink-muted transition duration-200 hover:border-komdigi-royal hover:text-komdigi-royal focus-visible:ring-2 focus-visible:ring-[#01AFEE]/25 focus-visible:ring-offset-2 focus-visible:outline-none sm:min-h-12"
 				>
 					Kembali
 				</button>
 			</div>
 
 			<!-- Brand -->
-			<p class="mt-8 text-[0.5rem] font-semibold tracking-[0.16em] text-[#9AA6AD] uppercase">
+			<p class="mt-8 text-xs font-semibold tracking-[0.14em] text-ink-muted uppercase">
 				Balmon Pekanbaru · KOMDIGI
 			</p>
 		</div>
@@ -114,13 +119,11 @@
 
 			<!-- Caption -->
 			<div class="mt-3 flex items-center justify-between">
-				<p class="text-[0.5rem] font-medium tracking-[0.12em] text-[#89979F] uppercase">
+				<p class="text-xs font-medium tracking-[0.1em] text-ink-muted uppercase">
 					Balmon Pekanbaru
 				</p>
 
-				<p class="text-[0.5rem] font-medium tracking-[0.08em] text-[#A1ADB4] uppercase">
-					Currently updating
-				</p>
+				<p class="text-xs font-medium tracking-[0.06em] text-ink-muted uppercase">Status Layanan</p>
 			</div>
 		</div>
 	</div>
