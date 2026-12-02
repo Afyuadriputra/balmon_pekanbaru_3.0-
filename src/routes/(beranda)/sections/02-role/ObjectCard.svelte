@@ -22,6 +22,8 @@
 			<img
 				src={item.image.source.src}
 				alt={item.image.alt}
+				width={item.image.width ?? 640}
+				height={item.image.height ?? 360}
 				loading="lazy"
 				decoding="async"
 				class="absolute inset-0 size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
@@ -41,12 +43,12 @@
 			{item.label}
 		</h4>
 
-		<p class="mt-0.5 text-[0.6875rem] leading-[1.4] text-[#536779] sm:text-xs lg:mt-1">
+		<p class="mt-0.5 text-xs leading-[1.4] text-[#536779] sm:text-xs lg:mt-1">
 			{item.subservice}
 		</p>
 
 		<p
-			class="mt-1.5 text-[0.6875rem] leading-[1.35] font-medium text-[#2D6396] sm:text-xs lg:mt-auto lg:rounded-md lg:bg-[#EDF5FD] lg:px-2 lg:py-2"
+			class="mt-1.5 text-xs leading-[1.35] font-medium text-[#2D6396] sm:text-xs lg:mt-auto lg:rounded-md lg:bg-[#EDF5FD] lg:px-2 lg:py-2"
 		>
 			{item.frequencyBand}
 		</p>
