@@ -26,29 +26,29 @@
 			class="grid overflow-hidden rounded-[20px] border border-[#DDE7ED] bg-white shadow-[0_18px_48px_rgba(16,47,70,.09)] lg:grid-cols-[5fr_8fr]"
 		>
 			<!-- Intro -->
-			<div class="border-b border-[#E3EBF0] p-6 lg:border-r lg:border-b-0 lg:p-7">
+			<div class="border-b border-border-light p-6 lg:border-r lg:border-b-0 lg:p-7">
 				<span class="block h-0.5 w-6 bg-[#A87313]" aria-hidden="true"></span>
 
-				<p class="mt-5 text-[0.5rem] font-bold tracking-[.19em] text-[#006FB4] uppercase">
+				<p class="mt-5 text-xs font-bold tracking-[.16em] text-komdigi-blue uppercase">
 					{item.label}
 				</p>
 
 				<h3
-					class="mt-2 max-w-[260px] text-[1.375rem] leading-[1.05] font-semibold tracking-[-.04em] text-[#102F46]"
+					class="mt-2 max-w-[260px] text-2xl leading-[1.1] font-semibold tracking-[-.04em] text-primary-navy"
 				>
 					{item.label}
 				</h3>
 
-				<p class="mt-3 max-w-[280px] text-[0.6875rem] leading-[1.6] text-[#4E6573]">
+				<p class="mt-3 max-w-[280px] text-sm leading-[1.6] text-ink-muted">
 					{descriptions[item.label] ?? ''}
 				</p>
 
 				<NavigationMenu.Link
 					href={item.href}
-					class="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#C8D7E0] px-4 text-[0.625rem] font-semibold text-[#123F69] hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30 focus-visible:outline-none"
+					class="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#C8D7E0] px-4 text-xs font-semibold text-komdigi-navy-mid hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30 focus-visible:outline-none"
 				>
 					Lihat Semua
-					<ArrowRight size={13} class="transition-transform group-hover:translate-x-0.5" />
+					<ArrowRight size={14} class="transition-transform group-hover:translate-x-0.5" />
 				</NavigationMenu.Link>
 			</div>
 
@@ -82,14 +82,14 @@
 						<span class="min-w-0 flex-1">
 							<span
 								class={[
-									'block truncate text-xs font-semibold tracking-[-.015em]',
-									isActive(child.href) ? 'text-[#006FB4]' : 'text-[#17344A]'
+									'block truncate text-sm font-semibold tracking-[-.015em]',
+									isActive(child.href) ? 'text-komdigi-blue' : 'text-ink-secondary'
 								]}
 							>
 								{child.label}
 							</span>
 
-							<span class="mt-0.5 block truncate text-[0.625rem] text-[#64748B]">
+							<span class="mt-0.5 block truncate text-xs text-ink-muted">
 								Buka informasi {child.label.toLowerCase()}
 							</span>
 						</span>
