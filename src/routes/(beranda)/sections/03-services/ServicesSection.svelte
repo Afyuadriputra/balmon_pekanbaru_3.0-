@@ -31,7 +31,7 @@
 			class="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-stretch lg:gap-6"
 		>
 			<div use:reveal class="flex min-w-0 flex-col justify-center lg:pr-5">
-				<p class="flex items-center gap-2 text-[0.6875rem] font-semibold text-[#006FB4]">
+				<p class="flex items-center gap-2 text-xs font-semibold text-[#006FB4]">
 					<span class="h-3 w-1 rounded-full bg-[#006FB4]" aria-hidden="true"></span>
 					Layanan Balmon Pekanbaru
 				</p>
@@ -58,10 +58,10 @@
 						{@const Icon = metric.icon}
 						<div class="min-w-0 rounded-xl border border-[#DCE7EE] bg-white p-2.5 sm:p-3.5">
 							<Icon size={19} strokeWidth={1.8} class="mb-2 text-[#006FB4]" aria-hidden="true" />
-							<p class="text-[0.6875rem] leading-snug font-bold text-[#006FB4] sm:text-[0.8125rem]">
+							<p class="text-xs leading-snug font-bold text-[#006FB4] sm:text-[0.8125rem]">
 								{metric.value}
 							</p>
-							<p class="mt-1 text-[0.5625rem] leading-snug text-[#607482] sm:text-[0.6875rem]">
+							<p class="mt-1 text-xs leading-snug text-[#607482] sm:text-xs">
 								{metric.label}
 							</p>
 						</div>
@@ -98,7 +98,7 @@
 			>
 				<ShieldCheck size={17} strokeWidth={1.7} />
 			</span>
-			<div class="min-w-0 text-[0.6875rem] leading-relaxed">
+			<div class="min-w-0 text-xs leading-relaxed">
 				<p>
 					Sumber data:
 					<a
