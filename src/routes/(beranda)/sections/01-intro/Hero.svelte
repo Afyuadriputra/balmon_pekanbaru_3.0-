@@ -17,24 +17,26 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[68px] min-h-fit overflow-hidden bg-hero-bg pt-[68px] md:min-h-[680px] xl:-mt-[78px] xl:min-h-[calc(100svh)] xl:pt-[78px]"
+	class="relative isolate -mt-[68px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[68px] xl:-mt-[78px] xl:min-h-svh xl:pt-[78px]"
 >
 	<!-- Bg -->
-	<picture class="pointer-events-none absolute inset-0 block size-full">
-		<source media="(min-width: 768px)" srcset={data.background.desktop.source.src} />
+	<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+		<picture class="block size-full">
+			<source media="(min-width: 768px)" srcset={data.background.desktop.source.src} />
 
-		<img
-			src={data.background.mobile.source.src}
-			alt=""
-			width="1200"
-			height="800"
-			aria-hidden="true"
-			loading="eager"
-			fetchpriority="high"
-			decoding="async"
-			class="size-full object-cover object-center"
-		/>
-	</picture>
+			<img
+				src={data.background.mobile.source.src}
+				alt=""
+				width="1200"
+				height="800"
+				aria-hidden="true"
+				loading="eager"
+				fetchpriority="high"
+				decoding="sync"
+				class="size-full object-cover object-center"
+			/>
+		</picture>
+	</div>
 
 	<!-- Mobile overlay -->
 	<div
@@ -56,11 +58,11 @@
 
 	<!-- Layout -->
 	<div
-		class="relative z-10 mx-auto flex min-h-fit w-full max-w-[1760px] flex-col px-4 pt-5 pb-4 sm:px-6 sm:pt-9 sm:pb-5 md:min-h-[calc(680px-68px)] lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
+		class="relative z-10 mx-auto flex min-h-[calc(100dvh-68px)] min-h-[calc(100svh-68px)] w-full max-w-[1760px] flex-col px-4 pt-4 pb-4 sm:px-6 sm:pt-7 sm:pb-5 lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
 	>
 		<!-- Main -->
 		<div
-			class="grid min-h-0 flex-1 content-center py-4 sm:py-7 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10 xl:py-8"
+			class="grid min-h-0 flex-1 content-center py-3 sm:py-6 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10 xl:py-8"
 		>
 			<!-- Editorial -->
 			<div class="max-w-[690px] min-w-0">
@@ -140,6 +142,8 @@
 		</div>
 
 		<!-- Quick access -->
-		<QuickAccess data={quickAccess} />
+		<div class="mt-auto shrink-0">
+			<QuickAccess data={quickAccess} />
+		</div>
 	</div>
 </section>
