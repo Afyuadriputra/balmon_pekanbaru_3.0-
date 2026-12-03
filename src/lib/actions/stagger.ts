@@ -15,24 +15,13 @@ export function stagger(node: HTMLElement, options: StaggerOptions = {}) {
 	const media = window.matchMedia(reducedMotionQuery);
 	if (media.matches) return;
 
-	const originals = items.map(
-		({ style }) => [style.opacity, style.transform, style.transition] as const
-	);
-	let animations: Array<{ stop: () => void }> = [];
+	let animations: Animation[] = [];
 	let disposed = false;
-
-	const restore = () => {
-		items.forEach((item, index) => {
-			item.style.opacity = originals[index][0];
-			item.style.transform = originals[index][1];
-			item.style.transition = originals[index][2];
-		});
-	};
 
 	const revealNow = () => {
 		observer.disconnect();
-		animations.forEach((animation) => animation.stop());
-		restore();
+		animations.forEach((a) => a.cancel());
+		animations = [];
 	};
 	const onPreferenceChange = (event: MediaQueryListEvent) => {
 		if (event.matches) revealNow();
@@ -41,36 +30,32 @@ export function stagger(node: HTMLElement, options: StaggerOptions = {}) {
 	node.addEventListener('focusin', revealNow);
 
 	const observer = new IntersectionObserver(
-		async ([entry]) => {
+		([entry]) => {
 			if (!entry?.isIntersecting) return;
 			observer.disconnect();
 			if (disposed) return;
 
-			items.forEach((item) => {
-				item.style.opacity = '0';
-				item.style.transform = `translateY(${options.distance ?? motionConfig.distance}px)`;
-				item.style.transition = 'none';
-			});
+			const dist = options.distance ?? motionConfig.distance;
+			const dur = Math.round(motionConfig.duration * 1000);
+			const staggerMs = Math.round((options.delay ?? motionConfig.stagger) * 1000);
+			const easing = `cubic-bezier(${motionConfig.ease.join(',')})`;
 
-			try {
-				const { animate } = await import('motion');
-				if (disposed) return;
-				animations = items.map((item, index) =>
-					animate(
-						item,
-						{ opacity: 1, transform: 'translateY(0px)' },
+			animations = items
+				.filter(() => typeof HTMLElement.prototype.animate === 'function')
+				.map((item, index) =>
+					item.animate(
+						[
+							{ opacity: 0, transform: `translateY(${dist}px)` },
+							{ opacity: 1, transform: 'translateY(0px)' }
+						],
 						{
-							duration: motionConfig.duration,
-							delay: (options.delay ?? motionConfig.stagger) * index,
-							ease: motionConfig.ease
+							duration: dur,
+							delay: staggerMs * index,
+							easing,
+							fill: 'backwards'
 						}
 					)
 				);
-				await Promise.all(animations);
-				if (!disposed) restore();
-			} catch {
-				restore();
-			}
 		},
 		{ threshold: 0.15, rootMargin: '50px' }
 	);
@@ -81,10 +66,9 @@ export function stagger(node: HTMLElement, options: StaggerOptions = {}) {
 		destroy() {
 			disposed = true;
 			observer.disconnect();
-			animations.forEach((animation) => animation.stop());
+			animations.forEach((a) => a.cancel());
 			media.removeEventListener('change', onPreferenceChange);
 			node.removeEventListener('focusin', revealNow);
-			restore();
 		}
 	};
 }
