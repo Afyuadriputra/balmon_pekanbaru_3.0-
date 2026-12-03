@@ -43,7 +43,9 @@
 		<span
 			class={[
 				'block text-[0.6875rem] font-bold tracking-[.16em] uppercase transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
-				heroMode ? 'text-[#9BE4FF]' : 'text-komdigi-link'
+				heroMode
+					? 'inline-block w-fit rounded bg-[#032445]/85 px-1.5 py-0.5 text-[#9BE4FF]'
+					: 'text-komdigi-link'
 			]}
 		>
 			KOMDIGI
