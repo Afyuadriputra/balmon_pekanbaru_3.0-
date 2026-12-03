@@ -17,10 +17,13 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[68px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[68px] xl:-mt-[78px] xl:min-h-svh xl:pt-[78px]"
+	class="relative isolate -mt-[100px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[100px] min-[420px]:-mt-[85px] min-[420px]:pt-[85px] xl:-mt-[78px] xl:min-h-svh xl:pt-[78px]"
 >
 	<!-- Bg -->
-	<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+	<div
+		class="pointer-events-none absolute inset-x-0 -top-16 bottom-0 overflow-hidden"
+		aria-hidden="true"
+	>
 		<picture class="block size-full">
 			<source media="(min-width: 768px)" srcset={data.background.desktop.source.src} />
 
@@ -41,7 +44,7 @@
 	<!-- Mobile overlay -->
 	<div
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(2,24,48,.88)_0%,rgba(3,37,71,.58)_42%,rgba(3,39,75,.34)_68%,rgba(2,28,54,.82)_100%)] md:hidden"
+		class="pointer-events-none absolute inset-x-0 -top-16 bottom-0 bg-[linear-gradient(180deg,rgba(2,24,48,.88)_0%,rgba(3,37,71,.58)_42%,rgba(3,39,75,.34)_68%,rgba(2,28,54,.82)_100%)] md:hidden"
 	></div>
 
 	<!-- Desktop overlay -->
@@ -58,7 +61,7 @@
 
 	<!-- Layout -->
 	<div
-		class="relative z-10 mx-auto flex min-h-[calc(100dvh-68px)] min-h-[calc(100svh-68px)] w-full max-w-[1760px] flex-col px-4 pt-4 pb-4 sm:px-6 sm:pt-7 sm:pb-5 lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
+		class="relative z-10 mx-auto flex min-h-[calc(100dvh-100px)] min-h-[calc(100svh-100px)] w-full max-w-[1760px] flex-col px-4 pt-3 pb-4 min-[420px]:min-h-[calc(100dvh-85px)] min-[420px]:min-h-[calc(100svh-85px)] sm:px-6 sm:pt-6 sm:pb-5 lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
 	>
 		<!-- Main -->
 		<div
