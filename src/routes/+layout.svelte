@@ -4,6 +4,7 @@
 	import { onNavigate } from '$app/navigation';
 	import type Lenis from 'lenis';
 	import '@fontsource-variable/noto-sans';
+	import notoSansLatinWoff2 from '@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2?url';
 	import '../app.css';
 
 	import Navbar from '$lib/components/organisms/shell/Navbar.svelte';
@@ -13,8 +14,6 @@
 		accessibilityPreferences,
 		setAccessibilityContext
 	} from '$lib/accessibility/preferences.svelte';
-	import AccessibilityPanel from '$lib/components/accessibility/AccessibilityPanel.svelte';
-	import PageTransitionOverlay from '$lib/components/motion/PageTransitionOverlay.svelte';
 	import {
 		pageTransitionController,
 		isTransitionEligible,
@@ -23,6 +22,7 @@
 
 	let { children } = $props();
 	let heroMode = $state(page.url.pathname === '/');
+	let transitionMounted = $state(false);
 	const isErrorPage = $derived(page.status >= 400);
 
 	setAccessibilityContext(accessibilityPreferences);
@@ -32,6 +32,7 @@
 
 		// Preload transition engine on first user interaction intent
 		const onUserIntent = () => {
+			transitionMounted = true;
 			preloadTransitionEngine();
 			window.removeEventListener('pointerdown', onUserIntent);
 			window.removeEventListener('touchstart', onUserIntent);
@@ -166,6 +167,16 @@
 	});
 </script>
 
+<svelte:head>
+	<link
+		rel="preload"
+		as="font"
+		type="font/woff2"
+		href={notoSansLatinWoff2}
+		crossorigin="anonymous"
+	/>
+</svelte:head>
+
 <a
 	href="#main-content"
 	class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:inline-flex focus:items-center focus:rounded-lg focus:bg-[#006FB4] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-xl focus:ring-2 focus:ring-[#C7942F] focus:ring-offset-2 focus:outline-none"
@@ -184,5 +195,13 @@
 	<Footer />
 {/if}
 
-<AccessibilityPanel />
-<PageTransitionOverlay />
+{#if accessibilityPreferences.panelOpen}
+	{#await import('$lib/components/accessibility/AccessibilityPanel.svelte') then { default: AccessibilityPanel }}
+		<AccessibilityPanel />
+	{/await}
+{/if}
+{#if transitionMounted}
+	{#await import('$lib/components/motion/PageTransitionOverlay.svelte') then { default: PageTransitionOverlay }}
+		<PageTransitionOverlay />
+	{/await}
+{/if}
