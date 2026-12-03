@@ -55,6 +55,8 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
+			inlineStyleThreshold: 4096,
+
 			adapter: adapter()
 		}),
 
