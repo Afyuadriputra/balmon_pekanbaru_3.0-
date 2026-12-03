@@ -1,114 +1,122 @@
 {
-	"version": 1,
-	"skills": {
-		"anti-prose-slop": {
-			"source": "proseify.xyz",
-			"sourceUrl": "https://proseify.xyz/",
-			"sourceType": "well-known",
-			"computedHash": "1871562c0ca6cba5e61aace794169b3cdbefefd670f84f42915b73ba02d8b237",
-			"wellKnownDigest": "sha256:bec5094b3d68fcf35afe3ae9233ab6d82e3915cc8ab15d950e49ab3a26db3f40"
-		},
-		"antislop-layoutmobile": {
-			"source": "miqdadbadjuber/anti-slop",
-			"sourceType": "github",
-			"skillPath": "skills/antislop-layoutmobile/SKILL.md",
-			"computedHash": "1def32958e5be3356d1dd27428d04df0bd69bb9df8df9117c11abacc464b4ef6"
-		},
-		"antislop-ui": {
-			"source": "miqdadbadjuber/anti-slop",
-			"sourceType": "github",
-			"skillPath": "skills/antislop-ui/SKILL.md",
-			"computedHash": "12c2cd7d1d5fbae9210410eb16230332747e9414fc06129200ac13ee174909b6"
-		},
-		"caveman": {
-			"source": "juliusbrussee/caveman",
-			"sourceType": "github",
-			"skillPath": "skills/caveman/SKILL.md",
-			"computedHash": "71b600c88c8d1d36f18c4875db23b53c5d6cb9ba3195e19451d6b1bb67db07c4"
-		},
-		"doubt-driven-development": {
-			"source": "addyosmani/agent-skills",
-			"sourceType": "github",
-			"skillPath": "skills/doubt-driven-development/SKILL.md",
-			"computedHash": "b13f18a68abf2a1fd0c30adeac9bec0ee551adec9f2a1dc2700f1a6e3eb48092"
-		},
-		"lighthouse": {
-			"source": "onnokh/lighthouse",
-			"sourceType": "github",
-			"skillPath": "SKILL.md",
-			"computedHash": "bf7de3a0453e975ab24833dc42d4b983f7e59b6f47660134e4e43fb94669a0fa"
-		},
-		"microinteractions": {
-			"source": "wondelai/skills",
-			"sourceType": "github",
-			"skillPath": "microinteractions/SKILL.md",
-			"computedHash": "ea3179480ecf165792629015f2faebbe8bc60c8b169c0860e4702e668e002324"
-		},
-		"ponytail": {
-			"source": "dietrichgebert/ponytail",
-			"sourceType": "github",
-			"skillPath": "skills/ponytail/SKILL.md",
-			"computedHash": "9feedbe220d039ba30720217b3fce16214817063fb54a48843d89368c86554e9"
-		},
-		"ponytail-audit": {
-			"source": "dietrichgebert/ponytail",
-			"sourceType": "github",
-			"skillPath": "skills/ponytail-audit/SKILL.md",
-			"computedHash": "9375d07b902acf9072a6716d81ab129d274f3a3eab1c47b8a42c38a7a9bb84e7"
-		},
-		"ponytail-debt": {
-			"source": "dietrichgebert/ponytail",
-			"sourceType": "github",
-			"skillPath": "skills/ponytail-debt/SKILL.md",
-			"computedHash": "049731dcd887d8784c829b75fed0a0a5d10ac8974ceb6e51ab2578473d57524a"
-		},
-		"ponytail-gain": {
-			"source": "dietrichgebert/ponytail",
-			"sourceType": "github",
-			"skillPath": "skills/ponytail-gain/SKILL.md",
-			"computedHash": "e551bd30f9b52b155d726f98e57c68fa4aad1ce93003e57a88ba85c5e84dcb7b"
-		},
-		"ponytail-help": {
-			"source": "dietrichgebert/ponytail",
-			"sourceType": "github",
-			"skillPath": "skills/ponytail-help/SKILL.md",
-			"computedHash": "6aa9cc8011b88aa011ba3dc306b249d776c8e920c7c388ac64c4c7dd9a9bdf76"
-		},
-		"ponytail-review": {
-			"source": "dietrichgebert/ponytail",
-			"sourceType": "github",
-			"skillPath": "skills/ponytail-review/SKILL.md",
-			"computedHash": "e090103216f0452e05672991a81078e27316a6b8d468b19e7107934606cfc122"
-		},
-		"security-audit": {
-			"source": "cloudflare/security-audit-skill",
-			"sourceType": "github",
-			"skillPath": "skills/security-audit/SKILL.md",
-			"computedHash": "e6b2e317de75da97e9de18d842982994803f3a67a4a6d8154a82323dc3de8528"
-		},
-		"software-architecture-design": {
-			"source": "vasilyu1983/ai-agents-public",
-			"sourceType": "github",
-			"skillPath": "skills/universal/software-architecture-design/SKILL.md",
-			"computedHash": "81097daa016d86fe39c68c6300c21f01a2c8154317b76dbdac122f92b7d86876"
-		},
-		"solid": {
-			"source": "ramziddin/solid-skills",
-			"sourceType": "github",
-			"skillPath": "skills/solid/SKILL.md",
-			"computedHash": "9f4c0fe1cfbc7b5c480ad492e6b8cc5af52d5531edbabe4dfb359d92f6732f45"
-		},
-		"svelte-code-writer": {
-			"source": "sveltejs/ai-tools",
-			"sourceType": "github",
-			"skillPath": "plugins/claude/svelte/skills/svelte-code-writer/SKILL.md",
-			"computedHash": "6f78193a79906175595ce8e4ca8d726da350eb99035a9544b6553620df5673a1"
-		},
-		"ui-ux-pro-max": {
-			"source": "nextlevelbuilder/ui-ux-pro-max-skill",
-			"sourceType": "github",
-			"skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
-			"computedHash": "7ac62d931e52dbc7c309ed8ee067101969db2454709339b02daa583e80e98d5f"
-		}
-	}
+  "skills": {
+    "anti-prose-slop": {
+      "computedHash": "",
+      "source": "proseify.xyz",
+      "sourceType": "well-known",
+      "sourceUrl": "https://proseify.xyz/",
+      "wellKnownDigest": "sha256:bec5094b3d68fcf35afe3ae9233ab6d82e3915cc8ab15d950e49ab3a26db3f40"
+    },
+    "antislop-layoutmobile": {
+      "computedHash": "90c893982c197eb438a7136aee48d084da7e9210127670e924431d45fecc225e",
+      "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-ui": {
+      "computedHash": "",
+      "skillPath": "skills/antislop-ui/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "caveman": {
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
+      "skillPath": "skills/caveman/SKILL.md",
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github"
+    },
+    "doubt-driven-development": {
+      "computedHash": "",
+      "skillPath": "skills/doubt-driven-development/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "lighthouse": {
+      "computedHash": "",
+      "skillPath": "SKILL.md",
+      "source": "onnokh/lighthouse",
+      "sourceType": "github"
+    },
+    "microinteractions": {
+      "computedHash": "",
+      "skillPath": "microinteractions/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-audit": {
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-debt": {
+      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
+      "skillPath": "skills/ponytail-debt/SKILL.md",
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-gain": {
+      "computedHash": "8dc7d5a5314e0720ff2e2b740486314b4607765181ede820f6b7e86a3d5fd814",
+      "skillPath": "skills/ponytail-gain/SKILL.md",
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-help": {
+      "computedHash": "decfe28950443ddc04cf06badab1ebe325d149bc7dccdd3ce43ff8be27d92103",
+      "skillPath": "skills/ponytail-help/SKILL.md",
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-review": {
+      "computedHash": "fe7b781db99ce79d931cdc798b3fbccd84b82538de4a3fc5f6d9d466946d1458",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "computedHash": "8513eb3b2c39b8d05ef4f47b32ef4d18280b93a5efb91d8df6272f7435034af5",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github"
+    },
+    "software-architecture-design": {
+      "computedHash": "",
+      "skillPath": "skills/universal/software-architecture-design/SKILL.md",
+      "source": "vasilyu1983/ai-agents-public",
+      "sourceType": "github"
+    },
+    "solid": {
+      "computedHash": "",
+      "skillPath": "skills/solid/SKILL.md",
+      "source": "ramziddin/solid-skills",
+      "sourceType": "github"
+    },
+    "svelte-code-writer": {
+      "computedHash": "",
+      "skillPath": "plugins/claude/svelte/skills/svelte-code-writer/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "computedHash": "",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "installMode": "copy",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
 }
