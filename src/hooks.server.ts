@@ -9,13 +9,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 
 			const head = html.slice(headStart, headEnd);
 			const modulePreloads: string[] = [];
-			const strippedHead = head.replace(
-				/\s*<link\b[^>]*rel="modulepreload"[^>]*>/g,
-				(match) => {
-					modulePreloads.push(match);
-					return '';
-				}
-			);
+			const strippedHead = head.replace(/\s*<link\b[^>]*rel="modulepreload"[^>]*>/g, (match) => {
+				modulePreloads.push(match);
+				return '';
+			});
 
 			if (modulePreloads.length === 0) return html;
 
