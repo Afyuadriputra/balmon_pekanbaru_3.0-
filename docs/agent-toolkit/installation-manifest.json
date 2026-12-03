@@ -1,0 +1,57 @@
+{
+  "projectName": "Balai Monitor Pekanbaru 2.0",
+  "projectRoot": "D:\\KERJA\\magang hub\\batch2\\Balaimonitor\\backup\\balmon_pekanbaru_2.0",
+  "installationDate": "2026-12-03",
+  "operatingSystem": "Windows 11",
+  "agentEnvironments": ["Google Antigravity", "Codex CLI 0.169.0"],
+  "toolkit": [
+    {
+      "name": "impeccable",
+      "repositoryUrl": "https://github.com/pbakaus/impeccable",
+      "installedVersion": "4.13.1",
+      "scope": "project",
+      "actualInstalledPath": ".agents/skills/impeccable/",
+      "configurationPath": ".codex/hooks.json",
+      "installationCommand": "npx --yes impeccable install -y --providers=codex --scope=project",
+      "license": "Apache-2.0",
+      "verificationStatus": "PASS",
+      "manualActionRequired": "Optional: approve Codex hooks via /hooks if prompted in interactive Codex session"
+    },
+    {
+      "name": "awesome-design-md",
+      "repositoryUrl": "https://github.com/VoltAgent/awesome-design-md",
+      "installedVersion": "main (ibm, deloitte, aljazeera)",
+      "scope": "project",
+      "actualInstalledPath": "docs/design-system/references/",
+      "configurationPath": "DESIGN.md",
+      "installationCommand": "Raw DESIGN.md fetch + project DESIGN.md authoring",
+      "license": "MIT",
+      "verificationStatus": "PASS",
+      "manualActionRequired": "None"
+    },
+    {
+      "name": "web-design-guidelines",
+      "repositoryUrl": "https://github.com/vercel-labs/agent-skills",
+      "installedVersion": "1.1.0 (skills CLI 1.10.0)",
+      "scope": "project",
+      "actualInstalledPath": ".agents/skills/web-design-guidelines/",
+      "configurationPath": ".agents/skills/web-design-guidelines/SKILL.md",
+      "installationCommand": "npx --yes skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex -a antigravity -y --copy",
+      "license": "MIT",
+      "verificationStatus": "PASS",
+      "manualActionRequired": "None"
+    },
+    {
+      "name": "chrome-devtools-mcp",
+      "repositoryUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "installedVersion": "1.15.0",
+      "scope": "project",
+      "actualInstalledPath": "npx -y chrome-devtools-mcp@latest",
+      "configurationPath": ".codex/config.toml",
+      "installationCommand": "Merged [mcp_servers.chrome-devtools] into .codex/config.toml",
+      "license": "Apache-2.0",
+      "verificationStatus": "PASS",
+      "manualActionRequired": "Restart Codex/Antigravity session if reloading project MCP servers"
+    }
+  ]
+}
