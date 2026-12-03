@@ -7,47 +7,45 @@ type RevealOptions = {
 
 export function reveal(node: HTMLElement, options: RevealOptions = {}) {
 	if (typeof window === 'undefined') return;
-	const media = window.matchMedia(reducedMotionQuery);
-	if (media.matches) return;
+	if (window.matchMedia(reducedMotionQuery).matches) return;
 
-	let animation: { stop: () => void } | undefined;
+	let animation: Animation | undefined;
 	let disposed = false;
 
 	const revealNow = () => {
 		observer.disconnect();
-		animation?.stop();
+		animation?.cancel();
 		node.style.opacity = '';
 		node.style.transform = '';
-		node.style.transition = '';
 	};
 
 	node.addEventListener('focusin', revealNow, { once: true });
 
 	const observer = new IntersectionObserver(
-		async ([entry]) => {
+		([entry]) => {
 			if (!entry?.isIntersecting) return;
-			observer?.disconnect();
+			observer.disconnect();
 			if (disposed) return;
 
-			// Set initial offset right before animation starts to avoid layout thrashing on initial load
-			node.style.opacity = '0';
-			node.style.transform = `translateY(${options.distance ?? motionConfig.distance}px)`;
-			node.style.transition = 'none';
+			const dist = options.distance ?? motionConfig.distance;
+			const dur = Math.round((options.duration ?? motionConfig.duration) * 1000);
+			const easing = `cubic-bezier(${motionConfig.ease.join(',')})`;
 
-			try {
-				const { animate } = await import('motion');
-				if (disposed) return;
-				animation = animate(
-					node,
-					{ opacity: 1, transform: 'translateY(0px)' },
-					{
-						duration: options.duration ?? motionConfig.duration,
-						ease: motionConfig.ease
-					}
+			if (typeof node.animate === 'function') {
+				animation = node.animate(
+					[
+						{ opacity: 0, transform: `translateY(${dist}px)` },
+						{ opacity: 1, transform: 'translateY(0px)' }
+					],
+					{ duration: dur, easing, fill: 'none' }
 				);
-				await animation;
-				if (!disposed) revealNow();
-			} catch {
+				animation.onfinish = () => {
+					if (!disposed) revealNow();
+				};
+				animation.oncancel = () => {
+					if (!disposed) revealNow();
+				};
+			} else {
 				revealNow();
 			}
 		},
@@ -60,8 +58,7 @@ export function reveal(node: HTMLElement, options: RevealOptions = {}) {
 		destroy() {
 			disposed = true;
 			observer.disconnect();
-			animation?.stop();
-			revealNow();
+			animation?.cancel();
 		}
 	};
 }
