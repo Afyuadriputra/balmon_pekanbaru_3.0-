@@ -80,20 +80,6 @@ export class PageTransitionController {
 	init(elements: TransitionElements): void {
 		this.#elements = elements;
 		this.#pathLength = 2600;
-
-		// Defer 300-point LUT computation and GSAP preloading to idle callback
-		// This keeps critical path hydration and First Contentful Paint free of SVG geometry work
-		if (typeof window !== 'undefined') {
-			const schedule =
-				typeof window.requestIdleCallback === 'function'
-					? window.requestIdleCallback
-					: (cb: () => void) => setTimeout(cb, 200);
-
-			schedule(() => {
-				this.#ensureLUT();
-				void getGsap();
-			});
-		}
 	}
 
 	#ensureLUT(): void {
