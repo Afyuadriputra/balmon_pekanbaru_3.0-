@@ -1,0 +1,13 @@
+{
+  "total": 504,
+  "passed": 504,
+  "failed": 0,
+  "engines": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "viewports": 14,
+  "scenariosPerCombo": 12,
+  "failures": []
+}
