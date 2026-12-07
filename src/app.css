@@ -308,3 +308,19 @@ html[data-high-contrast='true'] .border-\[\#DCE7EE\],
 html[data-high-contrast='true'] .border-\[\#E2E8F0\] {
 	border-color: #4a6170 !important;
 }
+
+/* Defer layout and paint for below-the-fold homepage sections and footer */
+#about,
+#services {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 1800px;
+}
+
+#work-region,
+#performance,
+#organization-news,
+#education-contact,
+body > div > footer {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 800px;
+}
