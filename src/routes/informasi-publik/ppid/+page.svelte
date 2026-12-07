@@ -60,7 +60,7 @@
 					</a>
 				</div>
 
-				<p class="mt-4 text-xs text-[#687D8A]">
+				<p class="mt-4 text-xs text-[#526572]">
 					Sumber resmi: {ppid.source.publisher}
 				</p>
 			</div>
@@ -95,7 +95,7 @@
 
 							<div>
 								<h3>{procedure.step.replace(/^\d+\.\s*/, '')}</h3>
-								<p class="mt-2 text-[#687D8A]">{procedure.detail}</p>
+								<p class="mt-2 text-[#526572]">{procedure.detail}</p>
 							</div>
 						</li>
 					{/each}
@@ -134,7 +134,7 @@
 				<div>
 					<p class="eyebrow mb-3">03 / Kontak Resmi</p>
 					<h2 id="desk-title">Layanan PPID</h2>
-					<p class="mt-4 max-w-sm text-[#687D8A]">
+					<p class="mt-4 max-w-sm text-[#526572]">
 						Hubungi kanal resmi apabila Anda memerlukan bantuan terkait layanan informasi publik.
 					</p>
 				</div>
