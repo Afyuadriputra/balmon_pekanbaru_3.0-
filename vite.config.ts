@@ -1,3 +1,4 @@
+import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import { playwright } from '@vitest/browser-playwright';
@@ -37,6 +38,21 @@ const placeholderRoutes = new Set([
 export default defineConfig({
 	envPrefix: ['VITE_', 'BALMON_'],
 	plugins: [
+		{
+			name: 'standalone-contract-validator',
+			enforce: 'pre',
+			resolveId(source, importer, options) {
+				if (
+					!options?.ssr &&
+					source === './schema-validator.js' &&
+					importer &&
+					importer.replace(/\\/g, '/').includes('/src/lib/contracts/')
+				) {
+					return path.resolve('src/lib/contracts/browser-validator.js');
+				}
+				return null;
+			}
+		},
 		tailwindcss(),
 
 		sveltekit({
@@ -55,7 +71,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			inlineStyleThreshold: 4096,
+			inlineStyleThreshold: 8192,
 
 			adapter: adapter()
 		}),
