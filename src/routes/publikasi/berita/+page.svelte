@@ -1,14 +1,17 @@
 <script lang="ts">
 	import '$lib/internal.css';
 	import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from '@lucide/svelte';
+	import { resolvePublicationImageSrc } from '$lib/utils/publication-images';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	const formatDate = (value: string) =>
-		new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(
-			new Date(`${value}T00:00:00`)
-		);
+	const dateFormatter = new Intl.DateTimeFormat('id-ID', {
+		day: 'numeric',
+		month: 'long',
+		year: 'numeric'
+	});
+	const formatDate = (value: string) => dateFormatter.format(new Date(`${value}T00:00:00`));
 </script>
 
 <svelte:head>
@@ -18,7 +21,12 @@
 		content="Berita dan publikasi resmi terkait spektrum frekuensi radio dan layanan infrastruktur digital."
 	/>
 	{#if data.articles[0]?.image?.source?.src}
-		<link rel="preload" as="image" href={data.articles[0].image.source.src} fetchpriority="high" />
+		<link
+			rel="preload"
+			as="image"
+			href={resolvePublicationImageSrc(data.articles[0].image.source.src)}
+			fetchpriority="high"
+		/>
 	{/if}
 </svelte:head>
 
@@ -66,7 +74,7 @@
 								aria-label={`Baca ${article.title}`}
 							>
 								<img
-									src={article.image.source.src}
+									src={resolvePublicationImageSrc(article.image.source.src)}
 									alt={article.image.alt}
 									width="640"
 									height="360"
@@ -92,7 +100,7 @@
 							>
 						</h2>
 
-						<p class="mt-3 max-w-[65ch] text-[#687D8A]">{article.excerpt}</p>
+						<p class="mt-3 max-w-[65ch] text-[#526572]">{article.excerpt}</p>
 
 						<div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
 							<a
@@ -111,7 +119,7 @@
 								href={article.source.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#687D8A] hover:text-[#006FB4]"
+								class="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#526572] hover:text-[#006FB4]"
 							>
 								Sumber: {article.source.label}
 								<ExternalLink size={13} aria-hidden="true" />
@@ -122,7 +130,7 @@
 			{:else}
 				<div class="py-12">
 					<h2>Belum ada berita tersedia</h2>
-					<p class="mt-2 text-[#687D8A]">
+					<p class="mt-2 text-[#526572]">
 						Publikasi akan ditampilkan setelah sumber resmi tersedia.
 					</p>
 				</div>
@@ -136,7 +144,7 @@
 			<div>
 				<p class="eyebrow mb-3">Literasi publik</p>
 				<h2>Pelajari penggunaan spektrum</h2>
-				<p class="mt-3 max-w-[58ch] text-[#687D8A]">
+				<p class="mt-3 max-w-[58ch] text-[#526572]">
 					Pahami konsep dan aturan penggunaan spektrum melalui materi berbasis sumber resmi.
 				</p>
 			</div>
@@ -154,3 +162,10 @@
 		</section>
 	</div>
 </div>
+
+<style>
+	article:nth-of-type(n + 3) {
+		content-visibility: auto;
+		contain-intrinsic-size: auto 340px;
+	}
+</style>
