@@ -22,9 +22,14 @@ bun.lockb
 /test-results/
 lighthouse-*.json
 lighthouse-*.html
+/lighthouse-report/
+/catatan/
+/src/lib/contracts/generated/
 *.report.html
 *.report.json
 bundle-stats.json
 code.html
 AGENTS.md
+DESIGN.md
+skills-lock.json
 components.json
