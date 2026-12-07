@@ -35,7 +35,7 @@
 				aria-hidden="true"
 				loading="eager"
 				fetchpriority="high"
-				decoding="sync"
+				decoding="async"
 				class="size-full object-cover object-center"
 			/>
 		</picture>
