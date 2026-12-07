@@ -111,7 +111,7 @@
 								/>
 
 								{#if topic.image.alt}
-									<figcaption class="px-4 py-3 text-xs text-[#687D8A]">
+									<figcaption class="px-4 py-3 text-xs text-[#526572]">
 										{topic.image.alt}
 									</figcaption>
 								{/if}
@@ -169,7 +169,7 @@
 						<Separator class="mt-7 bg-[#DCE7EE]" />
 
 						<div class="mt-5 flex flex-wrap items-center justify-between gap-3">
-							<p class="text-xs text-[#687D8A]">
+							<p class="text-xs text-[#526572]">
 								Sumber: <span class="font-medium text-[#123F69]">{topic.source.publisher}</span>
 							</p>
 
@@ -194,7 +194,7 @@
 				<div>
 					<p class="eyebrow mb-3">Layanan</p>
 					<h2 id="education-next-title">Masih membutuhkan penjelasan?</h2>
-					<p class="mt-3 max-w-[60ch] text-[#687D8A]">
+					<p class="mt-3 max-w-[60ch] text-[#526572]">
 						Lihat layanan konsultasi untuk informasi lebih lanjut mengenai penggunaan spektrum dan
 						layanan terkait.
 					</p>
