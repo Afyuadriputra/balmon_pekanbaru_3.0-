@@ -99,7 +99,7 @@
 				<div class="lg:sticky lg:top-28 lg:self-start">
 					<p class="eyebrow mb-3">Dokumen Publik</p>
 					<h2 id="dokumen-title">Temukan informasi yang Anda butuhkan</h2>
-					<p class="mt-3 max-w-md text-[#687D8A]">
+					<p class="mt-3 max-w-md text-[#526572]">
 						Cari dokumen berdasarkan judul, nomor peraturan, kata kunci, atau tahun terbit.
 					</p>
 
@@ -110,7 +110,7 @@
 							<Search
 								size={18}
 								aria-hidden="true"
-								class="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-[#687D8A]"
+								class="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-[#526572]"
 							/>
 							<input
 								id="document-search"
@@ -183,7 +183,7 @@
 									<div class="grid gap-5 sm:grid-cols-[1fr_auto] sm:gap-8">
 										<div class="min-w-0">
 											<div
-												class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold tracking-[0.08em] text-[#687D8A] uppercase"
+												class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold tracking-[0.08em] text-[#526572] uppercase"
 											>
 												<span>{documentLabel(doc.id, doc.category)}</span>
 												{#if doc.year !== '—'}
@@ -205,10 +205,10 @@
 													<span class="group-open:hidden">Lihat ringkasan</span>
 													<span class="hidden group-open:inline">Tutup ringkasan</span>
 												</summary>
-												<p class="pb-2 text-[#687D8A]">{doc.description}</p>
+												<p class="pb-2 text-[#526572]">{doc.description}</p>
 											</details>
 
-											<p class="mt-4 text-xs text-[#687D8A]">
+											<p class="mt-4 text-xs text-[#526572]">
 												Sumber:
 												<span class="font-medium text-[#123F69]">{doc.source.publisher}</span>
 											</p>
@@ -246,9 +246,9 @@
 						<div
 							class="flex min-h-72 flex-col items-start justify-center border-b border-[#DCE7EE] py-12"
 						>
-							<FileSearch size={30} strokeWidth={1.5} aria-hidden="true" class="text-[#687D8A]" />
+							<FileSearch size={30} strokeWidth={1.5} aria-hidden="true" class="text-[#526572]" />
 							<h3 class="mt-5">Dokumen tidak ditemukan</h3>
-							<p class="mt-2 max-w-md text-[#687D8A]">
+							<p class="mt-2 max-w-md text-[#526572]">
 								Coba gunakan kata kunci yang lebih umum atau tampilkan kembali seluruh kategori.
 							</p>
 							<a class="action-link mt-5" href="/informasi-publik">Tampilkan semua dokumen</a>
@@ -264,7 +264,7 @@
 				<div>
 					<p class="eyebrow mb-3">Permohonan Informasi</p>
 					<h2 id="ppid-cta-title">Informasi yang Anda cari belum tersedia?</h2>
-					<p class="mt-3 max-w-[60ch] text-[#687D8A]">
+					<p class="mt-3 max-w-[60ch] text-[#526572]">
 						Gunakan layanan PPID untuk mengakses mekanisme resmi permintaan informasi publik.
 					</p>
 				</div>
