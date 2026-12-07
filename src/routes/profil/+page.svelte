@@ -83,12 +83,12 @@
 		<!-- 01 / TENTANG -->
 		<section id="tentang" class="grid scroll-mt-28 gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<header>
-				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase">01 / Entitas</span
+				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase">01 / Entitas</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
 					Tentang Balmon Pekanbaru
 				</h2>
-				<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#64748B]">
+				<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#475569]">
 					Unit Pelaksana Teknis Pengendalian Frekuensi Wilayah Riau
 				</p>
 			</header>
@@ -102,19 +102,19 @@
 					class="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#DCE7EE] bg-white p-4 sm:gap-6 sm:p-5"
 				>
 					<div class="min-w-0">
-						<p class="text-xs font-semibold tracking-[.08em] text-[#64748B] uppercase">
+						<p class="text-xs font-semibold tracking-[.08em] text-[#475569] uppercase">
 							Cakupan Teritori
 						</p>
 						<p class="mt-2 text-sm leading-snug font-semibold text-[#102F46]">
 							{profile.territory.coverage}
 						</p>
-						<span class="mt-1 block text-xs leading-relaxed text-[#94A3B8]"
+						<span class="mt-1 block text-xs leading-relaxed text-[#526572]"
 							>Luas Wilayah Kerja: {profile.territory.areaKm2}</span
 						>
 					</div>
 
 					<div class="min-w-0 border-l border-[#E2E8F0] pl-3 sm:pl-6">
-						<p class="text-xs font-semibold tracking-[.08em] text-[#64748B] uppercase">
+						<p class="text-xs font-semibold tracking-[.08em] text-[#475569] uppercase">
 							Sarana SMFR Aktif
 						</p>
 						<p class="mt-2 text-xs leading-relaxed font-semibold text-[#102F46]">
@@ -129,7 +129,7 @@
 		<section id="kinerja" class="scroll-mt-28 border-y border-[#DCE7EE] py-8 sm:py-10">
 			<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
 				<div>
-					<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
+					<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
 						>02 / Akuntabilitas</span
 					>
 					<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46]">
@@ -150,7 +150,7 @@
 							metric.highlight ? 'border-[#D8AA43] bg-[#FAF5EB]' : 'border-[#E2E8F0] bg-white'
 						]}
 					>
-						<span class="text-xs leading-snug font-medium text-[#64748B]">{metric.label}</span>
+						<span class="text-xs leading-snug font-medium text-[#475569]">{metric.label}</span>
 						<p
 							class={[
 								'my-2 text-2xl font-bold tracking-[-.04em] sm:text-3xl',
@@ -168,13 +168,13 @@
 		<!-- 03 / VISI MISI -->
 		<section id="visi-misi" class="grid scroll-mt-28 gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
 			<header>
-				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
+				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
 					>03 / Arah Strategis</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
 					Visi & Misi
 				</h2>
-				<p class="mt-3 text-xs text-[#64748B]">Selaras Renstra Ditjen Infrastruktur Digital</p>
+				<p class="mt-3 text-xs text-[#475569]">Selaras Renstra Ditjen Infrastruktur Digital</p>
 			</header>
 
 			<div class="space-y-5">
@@ -209,13 +209,13 @@
 		<!-- 04 / TUGAS FUNGSI -->
 		<section id="tugas-fungsi" class="scroll-mt-28">
 			<header class="border-b border-[#E2E8F0] pb-4">
-				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
+				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
 					>04 / Mandat Operasional</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
 					9 Tugas & Fungsi Pokok
 				</h2>
-				<p class="mt-2 text-xs text-[#64748B]">
+				<p class="mt-2 text-xs text-[#475569]">
 					Berdasarkan Permenkominfo No. 1/2022 jo. Permenkomdigi No. 1/2025
 				</p>
 			</header>
@@ -256,13 +256,13 @@
 			class="grid scroll-mt-28 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14"
 		>
 			<header class="min-w-0">
-				<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
+				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
 					>05 / Tata Kelola</span
 				>
 				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
 					{profile.organization.title}
 				</h2>
-				<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#64748B] sm:text-sm">
+				<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#475569] sm:text-sm">
 					{profile.organization.description}
 				</p>
 			</header>
@@ -274,7 +274,7 @@
 					>
 						<div class="min-w-0">
 							<p
-								class="block max-w-full text-xs leading-[1.6] font-semibold wrap-break-word whitespace-normal text-[#C7942F] sm:text-xs"
+								class="block max-w-full text-xs leading-[1.6] font-semibold wrap-break-word whitespace-normal text-[#8F6500] sm:text-xs"
 							>
 								{leader.role}
 							</p>
@@ -301,7 +301,7 @@
 		<section id="regulasi" class="scroll-mt-28 border-y border-[#DCE7EE] py-8 sm:py-10">
 			<div class="grid gap-5 lg:grid-cols-[5fr_8fr] lg:gap-14">
 				<header>
-					<span class="text-xs font-bold tracking-[.16em] text-[#C7942F] uppercase"
+					<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
 						>06 / Landasan Yuridis</span
 					>
 					<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46]">
@@ -321,7 +321,7 @@
 							<ul class="space-y-3 pt-2 text-xs leading-relaxed text-[#334155] sm:text-sm">
 								{#each profile.legalBasis as basis (basis)}
 									<li class="grid grid-cols-[.6rem_1fr] gap-2">
-										<span class="text-[#C7942F]" aria-hidden="true">•</span>
+										<span class="text-[#8F6500]" aria-hidden="true">•</span>
 										<span>{basis}</span>
 									</li>
 								{/each}
@@ -336,7 +336,7 @@
 		<footer class="overflow-hidden rounded-[22px] bg-[#102F46] p-5 text-white sm:p-7 lg:p-8">
 			<div class="grid gap-7 lg:grid-cols-[8fr_5fr] lg:items-end lg:gap-12">
 				<div class="max-w-2xl">
-					<Badge class="bg-[#C7942F] text-xs font-semibold text-white"
+					<Badge class="bg-[#8F6500] text-xs font-semibold text-white"
 						>Transparansi Data Publik</Badge
 					>
 
@@ -365,7 +365,7 @@
 				<div class="lg:text-right">
 					<Button
 						href="/layanan"
-						class="group min-h-11 w-full bg-[#C7942F] px-5 text-sm font-semibold text-white shadow-none
+						class="group min-h-11 w-full bg-[#8F6500] px-5 text-sm font-semibold text-white shadow-none
 							hover:bg-[#A97A20] sm:w-auto"
 					>
 						Lihat Layanan Publik
