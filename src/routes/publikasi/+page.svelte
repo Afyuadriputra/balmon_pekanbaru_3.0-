@@ -3,6 +3,7 @@
 	import { ArrowRight, ExternalLink } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Separator } from '$lib/components/ui/separator';
+	import { resolvePublicationImageSrc } from '$lib/utils/publication-images';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -91,7 +92,7 @@
 							class="group block overflow-hidden rounded-[22px] bg-[#E7EFF3]"
 						>
 							<img
-								src={featured.image.source.src}
+								src={resolvePublicationImageSrc(featured.image.source.src)}
 								alt={featured.image.alt}
 								width="960"
 								height="540"
@@ -112,7 +113,7 @@
 							>
 						</h3>
 
-						<p class="mt-4 max-w-[60ch] text-[#687D8A]">{featured.excerpt}</p>
+						<p class="mt-4 max-w-[60ch] text-[#526572]">{featured.excerpt}</p>
 
 						<div class="mt-5 flex flex-wrap items-center gap-5">
 							<a class="action-link group" href={`/publikasi/berita/${featured.slug}`}>
@@ -127,7 +128,7 @@
 								href={featured.source.url}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#687D8A] hover:text-[#006FB4]"
+								class="inline-flex min-h-11 items-center gap-1.5 text-xs font-medium text-[#526572] hover:text-[#006FB4]"
 							>
 								{featured.source.label}
 								<ExternalLink size={13} aria-hidden="true" />
@@ -149,7 +150,7 @@
 									>{item.title}</a
 								>
 							</h3>
-							<p class="mt-3 line-clamp-3 text-[#687D8A]">{item.excerpt}</p>
+							<p class="mt-3 line-clamp-3 text-[#526572]">{item.excerpt}</p>
 
 							<a class="action-link group mt-4" href={`/publikasi/berita/${item.slug}`}>
 								Baca berita
@@ -174,7 +175,7 @@
 				<div>
 					<p class="eyebrow mb-3">Literasi publik</p>
 					<h2 id="edukasi-title">Memahami spektrum radio</h2>
-					<p class="mt-3 max-w-sm text-[#687D8A]">
+					<p class="mt-3 max-w-sm text-[#526572]">
 						Pelajari konsep, aturan, dan isu spektrum melalui materi yang merujuk sumber pemerintah
 						resmi.
 					</p>
@@ -199,8 +200,8 @@
 								<h3>
 									<a href={`/edukasi#${topic.slug}`} class="hover:text-[#006FB4]">{topic.title}</a>
 								</h3>
-								<p class="mt-2 text-[#687D8A]">{topic.summary}</p>
-								<p class="mt-3 text-xs text-[#687D8A]">Sumber: {topic.source.label}</p>
+								<p class="mt-2 text-[#526572]">{topic.summary}</p>
+								<p class="mt-3 text-xs text-[#526572]">Sumber: {topic.source.label}</p>
 							</div>
 						</li>
 					{/each}
