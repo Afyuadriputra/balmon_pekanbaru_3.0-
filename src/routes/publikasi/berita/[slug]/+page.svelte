@@ -3,6 +3,7 @@
 	import { ArrowLeft, ExternalLink, Play } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Separator } from '$lib/components/ui/separator';
+	import { resolvePublicationImageSrc } from '$lib/utils/publication-images';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -23,7 +24,12 @@
 	<meta property="og:description" content={article.excerpt} />
 	{#if article.image}
 		<meta property="og:image" content={article.image.source.src} />
-		<link rel="preload" as="image" href={article.image.source.src} fetchpriority="high" />
+		<link
+			rel="preload"
+			as="image"
+			href={resolvePublicationImageSrc(article.image.source.src)}
+			fetchpriority="high"
+		/>
 	{/if}
 </svelte:head>
 
@@ -55,7 +61,7 @@
 			<p class="intro !mt-5 !text-[clamp(1rem,2.5vw,1.2rem)]">{article.excerpt}</p>
 
 			<div class="mt-6 flex flex-wrap items-center gap-3">
-				<span class="text-xs text-[#687D8A]">Sumber: {article.source.publisher}</span>
+				<span class="text-xs text-[#526572]">Sumber: {article.source.publisher}</span>
 
 				<a
 					href={article.source.url}
@@ -73,7 +79,7 @@
 		{#if article.image}
 			<figure class="my-8 sm:my-10">
 				<img
-					src={article.image.source.src}
+					src={resolvePublicationImageSrc(article.image.source.src)}
 					alt={article.image.alt}
 					width="1120"
 					height="630"
@@ -84,7 +90,7 @@
 				/>
 
 				{#if article.image.alt}
-					<figcaption class="mx-auto mt-3 max-w-[65ch] text-xs text-[#687D8A]">
+					<figcaption class="mx-auto mt-3 max-w-[65ch] text-xs text-[#526572]">
 						{article.image.alt}
 					</figcaption>
 				{/if}
@@ -136,7 +142,7 @@
 			<div class="grid gap-6 sm:grid-cols-[8fr_5fr] sm:items-end">
 				<div>
 					<p class="eyebrow mb-2">Verifikasi informasi</p>
-					<p class="text-sm text-[#687D8A]">
+					<p class="text-sm text-[#526572]">
 						Artikel ini disusun berdasarkan publikasi dari {article.source.publisher}.
 					</p>
 				</div>
