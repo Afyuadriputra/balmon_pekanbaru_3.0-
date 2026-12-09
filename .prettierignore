@@ -23,13 +23,13 @@ bun.lockb
 lighthouse-*.json
 lighthouse-*.html
 /lighthouse-report/
-/catatan/
+/catatan/FRONTEND_PERFORMANCE_OPTIMIZATION_MASTER.md
+/catatan/UIUX_AUDIT_AND_DESIGN_IMPROVEMENT_MASTER.md
 /src/lib/contracts/generated/
 *.report.html
 *.report.json
 bundle-stats.json
 code.html
 AGENTS.md
-DESIGN.md
 skills-lock.json
 components.json
