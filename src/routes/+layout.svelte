@@ -36,9 +36,11 @@
 			preloadTransitionEngine();
 			window.removeEventListener('pointerdown', onUserIntent);
 			window.removeEventListener('touchstart', onUserIntent);
+			window.removeEventListener('keydown', onUserIntent);
 		};
 		window.addEventListener('pointerdown', onUserIntent, { passive: true, once: true });
 		window.addEventListener('touchstart', onUserIntent, { passive: true, once: true });
+		window.addEventListener('keydown', onUserIntent, { passive: true, once: true });
 
 		const desktop = window.matchMedia(
 			'(min-width: 1024px) and (prefers-reduced-motion: no-preference)'
@@ -80,6 +82,7 @@
 			disposed = true;
 			window.removeEventListener('pointerdown', onUserIntent);
 			window.removeEventListener('touchstart', onUserIntent);
+			window.removeEventListener('keydown', onUserIntent);
 			desktop.removeEventListener('change', onChange);
 			lenis?.destroy();
 		};
