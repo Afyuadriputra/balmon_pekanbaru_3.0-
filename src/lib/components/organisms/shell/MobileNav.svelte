@@ -59,7 +59,11 @@
 				scrolled = window.scrollY > 24;
 			}
 		};
-		onScroll();
+		if (window.scrollY === 0) {
+			scrolled = false;
+		} else {
+			onScroll();
+		}
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onScroll, { passive: true });
 		return () => {
