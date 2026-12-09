@@ -91,7 +91,9 @@ export class AccessibilityPreferencesState {
 			this.#highContrast = stored.highContrast;
 		}
 
-		this.#syncToDom();
+		if (!this.isDefault) {
+			this.#syncToDom();
+		}
 	}
 
 	setTextSize(level: TextSizeLevel): void {
