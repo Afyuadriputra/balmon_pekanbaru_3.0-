@@ -6,16 +6,17 @@
 	import * as Card from '$lib/components/ui/card';
 	import * as Accordion from '$lib/components/ui/accordion';
 	import type { PageProps } from './$types';
+	import { INSTITUTION_IDENTITY } from '$lib/config/institution';
 
 	let { data }: PageProps = $props();
 	const profile = $derived(data.profile);
 </script>
 
 <svelte:head>
-	<title>Profil Balmon SFR Kelas I Pekanbaru | Ditjen Infrastruktur Digital KOMDIGI</title>
+	<title>Profil | {INSTITUTION_IDENTITY.shortName}</title>
 	<meta
 		name="description"
-		content="Profil resmi, akuntabilitas kinerja, visi-misi, 9 fungsi operasional, dan struktur pimpinan Balmon Pekanbaru."
+		content="Profil resmi, akuntabilitas kinerja, visi-misi, tugas dan fungsi, serta struktur pimpinan {INSTITUTION_IDENTITY.officialName}."
 	/>
 </svelte:head>
 
