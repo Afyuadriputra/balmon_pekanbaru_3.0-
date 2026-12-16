@@ -2,6 +2,7 @@
 	import { ArrowUp, MessageSquareText } from '@lucide/svelte';
 
 	import { navigation } from './data/navigation';
+	import { INSTITUTION_IDENTITY } from '$lib/config/institution';
 	import { WEBSITE_FEEDBACK_META } from '$lib/config/feedback';
 	import footerImage from '$lib/assets/branding/footer-banner.webp';
 
@@ -174,10 +175,10 @@
 
 		<!-- COPYRIGHT -->
 		<div class="border-t border-white/[0.06] px-5 py-3 text-center sm:px-7 lg:px-10">
-			<p class="text-xs text-white/80">
-				© 2026 Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru
-				<span class="mx-1.5 text-white/25">·</span>
-				Kementerian Komunikasi dan Digital Republik Indonesia
+			<p class="text-xs leading-relaxed text-white/80">
+				© 2026 {INSTITUTION_IDENTITY.officialName}
+				<span class="mx-1.5 text-white/25" aria-hidden="true">·</span>
+				<span class="block sm:inline">{INSTITUTION_IDENTITY.ministry}</span>
 			</p>
 		</div>
 	</div>
