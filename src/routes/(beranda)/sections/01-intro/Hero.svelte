@@ -17,7 +17,7 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[100px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[100px] min-[420px]:-mt-[85px] min-[420px]:pt-[85px] xl:-mt-[78px] xl:min-h-svh xl:pt-[78px]"
+	class="relative isolate -mt-[73px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[73px] sm:-mt-[86px] sm:pt-[86px] xl:-mt-[78px] xl:min-h-svh xl:pt-[78px]"
 >
 	<!-- Bg -->
 	<div
@@ -61,7 +61,7 @@
 
 	<!-- Layout -->
 	<div
-		class="relative z-10 mx-auto flex min-h-[calc(100dvh-100px)] min-h-[calc(100svh-100px)] w-full max-w-[1760px] flex-col px-4 pt-3 pb-4 min-[420px]:min-h-[calc(100dvh-85px)] min-[420px]:min-h-[calc(100svh-85px)] sm:px-6 sm:pt-6 sm:pb-5 lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
+		class="relative z-10 mx-auto flex min-h-[calc(100dvh-73px)] min-h-[calc(100svh-73px)] w-full max-w-[1760px] flex-col px-4 pt-3 pb-4 sm:min-h-[calc(100dvh-86px)] sm:min-h-[calc(100svh-86px)] sm:px-6 sm:pt-6 sm:pb-5 lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
 	>
 		<!-- Main -->
 		<div
