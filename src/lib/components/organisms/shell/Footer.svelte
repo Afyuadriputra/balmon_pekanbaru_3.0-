@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { ArrowUp } from '@lucide/svelte';
+	import { ArrowUp, ExternalLink, MessageSquareText } from '@lucide/svelte';
 
 	import { navigation } from './data/navigation';
+	import { WEBSITE_FEEDBACK_META, WEBSITE_FEEDBACK_URL } from '$lib/config/feedback';
 	import footerImage from '$lib/assets/branding/footer-banner.webp';
 
 	const socials = [
@@ -147,6 +148,27 @@
 						class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:-translate-y-0.5 motion-reduce:transition-none"
 					/>
 				</button>
+			</div>
+		</div>
+
+		<!-- WEBSITE EVALUATION SURVEY -->
+		<div class="border-t border-white/[0.06] px-5 py-3 sm:px-7 lg:px-10">
+			<div
+				class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-white/80"
+			>
+				<span>Bantu tingkatkan kualitas layanan informasi kami:</span>
+				<a
+					href={WEBSITE_FEEDBACK_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors duration-160 hover:text-[#7FD4FF] hover:decoration-[#7FD4FF] focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none motion-reduce:transition-none"
+				>
+					<MessageSquareText size={14} strokeWidth={1.9} aria-hidden="true" />
+					<span>{WEBSITE_FEEDBACK_META.footerLabel}</span>
+					<ExternalLink size={12} strokeWidth={1.9} class="opacity-85" aria-hidden="true" />
+					<span class="sr-only"> (buka di tab baru)</span>
+				</a>
+				<span class="text-white/70">({WEBSITE_FEEDBACK_META.note})</span>
 			</div>
 		</div>
 
