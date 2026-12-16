@@ -1,9 +1,11 @@
 <script lang="ts">
-	import { ArrowUp, ExternalLink, MessageSquareText } from '@lucide/svelte';
+	import { ArrowUp, MessageSquareText } from '@lucide/svelte';
 
 	import { navigation } from './data/navigation';
-	import { WEBSITE_FEEDBACK_META, WEBSITE_FEEDBACK_URL } from '$lib/config/feedback';
+	import { WEBSITE_FEEDBACK_META } from '$lib/config/feedback';
 	import footerImage from '$lib/assets/branding/footer-banner.webp';
+
+	let { onOpenFeedback }: { onOpenFeedback?: () => void } = $props();
 
 	const socials = [
 		{
@@ -157,17 +159,15 @@
 				class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-white/80"
 			>
 				<span>Bantu tingkatkan kualitas layanan informasi kami:</span>
-				<a
-					href={WEBSITE_FEEDBACK_URL}
-					target="_blank"
-					rel="noopener noreferrer"
+				<button
+					type="button"
+					onclick={() => onOpenFeedback?.()}
+					aria-haspopup="dialog"
 					class="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors duration-160 hover:text-[#7FD4FF] hover:decoration-[#7FD4FF] focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none motion-reduce:transition-none"
 				>
 					<MessageSquareText size={14} strokeWidth={1.9} aria-hidden="true" />
 					<span>{WEBSITE_FEEDBACK_META.footerLabel}</span>
-					<ExternalLink size={12} strokeWidth={1.9} class="opacity-85" aria-hidden="true" />
-					<span class="sr-only"> (buka di tab baru)</span>
-				</a>
+				</button>
 				<span class="text-white/70">({WEBSITE_FEEDBACK_META.note})</span>
 			</div>
 		</div>
