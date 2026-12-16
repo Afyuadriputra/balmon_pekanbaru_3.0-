@@ -10,6 +10,7 @@
 	import Navbar from '$lib/components/organisms/shell/Navbar.svelte';
 	import MobileNav from '$lib/components/organisms/shell/MobileNav.svelte';
 	import Footer from '$lib/components/organisms/shell/Footer.svelte';
+	import WebsiteFeedbackCTA from '$lib/components/atoms/WebsiteFeedbackCTA.svelte';
 	import {
 		accessibilityPreferences,
 		setAccessibilityContext
@@ -197,6 +198,8 @@
 {#if !isErrorPage}
 	<Footer />
 {/if}
+
+<WebsiteFeedbackCTA hidden={heroMode || isErrorPage || accessibilityPreferences.panelOpen} />
 
 {#if accessibilityPreferences.panelOpen}
 	{#await import('$lib/components/accessibility/AccessibilityPanel.svelte') then { default: AccessibilityPanel }}
