@@ -26,9 +26,15 @@ async function measureMobileHeader(page: Page) {
 		const allSpans = [...brand.querySelectorAll<HTMLElement>('span')];
 		const komdigi = allSpans.find((el) => el.textContent?.trim() === 'KOMDIGI')!;
 		const mainName = allSpans.find(
-			(el) => el.textContent?.trim() === 'Balai Monitor Spektrum Frekuensi Radio'
+			(el) =>
+				el.textContent?.trim() === 'Balmon Pekanbaru' && getComputedStyle(el).display !== 'none'
 		)!;
-		const kelas = allSpans.find((el) => el.textContent?.trim() === 'Kelas I Pekanbaru')!;
+		const kelas =
+			allSpans.find(
+				(el) =>
+					el.textContent?.trim() === 'Spektrum Radio & Infrastruktur Digital' &&
+					getComputedStyle(el).display !== 'none'
+			) ?? mainName;
 		const actions = hdr.querySelector<HTMLElement>('div.flex.shrink-0')!;
 		const pengaduan = hdr.querySelector<HTMLElement>('a[href="/layanan/pengaduan-gangguan"]')!;
 		const a11y = hdr.querySelector<HTMLElement>('button[aria-label="Pengaturan Aksesibilitas"]')!;
