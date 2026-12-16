@@ -11,6 +11,7 @@
 	import MobileNav from '$lib/components/organisms/shell/MobileNav.svelte';
 	import Footer from '$lib/components/organisms/shell/Footer.svelte';
 	import WebsiteFeedbackCTA from '$lib/components/atoms/WebsiteFeedbackCTA.svelte';
+	import WebsiteFeedbackDialog from '$lib/components/organisms/shell/WebsiteFeedbackDialog.svelte';
 	import {
 		accessibilityPreferences,
 		setAccessibilityContext
@@ -24,6 +25,7 @@
 	let { children } = $props();
 	let heroMode = $state(page.url.pathname === '/');
 	let transitionMounted = $state(false);
+	let feedbackDialogOpen = $state(false);
 	const isErrorPage = $derived(page.status >= 400);
 
 	setAccessibilityContext(accessibilityPreferences);
@@ -196,10 +198,15 @@
 </main>
 
 {#if !isErrorPage}
-	<Footer />
+	<Footer onOpenFeedback={() => (feedbackDialogOpen = true)} />
 {/if}
 
-<WebsiteFeedbackCTA hidden={heroMode || isErrorPage || accessibilityPreferences.panelOpen} />
+<WebsiteFeedbackCTA
+	hidden={heroMode || isErrorPage || accessibilityPreferences.panelOpen}
+	dialogOpen={feedbackDialogOpen}
+	onOpen={() => (feedbackDialogOpen = true)}
+/>
+<WebsiteFeedbackDialog bind:open={feedbackDialogOpen} />
 
 {#if accessibilityPreferences.panelOpen}
 	{#await import('$lib/components/accessibility/AccessibilityPanel.svelte') then { default: AccessibilityPanel }}
