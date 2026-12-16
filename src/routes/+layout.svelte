@@ -12,6 +12,7 @@
 	import Footer from '$lib/components/organisms/shell/Footer.svelte';
 	import WebsiteFeedbackCTA from '$lib/components/atoms/WebsiteFeedbackCTA.svelte';
 	import WebsiteFeedbackDialog from '$lib/components/organisms/shell/WebsiteFeedbackDialog.svelte';
+	import { INSTITUTION_IDENTITY } from '$lib/config/institution';
 	import {
 		accessibilityPreferences,
 		setAccessibilityContext
@@ -174,6 +175,7 @@
 </script>
 
 <svelte:head>
+	<meta property="og:site_name" content={INSTITUTION_IDENTITY.officialName} />
 	<link
 		rel="preload"
 		as="font"
