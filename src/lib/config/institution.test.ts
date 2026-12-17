@@ -28,6 +28,9 @@ describe('Institutional Identity Configuration & Active UI Sync (M7)', () => {
 		const profil = fs.readFileSync(path.resolve('src/routes/profil/+page.svelte'), 'utf8');
 
 		expect(brand).toContain('INSTITUTION_IDENTITY');
+		expect(brand).toContain('INSTITUTION_IDENTITY.officialNameMain');
+		expect(brand).toContain('INSTITUTION_IDENTITY.classificationLocation');
+		expect(brand).not.toContain('truncate');
 		expect(brand).toContain('aria-label={INSTITUTION_IDENTITY.accessibleBrandLabel}');
 		expect(brand).toContain('aria-hidden="true"');
 
