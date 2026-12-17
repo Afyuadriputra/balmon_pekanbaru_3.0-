@@ -27,7 +27,7 @@
 				variant="ghost"
 				data-sveltekit-preload-data="hover"
 				class={[
-					'group h-auto min-h-[70px] min-w-0 justify-start overflow-hidden rounded-none px-2.5 py-2.5 text-left whitespace-normal text-white shadow-none transition-colors duration-150 hover:bg-white/[.08] hover:text-white sm:min-h-[78px] sm:px-4 sm:py-3 xl:min-h-[84px] xl:px-5',
+					'group h-auto min-h-[58px] min-w-0 justify-start overflow-hidden rounded-none px-2.5 py-2 text-left whitespace-normal text-white shadow-none transition-colors duration-150 hover:bg-white/[.08] hover:text-white sm:min-h-[68px] sm:px-4 sm:py-2.5 xl:min-h-[76px] xl:px-5',
 
 					index % 2 === 0 ? 'border-r border-white/12' : '',
 
