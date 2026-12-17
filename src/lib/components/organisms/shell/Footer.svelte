@@ -4,7 +4,7 @@
 	import { navigation } from './data/navigation';
 	import { INSTITUTION_IDENTITY } from '$lib/config/institution';
 	import { WEBSITE_FEEDBACK_META } from '$lib/config/feedback';
-	import footerImage from '$lib/assets/branding/footer-banner.webp';
+	import komdigiLogo from '$lib/assets/branding/komdigi-logo.svg';
 
 	let { onOpenFeedback }: { onOpenFeedback?: () => void } = $props();
 
@@ -28,24 +28,60 @@
 	class="overflow-hidden bg-[#07345C] text-white [contain-intrinsic-size:350px] [content-visibility:auto]"
 >
 	<!-- =====================================================
-		CTA IMAGE BANNER
-		RATIO BACKGROUND: ± 6.4 : 1
+		INSTITUTIONAL IDENTITY BANNER (Pure Code, Responsive)
 	===================================================== -->
-
-	<!-- Footer banner -->
 	<section
-		class="relative aspect-[6.4/1] w-full overflow-hidden bg-[#07345C]"
-		aria-label="Banner Balmon Pekanbaru"
+		class="relative overflow-hidden bg-[linear-gradient(135deg,#052442_0%,#07345C_58%,#0B4475_100%)]"
+		aria-label="Identitas resmi {INSTITUTION_IDENTITY.officialName}"
 	>
-		<img
-			src={footerImage}
-			alt="Banner Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru"
-			width="1920"
-			height="300"
-			loading="lazy"
-			decoding="async"
-			class="absolute inset-0 size-full object-contain"
-		/>
+		<div
+			class="mx-auto grid w-full max-w-[1440px] gap-6 px-5 py-8 sm:px-7 sm:py-10 lg:grid-cols-[8fr_5fr] lg:items-end lg:gap-10 lg:px-10 lg:py-12 xl:px-14"
+		>
+			<!-- Institutional Identity -->
+			<div class="min-w-0">
+				<div class="flex items-center gap-3 sm:gap-4">
+					<img
+						src={komdigiLogo}
+						alt=""
+						width="52"
+						height="52"
+						aria-hidden="true"
+						class="size-11 shrink-0 object-contain sm:size-13"
+					/>
+					<span aria-hidden="true" class="h-9 w-px shrink-0 bg-white/20"></span>
+					<div class="min-w-0">
+						<p class="text-xs font-bold tracking-[0.14em] text-[#9BE4FF] uppercase">
+							{INSTITUTION_IDENTITY.ministryShortName}
+						</p>
+						<p class="mt-0.5 text-xs leading-snug font-medium text-white/80">
+							{INSTITUTION_IDENTITY.ministry}
+						</p>
+					</div>
+				</div>
+
+				<h2
+					class="mt-5 max-w-[38ch] text-lg leading-[1.28] font-bold tracking-[-0.02em] text-pretty text-white sm:text-xl lg:text-[1.375rem]"
+				>
+					{INSTITUTION_IDENTITY.officialName}
+				</h2>
+
+				<!-- Institutional Two-Tone Accent Rule -->
+				<div class="mt-4 flex items-center gap-1.5" aria-hidden="true">
+					<span class="h-1 w-16 rounded-full bg-[#C7942F]"></span>
+					<span class="h-1 w-8 rounded-full bg-[#01AFEE]"></span>
+				</div>
+			</div>
+
+			<!-- Institutional Pillars -->
+			<div class="min-w-0 lg:text-right">
+				<p class="text-xs font-semibold tracking-[0.1em] text-[#9BE4FF] uppercase">
+					Unit Pelaksana Teknis · Ditjen Infrastruktur Digital
+				</p>
+				<p class="mt-2 text-xs leading-relaxed font-medium text-white/85 sm:text-sm">
+					Monitoring · Pengendalian · Pelayanan · Keselamatan Spektrum untuk Indonesia
+				</p>
+			</div>
+		</div>
 	</section>
 
 	<!-- =====================================================
