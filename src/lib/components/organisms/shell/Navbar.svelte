@@ -53,7 +53,7 @@
 		class="mx-auto flex h-[78px] w-full max-w-[1680px] items-center gap-3 px-4 2xl:gap-6 2xl:px-10"
 	>
 		<!-- Brand -->
-		<div class="w-[260px] shrink-0 2xl:w-[360px]">
+		<div class="w-[330px] shrink-0 2xl:w-[370px]">
 			<Brand {heroMode} />
 		</div>
 
