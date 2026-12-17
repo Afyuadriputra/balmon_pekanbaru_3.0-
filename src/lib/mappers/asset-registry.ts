@@ -6,7 +6,7 @@
 import heroDesktop from '$lib/assets/hero/hero-desktop.webp';
 import heroMobile from '$lib/assets/hero/hero-mobile.webp';
 
-import roleMainVisual from '$lib/assets/institution/main-visual.webp';
+import roleMainVisual from '$lib/assets/institution/tes1.png';
 import roleRadioTv from '$lib/assets/institution/radio-tv.webp';
 import roleSeluler from '$lib/assets/institution/seluler-bts.webp';
 import roleMicrowave from '$lib/assets/institution/microwave-link.webp';
