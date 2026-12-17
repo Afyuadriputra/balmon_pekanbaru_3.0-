@@ -41,7 +41,7 @@
 		]}
 	></span>
 
-	<!-- Visual responsive variants; aria-hidden avoids duplicate readings alongside <a aria-label> -->
+	<!-- Single visual hierarchy across all viewports; aria-hidden prevents duplicate reading alongside <a aria-label> -->
 	<span class="min-w-0 flex-1" aria-hidden="true">
 		<span
 			class={[
@@ -54,47 +54,16 @@
 			{INSTITUTION_IDENTITY.ministryShortName}
 		</span>
 
-		<!-- Variant C: Minimal Mobile Identity (< 640px) -->
 		<span
 			class={[
-				'mt-1 block text-sm leading-[1.25] font-bold tracking-[-0.015em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none sm:hidden',
-				heroMode ? 'text-white' : 'text-[#17344A]'
-			]}
-		>
-			{INSTITUTION_IDENTITY.shortName}
-		</span>
-
-		<!-- Variant B: Compact Institutional Identity (640px – 1535px) -->
-		<span
-			class={[
-				'mt-1 hidden leading-[1.25] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none sm:block 2xl:hidden',
-				heroMode ? 'text-white' : 'text-[#17344A]'
-			]}
-		>
-			<span class="block text-[0.8125rem] leading-[1.25] font-bold tracking-[-0.015em]">
-				{INSTITUTION_IDENTITY.shortName}
-			</span>
-			<span
-				class={[
-					'mt-0.5 block text-xs leading-[1.25] font-medium transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
-					heroMode ? 'text-white/85' : 'text-[#526977]'
-				]}
-			>
-				{INSTITUTION_IDENTITY.compactSubtitle}
-			</span>
-		</span>
-
-		<!-- Variant A: Full Institutional Identity (>= 1536px) -->
-		<span
-			class={[
-				'mt-1 hidden text-xs leading-[1.3] font-semibold tracking-[-.015em] transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none 2xl:block',
+				'mt-1 block text-xs leading-[1.25] font-semibold tracking-[-0.015em] text-pretty break-words transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none sm:text-[0.8125rem] xl:text-xs xl:leading-[1.28]',
 				heroMode ? 'text-white' : 'text-[#17344A]'
 			]}
 		>
 			{INSTITUTION_IDENTITY.officialNameMain}
 			<span
 				class={[
-					'block font-medium transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+					'mt-0.5 block font-medium transition-colors duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
 					heroMode ? 'text-white/80' : 'text-[#526977]'
 				]}
 			>
