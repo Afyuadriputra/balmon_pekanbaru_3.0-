@@ -17,7 +17,7 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[73px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[73px] sm:-mt-[86px] sm:pt-[86px] xl:-mt-[78px] xl:min-h-svh xl:pt-[78px]"
+	class="relative isolate -mt-[130px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[130px] min-[390px]:-mt-[100px] min-[390px]:pt-[100px] sm:-mt-[88px] sm:pt-[88px] xl:-mt-[79px] xl:min-h-svh xl:pt-[79px]"
 >
 	<!-- Bg -->
 	<div
@@ -61,11 +61,11 @@
 
 	<!-- Layout -->
 	<div
-		class="relative z-10 mx-auto flex min-h-[calc(100dvh-73px)] min-h-[calc(100svh-73px)] w-full max-w-[1760px] flex-col px-4 pt-3 pb-4 sm:min-h-[calc(100dvh-86px)] sm:min-h-[calc(100svh-86px)] sm:px-6 sm:pt-6 sm:pb-5 lg:px-8 xl:min-h-[calc(100svh-78px)] xl:px-10 xl:pt-12 xl:pb-7"
+		class="relative z-10 mx-auto flex min-h-[calc(100dvh-130px)] min-h-[calc(100svh-130px)] w-full max-w-[1760px] flex-col px-4 pt-2 pb-3 min-[390px]:min-h-[calc(100dvh-100px)] min-[390px]:min-h-[calc(100svh-100px)] sm:min-h-[calc(100dvh-88px)] sm:min-h-[calc(100svh-88px)] sm:px-6 sm:pt-4 sm:pb-4 lg:px-8 xl:min-h-[calc(100svh-79px)] xl:px-10 xl:pt-6 xl:pb-5"
 	>
 		<!-- Main -->
 		<div
-			class="grid min-h-0 flex-1 content-center py-3 sm:py-6 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10 xl:py-8"
+			class="grid min-h-0 flex-1 content-center py-2 sm:py-3 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10 xl:py-4"
 		>
 			<!-- Editorial -->
 			<div class="max-w-[690px] min-w-0">
@@ -81,7 +81,7 @@
 
 				<h1
 					id="hero-title"
-					class="mt-4 max-w-[620px] text-[clamp(2.25rem,9.5vw,3.5rem)] leading-[.95] font-semibold tracking-[-.05em] text-white sm:mt-6 sm:text-[clamp(3rem,8vw,4.5rem)] lg:text-[clamp(3.75rem,4.8vw,5.5rem)]"
+					class="mt-2.5 max-w-[620px] text-[clamp(2rem,8.5vw,3.25rem)] leading-[.95] font-semibold tracking-[-.05em] text-white sm:mt-4 sm:text-[clamp(2.75rem,7vw,4rem)] lg:text-[clamp(3.25rem,4.4vw,5rem)]"
 				>
 					{data.title.first}
 
@@ -91,7 +91,7 @@
 				</h1>
 
 				<p
-					class="mt-4 max-w-[460px] text-sm leading-[1.6] font-medium text-white/80 sm:mt-6 sm:text-base lg:max-w-[500px]"
+					class="mt-2.5 max-w-[460px] text-xs leading-[1.55] font-medium text-white/80 sm:mt-4 sm:text-sm lg:max-w-[500px] lg:text-base"
 				>
 					{data.description}
 				</p>
@@ -99,7 +99,7 @@
 				<Button
 					href={data.action.target.href}
 					size="lg"
-					class="group mt-5 h-11 rounded-full bg-white px-5 text-xs font-semibold text-komdigi-navy-mid shadow-none hover:bg-[#EAF4F9] sm:mt-6 sm:h-12 sm:px-6 sm:text-sm"
+					class="group mt-3.5 h-11 rounded-full bg-white px-5 text-xs font-semibold text-komdigi-navy-mid shadow-none hover:bg-[#EAF4F9] sm:mt-5 sm:h-11 sm:px-6 sm:text-sm"
 				>
 					{data.action.label}
 
@@ -110,38 +110,33 @@
 					/>
 				</Button>
 			</div>
-
-			<!-- Desktop 3T -->
-			<div class="hidden justify-self-end xl:block">
-				<div class="border-l border-white/20 pl-7">
-					<p class="text-xs font-bold tracking-[.18em] text-[#D8AA43] uppercase">
-						{data.slogan.label}
-					</p>
-
-					<div class="mt-4 space-y-1">
-						{#each data.slogan.items as item (item)}
-							<p
-								class="text-[clamp(1.35rem,1.8vw,2rem)] leading-none font-semibold tracking-[-.04em] text-white/90"
-							>
-								{item}
-							</p>
-						{/each}
-					</div>
-				</div>
-			</div>
 		</div>
 
-		<!-- Mobile 3T -->
+		<!-- Minimalist Centered 3T KOMDIGI Slogan (Identical across all devices) -->
 		<div
-			class="mb-3 flex shrink-0 items-center justify-between gap-4 border-t border-white/15 pt-3 sm:mb-4 sm:pt-4 xl:hidden"
+			class="mx-auto mb-2.5 flex shrink-0 flex-col items-center text-center sm:mb-3.5"
+			aria-label={data.slogan.label}
 		>
-			<span class="shrink-0 text-xs font-bold tracking-[.14em] text-[#D8AA43] uppercase">
-				{data.slogan.label}
-			</span>
+			<div class="flex items-center gap-2">
+				<span class="h-px w-4 bg-[#D8AA43]" aria-hidden="true"></span>
+				<span
+					class="text-xs font-bold tracking-[0.18em] text-[#D8AA43] uppercase drop-shadow-[0_1px_6px_rgba(2,20,40,0.8)]"
+				>
+					{data.slogan.label}
+				</span>
+				<span class="h-px w-4 bg-[#D8AA43]" aria-hidden="true"></span>
+			</div>
 
-			<span class="min-w-0 text-right text-xs leading-snug font-medium text-white/80">
-				{data.slogan.items.join(' · ')}
-			</span>
+			<p
+				class="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-semibold tracking-[-0.015em] text-white/95 drop-shadow-[0_2px_10px_rgba(2,20,40,0.85)] sm:text-base lg:text-lg"
+			>
+				{#each data.slogan.items as item, index (item)}
+					<span>{item}</span>
+					{#if index < data.slogan.items.length - 1}
+						<span class="text-[#58C7F4]/80" aria-hidden="true">·</span>
+					{/if}
+				{/each}
+			</p>
 		</div>
 
 		<!-- Quick access -->
