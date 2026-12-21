@@ -17,7 +17,7 @@
 <section
 	id="hero"
 	aria-labelledby="hero-title"
-	class="relative isolate -mt-[130px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[130px] min-[390px]:-mt-[100px] min-[390px]:pt-[100px] sm:-mt-[88px] sm:pt-[88px] xl:-mt-[79px] xl:min-h-svh xl:pt-[79px]"
+	class="relative isolate -mt-[130px] min-h-dvh min-h-svh overflow-x-clip bg-hero-bg pt-[130px] min-[360px]:-mt-[115px] min-[360px]:pt-[115px] min-[390px]:-mt-[100px] min-[390px]:pt-[100px] sm:-mt-[88px] sm:pt-[88px] xl:-mt-[79px] xl:min-h-svh xl:pt-[79px]"
 >
 	<!-- Bg -->
 	<div
@@ -61,7 +61,7 @@
 
 	<!-- Layout -->
 	<div
-		class="relative z-10 mx-auto flex min-h-[calc(100dvh-130px)] min-h-[calc(100svh-130px)] w-full max-w-[1760px] flex-col px-4 pt-2 pb-3 min-[390px]:min-h-[calc(100dvh-100px)] min-[390px]:min-h-[calc(100svh-100px)] sm:min-h-[calc(100dvh-88px)] sm:min-h-[calc(100svh-88px)] sm:px-6 sm:pt-4 sm:pb-4 lg:px-8 xl:min-h-[calc(100svh-79px)] xl:px-10 xl:pt-6 xl:pb-5"
+		class="relative z-10 mx-auto flex min-h-[calc(100dvh-130px)] min-h-[calc(100svh-130px)] w-full max-w-[1760px] flex-col px-4 pt-2 pb-3 min-[360px]:min-h-[calc(100dvh-115px)] min-[360px]:min-h-[calc(100svh-115px)] min-[390px]:min-h-[calc(100dvh-100px)] min-[390px]:min-h-[calc(100svh-100px)] sm:min-h-[calc(100dvh-88px)] sm:min-h-[calc(100svh-88px)] sm:px-6 sm:pt-4 sm:pb-4 lg:px-8 xl:min-h-[calc(100svh-79px)] xl:px-10 xl:pt-6 xl:pb-5"
 	>
 		<!-- Main -->
 		<div
