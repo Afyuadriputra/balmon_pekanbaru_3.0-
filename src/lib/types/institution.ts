@@ -1,3 +1,5 @@
+import type { LegalBasisCategoryDTO } from '$lib/contracts';
+
 export type DataSource = {
 	title: string;
 	documentName: string;
@@ -7,9 +9,13 @@ export type DataSource = {
 };
 
 export type OrganizationLeader = {
+	id?: string;
 	name: string;
 	role: string;
 	grade: string;
+	isLead?: boolean;
+	photoUrl?: string | null;
+	photoAlt?: string;
 };
 
 export type PublicMetric = {
@@ -47,4 +53,43 @@ export type ProfileData = {
 		description: string;
 		leaders: readonly OrganizationLeader[];
 	};
+};
+
+export type LeaderCardView = {
+	id: string;
+	indexLabel: string;
+	name: string;
+	role: string;
+	grade: string;
+	initials: string;
+	isLead: boolean;
+	photoUrl: string | null;
+	photoAlt: string;
+};
+
+export type LegalBasisCategory = LegalBasisCategoryDTO;
+
+export type LegalBasisItemView = {
+	id: string;
+	title: string;
+	number: string | null;
+	year: number | null;
+	documentUrl: string | null;
+};
+
+export type LegalBasisGroupView = {
+	id: LegalBasisCategory;
+	label: string;
+	items: LegalBasisItemView[];
+};
+
+export type InstitutionProfilePageView = {
+	profile: ProfileData;
+	leaderDirectory: LeaderCardView[];
+	hasTerritoryData: boolean;
+	performanceYear: number | null;
+	dataSourceUrl: string | null;
+	dataSourceLabel: string;
+	functionsBasisNote: string;
+	legalBasisGroups: LegalBasisGroupView[];
 };
