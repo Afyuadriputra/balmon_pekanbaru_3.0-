@@ -1,15 +1,111 @@
 <script lang="ts">
 	import '$lib/internal.css';
+	import { untrack } from 'svelte';
 	import { ArrowRight, ExternalLink } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Badge } from '$lib/components/ui/badge';
-	import * as Card from '$lib/components/ui/card';
 	import * as Accordion from '$lib/components/ui/accordion';
-	import type { PageProps } from './$types';
 	import { INSTITUTION_IDENTITY } from '$lib/config/institution';
+	import OrganizationSection from './OrganizationSection.svelte';
+	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const profile = $derived(data.profile);
+
+	const navSections = [
+		{ hash: '#tentang', label: 'Tentang' },
+		{ hash: '#kinerja', label: 'Kinerja Publik' },
+		{ hash: '#visi-misi', label: 'Visi & Misi' },
+		{ hash: '#tugas-fungsi', label: 'Tugas & Fungsi' },
+		{ hash: '#struktur-organisasi', label: 'Struktur Organisasi' },
+		{ hash: '#regulasi', label: 'Dasar Hukum' }
+	] as const;
+
+	let activeSection = $state<string>(navSections[0].hash);
+	let railEl = $state<HTMLElement | null>(null);
+	let canScrollLeft = $state(false);
+	let canScrollRight = $state(false);
+
+	// Grup hukum tertinggi terbuka secara default (Progressive Disclosure).
+	let openLegalGroups = $state<string[]>(
+		untrack(() => (data.legalBasisGroups[0] ? [data.legalBasisGroups[0].id] : []))
+	);
+
+	// Layout grid KPI dinamis (6 metrik -> 2x3 di mobile, 3x2 di desktop).
+	const metricsCount = $derived(profile.metrics.length);
+	const kpiDesktopCols = $derived(
+		metricsCount === 1 ? 1 : metricsCount === 2 ? 2 : metricsCount === 4 ? 4 : 3
+	);
+	const kpiGridClass = $derived(
+		kpiDesktopCols === 1
+			? 'grid-cols-1'
+			: kpiDesktopCols === 2
+				? 'grid-cols-2 gap-x-4 sm:gap-x-6 lg:gap-x-10'
+				: kpiDesktopCols === 4
+					? 'grid-cols-2 gap-x-4 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8'
+					: 'grid-cols-2 gap-x-4 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-10'
+	);
+
+	function isExternalUrl(url: string | null): boolean {
+		return Boolean(url && /^https?:\/\//i.test(url.trim()));
+	}
+
+	function updateRailScrollHints() {
+		if (!railEl) return;
+		canScrollLeft = railEl.scrollLeft > 4;
+		canScrollRight = railEl.scrollLeft + railEl.clientWidth < railEl.scrollWidth - 4;
+	}
+
+	// Scrollspy aktif untuk menandai bagian yang sedang dibaca.
+	$effect(() => {
+		if (typeof IntersectionObserver === 'undefined') return;
+
+		const sectionIds = navSections.map((item) => item.hash.slice(1));
+		const elements = sectionIds
+			.map((id) => document.getElementById(id))
+			.filter((el): el is HTMLElement => el !== null);
+
+		if (elements.length === 0) return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const visible = entries
+					.filter((entry) => entry.isIntersecting)
+					.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+				if (visible[0]) {
+					activeSection = `#${visible[0].target.id}`;
+				}
+			},
+			{
+				rootMargin: '-150px 0px -58% 0px',
+				threshold: 0
+			}
+		);
+
+		for (const el of elements) {
+			observer.observe(el);
+		}
+
+		return () => observer.disconnect();
+	});
+
+	// Affordance fade di tepi rail horizontal hanya ketika konten meluap.
+	$effect(() => {
+		const el = railEl;
+		if (!el) return;
+
+		updateRailScrollHints();
+		const onScroll = () => updateRailScrollHints();
+		el.addEventListener('scroll', onScroll, { passive: true });
+
+		const ro = new ResizeObserver(() => updateRailScrollHints());
+		ro.observe(el);
+
+		return () => {
+			el.removeEventListener('scroll', onScroll);
+			ro.disconnect();
+		};
+	});
 </script>
 
 <svelte:head>
@@ -20,377 +116,544 @@
 	/>
 </svelte:head>
 
-<div class="min-h-screen bg-[#F8FAFC] text-[#1E293B] antialiased">
+<div class="internal-page profile-page antialiased">
 	<!-- HERO -->
-	<header class="border-b border-[#E2E8F0] bg-white">
-		<div class="mx-auto max-w-6xl px-4 pt-7 pb-5 sm:px-6 sm:pt-10 sm:pb-7 lg:px-8 lg:py-12">
-			<nav
-				aria-label="Jejak halaman"
-				class="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-ink-muted"
-			>
-				<a
-					href="/"
-					class="inline-flex min-h-11 items-center font-medium text-komdigi-royal underline underline-offset-4 hover:text-komdigi-blue"
-				>
-					Beranda
-				</a>
+	<header class="border-b border-border-subtle bg-white">
+		<div class="page-width px-4 pt-6 pb-8 sm:px-6 sm:pt-8 sm:pb-10 lg:px-8 lg:pt-10 lg:pb-12">
+			<nav aria-label="Jejak halaman" class="breadcrumb-nav">
+				<a href="/">Beranda</a>
 				<span aria-hidden="true">/</span>
 				<span aria-current="page">Profil Instansi</span>
 			</nav>
-			<div class="grid gap-5 lg:grid-cols-[5fr_8fr] lg:items-end lg:gap-14">
-				<div>
-					<Badge
-						variant="outline"
-						class="border-[#C7942F] bg-[#FAF5EB] px-3 py-1 text-xs font-semibold tracking-[.12em] text-[#936611] uppercase"
-					>
-						{profile.eyebrow}
-					</Badge>
+
+			<div class="split mt-4 lg:items-end">
+				<div class="min-w-0">
+					<div class="flex items-center gap-2.5">
+						<span class="h-px w-6 shrink-0 bg-institutional-gold" aria-hidden="true"></span>
+						<Badge class="text-gold-accessible">{profile.eyebrow}</Badge>
+					</div>
 				</div>
 
-				<div class="max-w-[65ch]">
-					<h1
-						class="text-[clamp(2rem,9vw,3.35rem)] leading-[.96] font-semibold tracking-[-.045em] text-[#102F46]"
-					>
-						{profile.name}
-					</h1>
-					<p class="mt-3 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
-						{profile.parentAgency}
-					</p>
+				<div class="measure">
+					<h1 class="profile-hero-title">{profile.name}</h1>
+					<p class="intro">{profile.parentAgency}</p>
 				</div>
 			</div>
-
-			<nav
-				class="profile-rail mt-6 flex max-w-full snap-x gap-2 overflow-x-auto pb-1"
-				aria-label="Navigasi bagian profil"
-			>
-				{#each [['#tentang', 'Tentang'], ['#kinerja', 'Kinerja Publik'], ['#visi-misi', 'Visi & Misi'], ['#tugas-fungsi', 'Tugas & Fungsi'], ['#struktur-organisasi', 'Struktur Organisasi'], ['#regulasi', 'Dasar Hukum']] as [hash, label] (hash)}
-					<a
-						href={hash}
-						class="inline-flex min-h-11 shrink-0 snap-start items-center rounded-full border border-[#DCE7EE]
-							bg-[#F8FBFD] px-4 text-xs font-semibold text-[#123F69] transition-[background-color,border-color,color] duration-160 ease-[cubic-bezier(.2,0,0,1)]
-							hover:border-[#006FB4] hover:text-[#006FB4]
-							focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4]"
-					>
-						{label}
-					</a>
-				{/each}
-			</nav>
 		</div>
 	</header>
 
-	<div
-		class="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:space-y-14 sm:px-6 sm:py-14 lg:space-y-16 lg:px-8 lg:py-16"
+	<!-- STICKY SUB-NAVIGATION -->
+	<nav
+		class="profile-subnav border-b border-border-subtle bg-white"
+		aria-label="Navigasi bagian profil"
 	>
-		<!-- 01 / TENTANG -->
-		<section id="tentang" class="grid scroll-mt-28 gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
-			<header>
-				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase">01 / Entitas</span
-				>
-				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
-					Tentang Balmon Pekanbaru
-				</h2>
-				<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#475569]">
-					Unit Pelaksana Teknis Pengendalian Frekuensi Wilayah Riau
-				</p>
-			</header>
-
-			<div>
-				<p class="max-w-[65ch] text-sm leading-relaxed text-[#334155] sm:text-base">
-					{profile.about}
-				</p>
-
-				<div
-					class="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-[#DCE7EE] bg-white p-4 sm:gap-6 sm:p-5"
-				>
-					<div class="min-w-0">
-						<p class="text-xs font-semibold tracking-[.08em] text-[#475569] uppercase">
-							Cakupan Teritori
-						</p>
-						<p class="mt-2 text-sm leading-snug font-semibold text-[#102F46]">
-							{profile.territory.coverage}
-						</p>
-						<span class="mt-1 block text-xs leading-relaxed text-[#526572]"
-							>Luas Wilayah Kerja: {profile.territory.areaKm2}</span
-						>
-					</div>
-
-					<div class="min-w-0 border-l border-[#E2E8F0] pl-3 sm:pl-6">
-						<p class="text-xs font-semibold tracking-[.08em] text-[#475569] uppercase">
-							Sarana SMFR Aktif
-						</p>
-						<p class="mt-2 text-xs leading-relaxed font-semibold text-[#102F46]">
-							{profile.territory.infrastructure}
-						</p>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- 02 / KINERJA -->
-		<section id="kinerja" class="scroll-mt-28 border-y border-[#DCE7EE] py-8 sm:py-10">
-			<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-				<div>
-					<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
-						>02 / Akuntabilitas</span
-					>
-					<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46]">
-						Capaian Layanan & Integritas Publik
-					</h2>
-				</div>
-
-				<Badge variant="secondary" class="bg-[#EFF6FF] text-xs font-semibold text-[#1D4ED8]">
-					LAKIP 2025 Terverifikasi
-				</Badge>
-			</div>
-
-			<div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-				{#each profile.metrics as metric (metric.label)}
-					<div
-						class={[
-							'flex min-h-[132px] flex-col justify-between rounded-2xl border p-4 transition-[border-color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none sm:hover:-translate-y-0.5',
-							metric.highlight ? 'border-[#D8AA43] bg-[#FAF5EB]' : 'border-[#E2E8F0] bg-white'
-						]}
-					>
-						<span class="text-xs leading-snug font-medium text-[#475569]">{metric.label}</span>
-						<p
-							class={[
-								'my-2 text-2xl font-bold tracking-[-.04em] sm:text-3xl',
-								metric.highlight ? 'text-[#936611]' : 'text-[#102F46]'
-							]}
-						>
-							{metric.value}
-						</p>
-						<span class="text-xs leading-snug text-[#475569]">{metric.caption}</span>
-					</div>
-				{/each}
-			</div>
-		</section>
-
-		<!-- 03 / VISI MISI -->
-		<section id="visi-misi" class="grid scroll-mt-28 gap-6 lg:grid-cols-[5fr_8fr] lg:gap-14">
-			<header>
-				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
-					>03 / Arah Strategis</span
-				>
-				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
-					Visi & Misi
-				</h2>
-				<p class="mt-3 text-xs text-[#475569]">Selaras Renstra Ditjen Infrastruktur Digital</p>
-			</header>
-
-			<div class="space-y-5">
-				<div class="border-l-[3px] border-[#C7942F] pl-4 sm:pl-5">
-					<span class="text-xs font-bold tracking-[.12em] text-[#936611] uppercase">Visi</span>
-					<p class="mt-2 text-base leading-relaxed font-medium text-[#102F46] sm:text-lg">
-						"{profile.vision}"
-					</p>
-				</div>
-
-				<div>
-					<h3 class="mb-3 text-xs font-bold tracking-[.1em] text-[#102F46] uppercase">
-						Misi Utama
-					</h3>
-					<ul class="divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
-						{#each profile.missions as mission, idx (mission)}
-							<li class="grid grid-cols-[2rem_1fr] gap-3 py-3.5">
-								<span
-									class="grid size-8 place-items-center rounded-full bg-[#102F46] text-xs font-bold text-white"
-									>{idx + 1}</span
-								>
-								<p class="self-center text-xs leading-relaxed text-[#334155] sm:text-sm">
-									{mission}
-								</p>
-							</li>
-						{/each}
-					</ul>
-				</div>
-			</div>
-		</section>
-
-		<!-- 04 / TUGAS FUNGSI -->
-		<section id="tugas-fungsi" class="scroll-mt-28">
-			<header class="border-b border-[#E2E8F0] pb-4">
-				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
-					>04 / Mandat Operasional</span
-				>
-				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
-					9 Tugas & Fungsi Pokok
-				</h2>
-				<p class="mt-2 text-xs text-[#475569]">
-					Berdasarkan Permenkominfo No. 1/2022 jo. Permenkomdigi No. 1/2025
-				</p>
-			</header>
-
+		<div class="page-width relative px-4 sm:px-6 lg:px-8">
 			<div
-				class="function-rail mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3"
+				bind:this={railEl}
+				class="profile-rail flex snap-x gap-1 overflow-x-auto sm:gap-5 lg:gap-7"
+				data-fade-left={canScrollLeft}
+				data-fade-right={canScrollRight}
 			>
-				{#each profile.functions as item (item.code)}
-					<div class="w-[82%] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none">
-						<Card.Root
-							class="h-full border-[#DCE7EE] bg-white shadow-none transition-[border-color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#006FB4]
-								motion-reduce:transition-none sm:hover:-translate-y-0.5"
-						>
-							<Card.Header class="pb-2">
-								<Badge
-									variant="outline"
-									class="w-fit border-[#102F46]/15 bg-[#F1F6F9] text-xs font-bold text-[#102F46]"
-								>
-									FUNGSI {item.code}
-								</Badge>
-								<Card.Title class="mt-2 text-sm leading-snug font-semibold text-[#102F46]"
-									>{item.title}</Card.Title
-								>
-							</Card.Header>
-							<Card.Content>
-								<p class="text-xs leading-relaxed text-[#475569] sm:text-sm">{item.description}</p>
-							</Card.Content>
-						</Card.Root>
-					</div>
+				{#each navSections as item (item.hash)}
+					{@const isActive = activeSection === item.hash}
+					<a
+						href={item.hash}
+						aria-current={isActive ? 'location' : undefined}
+						onclick={() => (activeSection = item.hash)}
+						class="profile-rail-link inline-flex min-h-11 shrink-0 snap-start items-center px-2.5 text-sm font-medium whitespace-nowrap sm:px-0"
+						data-active={isActive}
+					>
+						{item.label}
+					</a>
 				{/each}
 			</div>
-		</section>
+		</div>
+	</nav>
 
-		<!-- 05 / ORGANISASI -->
-
-		<section
-			id="struktur-organisasi"
-			class="grid scroll-mt-28 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-14"
-		>
-			<header class="min-w-0">
-				<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
-					>05 / Tata Kelola</span
-				>
-				<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46] sm:text-3xl">
-					{profile.organization.title}
-				</h2>
-				<p class="mt-3 max-w-sm text-xs leading-relaxed text-[#475569] sm:text-sm">
-					{profile.organization.description}
-				</p>
-			</header>
-
-			<div class="min-w-0 divide-y divide-[#DCE7EE] border-y border-[#DCE7EE]">
-				{#each profile.organization.leaders as leader (leader.role)}
-					<div
-						class="grid min-w-0 grid-cols-1 items-start gap-2 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-5"
-					>
-						<div class="min-w-0">
-							<p
-								class="block max-w-full text-xs leading-[1.6] font-semibold wrap-break-word whitespace-normal text-[#8F6500] sm:text-xs"
-							>
-								{leader.role}
-							</p>
-
-							<h3
-								class="mt-1 max-w-full text-sm leading-[1.5] font-semibold wrap-break-word whitespace-normal text-[#102F46] sm:text-base"
-							>
-								{leader.name}
-							</h3>
-						</div>
-
-						<Badge
-							variant="secondary"
-							class="w-fit max-w-full justify-self-start rounded-md bg-[#F1F5F9] px-2.5 py-1 text-center text-xs leading-[1.5] font-medium wrap-break-word whitespace-normal text-[#475569] sm:max-w-[10rem] sm:justify-self-end"
-						>
-							{leader.grade}
-						</Badge>
-					</div>
-				{/each}
-			</div>
-		</section>
-
-		<!-- 06 / REGULASI -->
-		<section id="regulasi" class="scroll-mt-28 border-y border-[#DCE7EE] py-8 sm:py-10">
-			<div class="grid gap-5 lg:grid-cols-[5fr_8fr] lg:gap-14">
-				<header>
-					<span class="text-xs font-bold tracking-[.16em] text-[#8F6500] uppercase"
-						>06 / Landasan Yuridis</span
-					>
-					<h2 class="mt-2 text-2xl font-semibold tracking-[-.035em] text-[#102F46]">
-						Dasar Hukum & Regulasi
-					</h2>
+	<!-- 01 / TENTANG -->
+	<section id="tentang" class="profile-section bg-section-bg">
+		<div class="page-width px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+			<div class="split">
+				<header class="min-w-0 lg:sticky lg:top-[156px] lg:self-start">
+					<p class="profile-index">01 / Entitas</p>
+					<h2 class="mt-2">Tentang {INSTITUTION_IDENTITY.shortName}</h2>
+					<p class="meta mt-3 max-w-xs">
+						Unit Pelaksana Teknis Pengendalian Frekuensi Wilayah {profile.territory.province ||
+							'Riau'}
+					</p>
 				</header>
 
-				<Accordion.Root type="single" class="w-full">
-					<Accordion.Item value="item-1" class="border-[#DCE7EE]">
-						<Accordion.Trigger
-							class="min-h-11 text-left text-sm font-semibold text-[#102F46] transition-colors duration-160 hover:text-[#006FB4]"
-						>
-							Daftar Undang-Undang dan Peraturan Menteri Operasional
-						</Accordion.Trigger>
-
-						<Accordion.Content>
-							<ul class="space-y-3 pt-2 text-xs leading-relaxed text-[#334155] sm:text-sm">
-								{#each profile.legalBasis as basis (basis)}
-									<li class="grid grid-cols-[.6rem_1fr] gap-2">
-										<span class="text-[#8F6500]" aria-hidden="true">•</span>
-										<span>{basis}</span>
-									</li>
-								{/each}
-							</ul>
-						</Accordion.Content>
-					</Accordion.Item>
-				</Accordion.Root>
-			</div>
-		</section>
-
-		<!-- CTA -->
-		<footer class="overflow-hidden rounded-[22px] bg-[#102F46] p-5 text-white sm:p-7 lg:p-8">
-			<div class="grid gap-7 lg:grid-cols-[8fr_5fr] lg:items-end lg:gap-12">
-				<div class="max-w-2xl">
-					<Badge class="bg-[#8F6500] text-xs font-semibold text-white"
-						>Transparansi Data Publik</Badge
-					>
-
-					<h3 class="mt-3 text-xl font-semibold tracking-[-.03em] sm:text-2xl">
-						Akses Informasi Layanan Spektrum Frekuensi
-					</h3>
-
-					<p class="mt-2 text-xs leading-relaxed text-[#CFD9E0] sm:text-sm">
-						Diverifikasi berdasarkan dokumen
-						<strong class="text-white">{profile.dataSource.documentName}</strong>
-						({profile.dataSource.publisher}).
+				<div class="min-w-0">
+					<p class="measure text-base leading-[1.75] text-ink-body">
+						{profile.about}
 					</p>
 
-					<a
-						href={profile.dataSource.url}
-						target="_blank"
-						rel="noopener noreferrer"
-						class="mt-3 inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-[#E5B558]
-							hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-					>
-						Buka Publikasi Resmi LAKIP di Ditjen SDPPI/DJID
-						<ExternalLink size={14} aria-hidden="true" />
-					</a>
-				</div>
+					{#if data.hasTerritoryData}
+						<dl
+							class="mt-8 grid grid-cols-1 gap-6 border-t border-border-subtle pt-6 sm:grid-cols-2 sm:gap-8"
+						>
+							{#if profile.territory.coverage || profile.territory.areaKm2}
+								<div class="min-w-0">
+									<dt class="text-xs font-semibold tracking-[.1em] text-ink-muted uppercase">
+										Cakupan Teritori
+									</dt>
+									{#if profile.territory.coverage}
+										<dd class="mt-2 text-sm leading-relaxed font-semibold text-ink-primary">
+											{profile.territory.coverage}
+										</dd>
+									{/if}
+									{#if profile.territory.areaKm2}
+										<dd class="meta mt-1 tabular-nums">
+											Luas Wilayah Kerja: {profile.territory.areaKm2}
+										</dd>
+									{/if}
+								</div>
+							{/if}
 
-				<div class="lg:text-right">
-					<Button
-						href="/layanan"
-						class="group min-h-11 w-full bg-[#8F6500] px-5 text-sm font-semibold text-white shadow-none
-							hover:bg-[#A97A20] sm:w-auto"
-					>
-						Lihat Layanan Publik
-						<ArrowRight
-							size={15}
-							class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
-							aria-hidden="true"
-						/>
-					</Button>
+							{#if profile.territory.infrastructure}
+								<div
+									class="min-w-0 border-t border-border-light pt-5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8"
+								>
+									<dt class="text-xs font-semibold tracking-[.1em] text-ink-muted uppercase">
+										Sarana SMFR Aktif
+									</dt>
+									<dd class="mt-2 text-sm leading-relaxed font-semibold text-ink-primary">
+										{profile.territory.infrastructure}
+									</dd>
+								</div>
+							{/if}
+						</dl>
+					{/if}
 				</div>
 			</div>
-		</footer>
+		</div>
+	</section>
+
+	<!-- 02 / KINERJA PUBLIK -->
+	<section id="kinerja" class="profile-section border-y border-border-subtle bg-white">
+		<div class="page-width px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+			<div class="flex flex-wrap items-end justify-between gap-4">
+				<header class="min-w-0">
+					<p class="profile-index">02 / Akuntabilitas</p>
+					<h2 class="mt-2">Capaian Layanan & Integritas Publik</h2>
+				</header>
+
+				{#if data.performanceYear !== null}
+					<a href="#sumber-data" class="action-link">
+						LAKIP {data.performanceYear} Terverifikasi
+					</a>
+				{/if}
+			</div>
+
+			{#if profile.metrics.length > 0}
+				<div class={['mt-8 grid border-y border-border-subtle', kpiGridClass]}>
+					{#each profile.metrics as metric, idx (`${idx}-${metric.label}`)}
+						{@const isLastMobileRow = idx >= metricsCount - (metricsCount % 2 === 0 ? 2 : 1)}
+						{@const desktopRemainder = metricsCount % kpiDesktopCols}
+						{@const isLastDesktopRow =
+							idx >= metricsCount - (desktopRemainder === 0 ? kpiDesktopCols : desktopRemainder)}
+						<div
+							class={[
+								'-mt-px flex min-w-0 flex-col justify-between gap-3 border-t-2 py-6',
+								!isLastMobileRow && 'border-b border-b-border-light',
+								isLastDesktopRow ? 'lg:border-b-0' : 'lg:border-b lg:border-b-border-light',
+								metric.highlight ? 'border-t-institutional-gold' : 'border-t-transparent'
+							]}
+						>
+							<p
+								class="text-xs leading-snug font-semibold tracking-[.06em] text-ink-muted uppercase"
+							>
+								{metric.label}
+							</p>
+							<p
+								class={[
+									'profile-kpi-value tabular-nums',
+									metric.highlight ? 'text-gold-accessible' : 'text-ink-primary'
+								]}
+							>
+								{metric.value}
+							</p>
+							{#if metric.caption}
+								<p class="meta leading-snug">{metric.caption}</p>
+							{/if}
+						</div>
+					{/each}
+				</div>
+			{:else}
+				<p class="mt-6 border-t border-border-light pt-6 text-sm text-ink-muted">
+					Data capaian kinerja publik sedang dalam proses pembaruan.
+				</p>
+			{/if}
+		</div>
+	</section>
+
+	<!-- 03 / VISI & MISI -->
+	<section id="visi-misi" class="profile-section border-b border-border-subtle bg-section-bg">
+		<div class="page-width px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+			<div class="split">
+				<header class="min-w-0 lg:sticky lg:top-[156px] lg:self-start">
+					<p class="profile-index">03 / Arah Strategis</p>
+					<h2 class="mt-2">Visi & Misi</h2>
+					<p class="meta mt-3 max-w-xs">Selaras Renstra Ditjen Infrastruktur Digital</p>
+				</header>
+
+				<div class="min-w-0 space-y-10">
+					<blockquote class="border-l-2 border-institutional-gold pl-5 sm:pl-6">
+						<p class="text-xs font-semibold tracking-[.12em] text-gold-accessible uppercase">
+							Visi
+						</p>
+						<p class="mt-2.5 text-lg leading-[1.6] font-medium text-ink-primary sm:text-xl">
+							“{profile.vision}”
+						</p>
+					</blockquote>
+
+					<div>
+						<p class="mb-3 text-xs font-semibold tracking-[.12em] text-ink-primary uppercase">
+							Misi Utama
+						</p>
+						{#if profile.missions.length > 0}
+							<ol class="divide-y divide-border-light border-y border-border-light">
+								{#each profile.missions as mission, idx (`${idx}-${mission}`)}
+									<li class="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-3 py-4 sm:gap-4">
+										<span
+											class="pt-0.5 text-xs font-semibold tracking-[.08em] text-gold-accessible tabular-nums"
+											aria-hidden="true"
+										>
+											{String(idx + 1).padStart(2, '0')}
+										</span>
+										<p class="text-sm leading-[1.7] text-ink-body sm:text-[0.9375rem]">
+											{mission}
+										</p>
+									</li>
+								{/each}
+							</ol>
+						{:else}
+							<p class="border-t border-border-light pt-4 text-sm text-ink-muted">
+								Daftar misi sedang dalam pembaruan.
+							</p>
+						{/if}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- 04 / TUGAS & FUNGSI -->
+	<section id="tugas-fungsi" class="profile-section border-b border-border-subtle bg-white">
+		<div class="page-width px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+			<header class="max-w-2xl pb-8">
+				<p class="profile-index">04 / Mandat Operasional</p>
+				<h2 class="mt-2">
+					{profile.functions.length > 0
+						? `${profile.functions.length} Tugas & Fungsi Pokok`
+						: 'Tugas & Fungsi Pokok'}
+				</h2>
+				<p class="meta mt-2.5">{data.functionsBasisNote}</p>
+			</header>
+
+			{#if profile.functions.length > 0}
+				<div class="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3 lg:gap-x-10">
+					{#each profile.functions as item (item.code)}
+						<article class="border-t border-border-subtle pt-5 pb-7">
+							<span
+								class="block text-xs font-semibold tracking-[.12em] text-gold-accessible tabular-nums"
+							>
+								{item.code}
+							</span>
+							<h3 class="profile-item-title mt-2.5">{item.title}</h3>
+							<p class="mt-2 text-sm leading-[1.68] text-ink-body">{item.description}</p>
+						</article>
+					{/each}
+				</div>
+			{:else}
+				<p class="border-t border-border-light pt-6 text-sm text-ink-muted">
+					Daftar tugas dan fungsi pokok sedang dalam pembaruan.
+				</p>
+			{/if}
+		</div>
+	</section>
+
+	<!-- 05 / STRUKTUR ORGANISASI -->
+	<OrganizationSection
+		title={profile.organization.title}
+		description={profile.organization.description}
+		leaders={data.leaderDirectory}
+	/>
+
+	<!-- 06 / DASAR HUKUM & REGULASI -->
+	<section id="regulasi" class="profile-section border-b border-border-subtle bg-white">
+		<div class="page-width px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+			<div class="split">
+				<header class="min-w-0 lg:sticky lg:top-[156px] lg:self-start">
+					<p class="profile-index">06 / Landasan Yuridis</p>
+					<h2 class="mt-2">Dasar Hukum & Regulasi</h2>
+					<p class="meta mt-3 max-w-xs">
+						Dikelompokkan berdasarkan hierarki peraturan perundang-undangan.
+					</p>
+				</header>
+
+				<div class="min-w-0">
+					{#if data.legalBasisGroups.length > 0}
+						<Accordion.Root
+							type="multiple"
+							bind:value={openLegalGroups}
+							class="w-full border-y border-border-subtle"
+						>
+							{#each data.legalBasisGroups as group (group.id)}
+								<Accordion.Item value={group.id} class="border-border-light">
+									<Accordion.Trigger
+										class="min-h-11 py-4 text-left text-sm font-semibold text-ink-primary transition-colors duration-160 hover:text-komdigi-blue hover:no-underline"
+									>
+										<span class="flex items-baseline gap-2.5">
+											<span>{group.label}</span>
+											<span class="text-xs font-medium text-ink-muted tabular-nums">
+												({group.items.length})
+											</span>
+										</span>
+									</Accordion.Trigger>
+
+									<Accordion.Content>
+										<ul class="divide-y divide-border-light pb-2">
+											{#each group.items as item (item.id)}
+												<li class="py-3.5 first:pt-1">
+													<p class="text-sm leading-[1.65] text-ink-body">{item.title}</p>
+													{#if item.number || item.year || item.documentUrl}
+														<div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
+															{#if item.number || item.year}
+																<span class="meta tabular-nums">
+																	{[item.number, item.year ? `Tahun ${item.year}` : null]
+																		.filter(Boolean)
+																		.join(' · ')}
+																</span>
+															{/if}
+															{#if item.documentUrl}
+																{@const isExternal = isExternalUrl(item.documentUrl)}
+																<a
+																	href={item.documentUrl}
+																	target={isExternal ? '_blank' : undefined}
+																	rel={isExternal ? 'noopener noreferrer' : undefined}
+																	class="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-komdigi-royal underline underline-offset-4 hover:text-komdigi-blue"
+																>
+																	Buka Dokumen
+																	{#if isExternal}
+																		<ExternalLink size={13} aria-hidden="true" />
+																	{:else}
+																		<ArrowRight size={13} aria-hidden="true" />
+																	{/if}
+																</a>
+															{/if}
+														</div>
+													{/if}
+												</li>
+											{/each}
+										</ul>
+									</Accordion.Content>
+								</Accordion.Item>
+							{/each}
+						</Accordion.Root>
+					{:else if profile.legalBasis.length > 0}
+						<ul class="divide-y divide-border-light border-y border-border-light">
+							{#each profile.legalBasis as basis, idx (`${idx}-${basis}`)}
+								<li class="py-3.5 text-sm leading-[1.65] text-ink-body">{basis}</li>
+							{/each}
+						</ul>
+					{:else}
+						<p class="border-t border-border-light pt-6 text-sm text-ink-muted">
+							Daftar dasar hukum sedang dalam pembaruan.
+						</p>
+					{/if}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- TRANSPARANSI SUMBER DATA & CTA -->
+	<div id="sumber-data" class="profile-section bg-section-bg">
+		<div class="page-width px-4 pt-12 pb-16 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8">
+			<aside
+				aria-labelledby="sumber-data-heading"
+				class="rounded-xl bg-primary-navy p-6 text-white sm:p-8 lg:p-10"
+			>
+				<div class="grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-end lg:gap-12">
+					<div class="max-w-2xl">
+						<Badge class="text-[#e5b558]">Transparansi Data Publik</Badge>
+
+						<h2 id="sumber-data-heading" class="profile-footer-title mt-3">
+							Akses Informasi Layanan Spektrum Frekuensi
+						</h2>
+
+						<p class="mt-3 text-sm leading-relaxed text-white/85">
+							Diverifikasi berdasarkan dokumen
+							<strong class="font-semibold text-white">{profile.dataSource.documentName}</strong>
+							({profile.dataSource.publisher}{#if data.performanceYear !== null}, {data.performanceYear}{/if}).
+						</p>
+
+						{#if data.dataSourceUrl}
+							{@const isExternal = isExternalUrl(data.dataSourceUrl)}
+							<a
+								href={data.dataSourceUrl}
+								target={isExternal ? '_blank' : undefined}
+								rel={isExternal ? 'noopener noreferrer' : undefined}
+								class="profile-footer-link mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4 transition-colors duration-160"
+							>
+								{data.dataSourceLabel}
+								{#if isExternal}
+									<ExternalLink size={14} aria-hidden="true" />
+								{:else}
+									<ArrowRight size={14} aria-hidden="true" />
+								{/if}
+							</a>
+						{/if}
+					</div>
+
+					<div class="lg:text-right">
+						<Button
+							href="/layanan"
+							size="lg"
+							class="profile-footer-cta w-full cursor-pointer bg-white px-6 text-sm font-semibold tracking-normal text-primary-navy normal-case shadow-none hover:bg-surface-ice sm:w-auto"
+						>
+							Lihat Layanan Publik
+							<ArrowRight
+								size={15}
+								class="transition-transform duration-160 group-hover/button:translate-x-0.5 motion-reduce:transition-none"
+								aria-hidden="true"
+							/>
+						</Button>
+					</div>
+				</div>
+			</aside>
+		</div>
 	</div>
 </div>
 
 <style>
-	.profile-rail,
-	.function-rail {
+	/* Override unlayered padding .internal-page tanpa !important */
+	.internal-page.profile-page {
+		padding: 0;
+		background: var(--color-section-bg);
+	}
+
+	.internal-page.profile-page .profile-hero-title {
+		max-width: 22ch;
+		margin-top: 0;
+		font-size: clamp(1.875rem, 4.4vw, 3.125rem);
+		line-height: 1.14;
+		letter-spacing: -0.035em;
+	}
+
+	.internal-page.profile-page .profile-index {
+		font-size: 0.75rem;
+		font-weight: 650;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-gold-accessible);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.internal-page.profile-page .profile-kpi-value {
+		font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+		font-weight: 650;
+		line-height: 1.1;
+		letter-spacing: -0.035em;
+	}
+
+	.internal-page.profile-page .profile-item-title {
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.45;
+		color: var(--color-ink-primary);
+	}
+
+	.internal-page.profile-page .profile-footer-title {
+		color: #ffffff;
+		font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+		font-weight: 600;
+		line-height: 1.25;
+		letter-spacing: -0.025em;
+	}
+
+	/* Sticky jump-bar tepat di bawah Navbar global (68px < 1280px, 78px >= 1280px) */
+	.internal-page.profile-page .profile-subnav {
+		position: sticky;
+		top: 68px;
+		z-index: 20;
+	}
+
+	.internal-page.profile-page .profile-section {
+		scroll-margin-top: 9.25rem;
+	}
+
+	@media (min-width: 1280px) {
+		.internal-page.profile-page .profile-subnav {
+			top: 78px;
+		}
+		.internal-page.profile-page .profile-section {
+			scroll-margin-top: 10rem;
+		}
+	}
+
+	/* Rail horizontal tanpa scrollbar & dengan edge-fade saat overflow */
+	.profile-rail {
 		scrollbar-width: none;
 		-webkit-overflow-scrolling: touch;
 	}
 
-	.profile-rail::-webkit-scrollbar,
-	.function-rail::-webkit-scrollbar {
+	.profile-rail::-webkit-scrollbar {
 		display: none;
+	}
+
+	.profile-rail[data-fade-right='true'] {
+		-webkit-mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
+		mask-image: linear-gradient(to right, black 0%, black 88%, transparent 100%);
+	}
+
+	.profile-rail[data-fade-left='true'][data-fade-right='false'] {
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 100%);
+		mask-image: linear-gradient(to right, transparent 0%, black 12%, black 100%);
+	}
+
+	.profile-rail[data-fade-left='true'][data-fade-right='true'] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			black 12%,
+			black 88%,
+			transparent 100%
+		);
+		mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+	}
+
+	.internal-page.profile-page .profile-rail-link {
+		position: relative;
+		color: var(--color-ink-muted);
+		border-bottom: 2px solid transparent;
+		transition:
+			color var(--duration-fast) var(--ease-standard),
+			border-color var(--duration-fast) var(--ease-standard);
+	}
+
+	.internal-page.profile-page .profile-rail-link:hover {
+		color: var(--color-ink-primary);
+	}
+
+	.internal-page.profile-page .profile-rail-link[data-active='true'] {
+		color: var(--color-ink-primary);
+		font-weight: 600;
+		border-bottom-color: var(--color-institutional-gold);
+	}
+
+	/* Kontras link & focus ring tinggi di atas latar navy footer */
+	.internal-page.profile-page .profile-footer-link {
+		color: #e5b558;
+	}
+
+	.internal-page.profile-page .profile-footer-link:hover {
+		color: #ffffff;
+	}
+
+	.internal-page.profile-page .profile-footer-link:focus-visible,
+	.internal-page.profile-page :global(.profile-footer-cta:focus-visible) {
+		outline: 2px solid #ffffff;
+		outline-offset: 3px;
 	}
 </style>
