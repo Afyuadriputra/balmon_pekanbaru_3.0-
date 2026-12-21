@@ -13,96 +13,88 @@
 	} = $props();
 
 	const descriptions: Record<string, string> = {
-		Profil: 'Kenali Balmon Pekanbaru, tugas, organisasi dan wilayah kerjanya.',
-		Layanan: 'Akses layanan spektrum dan bantuan untuk masyarakat.',
-		'Informasi Publik': 'Akses PPID, regulasi, SOP, laporan dan dokumen resmi.',
-		Publikasi: 'Ikuti berita, kegiatan, pengumuman dan edukasi spektrum.'
+		Profil: 'Tugas pokok, struktur organisasi, dan wilayah kerja Balmon Pekanbaru.',
+		Layanan: 'Akses layanan spektrum frekuensi dan bantuan teknis masyarakat.',
+		'Informasi Publik': 'Dokumen resmi, PPID, regulasi, SOP, dan laporan kinerja.',
+		Publikasi: 'Berita, kegiatan, pengumuman, dan edukasi spektrum.'
 	};
 </script>
 
 {#if item.children}
-	<NavigationMenu.Content class="absolute top-0 left-0 w-[min(820px,calc(100vw-3.5rem))]">
-		<div
-			class="grid overflow-hidden rounded-[20px] border border-[#DDE7ED] bg-white shadow-[0_18px_48px_rgba(16,47,70,.09)] lg:grid-cols-[5fr_8fr]"
-		>
-			<!-- Intro -->
-			<div class="border-b border-border-light p-6 lg:border-r lg:border-b-0 lg:p-7">
-				<span class="block h-0.5 w-6 bg-[#A87313]" aria-hidden="true"></span>
-
-				<p class="mt-5 text-xs font-bold tracking-[.16em] text-komdigi-blue uppercase">
-					{item.label}
-				</p>
-
-				<h3
-					class="mt-2 max-w-[260px] text-2xl leading-[1.1] font-semibold tracking-[-.04em] text-primary-navy"
-				>
-					{item.label}
-				</h3>
-
-				<p class="mt-3 max-w-[280px] text-sm leading-[1.6] text-ink-muted">
-					{descriptions[item.label] ?? ''}
-				</p>
+	<NavigationMenu.Content
+		class="absolute top-0 left-0 w-[min(680px,calc(100vw-2rem))] transition-opacity duration-150 ease-[cubic-bezier(.2,0,0,1)] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+	>
+		<div class="grid bg-white lg:grid-cols-[4fr_7fr]">
+			<!-- [A] Ringkasan Bagian -->
+			<div class="flex flex-col justify-between gap-5 border-b border-border-light p-6 lg:border-r lg:border-b-0">
+				<div>
+					<span class="block h-0.5 w-6 rounded-full bg-institutional-gold" aria-hidden="true"></span>
+					<p class="mt-4 text-xl leading-tight font-semibold tracking-[-.03em] text-ink-primary">
+						{item.label}
+					</p>
+					{#if descriptions[item.label]}
+						<p class="mt-2 text-xs leading-relaxed text-ink-muted">
+							{descriptions[item.label]}
+						</p>
+					{/if}
+				</div>
 
 				<NavigationMenu.Link
 					href={item.href}
-					class="group mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#C8D7E0] px-4 text-xs font-semibold text-komdigi-navy-mid hover:bg-[#F4F8FA] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30 focus-visible:outline-none"
+					class="group inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-border-subtle px-3.5 text-xs font-semibold text-komdigi-navy-mid transition-colors duration-150 hover:border-komdigi-royal/40 hover:bg-surface-ice focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none"
 				>
-					Lihat Semua
-					<ArrowRight size={14} class="transition-transform group-hover:translate-x-0.5" />
+					<span>Semua {item.label}</span>
+					<ArrowRight
+						size={13}
+						class="transition-transform duration-150 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+						aria-hidden="true"
+					/>
 				</NavigationMenu.Link>
 			</div>
 
-			<!-- Links -->
-			<div class="grid content-center gap-1.5 p-4 sm:grid-cols-2 lg:p-5">
-				{#each item.children as child (child.label)}
+			<!-- [B] Daftar Submenu Ringkas -->
+			<div class="grid content-center gap-1 p-3 sm:grid-cols-2 sm:p-4">
+				{#each item.children as child (`${child.href}-${child.label}`)}
 					{@const SubIcon = submenuIcons[child.icon]}
+					{@const active = isActive(child.href)}
+
 					<NavigationMenu.Link
 						href={child.href}
-						active={isActive(child.href)}
-						aria-current={isActive(child.href) ? 'page' : undefined}
+						{active}
+						aria-current={active ? 'page' : undefined}
 						class={[
-							'group flex items-center gap-3 rounded-xl p-2.5 transition-colors duration-160 outline-none hover:bg-[#F3F7F9] focus-visible:ring-2 focus-visible:ring-[#006FB4]/30',
-							isActive(child.href) ? 'bg-[#EDF4F8]' : ''
+							'group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none focus-visible:ring-inset',
+							active ? 'bg-surface-ice text-komdigi-blue' : 'text-ink-secondary hover:bg-surface-soft'
 						]}
 					>
 						{#if SubIcon}
 							<span
 								class={[
-									'grid size-9 shrink-0 place-items-center rounded-lg transition-colors duration-160',
-									isActive(child.href)
-										? 'bg-[#006FB4] text-white shadow-xs'
-										: 'bg-[#F1F6F9] text-[#123F69] group-hover:bg-[#E2EDF3] group-hover:text-[#006FB4]'
+									'grid size-8 shrink-0 place-items-center rounded-lg transition-colors duration-150',
+									active
+										? 'bg-komdigi-royal text-white'
+										: 'bg-surface-soft text-ink-primary group-hover:bg-surface-ice group-hover:text-komdigi-royal'
 								]}
 								aria-hidden="true"
 							>
-								<SubIcon size={18} strokeWidth={1.8} />
+								<SubIcon size={16} strokeWidth={1.85} />
 							</span>
 						{/if}
 
-						<span class="min-w-0 flex-1">
-							<span
-								class={[
-									'block truncate text-sm font-semibold tracking-[-.015em]',
-									isActive(child.href) ? 'text-komdigi-blue' : 'text-ink-secondary'
-								]}
-							>
-								{child.label}
-							</span>
-
-							<span class="mt-0.5 block truncate text-xs text-ink-muted">
-								Buka informasi {child.label.toLowerCase()}
-							</span>
+						<span class="min-w-0 flex-1 text-[0.8125rem] leading-snug font-medium">
+							{child.label}
 						</span>
 
-						<span
-							class="grid size-7 shrink-0 place-items-center rounded-full text-[#94A3B8] transition-all duration-160 group-hover:translate-x-0.5 group-hover:text-[#006FB4]"
+						<ArrowRight
+							size={13}
+							class={[
+								'shrink-0 transition-[opacity,transform,color] duration-150 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+								active
+									? 'translate-x-0 text-komdigi-royal opacity-100'
+									: '-translate-x-0.5 text-ink-muted opacity-40 group-hover:translate-x-0 group-hover:text-komdigi-royal group-hover:opacity-100 group-focus-visible:opacity-100'
+							]}
 							aria-hidden="true"
-						>
-							<ArrowRight
-								size={13}
-								class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none"
-							/>
-						</span>
+						/>
 					</NavigationMenu.Link>
 				{/each}
 			</div>
