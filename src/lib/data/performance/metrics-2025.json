@@ -31,14 +31,14 @@
 		},
 		{
 			"id": "ikm",
-			"value": "3.92 / 4",
+			"value": "3,92 / 4,00",
 			"label": "Indeks Kepuasan Masyarakat (IKM A)",
 			"caption": "Mutu Pelayanan A (Sangat Baik)",
 			"icon": "file-check-2"
 		},
 		{
 			"id": "ipak",
-			"value": "3.96 / 4.00",
+			"value": "3,96 / 4,00",
 			"label": "Indeks Integritas (IIPP/IPAK)",
 			"caption": "Bebas Pungli & Anti Percaloan",
 			"highlight": true
