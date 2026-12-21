@@ -2,6 +2,8 @@
  * Institution Domain DTO Contracts
  */
 
+export type LegalBasisCategoryDTO = 'uu' | 'pp_perpres' | 'permen' | 'perdirjen' | 'lainnya';
+
 export interface OperationalFunctionDTO {
 	readonly code: string;
 	readonly title: string;
@@ -11,16 +13,23 @@ export interface OperationalFunctionDTO {
 }
 
 export interface OrganizationLeaderDTO {
+	readonly id?: string;
 	readonly name: string;
 	readonly role: string;
 	readonly grade: string;
+	readonly isLead?: boolean;
+	readonly photoUrl?: string | null;
+	readonly photoAlt?: string;
 }
 
 export interface LegalBasisDTO {
 	readonly id: string;
 	readonly title: string;
+	readonly category?: LegalBasisCategoryDTO;
 	readonly number?: string;
 	readonly year?: number;
+	readonly documentId?: string;
+	readonly isOperationalBasis?: boolean;
 }
 
 export interface InstitutionProfileDTO {
