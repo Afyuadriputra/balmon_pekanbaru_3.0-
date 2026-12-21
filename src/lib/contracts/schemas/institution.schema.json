@@ -2,6 +2,7 @@
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://balmonpekanbaru.postel.go.id/schemas/institution.schema.json",
 	"title": "InstitutionDomainSchema",
+	"description": "Validation schema for institutional profile, statutory functions, leadership directory, and legal bases.",
 	"type": "object",
 	"required": ["version"],
 	"properties": {
@@ -93,6 +94,11 @@
 						"type": "object",
 						"required": ["name", "role", "grade"],
 						"properties": {
+							"id": {
+								"type": "string",
+								"minLength": 1,
+								"description": "Stable identifier for rendering keys and references."
+							},
 							"name": {
 								"type": "string"
 							},
@@ -101,6 +107,27 @@
 							},
 							"grade": {
 								"type": "string"
+							},
+							"isLead": {
+								"type": "boolean",
+								"description": "Marks the principal leader featured in the portrait showcase."
+							},
+							"photoUrl": {
+								"anyOf": [
+									{
+										"type": "string",
+										"format": "uri-reference",
+										"pattern": "^(?:https?://[^\\s]+|/(?![/\\\\])[^\\s\\\\]*)$"
+									},
+									{
+										"type": "null"
+									}
+								],
+								"description": "Absolute HTTP(S) URL or root-relative path to the portrait image, or null when using placeholder."
+							},
+							"photoAlt": {
+								"type": "string",
+								"description": "Custom accessible alt text for the leader portrait."
 							}
 						}
 					}
@@ -120,11 +147,26 @@
 					"title": {
 						"type": "string"
 					},
+					"category": {
+						"type": "string",
+						"enum": ["uu", "pp_perpres", "permen", "perdirjen", "lainnya"],
+						"description": "Hierarchy classification for grouping legal bases."
+					},
 					"number": {
 						"type": "string"
 					},
 					"year": {
-						"type": "integer"
+						"type": "integer",
+						"minimum": 1900
+					},
+					"documentId": {
+						"type": "string",
+						"minLength": 1,
+						"description": "Optional foreign reference to a document ID in public_information/documents.json."
+					},
+					"isOperationalBasis": {
+						"type": "boolean",
+						"description": "Flags regulations cited as the primary basis for statutory functions."
 					}
 				}
 			}
