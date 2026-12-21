@@ -96,15 +96,18 @@
 							"type": "string"
 						},
 						"areaPath": {
-							"type": "string"
+							"type": "string",
+							"pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9.,\\s+\\-eE]*$"
 						},
 						"linePath": {
-							"type": "string"
+							"type": "string",
+							"pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9.,\\s+\\-eE]*$"
 						}
 					}
 				},
 				"documentId": {
-					"type": "string"
+					"type": "string",
+					"minLength": 1
 				}
 			}
 		},
@@ -128,7 +131,8 @@
 					"type": "string"
 				},
 				"gradient": {
-					"type": "string"
+					"type": "string",
+					"pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|conic-gradient\\(\\s*#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?:\\s+\\d+(?:\\.\\d+)?(?:%|deg)){0,2}(?:\\s*,\\s*#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?:\\s+\\d+(?:\\.\\d+)?(?:%|deg)){0,2})*\\s*\\))$"
 				},
 				"items": {
 					"type": "array",
@@ -140,7 +144,8 @@
 								"type": "string"
 							},
 							"color": {
-								"type": "string"
+								"type": "string",
+								"pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
 							},
 							"count": {
 								"type": "integer",
@@ -269,7 +274,8 @@
 										"minimum": 0
 									},
 									"color": {
-										"type": "string"
+										"type": "string",
+										"pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
 									}
 								}
 							}
@@ -368,15 +374,18 @@
 									"type": "string"
 								},
 								"areaPath": {
-									"type": "string"
+									"type": "string",
+									"pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9.,\\s+\\-eE]*$"
 								},
 								"linePath": {
-									"type": "string"
+									"type": "string",
+									"pattern": "^[MmLlHhVvCcSsQqTtAaZz0-9.,\\s+\\-eE]*$"
 								}
 							}
 						},
 						"documentId": {
-							"type": "string"
+							"type": "string",
+							"minLength": 1
 						},
 						"distribution": {
 							"type": "object",
@@ -406,7 +415,8 @@
 									"type": "string"
 								},
 								"gradient": {
-									"type": "string"
+									"type": "string",
+									"pattern": "^(?:#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|conic-gradient\\(\\s*#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?:\\s+\\d+(?:\\.\\d+)?(?:%|deg)){0,2}(?:\\s*,\\s*#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})(?:\\s+\\d+(?:\\.\\d+)?(?:%|deg)){0,2})*\\s*\\))$"
 								},
 								"items": {
 									"type": "array",
@@ -418,7 +428,8 @@
 												"type": "string"
 											},
 											"color": {
-												"type": "string"
+												"type": "string",
+												"pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
 											},
 											"count": {
 												"type": "integer",
@@ -498,7 +509,8 @@
 												"minimum": 0
 											},
 											"color": {
-												"type": "string"
+												"type": "string",
+												"pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
 											}
 										}
 									}
