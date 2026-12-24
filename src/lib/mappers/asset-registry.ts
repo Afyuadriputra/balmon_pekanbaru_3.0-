@@ -3,7 +3,7 @@
  * Bridges semantic asset keys from modular JSON/DTOs to Vite bundler imports
  */
 
-import heroDesktop from '$lib/assets/hero/herov2.png';
+import heroDesktop from '$lib/assets/hero/heroriau.png';
 import heroMobile from '$lib/assets/hero/mobilev2.png';
 
 import roleMainVisual from '$lib/assets/institution/tes1.png';
