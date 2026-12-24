@@ -16,7 +16,7 @@
 
 <nav
 	aria-label="Akses cepat"
-	class="w-full shrink-0 overflow-hidden rounded-[16px] border border-white/15 bg-hero-quick-bg/95 sm:rounded-[18px]"
+	class="w-full shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-hero-quick-bg/95"
 >
 	<div class="grid grid-cols-2 xl:grid-cols-4">
 		{#each data as item, index (item.label)}
@@ -27,7 +27,7 @@
 				variant="ghost"
 				data-sveltekit-preload-data="hover"
 				class={[
-					'group h-auto min-h-[58px] min-w-0 justify-start overflow-hidden rounded-none px-2.5 py-2 text-left whitespace-normal text-white shadow-none transition-colors duration-150 hover:bg-white/[.08] hover:text-white sm:min-h-[68px] sm:px-4 sm:py-2.5 xl:min-h-[76px] xl:px-5',
+					'group h-auto min-h-[60px] min-w-0 cursor-pointer justify-start overflow-hidden rounded-none px-3 py-2 text-left text-xs font-normal tracking-normal whitespace-normal text-white normal-case shadow-none transition-colors duration-150 hover:bg-white/[.08] hover:text-white focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-[#58C7F4] focus-visible:ring-inset sm:min-h-[68px] sm:px-4 sm:py-2.5 xl:min-h-[76px] xl:px-5',
 
 					index % 2 === 0 ? 'border-r border-white/12' : '',
 
@@ -41,27 +41,23 @@
 					<span
 						class={[
 							'grid size-8 shrink-0 place-items-center rounded-full sm:size-9',
-
-							item.priority ? 'bg-[#9B0010] text-white' : 'bg-white/10 text-[#6DD2FA]'
+							item.priority ? 'bg-alert-red text-white' : 'bg-white/10 text-[#6DD2FA]'
 						]}
+						aria-hidden="true"
 					>
-						<Icon size={14} strokeWidth={1.7} />
+						<Icon size={15} strokeWidth={1.8} />
 					</span>
 
 					<!-- Copy -->
 					<span class="min-w-0 flex-1">
 						<span
-							class={[
-								'line-clamp-2 block text-xs leading-[1.3] font-semibold sm:text-sm',
-
-								item.priority ? 'text-white' : 'text-white/95'
-							]}
+							class="line-clamp-2 block text-xs leading-[1.3] font-semibold text-white/95 sm:text-sm"
 						>
 							{item.label}
 						</span>
 
 						<span
-							class="mt-1 line-clamp-1 hidden text-xs leading-[1.35] font-normal text-white/70 sm:block"
+							class="mt-1 line-clamp-1 hidden text-xs leading-[1.35] font-normal text-white/75 sm:block"
 						>
 							{item.description}
 						</span>
@@ -69,9 +65,10 @@
 
 					<!-- Arrow -->
 					<ArrowRight
-						size={12}
-						strokeWidth={1.7}
-						class="hidden shrink-0 text-white/45 transition-[color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 group-hover:text-white motion-reduce:transition-none sm:block"
+						size={13}
+						strokeWidth={1.8}
+						aria-hidden="true"
+						class="hidden shrink-0 text-white/65 transition-[color,transform] duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 group-hover:text-white motion-reduce:transition-none sm:block"
 					/>
 				</span>
 			</Button>
