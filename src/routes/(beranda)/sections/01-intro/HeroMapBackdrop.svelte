@@ -1,76 +1,147 @@
 <script lang="ts">
-	import sumatraMapUrl from '$lib/assets/hero/sumatra-riau-hero.svg';
-
-	// Perkiraan awal posisi Kota Pekanbaru pada pratinjau sumatra_riau.jpg (sesuaikan 1-3% setelah render)
-	const HQ = { left: 46.5, top: 41.5 };
+	import sumatraMapUrl from '$lib/assets/hero/sumatra-riau-hero-polished.svg';
 </script>
 
-<div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden bg-[#041B35]">
-	<!-- 01. Kanvas navy seamless (menyatu ke Slide 2 --color-hero-bg #052f5a) -->
-	<div class="absolute inset-0 bg-[radial-gradient(ellipse_66%_80%_at_72%_46%,#083B6D_0%,#052F5A_48%,#041B35_100%)]"></div>
+<div class="map-stage" aria-hidden="true">
+	<div class="map-ambient"></div>
+	<div class="coordinate-grid"></div>
 
-	<!-- 02. Grid koordinat CSS (masked) -->
-	<div class="hm-grid absolute inset-0"></div>
-
-	<!-- 03. Peta 1 Sumatra + fokus Riau cyan (ganti aspect-[6/5] sesuai output viewBox terminal) -->
-	<div
-		class="hm-map-wrap absolute top-[43%] left-1/2 aspect-[6/5] w-[min(94vw,440px)] -translate-x-1/2 -translate-y-1/2 opacity-48 transition-opacity duration-300 sm:w-[min(80vw,540px)] lg:top-[48%] lg:right-[2%] lg:left-auto lg:w-[min(60vw,86svh)] lg:max-w-[820px] lg:translate-x-0 lg:opacity-100 xl:right-[3%]"
-	>
-		<img
-			src={sumatraMapUrl} alt="" loading="eager" decoding="async"
-			class="size-full object-contain drop-shadow-[0_0_20px_rgba(1,175,238,0.22)]"
-		/>
-
-		<!-- Cincin radar & beacon Pekanbaru (selalu bulat murni di semua viewport) -->
-		<div style:left={`${HQ.left}%`} style:top={`${HQ.top}%`} class="pointer-events-none absolute aspect-square w-[52%] -translate-x-1/2 -translate-y-1/2">
-			<span class="absolute inset-0 rounded-full border border-[#58C7F4]/12"></span>
-			<span class="absolute inset-[18%] rounded-full border border-[#58C7F4]/20"></span>
-			<span class="absolute inset-[34%] rounded-full border border-dashed border-[#58C7F4]/30"></span>
-			<span class="hm-pulse absolute top-1/2 left-1/2 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#58C7F4]"></span>
-			<span class="absolute top-1/2 left-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[1.5px] border-[#C7942F]"></span>
-			<span class="absolute top-1/2 left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_10px_#58C7F4]"></span>
-		</div>
+	<div class="radio-rings">
+		<span></span>
+		<span></span>
+		<span></span>
 	</div>
 
-	<!-- 04. Gelombang spektrum RF margin bawah -->
-	<svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false" class="absolute inset-x-0 bottom-0 h-[24%] w-full opacity-75 lg:opacity-100">
+	<div class="map-art">
+		<img
+			src={sumatraMapUrl}
+			alt=""
+			width="245"
+			height="210"
+			loading="eager"
+			decoding="async"
+			draggable="false"
+		/>
+	</div>
+
+	<svg class="spectrum-wave" viewBox="0 0 800 200" preserveAspectRatio="none" focusable="false">
 		<defs>
-			<linearGradient id="hm-wave" x1="0" y1="0" x2="1" y2="0">
+			<linearGradient id="hero-wave-gradient">
 				<stop offset="0%" stop-color="#01AFEE" stop-opacity="0" />
-				<stop offset="52%" stop-color="#58C7F4" stop-opacity="0.3" />
-				<stop offset="100%" stop-color="#01AFEE" stop-opacity="0.06" />
+				<stop offset="50%" stop-color="#58C7F4" stop-opacity=".35" />
+				<stop offset="100%" stop-color="#01AFEE" stop-opacity=".04" />
 			</linearGradient>
 		</defs>
-		<g fill="none" stroke="url(#hm-wave)" stroke-linecap="round">
-			<path d="M 0 112 C 320 150, 580 30, 930 78 S 1260 118, 1440 16" stroke-width="1.35" />
-			<path d="M 0 148 C 360 174, 650 74, 1020 110 S 1300 146, 1440 56" stroke-width="0.9" opacity="0.58" />
+
+		<g fill="none" stroke="url(#hero-wave-gradient)" stroke-linecap="round">
+			<path d="M0 145 C180 80 350 185 550 80 S720 40 800 70" stroke-width="1.2" />
+
+			<path d="M0 170 C210 135 320 210 570 110 S740 75 800 90" stroke-width=".7" />
 		</g>
 	</svg>
-
-	<!-- 05. Scrim kiri (teks >= 4.5:1 tanpa mematikan ujung utara Sumatra) -->
-	<div class="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(4,27,53,.92)_0%,rgba(4,27,53,.66)_32%,rgba(4,27,53,.14)_54%,rgba(4,27,53,0)_70%)] lg:block"></div>
-	<div class="absolute inset-0 bg-[#041B35]/38 lg:hidden"></div>
 </div>
 
 <style>
-	.hm-grid {
-		background-image: linear-gradient(to right, rgba(88, 199, 244, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(88, 199, 244, 0.08) 1px, transparent 1px);
-		background-size: 56px 56px;
-		-webkit-mask-image: radial-gradient(ellipse 78% 60% at 50% 42%, #000 0%, transparent 100%);
-		mask-image: radial-gradient(ellipse 78% 60% at 50% 42%, #000 0%, transparent 100%);
+	.map-stage {
+		position: relative;
+		isolation: isolate;
+
+		display: grid;
+		place-items: center;
+
+		width: 100%;
+		min-width: 0;
+
+		pointer-events: none;
 	}
-	/* Leburkan tepi kiri peta agar Aceh/Sumut masuk halus di belakang teks */
-	@media (min-width: 1024px) {
-		.hm-grid {
-			-webkit-mask-image: radial-gradient(ellipse 52% 68% at 72% 46%, #000 0%, transparent 100%);
-			mask-image: radial-gradient(ellipse 52% 68% at 72% 46%, #000 0%, transparent 100%);
+
+	.map-ambient {
+		position: absolute;
+		inset: -8%;
+
+		background: radial-gradient(ellipse, rgba(1, 175, 238, 0.13), transparent 65%);
+	}
+
+	.coordinate-grid {
+		position: absolute;
+		inset: 0;
+
+		background-image:
+			linear-gradient(rgba(88, 199, 244, 0.055) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(88, 199, 244, 0.055) 1px, transparent 1px);
+
+		background-size: 48px 48px;
+
+		mask-image: radial-gradient(ellipse, #000 12%, transparent 72%);
+	}
+
+	.radio-rings {
+		position: absolute;
+
+		width: 85%;
+		aspect-ratio: 1;
+
+		display: grid;
+		place-items: center;
+	}
+
+	.radio-rings span {
+		position: absolute;
+
+		width: 90%;
+		aspect-ratio: 1;
+
+		border-radius: 50%;
+		border: 1px solid rgba(88, 199, 244, 0.1);
+	}
+
+	.radio-rings span:nth-child(2) {
+		width: 65%;
+		border-color: rgba(88, 199, 244, 0.14);
+	}
+
+	.radio-rings span:nth-child(3) {
+		width: 40%;
+		border-style: dashed;
+		border-color: rgba(88, 199, 244, 0.17);
+	}
+
+	.map-art {
+		position: relative;
+		z-index: 1;
+
+		width: min(100%, 70svh, 760px);
+		aspect-ratio: 244.70537 / 209.80556;
+	}
+
+	.map-art img {
+		display: block;
+
+		width: 100%;
+		height: 100%;
+
+		object-fit: contain;
+		object-position: center;
+
+		filter: drop-shadow(0 0 16px rgba(1, 175, 238, 0.16));
+	}
+
+	.spectrum-wave {
+		position: absolute;
+		inset-inline: 0;
+		bottom: 0;
+
+		width: 100%;
+		height: 24%;
+	}
+
+	@media (max-width: 767px) {
+		.map-art {
+			width: min(100%, 430px);
 		}
-		.hm-map-wrap {
-			-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
-			mask-image: linear-gradient(to right, transparent 0%, #000 18%, #000 100%);
+
+		.radio-rings {
+			width: min(85%, 360px);
 		}
 	}
-	.hm-pulse { animation: hm-ping 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
-	@keyframes hm-ping { 0% { transform: scale(0.6); opacity: 0.78; } 100% { transform: scale(2.8); opacity: 0; } }
-	@media (prefers-reduced-motion: reduce) { .hm-pulse { animation: none; opacity: 0.35; } }
 </style>

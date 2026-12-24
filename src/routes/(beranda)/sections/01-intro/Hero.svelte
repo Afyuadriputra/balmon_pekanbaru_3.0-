@@ -1,82 +1,240 @@
 <script lang="ts">
-	import type { HeroBentoData, HeroData, QuickAccessData } from '../../data/01-intro';
-	import { HERO_ROTATE_INTERVAL_MS, createHeroCarousel, scheduleImagePreload } from './hero-carousel.svelte';
+	import { onMount } from 'svelte';
+
+	import type {
+		HeroBentoData,
+		HeroData,
+		QuickAccessData
+	} from '../../data/01-intro';
+
+	import {
+		createHeroCarousel,
+		scheduleImagePreload
+	} from './hero-carousel.svelte';
+
 	import HeroBentoSlide from './HeroBentoSlide.svelte';
 	import HeroControls from './HeroControls.svelte';
 	import HeroEditorialSlide from './HeroEditorialSlide.svelte';
-	import HeroMapBackdrop from './HeroMapBackdrop.svelte';
 	import QuickAccess from './QuickAccess.svelte';
 
-	// 01. PROPS & STATE
-	let { data, bento, quickAccess }: { data: HeroData; bento: HeroBentoData; quickAccess: QuickAccessData } = $props();
+	let {
+		data,
+		bento,
+		quickAccess
+	}: {
+		data: HeroData;
+		bento: HeroBentoData;
+		quickAccess: QuickAccessData;
+	} = $props();
+
 	let sectionEl = $state<HTMLElement | null>(null);
+
 	const carousel = createHeroCarousel(2);
 
-	// 02. PRELOAD & ENVIRONMENT
-	const bentoUrls = (s: HeroBentoData): string[] => [
-		s.slots.lead.image.source.src,
-		s.slots.compactTop.image.source.src,
-		...(s.slots.compactBottom.variant === 'leaders' ? s.slots.compactBottom.leaders.map((l) => l.photoUrl) : [s.slots.compactBottom.image.source.src]),
-		s.slots.sideFeature.variant === 'video' ? s.slots.sideFeature.thumbnail.source.src : s.slots.sideFeature.image.source.src
-	];
+	onMount(() => carousel.attachEnvironment());
 
 	$effect(() => {
-		const cleanupEnv = carousel.attachEnvironment();
-		const cleanupPreload = scheduleImagePreload(bentoUrls(bento));
-		return () => { cleanupEnv(); cleanupPreload(); };
+		const urls = [
+			bento.slots.lead.image.source.src,
+			bento.slots.compactTop.image.source.src,
+
+			...(bento.slots.compactBottom.variant === 'leaders'
+				? bento.slots.compactBottom.leaders.map(
+						(leader) => leader.photoUrl
+					)
+				: [
+						bento.slots.compactBottom.image.source.src
+					]),
+
+			bento.slots.sideFeature.variant === 'video'
+				? bento.slots.sideFeature.thumbnail.source.src
+				: bento.slots.sideFeature.image.source.src
+		];
+
+		return scheduleImagePreload(urls);
 	});
 
-	// 03. HANDLERS
-	const onPointer = (state: boolean) => (e: PointerEvent) => { if (e.pointerType === 'mouse') carousel.setHovered(state); };
-	const onFocusOut = (e: FocusEvent) => {
-		const next = e.relatedTarget as Node | null;
-		if (!next || !sectionEl?.contains(next)) carousel.setFocused(false);
-	};
+	function handleFocusOut(event: FocusEvent) {
+		const target = event.relatedTarget as Node | null;
 
-	const fadeCls = 'transition-opacity duration-500 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none';
-	const panelCls = (active: boolean) =>
-		`col-start-1 row-start-1 flex min-h-0 min-w-0 flex-col ${fadeCls} ${active ? 'z-10 opacity-100' : 'pointer-events-none z-0 opacity-0'}`;
+		if (!target || !sectionEl?.contains(target)) {
+			carousel.setFocused(false);
+		}
+	}
 </script>
 
 <section
-	bind:this={sectionEl} id="hero" aria-labelledby="hero-title" aria-roledescription="carousel"
-	onpointerenter={onPointer(true)} onpointerleave={onPointer(false)}
-	onfocusin={() => carousel.setFocused(true)} onfocusout={onFocusOut}
-	class="relative isolate -mt-[69px] min-h-svh overflow-x-clip bg-hero-bg pt-[69px] xl:-mt-[79px] xl:pt-[79px]"
+	id="hero"
+	bind:this={sectionEl}
+	aria-labelledby="hero-heading"
+	aria-roledescription="carousel"
+	class="hero-section"
+	onpointerenter={(event) => {
+		if (event.pointerType === 'mouse') {
+			carousel.setHovered(true);
+		}
+	}}
+	onpointerleave={() => carousel.setHovered(false)}
+	onfocusin={() => carousel.setFocused(true)}
+	onfocusout={handleFocusOut}
 >
-	<!-- 01. BG SLIDE 1: SVG PETA RIAU -->
-	<div aria-hidden="true" class={['pointer-events-none absolute inset-0 overflow-hidden', fadeCls, carousel.activeIndex === 0 ? 'opacity-100' : 'opacity-0']}>
-		<HeroMapBackdrop />
-	</div>
+	<h1 id="hero-heading" class="sr-only">
+		Balmon Pekanbaru
+	</h1>
 
-	<!-- 02. BG SLIDE 2: AMBIENT WASH -->
-	<div aria-hidden="true" class={['pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_82%_8%,rgba(1,175,238,0.12),transparent_70%)]', fadeCls, carousel.activeIndex === 1 ? 'opacity-100' : 'opacity-0']}></div>
+	<div class="hero-ambient" aria-hidden="true"></div>
 
-	<!-- 03. LAYOUT SHELL -->
-	<div class="relative z-10 mx-auto flex min-h-[calc(100svh-69px)] w-full max-w-[1760px] flex-col px-4 pt-3 pb-3 sm:px-6 sm:pt-4 sm:pb-4 lg:px-8 xl:min-h-[calc(100svh-79px)] xl:px-10 xl:pt-5 xl:pb-4">
-		<!-- 04. SLIDE STACK (ZERO-CLS) -->
-		<div class="grid min-h-0 flex-1">
-			<div id="hero-slide-0" role="tabpanel" aria-labelledby="hero-tab-0" inert={carousel.activeIndex !== 0} aria-hidden={carousel.activeIndex !== 0} class={panelCls(carousel.activeIndex === 0)}>
+	<div class="hero-shell">
+		<div class="hero-stage">
+			<div
+				id="hero-slide-0"
+				role="tabpanel"
+				aria-labelledby="hero-tab-0"
+				aria-hidden={carousel.activeIndex !== 0}
+				inert={carousel.activeIndex !== 0}
+				class="hero-panel"
+				class:active={carousel.activeIndex === 0}
+			>
 				<HeroEditorialSlide {data} />
 			</div>
-			<div id="hero-slide-1" role="tabpanel" aria-labelledby="hero-tab-1" inert={carousel.activeIndex !== 1} aria-hidden={carousel.activeIndex !== 1} class={panelCls(carousel.activeIndex === 1)}>
+
+			<div
+				id="hero-slide-1"
+				role="tabpanel"
+				aria-labelledby="hero-tab-1"
+				aria-hidden={carousel.activeIndex !== 1}
+				inert={carousel.activeIndex !== 1}
+				class="hero-panel"
+				class:active={carousel.activeIndex === 1}
+			>
 				<HeroBentoSlide data={bento} />
 			</div>
 		</div>
 
-		<!-- 05. CONTROLS & QUICK ACCESS -->
-		<div class="mt-2.5 mb-2.5 shrink-0 sm:mt-3 sm:mb-3">
+		<div class="hero-controls">
 			<HeroControls
-				activeIndex={carousel.activeIndex} isAutoPlayAllowed={carousel.isAutoPlayAllowed} isUserPaused={carousel.isUserPaused}
-				isPaused={carousel.isPaused} cycleKey={carousel.cycleKey} intervalMs={HERO_ROTATE_INTERVAL_MS} announcement={carousel.announcement}
-				onSelect={(index) => carousel.selectSlide(index, true)} onTogglePause={() => carousel.togglePause()} onCycleComplete={() => carousel.handleCycleComplete()}
+				activeIndex={carousel.activeIndex}
+				progress={carousel.progress}
+				isAutoPlayAllowed={carousel.isAutoPlayAllowed}
+				isUserPaused={carousel.isUserPaused}
+				isPaused={carousel.isPaused}
+				announcement={carousel.announcement}
+				onSelect={(index) => carousel.selectSlide(index)}
+				onTogglePause={() => carousel.togglePause()}
 			/>
 		</div>
-		<div class="shrink-0"><QuickAccess data={quickAccess} /></div>
+
+		<div class="hero-quick-access">
+			<QuickAccess data={quickAccess} />
+		</div>
 	</div>
 </section>
 
 <style>
-	/* 01. High contrast focus ring */
-	:global(html[data-high-contrast='true'] #hero :is(a, button):focus-visible) { outline: 3px solid #fff !important; outline-offset: 2px !important; }
+	.hero-section {
+		--header-offset: 69px;
+		--hero-cyan: #58c7f4;
+		--hero-gold: #d8aa43;
+
+		position: relative;
+		isolation: isolate;
+
+		min-height: 100svh;
+
+		margin-top: calc(0px - var(--header-offset));
+		padding-top: var(--header-offset);
+
+		overflow: clip;
+
+		background: #041b35;
+		color: #ffffff;
+	}
+
+	.hero-ambient {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+
+		pointer-events: none;
+
+		background:
+			radial-gradient(
+				ellipse at 76% 43%,
+				rgba(12, 65, 112, 0.7),
+				transparent 58%
+			),
+			linear-gradient(
+				145deg,
+				#04172d,
+				#052747
+			);
+	}
+
+	.hero-shell {
+		position: relative;
+
+		display: flex;
+		flex-direction: column;
+
+		width: min(100%, 1600px);
+		min-height: calc(100svh - var(--header-offset));
+
+		margin-inline: auto;
+		padding: 16px clamp(20px, 3.6vw, 72px);
+	}
+
+	.hero-stage {
+		display: grid;
+
+		flex: 1;
+		min-width: 0;
+		min-height: 0;
+	}
+
+	.hero-panel {
+		grid-area: 1 / 1;
+
+		display: flex;
+		flex-direction: column;
+
+		min-width: 0;
+		min-height: 0;
+
+		opacity: 0;
+		pointer-events: none;
+
+		transition: opacity 700ms cubic-bezier(.2, 0, 0, 1);
+	}
+
+	.hero-panel.active {
+		opacity: 1;
+		pointer-events: auto;
+		z-index: 1;
+	}
+
+	.hero-controls {
+		padding-block: 16px;
+	}
+
+	.hero-quick-access {
+		flex-shrink: 0;
+		padding-bottom: 4px;
+	}
+
+	@media (min-width: 1280px) {
+		.hero-section {
+			--header-offset: 79px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-panel {
+			transition: none;
+		}
+	}
+
+	:global(html[data-high-contrast='true'] #hero :is(a, button):focus-visible) {
+		outline: 3px solid #fff !important;
+		outline-offset: 3px !important;
+	}
 </style>

@@ -1,103 +1,110 @@
 <script lang="ts">
 	import { Pause, Play } from '@lucide/svelte';
-	import { HERO_SLIDE_LABELS } from './hero-carousel.svelte';
+
+	import {
+		HERO_SLIDE_LABELS
+	} from './hero-carousel.svelte';
 
 	let {
 		activeIndex,
+		progress,
 		isAutoPlayAllowed,
 		isUserPaused,
 		isPaused,
-		cycleKey,
-		intervalMs,
 		announcement,
 		onSelect,
-		onTogglePause,
-		onCycleComplete
+		onTogglePause
 	}: {
 		activeIndex: number;
+		progress: number;
 		isAutoPlayAllowed: boolean;
 		isUserPaused: boolean;
 		isPaused: boolean;
-		cycleKey: number;
-		intervalMs: number;
 		announcement: string;
+
 		onSelect: (index: number) => void;
 		onTogglePause: () => void;
-		onCycleComplete: () => void;
 	} = $props();
 
-	let tabRefs = $state<Array<HTMLButtonElement | null>>([null, null]);
+	let tabRefs = $state<Array<HTMLButtonElement | null>>([]);
 
-	function handleKeydown(event: KeyboardEvent, currentIndex: number) {
+	function handleKeydown(
+		event: KeyboardEvent,
+		index: number
+	) {
 		const total = HERO_SLIDE_LABELS.length;
-		let targetIndex: number | null = null;
 
-		if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-			targetIndex = (currentIndex + 1) % total;
-		} else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-			targetIndex = (currentIndex - 1 + total) % total;
-		} else if (event.key === 'Home') {
-			targetIndex = 0;
-		} else if (event.key === 'End') {
-			targetIndex = total - 1;
+		let nextIndex: number;
+
+		switch (event.key) {
+			case 'ArrowRight':
+			case 'ArrowDown':
+				nextIndex = (index + 1) % total;
+				break;
+
+			case 'ArrowLeft':
+			case 'ArrowUp':
+				nextIndex = (index - 1 + total) % total;
+				break;
+
+			case 'Home':
+				nextIndex = 0;
+				break;
+
+			case 'End':
+				nextIndex = total - 1;
+				break;
+
+			default:
+				return;
 		}
 
-		if (targetIndex === null) return;
 		event.preventDefault();
-		onSelect(targetIndex);
-		tabRefs[targetIndex]?.focus();
+
+		onSelect(nextIndex);
+
+		tabRefs[nextIndex]?.focus();
 	}
 </script>
 
-<div class="flex items-center justify-between gap-3">
+<div class="hero-controls">
+
 	<div
 		role="tablist"
-		aria-label="Pilih tampilan sorotan hero"
-		class="flex min-w-0 items-center gap-2 sm:gap-3"
+		aria-label="Pilih tampilan hero"
+		class="slide-tabs"
 	>
 		{#each HERO_SLIDE_LABELS as slide, index (slide.index)}
-			{@const isActive = activeIndex === index}
-			{@const animateBar = isActive && isAutoPlayAllowed && !isUserPaused}
-
 			<button
 				bind:this={tabRefs[index]}
 				id={`hero-tab-${index}`}
 				type="button"
 				role="tab"
-				aria-selected={isActive}
+				aria-selected={activeIndex === index}
 				aria-controls={`hero-slide-${index}`}
-				tabindex={isActive ? 0 : -1}
+				tabindex={activeIndex === index ? 0 : -1}
+				class="slide-tab"
+				class:active={activeIndex === index}
 				onclick={() => onSelect(index)}
 				onkeydown={(event) => handleKeydown(event, index)}
-				class={[
-					'group flex min-h-11 min-w-[92px] cursor-pointer flex-col justify-center gap-1.5 rounded-lg px-2 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#58C7F4] sm:min-w-[118px]',
-					isActive ? 'text-white' : 'text-white/75 hover:text-white'
-				]}
 			>
-				<span class="flex items-baseline gap-1.5 text-xs font-semibold sm:text-sm">
-					<span
-						class={[
-							'font-bold tabular-nums',
-							isActive ? 'text-[#58C7F4]' : 'text-white/65 group-hover:text-white/85'
-						]}
-					>
+				<span class="tab-label">
+					<span class="tab-number">
 						{slide.index}
 					</span>
-					<span>{slide.label}</span>
+
+					{slide.label}
 				</span>
 
-				<span class="block h-[2px] w-full overflow-hidden rounded-full bg-white/20">
-					{#if animateBar}
-						{#key cycleKey}
-							<span
-								class="hero-progress-active block size-full origin-left bg-[#58C7F4]"
-								style:animation-duration={`${intervalMs}ms`}
-								style:animation-play-state={isPaused ? 'paused' : 'running'}
-								onanimationend={onCycleComplete}
-							></span>
-						{/key}
-					{:else if isActive}
-						<span class="block size-full bg-[#58C7F4]"></span>
+				<span class="progress-track" aria-hidden="true">
+					{#if activeIndex === index}
+						<span
+							class="progress-value"
+							style:width={`${isUserPaused ||
+							!isAutoPlayAllowed
+								? 100
+								: Math.max(0, Math.min(progress, 100))}%`}
+						></span>
 					{/if}
 				</span>
 			</button>
@@ -107,53 +114,179 @@
 	{#if isAutoPlayAllowed}
 		<button
 			type="button"
-			onclick={onTogglePause}
-			aria-pressed={isUserPaused}
+			class="playback-button"
 			aria-label={isUserPaused
-				? 'Lanjutkan rotasi otomatis slide hero'
-				: 'Jeda rotasi otomatis slide hero'}
-			class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-white/20 bg-hero-quick-bg/90 px-3 text-xs font-semibold text-white/95 transition-colors duration-150 hover:border-white/40 hover:bg-white/[0.12] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#58C7F4]"
+				? 'Aktifkan rotasi otomatis'
+				: 'Jeda rotasi otomatis'}
+			onclick={onTogglePause}
 		>
 			<span
+				class="status-indicator"
+				class:paused={isPaused}
 				aria-hidden="true"
-				class={['size-1.5 rounded-full', isPaused ? 'bg-[#D8AA43]' : 'bg-[#58C7F4]']}
 			></span>
+
 			{#if isUserPaused}
-				<Play size={13} strokeWidth={2} aria-hidden="true" />
-				<span class="hidden sm:inline">Putar</span>
+				<Play size={15} aria-hidden="true" />
+				<span>Putar</span>
 			{:else}
-				<Pause size={13} strokeWidth={2} aria-hidden="true" />
-				<span class="hidden sm:inline">Jeda</span>
+				<Pause size={15} aria-hidden="true" />
+				<span>Jeda</span>
 			{/if}
 		</button>
 	{:else}
-		<p class="shrink-0 text-xs font-medium text-white/75">Navigasi manual</p>
+		<span class="manual-status">
+			Navigasi manual
+		</span>
 	{/if}
 
-	<span class="sr-only" aria-live="polite">{announcement}</span>
+	<span class="sr-only" aria-live="polite">
+		{announcement}
+	</span>
 </div>
 
 <style>
-	.hero-progress-active {
-		animation-name: hero-progress;
-		animation-timing-function: linear;
-		animation-fill-mode: forwards;
-		will-change: transform;
+	.hero-controls {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		gap: 16px;
 	}
 
-	@keyframes hero-progress {
-		from {
-			transform: scaleX(0);
+	.slide-tabs {
+		display: flex;
+		gap: 18px;
+	}
+
+	.slide-tab {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+
+		min-width: 96px;
+		min-height: 48px;
+
+		gap: 10px;
+
+		cursor: pointer;
+
+		color: #b9ccdf;
+		text-align: left;
+	}
+
+	.tab-label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
+	.tab-number {
+		font-variant-numeric: tabular-nums;
+		font-weight: 700;
+	}
+
+	.slide-tab.active {
+		color: #fff;
+	}
+
+	.active .tab-number {
+		color: #58c7f4;
+	}
+
+	.progress-track {
+		position: relative;
+
+		display: block;
+		width: 100%;
+		height: 2px;
+
+		overflow: hidden;
+
+		background: rgba(255, 255, 255, 0.18);
+	}
+
+	.active .progress-track {
+		background: rgba(88, 199, 244, 0.35);
+	}
+
+	.progress-value {
+		display: block;
+		height: 100%;
+
+		background: #58c7f4;
+
+		transition: width 100ms linear;
+	}
+
+	.playback-button {
+		display: inline-flex;
+		align-items: center;
+
+		min-height: 44px;
+		padding: 10px 14px;
+
+		gap: 8px;
+
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 9px;
+
+		font-size: 0.8rem;
+		font-weight: 600;
+
+		background: rgba(255, 255, 255, 0.05);
+		color: #fff;
+
+		cursor: pointer;
+	}
+
+	.playback-button:hover {
+		border-color: #58c7f4;
+		background: rgba(255, 255, 255, 0.09);
+	}
+
+	.status-indicator {
+		width: 6px;
+		height: 6px;
+
+		border-radius: 50%;
+		background: #58c7f4;
+	}
+
+	.status-indicator.paused {
+		background: #d8aa43;
+	}
+
+	.manual-status {
+		font-size: 0.75rem;
+		color: #b9ccdf;
+	}
+
+	button:focus-visible {
+		outline: 2px solid #58c7f4;
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 400px) {
+		.slide-tabs {
+			gap: 12px;
 		}
-		to {
-			transform: scaleX(1);
+
+		.slide-tab {
+			min-width: 78px;
+		}
+
+		.playback-button {
+			padding: 10px;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-progress-active {
-			animation: none;
-			transform: scaleX(1);
+		.progress-value {
+			transition: none;
 		}
 	}
 </style>

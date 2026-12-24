@@ -1,4 +1,4 @@
-export const HERO_ROTATE_INTERVAL_MS = 10_000;
+export const HERO_ROTATE_INTERVAL_MS = 5_000;
 
 export const HERO_SLIDE_LABELS = [
 	{ index: '01', label: 'Profil' },
@@ -6,36 +6,50 @@ export const HERO_SLIDE_LABELS = [
 ] as const;
 
 export function createHeroCarousel(slideCount: number) {
+	if (!Number.isInteger(slideCount) || slideCount < 1) {
+		throw new Error('Jumlah slide hero tidak valid.');
+	}
+
 	let activeIndex = $state(0);
+	let elapsed = $state(0);
+
 	let isUserPaused = $state(false);
 	let isHovered = $state(false);
 	let isFocused = $state(false);
 	let isPageHidden = $state(false);
 	let isMenuOpen = $state(false);
 	let prefersReducedMotion = $state(false);
-	let cycleKey = $state(0);
+
 	let announcement = $state('');
 
-	const isAutoPlayAllowed = $derived(!prefersReducedMotion && slideCount > 1);
-	const isPaused = $derived(
-		!isAutoPlayAllowed || isUserPaused || isHovered || isFocused || isPageHidden || isMenuOpen
+	const progress = $derived(
+		Math.min(100, (elapsed / HERO_ROTATE_INTERVAL_MS) * 100)
 	);
 
-	function hasOpenOverlay(): boolean {
-		return Boolean(
-			document.querySelector('header nav [data-state="open"]') ||
-				document.querySelector('[role="dialog"]')
-		);
-	}
+	const isAutoPlayAllowed = $derived(
+		!prefersReducedMotion && slideCount > 1
+	);
+
+	const isPaused = $derived(
+		!isAutoPlayAllowed ||
+			isUserPaused ||
+			isHovered ||
+			isFocused ||
+			isPageHidden ||
+			isMenuOpen
+	);
 
 	function selectSlide(index: number, manual = true) {
-		const next = ((index % slideCount) + slideCount) % slideCount;
-		activeIndex = next;
-		cycleKey += 1;
+		activeIndex = ((index % slideCount) + slideCount) % slideCount;
+		elapsed = 0;
 
 		if (manual) {
 			isUserPaused = true;
-			const label = HERO_SLIDE_LABELS[next]?.label ?? `Slide ${next + 1}`;
+
+			const label =
+				HERO_SLIDE_LABELS[activeIndex]?.label ??
+				`Slide ${activeIndex + 1}`;
+
 			announcement = `Menampilkan ${label}. Rotasi otomatis dijeda.`;
 		}
 	}
@@ -50,11 +64,12 @@ export function createHeroCarousel(slideCount: number) {
 
 	function togglePause() {
 		if (!isAutoPlayAllowed) return;
+
 		isUserPaused = !isUserPaused;
-		if (!isUserPaused) {
-			cycleKey += 1;
-		}
-		announcement = isUserPaused ? 'Rotasi otomatis hero dijeda.' : 'Rotasi otomatis hero dilanjutkan.';
+
+		announcement = isUserPaused
+			? 'Rotasi otomatis hero dijeda.'
+			: 'Rotasi otomatis diaktifkan kembali.';
 	}
 
 	function setHovered(value: boolean) {
@@ -65,56 +80,100 @@ export function createHeroCarousel(slideCount: number) {
 		isFocused = value;
 	}
 
-	function handleCycleComplete() {
-		if (typeof document !== 'undefined' && hasOpenOverlay()) {
-			isMenuOpen = true;
-			return;
-		}
-		if (isPaused || !isAutoPlayAllowed) return;
-		activeIndex = (activeIndex + 1) % slideCount;
-		cycleKey += 1;
-	}
-
 	function attachEnvironment(): () => void {
-		if (typeof window === 'undefined' || typeof document === 'undefined') {
+		if (typeof window === 'undefined') {
 			return () => {};
 		}
 
-		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+		// Reduced motion
+		const motionQuery = window.matchMedia(
+			'(prefers-reduced-motion: reduce)'
+		);
+
 		const syncMotion = () => {
 			prefersReducedMotion = motionQuery.matches;
 		};
+
 		syncMotion();
+
 		motionQuery.addEventListener('change', syncMotion);
 
+		// Page visibility
 		const syncVisibility = () => {
 			isPageHidden = document.hidden;
 		};
-		syncVisibility();
-		document.addEventListener('visibilitychange', syncVisibility);
 
+		syncVisibility();
+
+		document.addEventListener(
+			'visibilitychange',
+			syncVisibility
+		);
+
+		// Navigation and dialog overlay
 		const syncOverlay = () => {
-			isMenuOpen = hasOpenOverlay();
+			isMenuOpen = Boolean(
+				document.querySelector(
+					'header nav [data-state="open"]'
+				) ||
+					document.querySelector('dialog[open]') ||
+					document.querySelector(
+						'[role="dialog"]:not([aria-hidden="true"])'
+					)
+			);
 		};
+
 		syncOverlay();
 
-		const headerObserver = new MutationObserver(syncOverlay);
-		for (const header of document.querySelectorAll('header')) {
-			headerObserver.observe(header, {
-				subtree: true,
-				attributes: true,
-				attributeFilter: ['data-state']
-			});
-		}
+		const observer = new MutationObserver(syncOverlay);
 
-		const bodyObserver = new MutationObserver(syncOverlay);
-		bodyObserver.observe(document.body, { childList: true });
+		observer.observe(document.body, {
+			subtree: true,
+			childList: true,
+			attributes: true,
+			attributeFilter: [
+				'data-state',
+				'open',
+				'aria-hidden'
+			]
+		});
+
+		// Timer independen dari CSS animation
+		let previousTime = performance.now();
+
+		const timer = window.setInterval(() => {
+			const now = performance.now();
+
+			const delta = Math.min(
+				now - previousTime,
+				250
+			);
+
+			previousTime = now;
+
+			if (isPaused) return;
+
+			elapsed += delta;
+
+			if (elapsed >= HERO_ROTATE_INTERVAL_MS) {
+				nextSlide(false);
+			}
+		}, 100);
 
 		return () => {
-			motionQuery.removeEventListener('change', syncMotion);
-			document.removeEventListener('visibilitychange', syncVisibility);
-			headerObserver.disconnect();
-			bodyObserver.disconnect();
+			window.clearInterval(timer);
+
+			motionQuery.removeEventListener(
+				'change',
+				syncMotion
+			);
+
+			document.removeEventListener(
+				'visibilitychange',
+				syncVisibility
+			);
+
+			observer.disconnect();
 		};
 	}
 
@@ -122,64 +181,54 @@ export function createHeroCarousel(slideCount: number) {
 		get activeIndex() {
 			return activeIndex;
 		},
+
+		get progress() {
+			return progress;
+		},
+
 		get isUserPaused() {
 			return isUserPaused;
 		},
+
 		get isAutoPlayAllowed() {
 			return isAutoPlayAllowed;
 		},
+
 		get isPaused() {
 			return isPaused;
 		},
-		get cycleKey() {
-			return cycleKey;
-		},
+
 		get announcement() {
 			return announcement;
 		},
+
 		selectSlide,
 		nextSlide,
 		prevSlide,
 		togglePause,
 		setHovered,
 		setFocused,
-		handleCycleComplete,
 		attachEnvironment
 	};
 }
 
-export function scheduleImagePreload(urls: readonly string[]): () => void {
-	if (typeof window === 'undefined') return () => {};
-
-	const uniqueUrls = [...new Set(urls.filter(Boolean))];
-	if (uniqueUrls.length === 0) return () => {};
-
-	let cancelled = false;
-	const run = () => {
-		if (cancelled) return;
-		for (const url of uniqueUrls) {
-			const img = new Image();
-			img.decoding = 'async';
-			img.src = url;
-		}
-	};
-
-	const win = window as Window & {
-		requestIdleCallback?: (callback: () => void, options?: { timeout?: number }) => number;
-		cancelIdleCallback?: (id: number) => void;
-	};
-
-	if (typeof win.requestIdleCallback === 'function') {
-		const idleId = win.requestIdleCallback(run, { timeout: 3000 });
-		return () => {
-			cancelled = true;
-			win.cancelIdleCallback?.(idleId);
-		};
+export function scheduleImagePreload(
+	urls: readonly string[]
+): () => void {
+	if (typeof window === 'undefined') {
+		return () => {};
 	}
 
-	const timerId = window.setTimeout(run, 2200);
-	return () => {
-		cancelled = true;
-		window.clearTimeout(timerId);
-	};
+	const uniqueUrls = [...new Set(urls.filter(Boolean))];
+
+	const timer = window.setTimeout(() => {
+		for (const url of uniqueUrls) {
+			const image = new Image();
+
+			image.decoding = 'async';
+			image.src = url;
+		}
+	}, 1200);
+
+	return () => window.clearTimeout(timer);
 }

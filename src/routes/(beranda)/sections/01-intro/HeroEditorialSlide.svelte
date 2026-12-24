@@ -1,84 +1,226 @@
 <script lang="ts">
 	import { ArrowRight } from '@lucide/svelte';
+
 	import { Button } from '$lib/components/ui/button/index.js';
+
 	import type { HeroData } from '../../data/01-intro';
 
-	let { data }: { data: HeroData } = $props();
+	import HeroMapBackdrop from './HeroMapBackdrop.svelte';
+
+	let {
+		data
+	}: {
+		data: HeroData;
+	} = $props();
 </script>
 
-<div class="flex min-h-0 flex-1 flex-col">
-	<div
-		class="grid min-h-0 flex-1 content-center py-3 sm:py-4 lg:grid-cols-[5fr_8fr] lg:items-center lg:gap-10"
-	>
-		<div class="max-w-[690px] min-w-0">
-			<div class="flex items-center gap-2.5 sm:gap-3">
-				<span class="h-px w-5 shrink-0 bg-[#D8AA43] sm:w-6" aria-hidden="true"></span>
+<div class="editorial-slide">
+	<div class="editorial-grid">
 
-				<p
-					class="text-xs leading-snug font-bold tracking-[.14em] text-white/85 uppercase sm:tracking-[.18em]"
-				>
-					{data.eyebrow}
-				</p>
+		<div class="editorial-content">
+
+			<div class="eyebrow">
+				<span aria-hidden="true"></span>
+
+				<p>{data.eyebrow}</p>
 			</div>
 
-			<h1
-				id="hero-title"
-				class="mt-3 max-w-[620px] text-[clamp(2rem,8.5vw,3.25rem)] leading-[.96] font-semibold tracking-[-.045em] text-white sm:mt-4 sm:text-[clamp(2.75rem,7vw,4rem)] lg:text-[clamp(3.25rem,4.4vw,5rem)]"
-			>
+			<h2 class="editorial-title">
 				{data.title.first}
 
-				<span class="block text-[#58C7F4]">
+				<span>
 					{data.title.second}
 				</span>
-			</h1>
+			</h2>
 
-			<p
-				class="mt-3 max-w-[46ch] text-xs leading-[1.6] font-medium text-white/85 sm:mt-4 sm:text-sm lg:max-w-[48ch] lg:text-base"
-			>
+			<p class="editorial-description">
 				{data.description}
 			</p>
 
 			<Button
 				href={data.action.target.href}
 				size="lg"
-				class="group mt-4 h-11 cursor-pointer rounded-lg bg-white px-5 text-xs font-semibold tracking-normal text-komdigi-navy-mid normal-case shadow-none hover:bg-surface-soft focus-visible:ring-2 focus-visible:ring-white/80 sm:mt-5 sm:px-6 sm:text-sm"
+				class="group mt-6 min-h-12 rounded-lg bg-white px-6 font-semibold text-[#041B35] shadow-none hover:bg-[#DFF6FF] focus-visible:ring-2 focus-visible:ring-[#58C7F4]"
 			>
 				{data.action.label}
 
 				<ArrowRight
-					size={15}
+					size={17}
 					strokeWidth={1.8}
-					class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
 					aria-hidden="true"
+					class="ml-1 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
 				/>
 			</Button>
 		</div>
+
+		<div class="editorial-visual">
+			<HeroMapBackdrop />
+		</div>
 	</div>
 
-	<!-- Minimalist Centered 3T KOMDIGI Slogan -->
 	<div
-		class="mx-auto mt-auto flex shrink-0 flex-col items-center pt-2 text-center"
+		class="slogan"
 		aria-label={data.slogan.label}
 	>
-		<div class="flex items-center gap-2">
-			<span class="h-px w-4 bg-[#D8AA43]" aria-hidden="true"></span>
-			<span
-				class="text-xs font-bold tracking-[0.18em] text-[#D8AA43] uppercase drop-shadow-[0_1px_6px_rgba(2,20,40,0.8)]"
-			>
-				{data.slogan.label}
-			</span>
-			<span class="h-px w-4 bg-[#D8AA43]" aria-hidden="true"></span>
+		<div class="slogan-label">
+			<span aria-hidden="true"></span>
+			{data.slogan.label}
+			<span aria-hidden="true"></span>
 		</div>
 
-		<p
-			class="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm font-semibold tracking-[-0.015em] text-white/95 drop-shadow-[0_2px_10px_rgba(2,20,40,0.85)] sm:text-base lg:text-lg"
-		>
+		<div class="slogan-items">
 			{#each data.slogan.items as item, index (item)}
-				<span>{item}</span>
-				{#if index < data.slogan.items.length - 1}
-					<span class="text-[#58C7F4]/85" aria-hidden="true">·</span>
+				{#if index > 0}
+					<span
+						class="slogan-dot"
+						aria-hidden="true"
+					>
+						·
+					</span>
 				{/if}
+
+				<span>{item}</span>
 			{/each}
-		</p>
+		</div>
 	</div>
 </div>
+
+<style>
+	.editorial-slide {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+
+		padding-block: 18px;
+	}
+
+	.editorial-grid {
+		display: grid;
+		flex: 1;
+
+		grid-template-columns:
+			minmax(0, 6fr)
+			minmax(0, 7fr);
+
+		align-items: center;
+		gap: clamp(24px, 3vw, 56px);
+	}
+
+	.editorial-content {
+		position: relative;
+		z-index: 2;
+
+		min-width: 0;
+	}
+
+	.eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.eyebrow > span {
+		width: 26px;
+		height: 1px;
+
+		background: #d8aa43;
+	}
+
+	.eyebrow p {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+
+		color: #cbd5e1;
+	}
+
+	.editorial-title {
+		margin-top: 20px;
+
+		font-size: clamp(2.6rem, 4.6vw, 5.2rem);
+		font-weight: 650;
+		line-height: 1.04;
+		letter-spacing: -0.045em;
+
+		color: #ffffff;
+	}
+
+	.editorial-title span {
+		display: block;
+		color: #58c7f4;
+	}
+
+	.editorial-description {
+		max-width: 48ch;
+		margin-top: 22px;
+
+		font-size: clamp(1rem, 1.2vw, 1.125rem);
+		line-height: 1.75;
+
+		color: #cbd5e1;
+	}
+
+	.editorial-visual {
+		min-width: 0;
+	}
+
+	.slogan {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		margin-top: 24px;
+		gap: 8px;
+	}
+
+	.slogan-label {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+
+		color: #d8aa43;
+	}
+
+	.slogan-label span {
+		width: 16px;
+		height: 1px;
+
+		background: #d8aa43;
+	}
+
+	.slogan-items {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 10px;
+
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.slogan-dot {
+		color: #58c7f4;
+	}
+
+	@media (max-width: 900px) {
+		.editorial-grid {
+			grid-template-columns: 1fr;
+			gap: 24px;
+
+			padding-block: 24px 0;
+		}
+
+		.editorial-title {
+			font-size: clamp(2.5rem, 7.2vw, 4rem);
+		}
+
+		.editorial-description {
+			margin-top: 16px;
+		}
+	}
+</style>
