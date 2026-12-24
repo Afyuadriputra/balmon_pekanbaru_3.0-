@@ -6,5 +6,5 @@
 </script>
 
 <div class="min-w-0 bg-section-bg">
-	<Hero data={data.hero} bento={data.bento} quickAccess={data.quickAccess} map={data.map ?? null} />
+	<Hero data={data.hero} bento={data.bento} quickAccess={data.quickAccess} />
 </div>

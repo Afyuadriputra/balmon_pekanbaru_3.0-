@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { HeroBentoData, HeroData, QuickAccessData } from '../../data/01-intro';
-	import type { HeroMapData } from '../../data/01-intro-map';
 	import { HERO_ROTATE_INTERVAL_MS, createHeroCarousel, scheduleImagePreload } from './hero-carousel.svelte';
 	import HeroBentoSlide from './HeroBentoSlide.svelte';
 	import HeroControls from './HeroControls.svelte';
@@ -9,9 +8,7 @@
 	import QuickAccess from './QuickAccess.svelte';
 
 	// 01. PROPS & STATE
-	let {
-		data, bento, quickAccess, map = null
-	}: { data: HeroData; bento: HeroBentoData; quickAccess: QuickAccessData; map?: HeroMapData | null } = $props();
+	let { data, bento, quickAccess }: { data: HeroData; bento: HeroBentoData; quickAccess: QuickAccessData } = $props();
 	let sectionEl = $state<HTMLElement | null>(null);
 	const carousel = createHeroCarousel(2);
 
@@ -19,12 +16,8 @@
 	const bentoUrls = (s: HeroBentoData): string[] => [
 		s.slots.lead.image.source.src,
 		s.slots.compactTop.image.source.src,
-		...(s.slots.compactBottom.variant === 'leaders'
-			? s.slots.compactBottom.leaders.map((l) => l.photoUrl)
-			: [s.slots.compactBottom.image.source.src]),
-		s.slots.sideFeature.variant === 'video'
-			? s.slots.sideFeature.thumbnail.source.src
-			: s.slots.sideFeature.image.source.src
+		...(s.slots.compactBottom.variant === 'leaders' ? s.slots.compactBottom.leaders.map((l) => l.photoUrl) : [s.slots.compactBottom.image.source.src]),
+		s.slots.sideFeature.variant === 'video' ? s.slots.sideFeature.thumbnail.source.src : s.slots.sideFeature.image.source.src
 	];
 
 	$effect(() => {
@@ -51,9 +44,9 @@
 	onfocusin={() => carousel.setFocused(true)} onfocusout={onFocusOut}
 	class="relative isolate -mt-[69px] min-h-svh overflow-x-clip bg-hero-bg pt-[69px] xl:-mt-[79px] xl:pt-[79px]"
 >
-	<!-- 01. BG SLIDE 1: SVG KARTOGRAFI RIAU -->
+	<!-- 01. BG SLIDE 1: SVG PETA RIAU -->
 	<div aria-hidden="true" class={['pointer-events-none absolute inset-0 overflow-hidden', fadeCls, carousel.activeIndex === 0 ? 'opacity-100' : 'opacity-0']}>
-		<HeroMapBackdrop mapData={map} />
+		<HeroMapBackdrop />
 	</div>
 
 	<!-- 02. BG SLIDE 2: AMBIENT WASH -->

@@ -13,7 +13,6 @@ import { mapNewsArticleToLegacy, mapFeaturedVideoToLegacy } from '$lib/mappers/p
 import { mapHeroToLegacy, mapQuickAccessItemToLegacy, mapSiteMetaToLegacy } from '$lib/mappers/site-content.mapper';
 
 import { buildIntroData } from './data/01-intro';
-import { buildHeroMapData } from './data/01-intro-map';
 import { buildRoleData } from './data/02-role';
 import { buildServicesData } from './data/03-services';
 import { buildUpdatesData } from './data/06-updates';
@@ -49,7 +48,7 @@ export const load: PageServerLoad = async ({ fetch }) => {
 		siteContentRepo.getHero(), siteContentRepo.getHomepageEditorial()
 	]);
 
-	// 03. INTRO & PETA SVG BUILD-TIME
+	// 03. INTRO
 	const contactData = mapOfficeContactToLegacy(officeContactDto);
 	const meta = mapSiteMetaToLegacy(editorialDto.meta);
 	const hero = mapHeroToLegacy(heroDto);
@@ -57,13 +56,11 @@ export const load: PageServerLoad = async ({ fetch }) => {
 	const allArticles = articleDtos.map(mapNewsArticleToLegacy);
 	const updatesArticles = allArticles.slice(0, 3);
 	const featuredVideo = mapFeaturedVideoToLegacy(featuredVideoDto);
-	const heroMap = await buildHeroMapData(fetch, officeContactDto.location);
 
 	const intro = buildIntroData({
 		hero, quickAccess, articles: allArticles,
 		updatesArticleIds: updatesArticles.map((article) => article.id),
-		featuredVideo, leaders: leaderDtos, coverageSummary: coverageSummaryDto,
-		map: heroMap
+		featuredVideo, leaders: leaderDtos, coverageSummary: coverageSummaryDto
 	});
 
 	// 04. SECTION LAINNYA
