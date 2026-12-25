@@ -1,24 +1,12 @@
 <script lang="ts">
+	// 01. DEPENDENCIES & PROPS
 	import { Image as ImageIcon } from '@lucide/svelte';
-
-	interface MediaPlaceholderProps {
-		ratio: string;
-		label?: string;
-	}
-
-	let { ratio, label = 'Media belum tersedia' }: MediaPlaceholderProps = $props();
+	let { ratio, label = 'Media belum tersedia' }: { ratio: string; label?: string } = $props();
 </script>
 
-<div
-	class="flex size-full min-h-24 flex-col items-center justify-center gap-1.5 bg-[#EAF2F8] px-3 text-center"
->
-	<ImageIcon size={23} strokeWidth={1.5} class="text-[#87A7BD]" aria-hidden="true" />
-
-	<span class="text-xs font-medium text-[#486477]">
-		{label}
-	</span>
-
-	<span class="text-xs text-[#648297]">
-		{ratio}
-	</span>
+<!-- 02. FALLBACK SURFACE (AA+) -->
+<div class="flex size-full min-h-24 flex-col items-center justify-center gap-1.5 bg-surface-soft px-3 text-center">
+	<ImageIcon size={22} strokeWidth={1.6} class="text-komdigi-royal/70" aria-hidden="true" />
+	<span class="text-xs font-semibold text-ink-secondary">{label}</span>
+	<span class="text-xs font-medium text-ink-muted tabular-nums">{ratio}</span>
 </div>
