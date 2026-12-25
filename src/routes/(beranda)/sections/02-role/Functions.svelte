@@ -1,106 +1,106 @@
 <script lang="ts">
-	// 01. DEPENDENCIES & TYPES
-	import { Activity, Crosshair, Ruler, ShieldCheck } from '@lucide/svelte';
+	// 01. DEPENDENCIES & STATE
+	import { Activity, ChevronDown, Crosshair, Ruler, ShieldCheck } from '@lucide/svelte';
+	import Eyebrow from '$lib/components/atoms/Eyebrow.svelte';
 	import type { RoleData } from '../../data/02-role';
 	import MainVisual from './MainVisual.svelte';
 
-	interface FunctionsProps {
-		data: RoleData['functions'];
-	}
-
-	// 02. PROPS
-	let { data }: FunctionsProps = $props();
-
-	// 03. HELPERS
-	const icons = {
-		activity: Activity,
-		crosshair: Crosshair,
-		ruler: Ruler,
-		'shield-check': ShieldCheck
-	} as const;
+	let { data }: { data: RoleData['functions'] } = $props();
+	let expanded = $state(false);
+	const icons = { activity: Activity, crosshair: Crosshair, ruler: Ruler, 'shield-check': ShieldCheck } as const;
 </script>
 
-<section
-	aria-labelledby="role-functions-title"
-	class="rounded-[22px] border border-[#DFE9F1] bg-white p-3 shadow-[0_3px_18px_rgba(16,47,70,0.03)] sm:p-5 lg:rounded-[24px]"
->
-	<!-- Section heading -->
-	<div class="mb-3 flex items-center justify-between gap-3 sm:mb-4">
-		<h3
-			id="role-functions-title"
-			class="flex items-center gap-2.5 text-xs font-semibold text-[#006FB4]"
-		>
-			<span class="h-3.5 w-[3px] shrink-0 rounded-full bg-[#006FB4]" aria-hidden="true"></span>
-
-			{data.eyebrow}
-		</h3>
-
-		<p class="shrink-0 text-xs font-medium text-[#60758A] tabular-nums">
-			{data.rangeLabel}
-		</p>
+<!-- 02. MANDATES LEDGER CONTAINER -->
+<section aria-labelledby="role-functions-title" class="overflow-hidden rounded-2xl border border-border-subtle bg-white">
+	<!-- Header -->
+	<div class="flex items-center justify-between gap-3 border-b border-border-light px-4 py-3.5 sm:px-6">
+		<Eyebrow text={data.eyebrow} as="h3" id="role-functions-title" />
+		<div class="flex shrink-0 items-center gap-2 text-xs text-ink-muted tabular-nums">
+			<span class="font-medium">{data.rangeLabel}</span>
+			{#if data.otherItems.length > 0}
+				<span class="hidden text-border-subtle sm:inline" aria-hidden="true">·</span>
+				<span class="hidden sm:inline">{data.totalCount} Fungsi Teknis</span>
+			{/if}
+		</div>
 	</div>
 
-	<!-- Editorial image + functional grid -->
-	<div class="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-4">
-		<MainVisual {data} />
+	<!-- Visual + 4-Pillar Hairline Grid (tanpa border bertumpuk & tanpa ruang kosong mobile) -->
+	<div class="grid min-w-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+		<div class="border-b border-border-light p-3.5 sm:p-5 lg:border-r lg:border-b-0 lg:p-6">
+			<MainVisual {data} />
+		</div>
 
-		<ul class="grid min-w-0 grid-cols-2 gap-2 sm:gap-3">
-			{#each data.items as item (item.title)}
+		<ul class="grid min-w-0 grid-cols-1 gap-px bg-border-light sm:grid-cols-2">
+			{#each data.items as item (item.code)}
 				{@const Icon = icons[item.icon as keyof typeof icons] ?? Activity}
-				{@const breakAt = item.metric.indexOf(' ')}
-
 				<li
-					class="flex min-w-0 flex-col rounded-xl border border-[#E4EBF1] bg-[#FCFDFE] p-3 sm:p-4 lg:min-h-[155px]"
+					class="group relative flex min-w-0 flex-col bg-white p-4 transition-colors duration-150 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:h-[2px] after:origin-left after:scale-x-0 after:bg-komdigi-blue after:transition-transform after:duration-200 hover:bg-section-bg hover:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none sm:p-5"
 				>
-					<!-- Icon and title -->
-					<div class="flex items-center gap-2 lg:gap-3">
-						<span
-							class="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#ECF5FF] text-[#006FB4] sm:size-9 lg:size-10"
-						>
-							<Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-						</span>
-
-						<h4 class="min-w-0 text-xs leading-[1.3] font-bold text-[#102F46] sm:text-sm">
-							{item.title}
-						</h4>
+					<div class="flex items-center gap-2.5">
+						<Icon size={17} strokeWidth={1.8} aria-hidden="true" class="shrink-0 text-komdigi-blue transition-transform duration-150 group-hover:scale-105 motion-reduce:transition-none" />
+						<h4 class="min-w-0 flex-1 text-sm leading-[1.3] font-semibold text-ink-primary">{item.title}</h4>
+						<span class="shrink-0 text-xs font-medium text-ink-muted tabular-nums">{item.code}</span>
 					</div>
 
-					<!-- Desktop description -->
-					<p class="mt-2 hidden text-xs leading-[1.45] text-[#526879] lg:block">
-						{item.description}
-					</p>
+					<p class="mt-2 text-xs leading-[1.58] text-ink-body">{item.description}</p>
 
-					<!-- Metric -->
-					<div class="mt-auto pt-3">
-						<p class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-							<strong
-								class="text-[clamp(1.1rem,3.9vw,1.55rem)] leading-none font-bold tracking-[-.04em] text-[#006FB4] tabular-nums"
-							>
-								{breakAt > -1 ? item.metric.slice(0, breakAt) : item.metric}
-							</strong>
-
-							{#if breakAt > -1}
-								<span class="text-xs leading-[1.4] text-[#536779] sm:text-xs">
-									{item.metric.slice(breakAt + 1)}
-								</span>
-							{/if}
-						</p>
+					<div class="mt-auto pt-3.5">
+						{#if item.metricUnit}
+							<p class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+								<strong class="text-[clamp(1.25rem,2.4vw,1.55rem)] leading-none font-semibold tracking-[-.035em] text-komdigi-blue tabular-nums">
+									{item.metricValue}
+								</strong>
+								<span class="text-xs leading-[1.35] text-ink-muted">{item.metricUnit}</span>
+							</p>
+						{:else}
+							<p class="text-xs font-semibold text-komdigi-blue tabular-nums">{item.metricValue}</p>
+						{/if}
 					</div>
-
-					<!-- Full description on mobile -->
-					<details class="mt-2 border-t border-[#E7EEF4] pt-1.5 lg:hidden">
-						<summary
-							class="flex min-h-11 cursor-pointer items-center py-1 text-xs font-medium text-[#006FB4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4]"
-						>
-							Rincian
-						</summary>
-
-						<p class="pb-1 text-xs leading-[1.5] text-[#526879]">
-							{item.description}
-						</p>
-					</details>
 				</li>
 			{/each}
 		</ul>
 	</div>
+
+	<!-- 03. PROGRESSIVE DISCLOSURE: 5 FUNGSI PENDUKUNG (01-09) -->
+	{#if data.otherItems.length > 0}
+		<div class="border-t border-border-light bg-section-bg/75">
+			<button
+				type="button"
+				onclick={() => (expanded = !expanded)}
+				aria-expanded={expanded}
+				aria-controls="other-functions-panel"
+				class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-left text-xs font-semibold text-komdigi-navy-mid transition-colors duration-150 hover:bg-surface-soft/70 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-komdigi-blue sm:px-6"
+			>
+				<span>{expanded ? 'Tutup fungsi operasional lainnya' : `Lihat ${data.otherItems.length} fungsi operasional lainnya`}</span>
+				<span class="flex shrink-0 items-center gap-2 text-ink-muted tabular-nums">
+					<span>{expanded ? 'Ringkas' : '01—09'}</span>
+					<ChevronDown size={15} strokeWidth={2} aria-hidden="true" class={['transition-transform duration-200 motion-reduce:transition-none', expanded ? 'rotate-180 text-komdigi-blue' : '']} />
+				</span>
+			</button>
+
+			<div
+				id="other-functions-panel"
+				inert={!expanded}
+				aria-hidden={!expanded}
+				class={['grid transition-[grid-template-rows,opacity] duration-[240ms] ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none', expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0']}
+			>
+				<div class="overflow-hidden">
+					<ul class="divide-y divide-border-light border-t border-border-light bg-white">
+						{#each data.otherItems as fn (fn.code)}
+							<li class="grid min-w-0 gap-1.5 px-4 py-3 sm:grid-cols-[36px_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:px-6">
+								<span class="text-xs font-semibold text-komdigi-blue tabular-nums">{fn.code}</span>
+								<div class="min-w-0">
+									<p class="text-xs font-semibold text-ink-primary sm:text-[0.8125rem]">{fn.title}</p>
+									<p class="mt-0.5 text-xs leading-[1.45] text-ink-muted">{fn.description}</p>
+								</div>
+								<span class="w-fit rounded-md bg-surface-ice px-2.5 py-1 text-xs font-medium text-komdigi-link tabular-nums">
+									{fn.metric}
+								</span>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			</div>
+		</div>
+	{/if}
 </section>
