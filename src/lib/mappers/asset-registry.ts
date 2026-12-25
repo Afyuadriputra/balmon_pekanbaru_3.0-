@@ -2,9 +2,9 @@
 import heroDesktop from '$lib/assets/hero/heroriau.png';
 import heroMobile from '$lib/assets/hero/mobilev2.png';
 
-// 02. INSTITUTION ASSETS (ganti tes1.png -> about-building.webp setelah konversi sharp)
+// 02. INSTITUTION ASSETS (ganti tes1.png -> about-building.webp >=2560px setelah konversi sharp)
 import roleMainVisual from '$lib/assets/institution/tes1.png';
-import roleFunctionsVisual from '$lib/assets/institution/tes1.png';
+import roleFunctionsVisual from '$lib/assets/hero/riau-map.svg';
 import roleRadioTv from '$lib/assets/institution/radio-tv.webp';
 import roleSeluler from '$lib/assets/institution/seluler-bts.webp';
 import roleMicrowave from '$lib/assets/institution/microwave-link.webp';

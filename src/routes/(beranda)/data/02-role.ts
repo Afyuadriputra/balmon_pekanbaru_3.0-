@@ -1,8 +1,9 @@
+// 01. ROLE DATA CONTRACTS & BUILDER (sinkron dengan DTO backend & aset lokal)
 import type { ImageMedia, LinkSource } from '$lib/content/media';
 import type { CoverageSummaryDTO, InstitutionProfileDTO, OperationalFunctionDTO, PublicDocumentDTO } from '$lib/contracts';
 import { getLocalAsset } from '$lib/mappers/asset-registry';
 
-// 01. TYPES
+export type MonitoredObjectCategory = 'publik' | 'vital' | 'perangkat';
 export type RoleImage = ImageMedia & { width?: number; height?: number };
 export type RoleFunctionItem = { code: string; title: string; description: string; metricValue: string; metricUnit: string; icon: string };
 export type RoleSummaryFunction = { code: string; title: string; description: string; metric?: string };
@@ -18,7 +19,7 @@ export type RoleData = {
 		eyebrow: string; rangeLabel: string; totalCount: number;
 		items: readonly RoleFunctionItem[]; otherItems: readonly RoleSummaryFunction[];
 	};
-	monitoredObjects: readonly { label: string; subservice: string; frequencyBand: string; ratio: string; image: RoleImage | null }[];
+	monitoredObjects: readonly { label: string; subservice: string; frequencyBand: string; ratio: string; category?: MonitoredObjectCategory; image: RoleImage | null }[];
 	quote: { eyebrow: string; text: string; accent: string; source: string };
 };
 
@@ -52,56 +53,36 @@ function buildTerritoryMetrics(summary?: CoverageSummaryDTO): readonly { value: 
 }
 
 // 03. BUILDER
-export function buildRoleData(params: {
-	profile: InstitutionProfileDTO;
-	functionsList: readonly OperationalFunctionDTO[];
-	lakipDoc?: PublicDocumentDTO;
-	coverageSummary?: CoverageSummaryDTO;
-}): RoleData {
+export function buildRoleData(params: { profile: InstitutionProfileDTO; functionsList: readonly OperationalFunctionDTO[]; lakipDoc?: PublicDocumentDTO; coverageSummary?: CoverageSummaryDTO }): RoleData {
 	const { profile, functionsList, lakipDoc, coverageSummary } = params;
 	const byCode = new Map(functionsList.map((f) => [f.code, f]));
 	const pickCore = (code: string, title: string, description: string, fallbackMetric: string, icon: string): RoleFunctionItem => {
 		const { value, unit } = splitMetric(byCode.get(code)?.metric ?? fallbackMetric);
 		return { code, title, description, metricValue: value, metricUnit: unit, icon };
 	};
-
 	const rawQuote = profile.quote ?? {
 		eyebrow: 'Mandat Transformasi Digital',
 		text: 'Mewujudkan konektivitas digital yang merata, aman, dan bebas interferensi,',
 		accent: 'mendukung kedaulatan infrastruktur digital di Provinsi Riau.',
 		source: 'Renstra Kementerian Komunikasi dan Digital 2025–2029'
 	};
-
 	const otherItems: RoleSummaryFunction[] = functionsList
 		.filter((f) => !CORE_CODES.has(f.code))
 		.sort((a, b) => a.code.localeCompare(b.code))
 		.map(({ code, title, description, metric }) => ({ code, title, description, metric: metric?.trim() || undefined }));
 
 	return {
-		dataSource: {
-			documentName: lakipDoc?.title ?? 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025',
-			publisher: lakipDoc?.source.publisher ?? 'Kementerian Komunikasi dan Digital',
-			url: lakipDoc?.source.url ?? FALLBACK_LAKIP_URL,
-			year: toYear(lakipDoc?.year)
-		},
+		dataSource: { documentName: lakipDoc?.title ?? 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025', publisher: lakipDoc?.source.publisher ?? 'Kementerian Komunikasi dan Digital', url: lakipDoc?.source.url ?? FALLBACK_LAKIP_URL, year: toYear(lakipDoc?.year) },
 		about: {
 			eyebrow: 'Tentang Balmon Pekanbaru',
 			title: { first: 'Menjaga Spektrum,', second: 'Menghubungkan Riau.' },
 			description: profile.about,
-			image: {
-				source: { type: 'file', src: getLocalAsset('role-main-visual') },
-				alt: 'Gedung Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru',
-				width: 1942, height: 809
-			},
+			image: { source: { type: 'file', src: getLocalAsset('role-main-visual') }, alt: 'Gedung Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru', width: 1942, height: 809 },
 			territoryMetrics: buildTerritoryMetrics(coverageSummary),
 			action: { label: 'Pelajari Profil Lembaga', target: internal('/profil#tentang') }
 		},
 		functions: {
-			image: {
-				source: { type: 'file', src: getLocalAsset('role-functions-visual') },
-				alt: 'Ilustrasi pengawasan dan pengendalian spektrum frekuensi radio di Provinsi Riau',
-				width: 800, height: 600
-			},
+			image: { source: { type: 'file', src: getLocalAsset('role-functions-visual') }, alt: 'Ilustrasi pengawasan dan pengendalian spektrum frekuensi radio di Provinsi Riau', width: 800, height: 600 },
 			imageRatio: '4 : 3',
 			captionTitle: 'Pengawasan & Pengendalian Spektrum',
 			caption: 'Pengawasan Spektrum BerAKHLAK · Bebas Gangguan Merugikan',
@@ -117,26 +98,11 @@ export function buildRoleData(params: {
 			otherItems
 		},
 		monitoredObjects: [
-			{
-				label: 'Radio FM & TV Digital', subservice: 'Dinas Penyiaran Terestrial', frequencyBand: '87–108 MHz & 478–806 MHz', ratio: '16 : 9',
-				image: { source: { type: 'file', src: getLocalAsset('role-radio-tv') }, alt: 'Pengukuran karakteristik teknis 53 stasiun Radio FM dan 10 TV Digital di Riau', width: 640, height: 360 }
-			},
-			{
-				label: 'Jaringan Bergerak Seluler', subservice: 'IMT & Pengukuran Kualitas (QoS)', frequencyBand: '806–960 MHz, 1.8–2.3 GHz', ratio: '16 : 9',
-				image: { source: { type: 'file', src: getLocalAsset('role-seluler') }, alt: 'Audit drive test dan static test kualitas jaringan seluler di 12 Kab/Kota', width: 640, height: 360 }
-			},
-			{
-				label: 'Microwave Link', subservice: 'Dinas Tetap (Program PrimaAksi)', frequencyBand: 'Pita Transmisi Point-to-Point', ratio: '16 : 9',
-				image: { source: { type: 'file', src: getLocalAsset('role-microwave') }, alt: 'Validasi kesesuaian koordinat 2.534 site Microwave Link dengan MDRS', width: 640, height: 360 }
-			},
-			{
-				label: 'Keselamatan Maritim & Penerbangan', subservice: 'Maritim VHF/HF & Aeronautical VHF', frequencyBand: '108–137 MHz & 156–174 MHz', ratio: '16 : 9',
-				image: { source: { type: 'file', src: getLocalAsset('role-satelit') }, alt: 'Pengawasan frekuensi maritim Selat Malaka, program MOTS, dan komunikasi bandara', width: 540, height: 304 }
-			},
-			{
-				label: 'Komunikasi Radio & Perangkat Digital', subservice: 'Dinas Bergerak Darat & Standardisasi APT', frequencyBand: '137–174 MHz & 430–470 MHz', ratio: '16 : 9',
-				image: { source: { type: 'file', src: getLocalAsset('role-iot-radio') }, alt: 'Pengawasan radio instansi, sertifikasi perangkat, dan penertiban repeater liar', width: 540, height: 304 }
-			}
+			{ label: 'Radio FM & TV Digital', subservice: 'Dinas Penyiaran Terestrial', frequencyBand: '87–108 MHz & 478–806 MHz', ratio: '16 : 9', category: 'publik', image: { source: { type: 'file', src: getLocalAsset('role-radio-tv') }, alt: 'Pengukuran karakteristik teknis 53 stasiun Radio FM dan 10 TV Digital di Riau', width: 640, height: 360 } },
+			{ label: 'Jaringan Bergerak Seluler', subservice: 'IMT & Pengukuran Kualitas (QoS)', frequencyBand: '806–960 MHz, 1.8–2.3 GHz', ratio: '16 : 9', category: 'publik', image: { source: { type: 'file', src: getLocalAsset('role-seluler') }, alt: 'Audit drive test dan static test kualitas jaringan seluler di 12 Kab/Kota', width: 640, height: 360 } },
+			{ label: 'Microwave Link', subservice: 'Dinas Tetap (Program PrimaAksi)', frequencyBand: 'Pita Transmisi Point-to-Point', ratio: '16 : 9', category: 'vital', image: { source: { type: 'file', src: getLocalAsset('role-microwave') }, alt: 'Validasi kesesuaian koordinat 2.534 site Microwave Link dengan MDRS', width: 640, height: 360 } },
+			{ label: 'Keselamatan Maritim & Penerbangan', subservice: 'Maritim VHF/HF & Aeronautical VHF', frequencyBand: '108–137 MHz & 156–174 MHz', ratio: '16 : 9', category: 'vital', image: { source: { type: 'file', src: getLocalAsset('role-satelit') }, alt: 'Pengawasan frekuensi maritim Selat Malaka, program MOTS, dan komunikasi bandara', width: 540, height: 304 } },
+			{ label: 'Komunikasi Radio & Perangkat Digital', subservice: 'Dinas Bergerak Darat & Standardisasi APT', frequencyBand: '137–174 MHz & 430–470 MHz', ratio: '16 : 9', category: 'perangkat', image: { source: { type: 'file', src: getLocalAsset('role-iot-radio') }, alt: 'Pengawasan radio instansi, sertifikasi perangkat, dan penertiban repeater liar', width: 540, height: 304 } }
 		],
 		quote: { ...rawQuote, accent: normalizeAccent(rawQuote.text, rawQuote.accent) }
 	};
