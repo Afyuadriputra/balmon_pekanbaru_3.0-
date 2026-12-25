@@ -1,83 +1,45 @@
 <script lang="ts">
-	// 01. DEPENDENCIES & TYPES
-	import { FileText, ExternalLink } from '@lucide/svelte';
-	import type { RoleData } from '../../data/02-role';
+	// 01. DEPENDENCIES & PROPS
+	import { ExternalLink, FileText } from '@lucide/svelte';
 	import Eyebrow from '$lib/components/atoms/Eyebrow.svelte';
+	import type { RoleData } from '../../data/02-role';
 
-	interface QuoteProps {
-		data: RoleData['quote'];
-		source: RoleData['dataSource'];
-	}
-
-	// 02. PROPS
-	let { data, source }: QuoteProps = $props();
+	let { data, source }: { data: RoleData['quote']; source: RoleData['dataSource'] } = $props();
 </script>
 
-<figure
-	class="relative isolate overflow-hidden rounded-[20px] border border-[#DEE9F1] bg-linear-to-br from-[#F3F8FE] via-[#F7FAFD] to-[#EAF3FC] p-4 sm:p-6 lg:p-8"
->
-	<!-- 03. Decorative background watermark -->
-	<div
-		class="pointer-events-none absolute -right-14 -bottom-24 size-64 rounded-full border-[26px] border-[#C5DBED]/25 sm:size-96"
-		aria-hidden="true"
-	></div>
+<!-- 02. EDITORIAL MANDATE BAND & SOURCE ATTRIBUTION -->
+<figure class="rounded-2xl border border-border-light border-l-[3px] border-l-institutional-gold bg-white p-5 sm:p-7 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(260px,360px)] lg:items-center lg:gap-10 lg:p-8">
+	<div class="min-w-0">
+		<Eyebrow text={data.eyebrow} tone="gold" />
 
-	<!-- 04. Quote quotation mark and text -->
-	<div class="relative z-10 flex gap-3 sm:gap-4">
-		<span
-			class="-mt-2 shrink-0 text-[64px] leading-none font-semibold text-[#A7CDF0] sm:text-[80px]"
-			aria-hidden="true"
-		>
-			“
-		</span>
+		<blockquote class="mt-3 max-w-[56ch] text-[clamp(1.05rem,2vw,1.35rem)] leading-[1.45] font-medium tracking-[-.02em] text-ink-primary">
+			“{data.text}
+			<span class="font-semibold text-komdigi-blue">{data.accent}”</span>
+		</blockquote>
 
-		<div class="min-w-0 flex-1">
-			<Eyebrow text={data.eyebrow} />
-
-			<blockquote
-				class="mt-2 max-w-[90ch] text-[clamp(1rem,2.2vw,1.45rem)] leading-[1.35] font-semibold tracking-[-.025em] text-[#102F46]"
-			>
-				{data.text}
-
-				<span class="text-[#006FB4]">
-					{data.accent}
-				</span>
-			</blockquote>
-
-			<!-- Semantic attribution adhering to HTML5 citation standard -->
-			<footer class="mt-2 text-xs leading-relaxed text-[#536779] sm:text-xs">
-				<cite class="not-italic">
-					{data.source}
-				</cite>
-			</footer>
-		</div>
+		<footer class="mt-2.5 text-xs leading-relaxed text-ink-muted">
+			<cite class="not-italic">{data.source}</cite>
+		</footer>
 	</div>
 
-	<!-- 05. Official publication citation card -->
-	<div
-		class="relative z-10 mt-4 flex gap-3 rounded-xl border border-[#DCE8F2] bg-white/90 p-3 sm:mt-5 sm:w-fit sm:max-w-[680px] sm:p-3.5"
-	>
-		<span
-			class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#E9F4FF] text-[#006FB4]"
+	<div class="mt-5 border-t border-border-light pt-4 lg:mt-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+		<p class="flex items-center gap-1.5 text-xs font-semibold text-ink-secondary">
+			<FileText size={14} strokeWidth={1.8} aria-hidden="true" class="shrink-0 text-komdigi-blue" />
+			<span>Sumber Data Resmi</span>
+		</p>
+
+		<a
+			href={source.url}
+			target="_blank"
+			rel="external noopener noreferrer"
+			class="group mt-1.5 inline-flex min-h-11 items-start gap-1.5 py-1 text-xs leading-[1.48] font-semibold text-komdigi-link underline-offset-2 transition-colors duration-150 hover:text-komdigi-navy-mid hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-komdigi-blue"
 		>
-			<FileText size={18} strokeWidth={1.7} aria-hidden="true" />
-		</span>
+			<span class="min-w-0">{source.documentName}</span>
+			<ExternalLink size={13} strokeWidth={1.9} aria-hidden="true" class="mt-0.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+		</a>
 
-		<div class="min-w-0">
-			<a
-				href={source.url}
-				target="_blank"
-				rel="external noopener noreferrer"
-				class="inline-flex min-h-11 items-center gap-1 py-1 text-xs leading-[1.45] font-semibold text-[#174F82] underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006FB4] sm:text-[0.8125rem]"
-			>
-				Sumber data: {source.documentName}
-
-				<ExternalLink class="mt-0.5 shrink-0" size={13} aria-hidden="true" />
-			</a>
-
-			<p class="mt-1 text-xs leading-[1.45] text-[#607486]">
-				{source.publisher} · {source.year}
-			</p>
-		</div>
+		<p class="mt-1 text-xs leading-[1.45] text-ink-muted tabular-nums">
+			{source.publisher} · {source.year}
+		</p>
 	</div>
 </figure>
