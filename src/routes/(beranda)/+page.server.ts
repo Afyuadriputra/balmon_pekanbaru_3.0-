@@ -20,6 +20,7 @@ import { buildConnectData } from './data/07-connect';
 
 export const prerender = true;
 
+const FALLBACK_LAKIP_URL = 'https://infradigital.komdigi.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84';
 const internal = (href: string): LinkSource => ({ type: 'internal', href });
 const external = (href: string): LinkSource => ({ type: 'external', href });
 
@@ -56,23 +57,23 @@ export const load: PageServerLoad = async ({ fetch }) => {
 	const allArticles = articleDtos.map(mapNewsArticleToLegacy);
 	const updatesArticles = allArticles.slice(0, 3);
 	const featuredVideo = mapFeaturedVideoToLegacy(featuredVideoDto);
-
 	const intro = buildIntroData({
 		hero, quickAccess, articles: allArticles,
-		updatesArticleIds: updatesArticles.map((article) => article.id),
+		updatesArticleIds: updatesArticles.map((a) => a.id),
 		featuredVideo, leaders: leaderDtos, coverageSummary: coverageSummaryDto
 	});
 
-	// 04. SECTION LAINNYA
-	const role = buildRoleData({ profile: profileDto, functionsList: functionsListDto, lakipDoc });
+	// 04. SECTION LAINNYA (sinkronisasi summary & tahun LAKIP)
+	const lakipYear = Number.parseInt(String(lakipDoc?.year ?? ''), 10) || 2025;
+	const role = buildRoleData({ profile: profileDto, functionsList: functionsListDto, lakipDoc, coverageSummary: coverageSummaryDto });
 	const services = buildServicesData({ editorial: editorialDto, contact: officeContactDto, portals: portalDtos, lakipDoc });
 	const coverage = mapCoverageToLegacy({
 		summary: coverageSummaryDto, districts: districtDtos, spectrumApplications: spectrumAppDtos,
 		dataSource: {
-			documentName: lakipDoc?.title ?? 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru Tahun 2025',
-			publisher: lakipDoc?.source.publisher ?? 'Direktorat Jenderal Infrastruktur Digital, Kementerian Komunikasi dan Digital RI',
-			url: lakipDoc?.source.url ?? 'https://postel.go.id/publikasi-lakip-balai-monitor-kelas-i-pekanbaru-84',
-			year: 2025
+			documentName: lakipDoc?.title ?? 'Laporan Kinerja Balai Monitor Spektrum Frekuensi Radio Kelas I Pekanbaru 2025',
+			publisher: lakipDoc?.source.publisher ?? 'Kementerian Komunikasi dan Digital',
+			url: lakipDoc?.source.url ?? FALLBACK_LAKIP_URL,
+			year: lakipYear
 		}
 	});
 
