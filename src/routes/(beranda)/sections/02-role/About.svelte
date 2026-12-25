@@ -1,101 +1,81 @@
 <script lang="ts">
-	// 01. DEPENDENCIES & TYPES
+	// 01. DEPENDENCIES & STATE
 	import { ArrowRight } from '@lucide/svelte';
 	import type { RoleData } from '../../data/02-role';
 	import Eyebrow from '$lib/components/atoms/Eyebrow.svelte';
 
-	interface AboutProps {
-		data: RoleData['about'];
-		visual?: RoleData['functions']['image'];
-	}
-
-	// 02. PROPS
-	let { data, visual }: AboutProps = $props();
+	let { data }: { data: RoleData['about'] } = $props();
+	let imgFailed = $state(false);
+	const hasImage = $derived(Boolean(data.image?.source.src) && !imgFailed);
 </script>
 
-<div
-	class="relative isolate overflow-hidden rounded-[22px] border border-[#E2EAF0] bg-white lg:min-h-[390px] lg:rounded-[26px] xl:min-h-[430px]"
->
-	<!-- 03. Desktop editorial background image (lazy loaded below fold) -->
-	{#if visual?.source.src}
-		<div
-			class="pointer-events-none absolute inset-y-0 right-0 hidden w-[63%] lg:block"
-			aria-hidden="true"
-		>
+<!-- 02. EDITORIAL OVERVIEW SHEET -->
+<div class="relative isolate overflow-hidden rounded-2xl border border-border-subtle bg-white">
+	<!-- Mobile panoramic visual (menjaga rasio asli 1942x809) -->
+	{#if hasImage && data.image}
+		<div class="aspect-[2.4/1] w-full overflow-hidden border-b border-border-light bg-surface-soft lg:hidden">
 			<img
-				src={visual.source.src}
-				alt=""
-				width="1200"
-				height="800"
-				loading="lazy"
-				decoding="async"
-				class="size-full object-cover object-center"
+				src={data.image.source.src} alt={data.image.alt} width={data.image.width ?? 1942} height={data.image.height ?? 809}
+				loading="lazy" decoding="async" onerror={() => (imgFailed = true)} class="size-full object-cover object-center"
 			/>
+		</div>
 
-			<div
-				class="absolute inset-0 bg-linear-to-r from-white via-white/95 via-[20%] to-white/5"
-			></div>
-
-			<div
-				class="absolute inset-0 bg-linear-to-t from-white/40 via-transparent to-transparent"
-			></div>
+		<!-- Desktop right editorial fade -->
+		<div class="pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] overflow-hidden lg:block" aria-hidden="true">
+			<img
+				src={data.image.source.src} alt="" width={data.image.width ?? 1942} height={data.image.height ?? 809}
+				loading="lazy" decoding="async" onerror={() => (imgFailed = true)} class="size-full object-cover object-[66%_center]"
+			/>
+			<div class="absolute inset-0 bg-linear-to-r from-white via-white/92 via-[20%] to-transparent"></div>
+			<div class="absolute inset-0 bg-linear-to-t from-white/35 via-transparent to-white/10"></div>
 		</div>
 	{/if}
 
-	<!-- Golden Ratio 5:8 -->
-	<div
-		class="relative z-10 grid min-w-0 gap-6 px-0 py-0 sm:px-5 sm:py-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:px-9 lg:py-10 xl:px-12 xl:py-12"
-	>
-		<div class="min-w-0 px-4 pt-6 pb-6 sm:px-0 sm:py-0">
+	<!-- 03. SPLIT CONTENT GRID -->
+	<div class="relative z-10 grid min-w-0 p-5 sm:p-7 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:p-10 xl:p-12">
+		<div class="min-w-0">
 			<Eyebrow text={data.eyebrow} />
 
 			<h2
 				id="about-title"
-				class="mt-3 max-w-[20ch] text-[clamp(1.95rem,8.4vw,2.65rem)] leading-[1.075] font-bold tracking-[-.052em] text-[#102F46] sm:text-[2.85rem] lg:mt-5 lg:text-[clamp(2.6rem,3.7vw,3.7rem)]"
+				class="mt-3.5 max-w-[16ch] text-[clamp(1.85rem,7vw,2.45rem)] leading-[1.07] font-semibold tracking-[-.04em] text-ink-primary sm:text-[2.45rem] lg:mt-4 lg:text-[clamp(2.35rem,3.1vw,3.1rem)]"
 			>
 				{data.title.first}
-
-				<span class="block">
-					{data.title.second}
-				</span>
+				<span class="block text-komdigi-blue">{data.title.second}</span>
 			</h2>
 
-			<p
-				class="mt-3 max-w-[62ch] text-[0.8125rem] leading-relaxed text-[#526879] sm:text-sm lg:mt-4 lg:max-w-[55ch] lg:text-[0.9375rem]"
-			>
+			<p class="mt-3.5 max-w-[56ch] text-sm leading-[1.68] text-ink-body lg:mt-4">
 				{data.description}
 			</p>
 
-			<!-- Territorial metrics -->
-			<div
-				class="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-3 sm:mt-6"
-				aria-label="Cakupan dan infrastruktur Balmon"
+			<!-- 04. HAIRLINE TERRITORY METRICS (tanpa kotak bersarang) -->
+			<dl
+				class="mt-6 grid grid-cols-1 divide-y divide-border-light border-t border-border-light pt-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:pt-5"
+				aria-label="Cakupan dan infrastruktur Balmon Pekanbaru"
 			>
-				{#each data.territoryMetrics as metric (metric.label)}
+				{#each data.territoryMetrics as metric, i (metric.label)}
 					<div
-						class="min-w-0 rounded-xl border border-[#E0EAF2] bg-white/95 px-3 py-3 shadow-[0_2px_10px_rgba(16,47,70,0.035)]"
+						title={metric.hint}
+						class={['flex items-baseline justify-between gap-3 py-2.5 sm:block sm:py-0', i === 0 ? 'sm:pr-5' : i === 1 ? 'sm:px-5' : 'sm:pl-5']}
 					>
-						<p
-							class="text-[clamp(1rem,3.4vw,1.25rem)] leading-tight font-bold tracking-[-.035em] text-komdigi-blue tabular-nums"
-						>
+						<dd class="text-[clamp(1.1rem,3vw,1.35rem)] leading-tight font-semibold tracking-[-.03em] text-komdigi-blue tabular-nums">
 							{metric.value}
-						</p>
-
-						<p class="mt-1 text-xs leading-[1.4] text-ink-muted">
+						</dd>
+						<dt class="text-right text-xs leading-[1.4] text-ink-muted sm:mt-1 sm:text-left">
 							{metric.label}
-						</p>
+						</dt>
 					</div>
 				{/each}
-			</div>
+			</dl>
 
-			<!-- Primary CTA -->
+			<!-- 05. PRIMARY ACTION -->
 			<a
 				href={data.action.target.href}
-				class="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#006FB4] px-5 py-3 text-[0.8125rem] font-semibold text-white transition-colors duration-200 hover:bg-[#005B95] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#006FB4] sm:w-auto lg:mt-5"
+				data-sveltekit-preload-data="hover"
+				class="group active-press mt-6 inline-flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-komdigi-blue px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-komdigi-navy-mid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-komdigi-blue sm:w-auto"
 			>
-				{data.action.label}
-
-				<ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
+				<span>{data.action.label}</span>
+				<ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" class="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" />
 			</a>
 		</div>
 
