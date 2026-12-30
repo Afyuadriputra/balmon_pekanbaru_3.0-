@@ -22,12 +22,16 @@
 	import { getAccessibilityContext } from '$lib/accessibility/preferences.svelte';
 	import { navigation } from './data/navigation';
 	import { submenuIcons } from './data/navigation-icons';
+	import { findActiveGroupLabel, isParentItemActive, isRouteHrefActive } from './nav-logic';
+	import { NavController } from './nav-state.svelte';
 	import Brand from '$lib/components/molecules/Brand.svelte';
 	import ComplaintCTA from '$lib/components/atoms/ComplaintCTA.svelte';
 
 	let { heroMode = false }: { heroMode?: boolean } = $props();
 
 	const prefs = getAccessibilityContext();
+	const nav = new NavController();
+
 	const mobileIcons = {
 		house: House,
 		building: Building2,
@@ -39,124 +43,127 @@
 
 	let menuOpen = $state(false);
 	let openSection = $state<string | null>(null);
-	let scrolled = $state(false);
 	let headerEl = $state<HTMLElement | null>(null);
-	const effectiveHero = $derived(heroMode && !scrolled);
 
 	const sectionId = (label: string) =>
 		`mobile-nav-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
-	// [1] Scroll Hero Mode (rAF-throttled, hanya aktif bila heroMode true)
 	$effect(() => {
-		if (!browser || !heroMode) {
-			scrolled = false;
-			return;
-		}
-		let raf = 0;
-		const sync = () => {
-			raf = 0;
-			const hero = document.getElementById('hero');
-			const limit = headerEl?.getBoundingClientRect().height ?? 68;
-			scrolled = hero ? hero.getBoundingClientRect().bottom <= limit : window.scrollY > 24;
-		};
-		const onScroll = () => (raf ||= requestAnimationFrame(sync));
-		sync();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		window.addEventListener('resize', onScroll, { passive: true });
-		return () => {
-			if (raf) cancelAnimationFrame(raf);
-			window.removeEventListener('scroll', onScroll);
-			window.removeEventListener('resize', onScroll);
-		};
+		nav.setRouteContext(page.url.pathname === '/', heroMode);
 	});
 
-	// [2] Auto-expand grup aktif saat drawer dibuka & tutup saat navigasi (termasuk Back/Forward)
-	afterNavigate(() => closeNavigation());
+	$effect(() => {
+		nav.setPreferences(prefs.highContrast, prefs.panelOpen);
+	});
+
+	$effect(() => {
+		nav.setMobileDrawerOpen(menuOpen);
+	});
+
+	$effect(() => {
+		if (!browser) return;
+		return nav.attach(() => headerEl?.getBoundingClientRect().height ?? 68);
+	});
+
+	// Close drawer & clean up when viewport switches to desktop (>= 1280px)
+	$effect(() => {
+		if (!browser) return;
+		const xlQuery = window.matchMedia('(min-width: 1280px)');
+		const onDesktop = () => {
+			if (xlQuery.matches && menuOpen) closeNavigation();
+		};
+		xlQuery.addEventListener('change', onDesktop);
+		return () => xlQuery.removeEventListener('change', onDesktop);
+	});
+
+	afterNavigate(() => {
+		closeNavigation();
+		nav.resetVisibility();
+	});
 
 	$effect(() => {
 		if (!menuOpen) {
 			openSection = null;
 			return;
 		}
-		openSection = untrack(
-			() => navigation.find((item) => item.children && isItemActive(item))?.label ?? null
-		);
+		openSection = untrack(() => findActiveGroupLabel(page.url.pathname));
 	});
 
-	// [3] Deteksi Rute Aktif (aman untuk prerender SSR)
-	function isActive(href: string) {
-		const target = new URL(href, page.url);
-		if (target.pathname !== page.url.pathname) return false;
-		if (target.hash) return target.hash === page.url.hash;
-		if (target.search) {
-			return (
-				browser &&
-				[...target.searchParams].every(([key, value]) => page.url.searchParams.get(key) === value)
-			);
-		}
-		return !page.url.hash && (!browser || !page.url.searchParams.has('kategori'));
+	function isActive(href: string): boolean {
+		return isRouteHrefActive(href, page.url, browser);
 	}
 
-	function isItemActive(item: (typeof navigation)[number]) {
-		const path = page.url.pathname;
-		if (item.href === '/') return path === '/';
-		return (
-			path === item.href ||
-			path.startsWith(item.href + '/') ||
-			(item.href === '/publikasi' && path === '/edukasi')
-		);
-	}
-
-	function closeNavigation() {
+	function closeNavigation(): void {
 		menuOpen = false;
 		openSection = null;
 	}
 
-	const headerIconBtn = $derived([
-		'relative grid size-11 shrink-0 place-items-center rounded-[10px] border transition-[background-color,border-color,color,transform] duration-150 ease-[cubic-bezier(.2,0,0,1)] focus-visible:ring-2 focus-visible:outline-none active:scale-[.96] motion-reduce:transition-none',
-		effectiveHero
-			? 'border-white/25 bg-white/10 text-white hover:bg-white/15 focus-visible:ring-white/40'
-			: 'border-border-subtle bg-white text-ink-primary hover:bg-surface-soft focus-visible:ring-komdigi-royal/35'
-	]);
+	function handleFocusOut(event: FocusEvent): void {
+		const next = event.relatedTarget as Node | null;
+		if (!next || !headerEl?.contains(next)) {
+			nav.setFocusWithinNav(false);
+		}
+	}
+
+	const headerIconBtn =
+		'relative grid size-11 shrink-0 place-items-center rounded-[10px] border border-[var(--nav-utility-border)] bg-[var(--nav-utility-bg)] text-[var(--nav-foreground)] transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-standard)] hover:bg-[var(--nav-hover)] focus-visible:ring-2 focus-visible:ring-[var(--nav-focus-ring)] focus-visible:outline-none active:scale-[.96] motion-reduce:transition-none';
 
 	const rowClass = (active: boolean) => [
-		'flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3 text-left text-sm font-semibold transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none focus-visible:ring-inset',
+		'flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3 text-left text-[0.9375rem] font-semibold transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none focus-visible:ring-inset',
 		active ? 'bg-surface-ice text-ink-primary' : 'text-ink-secondary hover:bg-surface-soft'
 	];
 </script>
 
-<!-- Baris Item Navigasi Utama (dipakai bersama oleh parent button & link langsung) -->
+<!-- Baris Item Navigasi Utama -->
 {#snippet rowInner(label: string, Icon: typeof House, active: boolean)}
 	<span class="flex min-w-0 items-center gap-3">
 		<span
-			class={['h-5 w-0.5 shrink-0 rounded-full', active ? 'bg-institutional-gold' : 'bg-transparent']}
+			class={[
+				'h-5 w-0.5 shrink-0 rounded-full',
+				active ? 'bg-institutional-gold' : 'bg-transparent'
+			]}
 			aria-hidden="true"
 		></span>
 		<Icon
 			size={19}
 			strokeWidth={1.85}
-			class={['shrink-0 transition-colors duration-150', active ? 'text-komdigi-royal' : 'text-ink-muted']}
+			class={[
+				'shrink-0 transition-colors duration-150',
+				active ? 'text-komdigi-royal' : 'text-ink-muted'
+			]}
 			aria-hidden="true"
 		/>
 		<span class="min-w-0 break-words">{label}</span>
 	</span>
 {/snippet}
 
-<!-- [A] Top Bar Mobile (h-[68px] selaras dengan sticky bar halaman internal) -->
+<!-- Stable document-flow reservation -->
+<div class="h-[var(--nav-mobile-height)] w-full shrink-0 xl:hidden" aria-hidden="true"></div>
+
+<!-- [A] Top Bar Mobile -->
 <header
 	bind:this={headerEl}
+	data-nav-theme={nav.theme}
+	data-nav-visible={nav.visible ? 'true' : 'false'}
+	data-nav-compact={nav.compact ? 'true' : 'false'}
+	onfocusin={() => nav.setFocusWithinNav(true)}
+	onfocusout={handleFocusOut}
 	class={[
-		'sticky top-0 z-50 w-full border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none xl:hidden',
-		effectiveHero
-			? 'border-transparent bg-transparent shadow-none backdrop-blur-none'
-			: 'border-border-light bg-white/95 shadow-[0_3px_16px_-10px_rgba(16,47,70,.18)] backdrop-blur-md'
+		'fixed inset-x-0 top-0 z-50 w-full border-b border-[var(--nav-border)] bg-[var(--nav-background)] shadow-[var(--nav-shadow)] transition-[transform,background-color,border-color,box-shadow,backdrop-filter] duration-[var(--nav-transition-duration)] ease-[var(--ease-standard)] motion-reduce:transition-none xl:hidden',
+		nav.theme === 'solid' || nav.theme === 'hero-light' ? 'backdrop-blur-md' : 'backdrop-blur-none',
+		nav.visible ? 'translate-y-0' : 'pointer-events-none -translate-y-full'
 	]}
 >
 	<div
-		class="grid h-[68px] grid-cols-[minmax(0,1fr)_auto] items-center gap-2 pr-[max(0.875rem,env(safe-area-inset-right))] pl-[max(0.875rem,env(safe-area-inset-left))] sm:gap-3 sm:px-5"
+		class={[
+			'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 pr-[max(0.875rem,env(safe-area-inset-right))] pl-[max(0.875rem,env(safe-area-inset-left))] transition-[height] duration-[var(--nav-transition-duration)] ease-[var(--ease-standard)] motion-reduce:transition-none sm:gap-3 sm:px-5',
+			nav.compact && !nav.isHeroSurface
+				? 'h-[var(--nav-mobile-compact-height)]'
+				: 'h-[var(--nav-mobile-height)]'
+		]}
 	>
 		<div class="min-w-0">
-			<Brand compact heroMode={effectiveHero} />
+			<Brand compact={nav.compact || true} theme={nav.theme} />
 		</div>
 
 		<div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -197,7 +204,7 @@
 					/>
 
 					<Dialog.Content
-						class="fixed inset-y-0 right-0 z-[100] flex w-[min(100vw,360px)] flex-col overflow-x-hidden border-l border-border-light bg-white shadow-[-12px_0_36px_rgba(16,47,70,.12)] transition-transform duration-250 ease-[cubic-bezier(.16,1,.3,1)] focus:outline-none data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none"
+						class="fixed inset-y-0 right-0 z-[100] flex w-[min(100vw,var(--nav-drawer-width))] flex-col overflow-x-hidden border-l border-border-light bg-[var(--nav-drawer-surface)] shadow-[-12px_0_36px_rgba(16,47,70,.12)] transition-transform duration-250 ease-[cubic-bezier(.16,1,.3,1)] focus:outline-none data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none"
 					>
 						<div class="flex min-h-[68px] items-center justify-between gap-3 px-4 py-2.5">
 							<div class="min-w-0">
@@ -227,7 +234,9 @@
 								<ul class="space-y-1">
 									{#each navigation as item (item.href)}
 										{@const Icon = mobileIcons[item.mobileIcon]}
-										{@const activeParent = item.children ? isItemActive(item) : isActive(item.href)}
+										{@const activeParent = item.children
+											? isParentItemActive(item, page.url.pathname)
+											: isActive(item.href)}
 										{@const expanded = openSection === item.label}
 
 										<li>
@@ -270,7 +279,7 @@
 																	onclick={closeNavigation}
 																	aria-current={childActive ? 'page' : undefined}
 																	class={[
-																		'flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.8125rem] transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none focus-visible:ring-inset',
+																		'flex min-h-11 items-center gap-2.5 rounded-lg px-2.5 py-2 text-[0.875rem] transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none focus-visible:ring-inset',
 																		childActive
 																			? 'bg-surface-ice font-semibold text-komdigi-blue'
 																			: 'font-medium text-ink-muted hover:bg-surface-soft hover:text-ink-primary'
@@ -280,13 +289,18 @@
 																		<SubIcon
 																			size={16}
 																			strokeWidth={1.85}
-																			class={childActive ? 'shrink-0 text-komdigi-royal' : 'shrink-0 text-ink-muted'}
+																			class={childActive
+																				? 'shrink-0 text-komdigi-royal'
+																				: 'shrink-0 text-ink-muted'}
 																			aria-hidden="true"
 																		/>
 																	{/if}
 																	<span class="min-w-0 flex-1 leading-snug">{child.label}</span>
 																	{#if childActive}
-																		<span class="size-1.5 shrink-0 rounded-full bg-komdigi-royal" aria-hidden="true"></span>
+																		<span
+																			class="size-1.5 shrink-0 rounded-full bg-komdigi-royal"
+																			aria-hidden="true"
+																		></span>
 																	{/if}
 																</a>
 															{/each}
@@ -322,13 +336,20 @@
 												closeNavigation();
 												prefs.openPanel();
 											}}
-											class="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-border-subtle bg-section-bg px-3.5 text-left text-[0.8125rem] font-semibold text-ink-primary transition-colors duration-150 hover:bg-surface-ice hover:text-komdigi-royal focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none"
+											class="flex min-h-12 w-full items-center justify-between gap-3 rounded-xl border border-border-subtle bg-section-bg px-3.5 text-left text-[0.875rem] font-semibold text-ink-primary transition-colors duration-150 hover:bg-surface-ice hover:text-komdigi-royal focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none"
 										>
 											<span class="flex min-w-0 items-center gap-2.5">
-												<Accessibility size={18} strokeWidth={1.85} class="shrink-0 text-komdigi-royal" aria-hidden="true" />
+												<Accessibility
+													size={18}
+													strokeWidth={1.85}
+													class="shrink-0 text-komdigi-royal"
+													aria-hidden="true"
+												/>
 												<span class="min-w-0 break-words">Aksesibilitas</span>
 											</span>
-											<span class="shrink-0 rounded-full bg-surface-ice px-2 py-0.5 text-[0.6875rem] font-semibold text-komdigi-royal tabular-nums">
+											<span
+												class="shrink-0 rounded-full bg-surface-ice px-2 py-0.5 text-[0.6875rem] font-semibold text-komdigi-royal tabular-nums"
+											>
 												{prefs.isDefault ? 'Standar' : `${prefs.percentage}%`}
 											</span>
 										</button>
@@ -337,7 +358,9 @@
 							</nav>
 						</div>
 
-						<div class="shrink-0 border-t border-border-light bg-white px-4 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+						<div
+							class="shrink-0 border-t border-border-light bg-white px-4 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]"
+						>
 							<ComplaintCTA />
 						</div>
 					</Dialog.Content>
