@@ -1,16 +1,11 @@
 <script lang="ts">
+	// 01. PROPS & TYPE CONTRACT
 	import type { CoverageData } from '../../data/04-coverage';
 	import WorkRegion from './WorkRegion.svelte';
-
 	let { data }: { data: CoverageData } = $props();
 </script>
 
-<section
-	id="work-region"
-	aria-labelledby="work-region-title"
-	class="scroll-mt-24 bg-[#F8FBFD] px-4 py-10 [contain-intrinsic-size:1200px] [content-visibility:auto] sm:px-6 sm:py-14 lg:px-8 lg:py-20"
->
-	<div class="mx-auto w-full max-w-[1280px] min-w-0">
-		<WorkRegion {data} />
-	</div>
+<!-- 02. SECTION SHELL (id="work-region" menjaga nav/test & content-visibility di src/app.css) -->
+<section id="work-region" aria-labelledby="work-region-title" class="scroll-mt-24 overflow-x-clip border-t border-border-subtle bg-background text-primary-navy">
+	<WorkRegion {data} />
 </section>
