@@ -1,0 +1,32 @@
+﻿Folder PATH listing for volume Data
+Volume serial number is C0E9-83DE
+D:\KERJA\MAGANG HUB\BATCH2\BALAIMONITOR\BACKUP\BALMON_PEKANBARU_2.0\STATIC
+|   favicon.ico
+|   favicon.svg
+|   maintanance.mp4
+|   robots.txt
+|   
++---geojson
+|       riau.geojson
+|       
+\---images
+    +---leaders
+    |       hatopan-panjaitan.png
+    |       mulyadi.png
+    |       nofriadi.png
+    |       wan-fachrurazi-2.png
+    |       wan-fachrurazi.png
+    |       
+    +---placeholders
+    |       publication-16x9.svg
+    |       
+    \---publications
+            news-gnss-2026.webp
+            news-jcc-2026.webp
+            news-k3-balmon-2024.webp
+            news-kabalmon-pekanbaru-2026.webp
+            news-pemusnahan-balmon-2024.webp
+            news-standar-layanan-2026.webp
+            news-tertib-frekuensi-2026.webp
+            news-tertib-spektrum-2026.webp
+            
