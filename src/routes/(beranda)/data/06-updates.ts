@@ -1,3 +1,4 @@
+// 01. TYPES, DATE HELPER & BUILDER
 import type { LinkSource, VideoMedia } from '$lib/content/media';
 import type { HomepageEditorialDTO } from '$lib/contracts';
 import type { NewsArticle } from '$lib/types/publications';
@@ -13,16 +14,16 @@ export function buildUpdatesData(params: {
 	articles: readonly NewsArticle[];
 }) {
 	const { editorial, video, articles } = params;
-
 	const items = articles
 		.filter((article) => Boolean(article.image))
 		.slice(0, 3)
-		.map((article) => ({
+		.map((article, i) => ({
 			date: formatDate(article.publishedAt),
 			title: article.title,
+			excerpt: article.excerpt,
 			category: article.category,
 			source: article.source,
-			ratio: '16 : 6',
+			ratio: i === 0 ? '16 : 9' : '3 : 2',
 			target: { type: 'internal', href: `/publikasi/berita/${article.slug}` } as LinkSource,
 			image: article.image!
 		}));
@@ -32,20 +33,13 @@ export function buildUpdatesData(params: {
 			eyebrow: editorial.updatesIntro.eyebrow,
 			title: editorial.updatesIntro.title,
 			description: editorial.updatesIntro.description,
-			action: {
-				label: 'Lihat Struktur Organisasi',
-				target: { type: 'internal', href: '/profil#struktur-organisasi' } as LinkSource
-			}
+			action: { label: 'Lihat Struktur Organisasi', target: { type: 'internal', href: '/profil#struktur-organisasi' } as LinkSource }
 		},
-
 		news: {
 			video,
 			eyebrow: 'Publikasi Resmi',
 			title: 'Berita & Kegiatan',
-			allNews: {
-				label: 'Lihat Semua Berita',
-				target: { type: 'internal', href: '/publikasi/berita' } as LinkSource
-			},
+			allNews: { label: 'Lihat Semua Berita', target: { type: 'internal', href: '/publikasi/berita' } as LinkSource },
 			items
 		}
 	};
