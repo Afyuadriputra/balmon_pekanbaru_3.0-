@@ -1,64 +1,91 @@
 <script lang="ts">
 	import { ArrowUpRight, RadioTower } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Card from '$lib/components/ui/card/index.js';
 	import type { ServicesData } from '../../data/03-services';
 	import MediaFrame from '$lib/components/molecules/MediaFrame.svelte';
 
 	let { data }: { data: ServicesData['services']['measurement'] } = $props();
+
+	const scopeItems = $derived(
+		data.scope.split(' · ').map((raw) => {
+			const trimmed = raw.trim();
+			const match = trimmed.match(/^([\d.,+]+)\s+(.+)$/);
+			return match
+				? { raw: trimmed, figure: match[1], label: match[2] }
+				: { raw: trimmed, figure: '', label: trimmed };
+		})
+	);
 </script>
 
-<Card.Root
-	class="group relative isolate min-h-[365px] overflow-hidden rounded-2xl border border-[#DCE7EE] bg-[#102F46] py-0 shadow-none lg:min-h-[400px]"
->
-	<MediaFrame image={data.image} ratio={data.ratio} label={data.title} fill />
-	<div
-		class="absolute inset-0 bg-linear-to-r from-[#071F33]/95 via-[#071F33]/70 to-[#071F33]/25"
-		aria-hidden="true"
-	></div>
+<article class="group grid min-w-0 grid-cols-1 items-center gap-6 sm:gap-7 lg:grid-cols-12 lg:gap-8">
+	<!-- Left 7 Cols: Unobstructed 16:9 Media Frame -->
+	<div class="min-w-0 lg:col-span-7">
+		<div
+			class="relative aspect-video w-full overflow-hidden rounded-xl border border-border-subtle bg-surface-ice"
+		>
+			<MediaFrame image={data.image} ratio={data.ratio} label={data.title} fill />
+		</div>
+	</div>
 
-	<Card.Content
-		class="relative z-10 flex min-h-[365px] flex-col justify-between p-5 sm:p-7 lg:min-h-[400px]"
-	>
-		<div>
-			<p class="flex items-center gap-2 text-xs font-medium text-white/90">
-				<RadioTower size={17} strokeWidth={1.8} aria-hidden="true" />
-				{data.eyebrow}
-			</p>
+	<!-- Right 5 Cols: Open Spec Column -->
+	<div class="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-5 lg:gap-6">
+		<p
+			class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.02em] text-komdigi-blue sm:text-[0.8125rem]"
+		>
+			<RadioTower size={16} strokeWidth={1.75} class="shrink-0" aria-hidden="true" />
+			{data.eyebrow}
+		</p>
 
-			<h3
-				class="mt-4 max-w-[20ch] text-[clamp(1.55rem,3vw,2.3rem)] leading-[1.1] font-semibold tracking-[-.04em] text-white"
-			>
-				{data.title}
-			</h3>
+		<h3
+			class="text-[clamp(1.375rem,5.2vw,1.875rem)] leading-[1.2] font-bold tracking-[-0.025em] text-balance text-primary-navy lg:text-[clamp(1.5rem,2.5vw,2.125rem)] lg:leading-[1.18]"
+		>
+			{data.title}
+		</h3>
 
-			<p class="mt-3 max-w-[52ch] text-xs leading-[1.65] text-white/90 sm:text-sm">
-				{data.description}
-			</p>
+		<p class="max-w-[58ch] text-sm leading-[1.68] text-pretty text-ink-body sm:text-[0.9375rem]">
+			{data.description}
+		</p>
+
+		<!-- Mobile 2-col compact stats, Desktop stacked hairline rows -->
+		<div
+			class="grid grid-cols-2 divide-x divide-border-light border-y border-border-subtle py-4 lg:flex lg:flex-col lg:gap-3 lg:divide-x-0 lg:border-t lg:border-b-0 lg:pt-4 lg:pb-0"
+		>
+			{#each scopeItems as item, idx (item.raw)}
+				<div
+					class={`flex min-w-0 flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-4 lg:border-b lg:border-border-light lg:pb-3 ${
+						idx === 0 ? 'pr-3.5 sm:pr-5 lg:pr-0' : 'pl-3.5 sm:pl-5 lg:pl-0'
+					}`}
+				>
+					{#if item.figure}
+						<span
+							class="shrink-0 text-[1.625rem] leading-none font-bold tracking-[-0.02em] text-primary-navy tabular-nums sm:text-[2rem] lg:text-[2.25rem]"
+						>
+							{item.figure}
+						</span>
+						<span class="text-xs leading-snug text-ink-body sm:text-sm lg:text-right">
+							{item.label}
+						</span>
+					{:else}
+						<span class="text-sm leading-snug font-semibold text-primary-navy">{item.label}</span>
+					{/if}
+				</div>
+			{/each}
 		</div>
 
-		<div class="mt-6 flex items-end justify-between gap-3 border-t border-white/25 pt-4">
-			<div class="flex flex-wrap gap-x-4 gap-y-2">
-				{#each data.scope.split(' · ') as scope (scope)}
-					<p class="max-w-[22ch] text-xs leading-snug font-semibold text-white sm:text-xs">
-						{scope}
-					</p>
-				{/each}
-			</div>
-
+		<div>
 			<Button
 				href={data.target.href}
-				size="icon"
-				variant="secondary"
-				aria-label={`Buka ${data.title}`}
-				class="size-11 shrink-0 rounded-full bg-white text-[#102F46] shadow-none hover:bg-[#E8F3FB]"
+				variant="outline"
+				class="group/btn min-h-12 w-full justify-between rounded-lg border-border-subtle bg-background px-5 text-[0.8125rem] font-semibold text-primary-navy shadow-none transition-colors duration-160 ease-[cubic-bezier(0.2,0,0,1)] hover:border-komdigi-blue/40 hover:bg-section-bg hover:text-primary-navy active:scale-[0.985] active:bg-section-bg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-komdigi-blue motion-reduce:transition-none sm:w-fit sm:justify-center sm:min-h-11"
 			>
+				<span>Pelajari Pengukuran Teknis</span>
 				<ArrowUpRight
-					size={19}
-					class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+					size={16}
+					strokeWidth={1.75}
+					class="shrink-0 transition-transform duration-160 ease-[cubic-bezier(0.2,0,0,1)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 motion-reduce:transition-none"
 					aria-hidden="true"
 				/>
 			</Button>
 		</div>
-	</Card.Content>
-</Card.Root>
+	</div>
+</article>
