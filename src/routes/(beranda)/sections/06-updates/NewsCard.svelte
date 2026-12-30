@@ -1,69 +1,46 @@
 <script lang="ts">
-	import { ArrowUpRight } from '@lucide/svelte';
-	import * as Card from '$lib/components/ui/card/index.js';
+	// 01. DEPENDENCIES, PROPS & FALLBACK STATE
+	import { ArrowRight, ArrowUpRight, Image as ImageIcon } from '@lucide/svelte';
 	import type { UpdatesData } from '../../data/06-updates';
 
-	type Item = UpdatesData['news']['items'][number];
-	let { item }: { item: Item } = $props();
+	let { item, variant = 'compact' }: { item: UpdatesData['news']['items'][number]; variant?: 'lead' | 'compact' } = $props();
+	let imgFailed = $state(false);
+	const isLead = $derived(variant === 'lead');
 </script>
 
-<Card.Root
-	class="group h-full gap-0 overflow-hidden rounded-2xl border-[#E1E9EE] bg-white py-0 shadow-none
-		transition-[border-color,background-color,transform,box-shadow] duration-160 ease-[cubic-bezier(.2,0,0,1)] hover:border-[#C6D9E4] active:scale-[0.995] motion-reduce:transition-none sm:hover:-translate-y-0.5"
->
-	<a
-		href={item.target.href}
-		data-sveltekit-preload-data="hover"
-		class="grid h-full grid-rows-[auto_1fr] focus-visible:ring-2 focus-visible:ring-[#1761A0]/40
-			focus-visible:outline-none focus-visible:ring-inset
-			xl:grid-cols-[5fr_8fr] xl:grid-rows-1"
-	>
-		<!-- 01 / MEDIA -->
-		<div
-			class="relative aspect-[16/9] overflow-hidden bg-[#E7EFF3] xl:aspect-auto xl:min-h-[120px]"
-		>
-			<img
-				src={item.image.source.src}
-				alt={item.image.alt}
-				width="640"
-				height="360"
-				loading="lazy"
-				decoding="async"
-				class="size-full object-cover transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.015]"
-			/>
+<!-- 02. UNOBSTRUCTED EDITORIAL CARD (lead 16:9 / compact 3:2) -->
+<article class="group min-w-0">
+	<a href={item.target.href} data-sveltekit-preload-data="hover" class={['flex rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-komdigi-blue', isLead ? 'flex-col gap-3.5 sm:gap-4' : 'items-start gap-3.5 sm:gap-4']}>
+		<div class={['relative overflow-hidden border border-border-subtle bg-surface-ice', isLead ? 'aspect-video w-full rounded-xl' : 'aspect-[3/2] w-28 shrink-0 rounded-lg sm:w-36']}>
+			{#if !imgFailed && item.image.source.src}
+				<img src={item.image.source.src} alt={item.image.alt} width={isLead ? 800 : 480} height={isLead ? 450 : 320} loading="lazy" decoding="async" onerror={() => (imgFailed = true)} class="size-full object-cover transition-transform duration-220 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:scale-[1.015] motion-reduce:transition-none" />
+			{:else}
+				<div class="flex size-full flex-col items-center justify-center gap-1 bg-surface-soft p-2 text-center text-ink-muted">
+					<ImageIcon size={isLead ? 24 : 18} strokeWidth={1.6} class="text-komdigi-link" aria-hidden="true" />
+					{#if isLead}<span class="text-xs font-semibold text-primary-navy">Foto publikasi belum tersedia</span>{/if}
+					<span class="text-xs font-medium tabular-nums">{item.ratio}</span>
+				</div>
+			{/if}
 		</div>
 
-		<!-- 02 / CONTENT -->
-		<Card.Content class="flex min-w-0 flex-col justify-between gap-4 p-4">
-			<div class="min-w-0">
-				<p class="text-xs font-bold tracking-[.06em] text-ink-muted uppercase">
-					{item.category} · {item.date}
-				</p>
-
-				<h4
-					class="mt-2 line-clamp-3 text-sm leading-[1.4] font-semibold tracking-[-.018em] text-ink-secondary sm:text-base"
-				>
-					{item.title}
-				</h4>
-			</div>
-
-			<div class="flex items-end justify-between gap-3">
-				<p class="line-clamp-1 text-xs text-ink-muted">
-					{item.source.label}
-				</p>
-
-				<span
-					aria-hidden="true"
-					class="grid size-11 shrink-0 place-items-center rounded-full bg-[#F1F6F8] text-komdigi-link
-						transition-colors duration-160 group-hover:bg-komdigi-navy-mid group-hover:text-white"
-				>
-					<ArrowUpRight
-						size={14}
-						strokeWidth={1.8}
-						class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 motion-reduce:transition-none"
-					/>
-				</span>
-			</div>
-		</Card.Content>
+		<div class="flex min-w-0 flex-1 flex-col gap-1.5 sm:gap-2">
+			<p class="text-xs font-semibold tracking-[0.04em] text-komdigi-link uppercase tabular-nums">
+				{item.category} <span class="text-ink-muted" aria-hidden="true">·</span> <span class="text-ink-muted">{item.date}</span>
+			</p>
+			<h4 class={['font-bold tracking-[-0.02em] text-balance text-primary-navy transition-colors group-hover:text-komdigi-link group-hover:underline', isLead ? 'text-lg leading-[1.24] sm:text-[1.375rem]' : 'text-sm leading-[1.35] font-semibold sm:text-base']}>
+				{item.title}
+			</h4>
+			{#if isLead && item.excerpt}
+				<p class="max-w-[60ch] text-sm leading-[1.65] text-pretty text-ink-body sm:text-[0.9375rem]">{item.excerpt}</p>
+			{/if}
+			<span class={['inline-flex items-center gap-1 pt-0.5 font-semibold text-komdigi-link', isLead ? 'text-[0.8125rem]' : 'text-xs']}>
+				<span>{isLead ? 'Baca selengkapnya' : 'Baca'}</span>
+				{#if isLead}
+					<ArrowRight size={15} strokeWidth={1.75} class="transition-transform duration-160 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+				{:else}
+					<ArrowUpRight size={14} strokeWidth={1.75} class="transition-transform duration-160 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
+				{/if}
+			</span>
+		</div>
 	</a>
-</Card.Root>
+</article>
