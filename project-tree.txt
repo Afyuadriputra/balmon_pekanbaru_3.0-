@@ -1,0 +1,420 @@
+﻿Folder PATH listing for volume Data
+Volume serial number is C0E9-83DE
+D:\KERJA\MAGANG HUB\BATCH2\BALAIMONITOR\BACKUP\BALMON_PEKANBARU_2.0\SRC
+|   app.css
+|   app.d.ts
+|   app.html
+|   hooks.server.ts
+|   
++---lib
+|   |   architecture.test.ts
+|   |   internal.css
+|   |   utils.ts
+|   |   
+|   +---accessibility
+|   |       accessibility.test.ts
+|   |       preferences.svelte.ts
+|   |       text-size.ts
+|   |       
+|   +---actions
+|   |       reveal.ts
+|   |       stagger.ts
+|   |       
+|   +---api
+|   |       client.task13.test.ts
+|   |       client.ts
+|   |       errors.ts
+|   |       
+|   +---assets
+|   |   +---branding
+|   |   |       footer-banner.webp
+|   |   |       komdigi-logo.svg
+|   |   |       
+|   |   +---coverage
+|   |   |       peta-riau.webp
+|   |   |       
+|   |   +---hero
+|   |   |       hero-desktop.webp
+|   |   |       hero-mobile.webp
+|   |   |       heroriau.png
+|   |   |       herov2.png
+|   |   |       mobilev2.png
+|   |   |       riau-map.svg
+|   |   |       sumatra-riau-hero-polished.svg
+|   |   |       sumatra-riau-hero.svg
+|   |   |       sumatra_riau.svg
+|   |   |       
+|   |   +---institution
+|   |   |       iot-radio.webp
+|   |   |       main-visual.webp
+|   |   |       microwave-link.webp
+|   |   |       radio-tv.webp
+|   |   |       satelit.webp
+|   |   |       seluler-bts.webp
+|   |   |       tes1.png
+|   |   |       
+|   |   \---services
+|   |           certification.webp
+|   |           complaint.webp
+|   |           consultation.webp
+|   |           licensing.webp
+|   |           measurement.webp
+|   |           
+|   +---components
+|   |   +---accessibility
+|   |   |       AccessibilityPanel.svelte
+|   |   |       
+|   |   +---atoms
+|   |   |       ComplaintCTA.svelte
+|   |   |       Eyebrow.svelte
+|   |   |       WebsiteFeedbackCTA.svelte
+|   |   |       
+|   |   +---molecules
+|   |   |       Brand.svelte
+|   |   |       MediaFrame.svelte
+|   |   |       MediaPlaceholder.svelte
+|   |   |       MetricCard.svelte
+|   |   |       OfficeMapFacade.svelte
+|   |   |       
+|   |   +---motion
+|   |   |       PageTransitionOverlay.svelte
+|   |   |       
+|   |   +---organisms
+|   |   |   \---shell
+|   |   |       |   Footer.svelte
+|   |   |       |   MegaMenu.svelte
+|   |   |       |   MobileNav.svelte
+|   |   |       |   Navbar.svelte
+|   |   |       |   navigation.task16.1.test.ts
+|   |   |       |   UnderMaintenance.svelte
+|   |   |       |   WebsiteFeedbackDialog.svelte
+|   |   |       |   
+|   |   |       \---data
+|   |   |               navigation-icons.ts
+|   |   |               navigation.ts
+|   |   |               
+|   |   +---templates
+|   |   |       InternalPageTemplate.svelte
+|   |   |       
+|   |   \---ui
+|   |       +---accordion
+|   |       |       accordion-content.svelte
+|   |       |       accordion-item.svelte
+|   |       |       accordion-trigger.svelte
+|   |       |       accordion.svelte
+|   |       |       index.ts
+|   |       |       
+|   |       +---badge
+|   |       |       badge.svelte
+|   |       |       index.ts
+|   |       |       
+|   |       +---button
+|   |       |       button.svelte
+|   |       |       index.ts
+|   |       |       
+|   |       +---card
+|   |       |       card-action.svelte
+|   |       |       card-content.svelte
+|   |       |       card-description.svelte
+|   |       |       card-footer.svelte
+|   |       |       card-header.svelte
+|   |       |       card-title.svelte
+|   |       |       card.svelte
+|   |       |       index.ts
+|   |       |       
+|   |       \---separator
+|   |               index.ts
+|   |               separator.svelte
+|   |               
+|   +---config
+|   |       data-source.ts
+|   |       feedback.test.ts
+|   |       feedback.ts
+|   |       institution.test.ts
+|   |       institution.ts
+|   |       
+|   +---content
+|   |       contact.ts
+|   |       home.ts
+|   |       media.ts
+|   |       profile.ts
+|   |       public-info.ts
+|   |       publications.ts
+|   |       services.ts
+|   |       
+|   +---contracts
+|   |   |   browser-validator.js
+|   |   |   content-integrity.js
+|   |   |   content-policy.js
+|   |   |   content.task13.test.ts
+|   |   |   index.ts
+|   |   |   schema-validator.js
+|   |   |   standalone-equivalence.test.ts
+|   |   |   static-contracts.json
+|   |   |   static-validation.js
+|   |   |   task13.fixtures.ts
+|   |   |   validator.test.ts
+|   |   |   validator.ts
+|   |   |   
+|   |   +---generated
+|   |   |       standalone-validators.js
+|   |   |       
+|   |   +---schemas
+|   |   |       contacts.schema.json
+|   |   |       coverage.schema.json
+|   |   |       institution.schema.json
+|   |   |       performance.schema.json
+|   |   |       public-information.schema.json
+|   |   |       publications.schema.json
+|   |   |       services.schema.json
+|   |   |       site-content.schema.json
+|   |   |       
+|   |   \---types
+|   |           common.ts
+|   |           contacts.ts
+|   |           coverage.ts
+|   |           institution.ts
+|   |           performance.ts
+|   |           public-information.ts
+|   |           publications.ts
+|   |           services.ts
+|   |           site-content.ts
+|   |           
+|   +---data
+|   |   +---contacts
+|   |   |       office.json
+|   |   |       
+|   |   +---coverage
+|   |   |       districts.json
+|   |   |       spectrum-applications.json
+|   |   |       summary.json
+|   |   |       
+|   |   +---institution
+|   |   |       functions.json
+|   |   |       legal-bases.json
+|   |   |       organization.json
+|   |   |       profile.json
+|   |   |       
+|   |   +---performance
+|   |   |       distribution-2025.json
+|   |   |       metrics-2025.json
+|   |   |       reports.json
+|   |   |       
+|   |   +---publications
+|   |   |       articles.json
+|   |   |       education.json
+|   |   |       featured-video.json
+|   |   |       
+|   |   +---public_information
+|   |   |       documents.json
+|   |   |       ppid.json
+|   |   |       
+|   |   +---services
+|   |   |       catalog.json
+|   |   |       complaint.json
+|   |   |       faqs.json
+|   |   |       portals.json
+|   |   |       
+|   |   \---site_content
+|   |           hero.json
+|   |           homepage.json
+|   |           
+|   +---mappers
+|   |       asset-registry.ts
+|   |       contacts.mapper.ts
+|   |       coverage.mapper.ts
+|   |       index.ts
+|   |       institution.mapper.ts
+|   |       performance.mapper.ts
+|   |       public-information.mapper.ts
+|   |       publications.mapper.ts
+|   |       services.mapper.ts
+|   |       site-content.mapper.ts
+|   |       
+|   +---motion
+|   |       config.ts
+|   |       page-transition.test.ts
+|   |       page-transition.ts
+|   |       
+|   +---repositories
+|   |   |   cms-freshness.test.ts
+|   |   |   index.ts
+|   |   |   provider.test.ts
+|   |   |   provider.ts
+|   |   |   
+|   |   +---api
+|   |   |       contacts.repository.ts
+|   |   |       coverage.repository.ts
+|   |   |       index.ts
+|   |   |       institution.repository.ts
+|   |   |       performance.repository.ts
+|   |   |       public-information.repository.ts
+|   |   |       publications.repository.ts
+|   |   |       services.repository.ts
+|   |   |       site-content.repository.ts
+|   |   |       
+|   |   +---interfaces
+|   |   |       index.ts
+|   |   |       
+|   |   \---static
+|   |           contacts.repository.ts
+|   |           coverage.repository.ts
+|   |           index.ts
+|   |           institution.repository.ts
+|   |           performance.repository.ts
+|   |           public-information.repository.ts
+|   |           publications.repository.ts
+|   |           services.repository.ts
+|   |           site-content.repository.ts
+|   |           
+|   +---types
+|   |       contacts.ts
+|   |       coverage.ts
+|   |       institution.ts
+|   |       public-information.ts
+|   |       publications.ts
+|   |       services.ts
+|   |       site-content.ts
+|   |       
+|   \---utils
+|           publication-images.ts
+|           
+\---routes
+    |   +error.svelte
+    |   +layout.svelte
+    |   
+    +---(beranda)
+    |   |   +page.server.ts
+    |   |   +page.svelte
+    |   |   
+    |   +---data
+    |   |       01-intro.ts
+    |   |       02-role.ts
+    |   |       03-services.ts
+    |   |       04-coverage.ts
+    |   |       05-performance.ts
+    |   |       06-updates.ts
+    |   |       07-connect.ts
+    |   |       
+    |   \---sections
+    |       +---01-intro
+    |       |   |   context-01-intro-redesign.md
+    |       |   |   hero-carousel.svelte.ts
+    |       |   |   Hero.svelte
+    |       |   |   HeroBentoSlide.svelte
+    |       |   |   HeroControls.svelte
+    |       |   |   HeroEditorialSlide.svelte
+    |       |   |   HeroMapBackdrop.svelte
+    |       |   |   HERO_REDESIGN_DATA_PACKAGE.md
+    |       |   |   IntroSection.svelte
+    |       |   |   QuickAccess.svelte
+    |       |   |   
+    |       |   \---audit
+    |       |       |   01-HERO_STATIC_DATA_AUDIT.md
+    |       |       |   02-HERO_COMPONENT_ARCHITECTURE.md
+    |       |       |   03-HERO_ASSET_INVENTORY.md
+    |       |       |   04-HERO_REDESIGN_DATA_PACKAGE.md
+    |       |       |   05-HERO_REDESIGN_COMPATIBILITY.md
+    |       |       |   
+    |       |       \---screenshots
+    |       |               bento-desktop-1440x900.png
+    |       |               editorial-desktop-1440x900.png
+    |       |               editorial-mobile-390x844.png
+    |       |               quick-access-desktop.png
+    |       |               
+    |       +---02-role
+    |       |   |   About.svelte
+    |       |   |   context-02-role-ref.md
+    |       |   |   context-02-role-uiux.md
+    |       |   |   Functions.svelte
+    |       |   |   MainVisual.svelte
+    |       |   |   ObjectCard.svelte
+    |       |   |   Quote.svelte
+    |       |   |   RoleSection.svelte
+    |       |   |   
+    |       |   +---screenshots
+    |       |   |       about-1440px.png
+    |       |   |       about-375px.png
+    |       |   |       index.html
+    |       |   |       
+    |       |   \---src
+    |       |       \---routes
+    |       |           \---(beranda)
+    |       |               \---sections
+    |       |                   \---02-role
+    |       |                       \---screenshots
+    |       |                               about-1440px.png
+    |       |                               about-375px.png
+    |       |                               
+    |       +---03-services
+    |       |       Complaint.svelte
+    |       |       Measurement.svelte
+    |       |       ServiceCard.svelte
+    |       |       ServicesSection.svelte
+    |       |       
+    |       +---04-coverage
+    |       |       CoverageSection.svelte
+    |       |       RiauMap.svelte
+    |       |       SpectrumCard.svelte
+    |       |       WorkRegion.svelte
+    |       |       
+    |       +---05-performance
+    |       |       DistributionChart.svelte
+    |       |       PerformanceSection.svelte
+    |       |       PublicInformation.svelte
+    |       |       SlaChart.svelte
+    |       |       Statistics.svelte
+    |       |       
+    |       +---06-updates
+    |       |       News.svelte
+    |       |       NewsCard.svelte
+    |       |       Organization.svelte
+    |       |       ProfileVideo.svelte
+    |       |       UpdatesSection.svelte
+    |       |       
+    |       \---07-connect
+    |               ConnectSection.svelte
+    |               Contact.svelte
+    |               Education.svelte
+    |               
+    +---edukasi
+    |       +page.server.ts
+    |       +page.svelte
+    |       
+    +---informasi-publik
+    |   |   +page.server.ts
+    |   |   +page.svelte
+    |   |   
+    |   \---ppid
+    |           +page.server.ts
+    |           +page.svelte
+    |           
+    +---kontak
+    |       +page.server.ts
+    |       +page.svelte
+    |       
+    +---layanan
+    |   |   +page.server.ts
+    |   |   +page.svelte
+    |   |   
+    |   \---pengaduan-gangguan
+    |           +page.server.ts
+    |           +page.svelte
+    |           
+    +---profil
+    |       +page.server.ts
+    |       +page.svelte
+    |       OrganizationSection.svelte
+    |       
+    \---publikasi
+        |   +page.server.ts
+        |   +page.svelte
+        |   
+        \---berita
+            |   +page.server.ts
+            |   +page.svelte
+            |   
+            \---[slug]
+                    +page.server.ts
+                    +page.svelte
+                    
