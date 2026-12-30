@@ -1,9 +1,7 @@
 <script lang="ts">
 	import { Pause, Play } from '@lucide/svelte';
 
-	import {
-		HERO_SLIDE_LABELS
-	} from './hero-carousel.svelte';
+	import { HERO_SLIDE_LABELS } from './hero-carousel.svelte';
 
 	let {
 		activeIndex,
@@ -28,10 +26,11 @@
 
 	let tabRefs = $state<Array<HTMLButtonElement | null>>([]);
 
-	function handleKeydown(
-		event: KeyboardEvent,
-		index: number
-	) {
+	const progressValue = $derived(
+		!isAutoPlayAllowed || isUserPaused ? 100 : Math.max(0, Math.min(progress, 100))
+	);
+
+	function handleKeydown(event: KeyboardEvent, index: number) {
 		const total = HERO_SLIDE_LABELS.length;
 
 		let nextIndex: number;
@@ -62,18 +61,12 @@
 		event.preventDefault();
 
 		onSelect(nextIndex);
-
 		tabRefs[nextIndex]?.focus();
 	}
 </script>
 
-<div class="hero-controls">
-
-	<div
-		role="tablist"
-		aria-label="Pilih tampilan hero"
-		class="slide-tabs"
-	>
+<div class="controls-bar">
+	<div role="tablist" aria-label="Pilih tampilan hero" class="slide-tabs">
 		{#each HERO_SLIDE_LABELS as slide, index (slide.index)}
 			<button
 				bind:this={tabRefs[index]}
@@ -89,55 +82,47 @@
 				onkeydown={(event) => handleKeydown(event, index)}
 			>
 				<span class="tab-label">
+					{#if activeIndex === index}
+						<span class="active-dot" aria-hidden="true"></span>
+					{/if}
+
 					<span class="tab-number">
 						{slide.index}
 					</span>
 
-					{slide.label}
+					<span>{slide.label}</span>
 				</span>
 
-				<span class="progress-track" aria-hidden="true">
-					{#if activeIndex === index}
-						<span
-							class="progress-value"
-							style:width={`${isUserPaused ||
-							!isAutoPlayAllowed
-								? 100
-								: Math.max(0, Math.min(progress, 100))}%`}
-						></span>
-					{/if}
-				</span>
+				{#if activeIndex === index}
+					<span class="progress-track" aria-hidden="true">
+						<span class="progress-value" style:width={`${progressValue}%`}></span>
+					</span>
+				{/if}
 			</button>
 		{/each}
 	</div>
 
 	{#if isAutoPlayAllowed}
+		<span class="control-divider" aria-hidden="true"></span>
+
 		<button
 			type="button"
 			class="playback-button"
-			aria-label={isUserPaused
-				? 'Aktifkan rotasi otomatis'
-				: 'Jeda rotasi otomatis'}
+			class:paused={isPaused}
+			aria-label={isUserPaused ? 'Aktifkan rotasi otomatis' : 'Jeda rotasi otomatis'}
+			title={isUserPaused
+				? 'Putar'
+				: isPaused
+					? 'Rotasi dijeda sementara — klik untuk menjeda manual'
+					: 'Jeda'}
 			onclick={onTogglePause}
 		>
-			<span
-				class="status-indicator"
-				class:paused={isPaused}
-				aria-hidden="true"
-			></span>
-
 			{#if isUserPaused}
-				<Play size={15} aria-hidden="true" />
-				<span>Putar</span>
+				<Play size={17} strokeWidth={1.7} aria-hidden="true" />
 			{:else}
-				<Pause size={15} aria-hidden="true" />
-				<span>Jeda</span>
+				<Pause size={17} strokeWidth={1.7} aria-hidden="true" />
 			{/if}
 		</button>
-	{:else}
-		<span class="manual-status">
-			Navigasi manual
-		</span>
 	{/if}
 
 	<span class="sr-only" aria-live="polite">
@@ -146,145 +131,185 @@
 </div>
 
 <style>
-	.hero-controls {
-		display: flex;
+	/* Adaptive carousel control surface */
+
+	.controls-bar {
+		display: inline-flex;
 		align-items: center;
 		justify-content: space-between;
 
-		gap: 16px;
+		width: fit-content;
+		max-width: 100%;
+
+		gap: 8px;
+		padding: 4px;
+
+		border: 1px solid var(--hero-border);
+		border-radius: 9999px;
+
+		background: var(--control-surface);
+		backdrop-filter: blur(12px);
 	}
 
 	.slide-tabs {
 		display: flex;
-		gap: 18px;
+		align-items: center;
+
+		min-width: 0;
+		gap: 4px;
 	}
 
 	.slide-tab {
+		position: relative;
+
 		display: flex;
-		flex-direction: column;
+		align-items: center;
 		justify-content: center;
 
-		min-width: 96px;
+		min-width: 0;
 		min-height: 48px;
+		padding: 10px 24px;
 
-		gap: 10px;
+		border-radius: 9999px;
 
+		color: var(--control-muted);
 		cursor: pointer;
 
-		color: #b9ccdf;
-		text-align: left;
+		transition:
+			background-color 150ms ease,
+			color 150ms ease;
+	}
+
+	.slide-tab:hover {
+		background: var(--control-hover);
+		color: var(--control-text);
+	}
+
+	.slide-tab.active {
+		background: var(--control-active);
+		color: var(--control-text);
 	}
 
 	.tab-label {
-		display: flex;
+		display: inline-flex;
 		align-items: center;
-		gap: 8px;
+		justify-content: center;
 
-		font-size: 0.85rem;
+		gap: 6px;
+
+		font-family: inherit;
+		font-size: 0.75rem;
 		font-weight: 600;
+		letter-spacing: 0.025em;
+
+		text-transform: uppercase;
+		white-space: nowrap;
 	}
 
 	.tab-number {
 		font-variant-numeric: tabular-nums;
-		font-weight: 700;
 	}
 
-	.slide-tab.active {
-		color: #fff;
-	}
+	.active-dot {
+		flex-shrink: 0;
 
-	.active .tab-number {
-		color: #58c7f4;
+		width: 6px;
+		height: 6px;
+
+		border-radius: 50%;
+		background: var(--hero-accent);
 	}
 
 	.progress-track {
-		position: relative;
+		position: absolute;
 
-		display: block;
-		width: 100%;
-		height: 2px;
+		inset-inline: 18px;
+		bottom: 5px;
 
+		height: 3px;
 		overflow: hidden;
 
-		background: rgba(255, 255, 255, 0.18);
-	}
-
-	.active .progress-track {
-		background: rgba(88, 199, 244, 0.35);
+		border-radius: 9999px;
 	}
 
 	.progress-value {
 		display: block;
 		height: 100%;
 
-		background: #58c7f4;
+		background: var(--control-progress);
+		border-radius: 9999px;
 
 		transition: width 100ms linear;
 	}
 
+	.control-divider {
+		flex-shrink: 0;
+
+		width: 1px;
+		height: 24px;
+
+		background: var(--hero-border);
+	}
+
 	.playback-button {
-		display: inline-flex;
-		align-items: center;
+		display: grid;
+		flex-shrink: 0;
+		place-items: center;
 
-		min-height: 44px;
-		padding: 10px 14px;
+		width: 44px;
+		height: 44px;
 
-		gap: 8px;
+		border-radius: 50%;
 
-		border: 1px solid rgba(255, 255, 255, 0.2);
-		border-radius: 9px;
-
-		font-size: 0.8rem;
-		font-weight: 600;
-
-		background: rgba(255, 255, 255, 0.05);
-		color: #fff;
-
+		background: transparent;
+		color: var(--control-text);
 		cursor: pointer;
+
+		transition: background-color 150ms ease;
 	}
 
 	.playback-button:hover {
-		border-color: #58c7f4;
-		background: rgba(255, 255, 255, 0.09);
+		background: var(--control-hover);
 	}
 
-	.status-indicator {
-		width: 6px;
-		height: 6px;
-
-		border-radius: 50%;
-		background: #58c7f4;
-	}
-
-	.status-indicator.paused {
-		background: #d8aa43;
-	}
-
-	.manual-status {
-		font-size: 0.75rem;
-		color: #b9ccdf;
+	.playback-button.paused {
+		opacity: 0.85;
 	}
 
 	button:focus-visible {
-		outline: 2px solid #58c7f4;
-		outline-offset: 3px;
+		outline: 2px solid var(--hero-focus);
+		outline-offset: 2px;
 	}
 
-	@media (max-width: 400px) {
+	@media (max-width: 640px) {
+		.controls-bar {
+			width: 100%;
+			gap: 4px;
+		}
+
 		.slide-tabs {
-			gap: 12px;
+			flex: 1;
 		}
 
 		.slide-tab {
-			min-width: 78px;
+			flex: 1;
+			min-height: 44px;
+			padding-inline: 10px;
 		}
 
-		.playback-button {
-			padding: 10px;
+		.tab-label {
+			font-size: 0.6875rem;
+			gap: 5px;
+		}
+
+		.progress-track {
+			inset-inline: 14px;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
+		.slide-tab,
+		.playback-button,
 		.progress-value {
 			transition: none;
 		}
