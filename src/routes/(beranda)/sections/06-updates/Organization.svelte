@@ -1,45 +1,29 @@
 <script lang="ts">
+	// 01. DEPENDENCIES & PROPS
 	import { ArrowRight } from '@lucide/svelte';
 	import { Button } from '$lib/components/ui/button/index.js';
-	import type { UpdatesData } from '../../data/06-updates';
 	import { reveal } from '$lib/actions/reveal';
-
+	import type { UpdatesData } from '../../data/06-updates';
 	let { data }: { data: UpdatesData['organization'] } = $props();
 </script>
 
-<div use:reveal class="flex min-h-0 min-w-0 flex-col justify-center lg:pr-6 xl:pr-10">
-	<!-- Label -->
-	<div class="flex items-center gap-3">
-		<span class="h-px w-5 bg-[#C7942F]" aria-hidden="true"></span>
-		<p class="text-xs font-bold tracking-[.2em] text-[#1761A0] uppercase sm:text-xs">
+<!-- 02. ZONE 1: HORIZONTAL ORGANIZATION MASTHEAD -->
+<header use:reveal class="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+	<div class="min-w-0 space-y-3.5 sm:space-y-4 lg:col-span-8">
+		<p class="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.06em] text-gold-accessible uppercase sm:text-[0.8125rem]">
+			<span class="h-0.5 w-5 shrink-0 rounded-full bg-institutional-gold sm:w-6" aria-hidden="true"></span>
 			{data.eyebrow}
 		</p>
+		<h2 id="organization-title" class="text-[clamp(2rem,6vw,4.5rem)] leading-[1.03] font-bold tracking-[-0.045em] text-balance text-primary-navy">
+			{data.title.first} <span class="text-komdigi-blue">{data.title.second}</span>
+		</h2>
+		<p class="max-w-[60ch] text-sm leading-[1.68] text-pretty text-ink-body sm:text-base">{data.description}</p>
 	</div>
 
-	<!-- Title -->
-	<h2
-		id="organization-title"
-		class="mt-5 max-w-[470px] text-[clamp(2.6rem,10vw,4.5rem)] leading-[.91] font-semibold tracking-[-.055em] text-[#102F46] lg:text-[clamp(2.8rem,3.9vw,4.5rem)]"
-	>
-		{data.title.first}
-		<span class="block text-[#1761A0]">{data.title.second}</span>
-	</h2>
-
-	<!-- Copy -->
-	<p class="mt-5 max-w-[360px] text-xs leading-[1.65] text-[#607482] sm:text-xs">
-		{data.description}
-	</p>
-
-	<!-- CTA -->
-	<Button
-		href={data.action.target.href}
-		variant="outline"
-		class="group mt-6 min-h-11 w-fit rounded-full border-[#B8C9D4] bg-transparent px-4 text-xs font-semibold text-[#123F69] shadow-none hover:bg-white"
-	>
-		{data.action.label}
-		<ArrowRight
-			size={13}
-			class="transition-transform duration-160 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
-		/>
-	</Button>
-</div>
+	<div class="lg:col-span-4 lg:flex lg:justify-end">
+		<Button href={data.action.target.href} variant="outline" class="group active-press min-h-12 w-full rounded-full border-primary-navy bg-background px-6 text-[0.8125rem] font-semibold text-primary-navy shadow-none transition-colors duration-160 hover:bg-primary-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-komdigi-blue motion-reduce:transition-none sm:w-fit">
+			<span>{data.action.label}</span>
+			<ArrowRight size={16} strokeWidth={1.75} class="shrink-0 transition-transform duration-160 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+		</Button>
+	</div>
+</header>
