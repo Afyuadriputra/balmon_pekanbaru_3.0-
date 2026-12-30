@@ -1,293 +1,122 @@
 <script lang="ts">
+	// 01. DEPENDENCIES, PROPS & STATE
 	import { onMount } from 'svelte';
-	import { MapPinned, Map, AlertCircle, RadioTower } from '@lucide/svelte';
+	import { AlertCircle } from '@lucide/svelte';
 	import type { FeatureCollection, MultiPolygon } from 'geojson';
 	import type { CoverageData } from '../../data/04-coverage';
 
 	type District = CoverageData['workRegion']['districts'][number];
 	type Shape = { key: string; name: string; path: string };
-	type Status = 'loading' | 'ready' | 'error';
+	let {
+		districts, selectedKey = $bindable(''), mappedKeys = $bindable<string[]>([]), onOpenInfographic
+	}: {
+		districts: readonly District[]; selectedKey?: string; mappedKeys?: string[]; onOpenInfographic?: () => void;
+	} = $props();
 
-	let { districts }: { districts: readonly District[] } = $props();
-
-	let root = $state<HTMLDivElement>();
 	let shapes = $state<Shape[]>([]);
-	let selectedKey = $state('');
-	let status = $state<Status>('loading');
+	let status = $state<'loading' | 'ready' | 'error'>('loading');
+	let errorMsg = $state('');
 
-	const format = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
-	const normalize = (name: string) =>
-		name
-			.toLowerCase()
-			.replace(/\b(kabupaten|kab\.?|kota)\b/g, '')
-			.replace(/[^a-z0-9]/g, '');
-
-	const getName = (props: Record<string, unknown> | null): string => {
-		const name = props?.province;
-		if (typeof name === 'string' && name.trim()) return name.trim();
-		throw new Error('Properti province tidak ditemukan pada GeoJSON.');
+	const normalize = (s: string) => s.toLowerCase().replace(/\b(kabupaten|kab\.?|kota)\b/g, '').replace(/[^a-z0-9]/g, '');
+	const pct = (d: District) => (d.totalIsr > 0 ? Math.round((d.monitoredIsr / d.totalIsr) * 100) : 0);
+	const byKey = $derived(new Map<string, District>(districts.map((d): [string, District] => [normalize(d.name), d])));
+	const missing = $derived(status === 'ready' ? districts.filter((d) => !shapes.some((s) => s.key === normalize(d.name))) : []);
+	const fillOf = (key: string) => {
+		if (selectedKey === key) return '#102F46';
+		const d = byKey.get(key);
+		if (!d) return '#EAF3FA';
+		const p = pct(d);
+		return p >= 90 ? '#006FB4' : p >= 70 ? '#8BC2EB' : '#CBE4F7';
 	};
 
-	const selectedDistrict = $derived(districts.find((d) => normalize(d.name) === selectedKey));
-	const selectedMapped = $derived(shapes.some((s) => s.key === selectedKey));
-	const missingDistricts = $derived(
-		districts.filter((d) => !shapes.some((s) => s.key === normalize(d.name)))
-	);
-	const percentage = (d: District) =>
-		d.totalIsr > 0 ? Math.round((d.monitoredIsr / d.totalIsr) * 100) : 0;
-
+	// 02. LAZY GEOJSON FETCH (viewBox 560x544 selaras rasio 1.03:1 Riau)
 	async function loadMap(signal: AbortSignal) {
 		try {
-			const [d3, response] = await Promise.all([
-				import('d3-geo'),
-				fetch('/geojson/riau.geojson', { signal })
-			]);
-			if (!response.ok) throw new Error(`GeoJSON HTTP ${response.status}`);
+			const [d3, res] = await Promise.all([import('d3-geo'), fetch('/geojson/riau.geojson', { signal })]);
+			if (!res.ok) throw new Error(`GeoJSON HTTP ${res.status}`);
+			const geojson = (await res.json()) as FeatureCollection<MultiPolygon>;
+			if (geojson.type !== 'FeatureCollection' || !geojson.features?.length) throw new Error('Invalid FeatureCollection');
+			if (geojson.features.some((f) => f.geometry?.type !== 'MultiPolygon')) throw new Error('Expected MultiPolygon');
 
-			const geojson = (await response.json()) as FeatureCollection<MultiPolygon>;
-			if (geojson.type !== 'FeatureCollection' || !geojson.features?.length)
-				throw new Error('GeoJSON harus berupa FeatureCollection.');
-
-			if (geojson.features.some((f) => f.geometry?.type !== 'MultiPolygon'))
-				throw new Error('Geometri harus berupa MultiPolygon.');
-
-			const projection = d3.geoMercator().fitExtent(
-				[
-					[24, 24],
-					[936, 516]
-				],
-				geojson
-			);
-			const path = d3.geoPath(projection);
-			const mapped = geojson.features.map((feature) => ({
-				name: getName(feature.properties),
-				key: normalize(getName(feature.properties)),
-				path: path(feature) ?? ''
-			}));
-
-			if (mapped.some((shape) => !shape.path))
-				throw new Error('Ada geometri yang tidak dapat diproyeksikan.');
+			const path = d3.geoPath(d3.geoMercator().fitExtent([[16, 16], [544, 528]], geojson));
+			const mapped = geojson.features.map((f) => {
+				const name = typeof f.properties?.province === 'string' ? f.properties.province.trim() : '';
+				if (!name) throw new Error('Missing properties.province');
+				return { name, key: normalize(name), path: path(f) ?? '' };
+			});
+			if (mapped.some((s) => !s.path)) throw new Error('Projection failed');
 			if (signal.aborted) return;
 
 			shapes = mapped;
+			mappedKeys = mapped.map((s) => s.key);
 			status = 'ready';
-		} catch (error) {
+		} catch (err) {
 			if (signal.aborted) return;
-			console.error('Gagal memuat GeoJSON Riau:', error);
+			errorMsg = err instanceof Error ? err.message : String(err);
+			console.error('Gagal memuat GeoJSON Riau:', err);
 			status = 'error';
 		}
 	}
 
 	onMount(() => {
-		const controller = new AbortController();
-
-		if (!root || typeof IntersectionObserver === 'undefined') {
-			void loadMap(controller.signal);
-			return () => controller.abort();
-		}
-
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry?.isIntersecting) return;
-				observer.disconnect();
-				void loadMap(controller.signal);
-			},
-			{ rootMargin: '250px' }
-		);
-
-		observer.observe(root);
-		return () => {
-			observer.disconnect();
-			controller.abort();
-		};
+		const ctrl = new AbortController();
+		void loadMap(ctrl.signal);
+		return () => ctrl.abort();
 	});
 </script>
 
-<div bind:this={root} class="min-w-0 bg-white">
+<!-- 03. SQUARE CHOROPLETH VIEWPORT, LEGEND & TRANSPARENCY -->
+<div class="flex min-w-0 flex-col gap-4">
 	{#if status === 'loading'}
-		<div
-			role="status"
-			class="grid aspect-[16/9] min-h-[240px] place-items-center bg-[#F0F7FC] p-5 text-center"
-		>
-			<div class="flex flex-col items-center gap-3 text-[#526977]">
-				<Map size={30} strokeWidth={1.5} class="text-[#006FB4]" aria-hidden="true" />
-				<p class="text-xs font-medium">Memuat peta administratif Provinsi Riau...</p>
-			</div>
+		<div role="status" class="mx-auto grid aspect-[560/544] w-full max-w-[540px] place-items-center rounded-xl border border-border-light bg-surface-ice p-6 text-center">
+			<p class="text-xs font-medium text-ink-muted">Memuat peta administratif Provinsi Riau...</p>
 		</div>
 	{:else if status === 'error'}
-		<div
-			role="status"
-			class="flex min-h-[220px] flex-col items-center justify-center gap-3 bg-[#F8FBFD] p-6 text-center"
-		>
-			<AlertCircle size={28} strokeWidth={1.5} class="text-[#A87313]" aria-hidden="true" />
-			<p class="text-sm font-semibold text-[#102F46]">Peta interaktif belum tersedia</p>
-			<p class="max-w-[36ch] text-xs leading-relaxed text-[#607482]">
-				Silakan pilih tampilan infografis untuk melihat wilayah kerja Balmon Pekanbaru.
+		<div role="status" class="flex min-h-[280px] w-full flex-col items-center justify-center gap-3 rounded-xl border border-border-subtle bg-section-bg p-6 text-center">
+			<AlertCircle size={28} strokeWidth={1.6} class="text-gold-accessible" aria-hidden="true" />
+			<p class="text-sm font-semibold text-primary-navy">Peta interaktif belum tersedia</p>
+			<p class="max-w-[34ch] text-xs leading-relaxed text-ink-muted">
+				Statistik {districts.length} wilayah tetap dapat dipilih lewat daftar di samping.
+				{#if import.meta.env.DEV && errorMsg}<span class="block pt-1 font-mono text-xs">{errorMsg}</span>{/if}
 			</p>
+			{#if onOpenInfographic}
+				<button type="button" onclick={onOpenInfographic} class="mt-1 min-h-11 cursor-pointer rounded-lg bg-komdigi-blue px-4 text-xs font-semibold text-white transition-colors hover:bg-komdigi-royal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-komdigi-blue">Buka Tampilan Infografis</button>
+			{/if}
 		</div>
 	{:else}
-		<!-- Map toolbar: usable on mobile and desktop -->
-		<div
-			class="flex flex-col gap-3 border-b border-[#E6EDF3] p-3 sm:flex-row sm:items-center sm:justify-between sm:px-4"
-		>
-			<div class="flex items-center gap-2">
-				<MapPinned size={17} class="shrink-0 text-komdigi-blue" aria-hidden="true" />
-				<div>
-					<p class="text-xs font-semibold text-primary-navy">Peta Wilayah Administratif</p>
-					<p class="text-xs text-ink-muted">
-						{shapes.length} wilayah memiliki batas geometri
-					</p>
-				</div>
-			</div>
-
-			<div class="flex items-center gap-2">
-				<label for="riau-map-select" class="shrink-0 text-xs font-medium text-ink-muted"
-					>Wilayah</label
-				>
-				<select
-					id="riau-map-select"
-					value={selectedKey}
-					onchange={(event) => (selectedKey = event.currentTarget.value)}
-					class="min-h-11 min-w-0 flex-1 rounded-lg border border-[#DCE7EE] bg-white px-3 py-2 text-xs font-medium text-[#102F46] focus:border-[#006FB4] focus:ring-2 focus:ring-[#006FB4]/20 sm:max-w-[230px]"
-				>
-					<option value="">Pilih kabupaten/kota</option>
-					{#each districts as district (district.name)}
-						<option value={normalize(district.name)}>{district.name}</option>
-					{/each}
-				</select>
-			</div>
-		</div>
-
-		<!-- Interactive vector map -->
-		<div class="overflow-x-auto bg-[#EDF5FB]">
-			<svg
-				viewBox="0 0 960 540"
-				role="group"
-				aria-labelledby="riau-map-title"
-				class="block h-auto w-full min-w-[620px] sm:min-w-0"
-			>
-				<title id="riau-map-title">Peta interaktif kabupaten dan kota Provinsi Riau</title>
-
+		<div class="mx-auto w-full max-w-[540px] rounded-xl border border-border-light bg-section-bg p-3 sm:p-4">
+			<svg viewBox="0 0 560 544" role="group" aria-label="Peta interaktif kabupaten dan kota Provinsi Riau" class="block h-auto w-full">
 				{#each shapes as shape (shape.key)}
+					{@const d = byKey.get(shape.key)}
 					<g
-						role="button"
-						tabindex="0"
-						aria-label={`Pilih wilayah ${shape.name}`}
-						aria-pressed={selectedKey === shape.key}
+						role="button" tabindex="0" aria-pressed={selectedKey === shape.key}
+						aria-label={`Pilih wilayah ${d?.name ?? shape.name}${d ? `, ${pct(d)}% ISR termonitor` : ''}`}
 						class="group cursor-pointer outline-none"
 						onclick={() => (selectedKey = shape.key)}
-						onkeydown={(event) => {
-							if (event.key === 'Enter' || event.key === ' ') {
-								event.preventDefault();
-								selectedKey = shape.key;
-							}
-						}}
+						onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectedKey = shape.key; } }}
 					>
-						<title>{shape.name}</title>
-						<path
-							d={shape.path}
-							fill={selectedKey === shape.key ? '#006FB4' : '#B8D9F4'}
-							stroke="#FFFFFF"
-							stroke-width={selectedKey === shape.key ? 3 : 1.5}
-							vector-effect="non-scaling-stroke"
-							class="transition-colors duration-150 group-hover:fill-[#6BACDB] group-focus-visible:stroke-[#C7942F] motion-reduce:transition-none"
-						/>
+						<title>{d ? `${d.name} · ${d.monitoredIsr} / ${d.totalIsr} ISR (${pct(d)}%)` : shape.name}</title>
+						<path d={shape.path} fill={fillOf(shape.key)} stroke="#FFFFFF" stroke-width={selectedKey === shape.key ? 2.5 : 1.5} vector-effect="non-scaling-stroke" class={['transition-colors duration-160 ease-[cubic-bezier(.2,0,0,1)] group-focus-visible:stroke-institutional-gold group-focus-visible:stroke-[3px] motion-reduce:transition-none', selectedKey !== shape.key && 'group-hover:fill-komdigi-royal']} />
 					</g>
 				{/each}
 			</svg>
 		</div>
 
-		<div
-			class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6EDF3] bg-section-bg px-4 py-2.5 text-xs text-ink-muted"
-		>
-			<p>Pilih wilayah pada peta atau melalui daftar.</p>
-			<div class="flex items-center gap-3">
-				<span class="flex items-center gap-1.5"
-					><span class="size-2.5 rounded-sm bg-[#B8D9F4]"></span>Wilayah</span
-				>
-				<span class="flex items-center gap-1.5"
-					><span class="size-2.5 rounded-sm bg-komdigi-blue"></span>Dipilih</span
-				>
+		<div class="flex flex-wrap items-center justify-between gap-2 px-0.5 text-xs font-medium text-ink-body">
+			<div class="flex flex-wrap items-center gap-3">
+				<span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-full border border-border-subtle bg-[#CBE4F7]"></span>&lt; 70%</span>
+				<span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-[#8BC2EB]"></span>70–89%</span>
+				<span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-komdigi-blue"></span>≥ 90%</span>
+				<span class="inline-flex items-center gap-1.5"><span class="size-2.5 rounded-full bg-primary-navy"></span>Dipilih</span>
 			</div>
+			<span class="text-ink-muted">Klik poligon untuk inspeksi</span>
 		</div>
 
-		<!-- Selected region statistics -->
-		<div id="riau-map-detail" class="scroll-mt-28 p-4 sm:p-5" aria-live="polite">
-			{#if selectedDistrict}
-				<div class="flex flex-wrap items-start justify-between gap-2">
-					<div>
-						<p class="text-xs font-semibold tracking-wide text-komdigi-blue uppercase">
-							Informasi Wilayah
-						</p>
-						<h4 class="mt-1 text-base font-bold tracking-[-.025em] text-primary-navy">
-							{selectedDistrict.name}
-						</h4>
-					</div>
-					<span class="rounded-md bg-[#E7F2FC] px-2.5 py-1 text-xs font-semibold text-komdigi-blue">
-						{selectedDistrict.type}
-					</span>
-				</div>
-
-				<div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-					<div class="rounded-lg bg-[#F0F7FC] p-3">
-						<p class="text-xs text-ink-muted">ISR Termonitor</p>
-						<p class="mt-1 text-base font-bold text-komdigi-blue tabular-nums">
-							{format.format(selectedDistrict.monitoredIsr)} / {format.format(
-								selectedDistrict.totalIsr
-							)}
-						</p>
-					</div>
-					<div class="rounded-lg bg-[#F0F7FC] p-3">
-						<p class="text-xs text-ink-muted">Persentase ISR</p>
-						<p class="mt-1 text-base font-bold text-komdigi-blue tabular-nums">
-							{percentage(selectedDistrict)}%
-						</p>
-					</div>
-					<div class="rounded-lg bg-[#F8FAFC] p-3">
-						<p class="text-xs text-ink-muted">Luas Wilayah</p>
-						<p class="mt-1 text-base font-bold text-primary-navy">
-							{format.format(selectedDistrict.areaKm2)} <span class="text-xs">km²</span>
-						</p>
-					</div>
-					<div class="rounded-lg bg-[#F8FAFC] p-3">
-						<p class="text-xs text-ink-muted">Populasi</p>
-						<p class="mt-1 text-base font-bold text-primary-navy tabular-nums">
-							{format.format(selectedDistrict.population)}
-						</p>
-					</div>
-				</div>
-
-				{#if !selectedMapped}
-					<p class="mt-3 text-xs leading-relaxed text-[#805C20]">
-						Batas geometri {selectedDistrict.name} belum tersedia dalam GeoJSON. Statistik wilayah tetap
-						dapat dilihat.
-					</p>
-				{/if}
-			{:else}
-				<div class="flex min-h-[84px] items-center gap-3 text-ink-muted">
-					<RadioTower
-						size={21}
-						strokeWidth={1.5}
-						class="shrink-0 text-komdigi-blue"
-						aria-hidden="true"
-					/>
-					<p class="text-xs leading-relaxed sm:text-sm">
-						Pilih kabupaten atau kota untuk melihat informasi ISR, luas wilayah, dan populasi.
-					</p>
-				</div>
-			{/if}
-		</div>
-
-		<!-- GeoJSON coverage transparency -->
-		{#if missingDistricts.length}
-			<div class="flex items-start gap-2 border-t border-[#F1E2BD] bg-[#FFF9EC] px-4 py-3">
-				<AlertCircle size={16} class="mt-0.5 shrink-0 text-[#A87313]" aria-hidden="true" />
-				<p class="text-xs leading-relaxed text-[#805C20]">
-					Batas wilayah belum tersedia pada GeoJSON: {missingDistricts
-						.map((d) => d.name)
-						.join(', ')}.
-				</p>
-			</div>
+		{#if missing.length}
+			<p class="flex items-start gap-2.5 rounded-lg border border-border-light bg-surface-gold-soft p-3 text-xs leading-relaxed text-primary-navy">
+				<AlertCircle size={15} strokeWidth={1.75} class="mt-0.5 shrink-0 text-gold-accessible" aria-hidden="true" />
+				<span>Batas wilayah belum tersedia pada GeoJSON: <strong>{missing.map((m) => m.name).join(', ')}</strong>. Statistik tetap dapat dilihat.</span>
+			</p>
 		{/if}
 	{/if}
 </div>
