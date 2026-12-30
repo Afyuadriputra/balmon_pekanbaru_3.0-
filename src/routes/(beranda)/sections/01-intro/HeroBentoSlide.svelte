@@ -1,32 +1,48 @@
+
 <script lang="ts">
 	import {
 		ArrowRight,
 		ArrowUpRight,
 		ImageOff,
-		Play
+		Play,
+		RadioTower
 	} from '@lucide/svelte';
 
 	import type {
 		HeroBentoData,
 		HeroBentoArticleSlot,
 		HeroBentoLeadersSlot,
+		HeroBentoLeaderItem,
 		HeroBentoVideoSlot
 	} from '../../data/01-intro';
 
-	let {
-		data
-	}: {
-		data: HeroBentoData;
-	} = $props();
+	let { data }: { data: HeroBentoData } = $props();
 
 	let failedImages = $state<Record<string, boolean>>({});
 
 	function markFailed(src: string) {
 		failedImages[src] = true;
 	}
+
+	/**
+	 * Display name for leadership preview.
+	 * Preserve the original name and academic titles in source data.
+	 */
+	function getLeaderDisplayName(
+		leader: HeroBentoLeaderItem
+	): string {
+		const name = leader.name
+			.split(',')[0]
+			.trim();
+
+		return name || leader.initials;
+	}
 </script>
 
-<!-- Reusable image -->
+<!-- =========================================
+     SHARED IMAGE RENDERER
+========================================= -->
+
 {#snippet media(
 	src: string,
 	alt: string,
@@ -44,23 +60,24 @@
 		/>
 	{:else}
 		<div class="image-fallback" aria-hidden="true">
-			<ImageOff size={25} strokeWidth={1.5} />
+			<ImageOff size={24} strokeWidth={1.5} />
+
+			<span>Media tidak tersedia</span>
 		</div>
 	{/if}
 {/snippet}
 
-<!-- Article Card -->
-{#snippet articleCard(
-	item: HeroBentoArticleSlot,
-	featured = false
-)}
+<!-- =========================================
+     01. LEAD STORY
+========================================= -->
+
+{#snippet featuredCard(item: HeroBentoArticleSlot)}
 	<a
 		href={item.target.href}
 		data-sveltekit-preload-data="hover"
-		class="editorial-card"
-		class:featured
+		class="editorial-card featured-card"
 	>
-		<div class="card-media">
+		<div class="featured-media">
 			{@render media(
 				item.image.source.src,
 				item.image.alt,
@@ -68,13 +85,95 @@
 			)}
 		</div>
 
-		<div class="card-content">
-			<div class="card-copy">
+		<div
+			class="featured-overlay"
+			aria-hidden="true"
+		></div>
+
+		<div class="featured-content">
+			<p class="card-category">
+				{item.eyebrow}
+			</p>
+
+			<h3 class="featured-title">
+				{item.title}
+			</h3>
+
+			<div class="card-footer">
+				{#if item.meta}
+					<p class="card-meta">
+						{item.meta}
+					</p>
+				{/if}
+
+				<span class="card-arrow" aria-hidden="true">
+					<ArrowRight
+						size={18}
+						strokeWidth={1.6}
+					/>
+				</span>
+			</div>
+		</div>
+	</a>
+{/snippet}
+
+<!-- =========================================
+     02. COMPACT ARTICLE
+========================================= -->
+
+{#snippet compactCard(item: HeroBentoArticleSlot)}
+	<a
+		href={item.target.href}
+		data-sveltekit-preload-data="hover"
+		class="editorial-card compact-card"
+	>
+		<div class="compact-content">
+			<div class="compact-copy">
 				<p class="card-category">
 					{item.eyebrow}
 				</p>
 
-				<h3 class="card-title">
+				<h3 class="compact-title">
+					{item.title}
+				</h3>
+			</div>
+
+			{#if item.meta}
+				<p class="card-meta">
+					{item.meta}
+				</p>
+			{/if}
+		</div>
+
+		<div class="compact-media">
+			{@render media(
+				item.image.source.src,
+				item.image.alt,
+				item.focalPoint ?? 'center'
+			)}
+		</div>
+	</a>
+{/snippet}
+
+<!-- =========================================
+     03. ORGANIZATION & LEADERSHIP
+========================================= -->
+
+{#snippet leadersCard(item: HeroBentoLeadersSlot)}
+	<a
+		href={item.target.href}
+		data-sveltekit-preload-data="hover"
+		class="editorial-card leaders-card"
+	>
+		<!-- Leadership Header -->
+
+		<div class="leaders-header">
+			<div class="leaders-copy">
+				<p class="card-category">
+					{item.eyebrow}
+				</p>
+
+				<h3 class="leaders-title">
 					{item.title}
 				</h3>
 
@@ -85,174 +184,220 @@
 				{/if}
 			</div>
 
-			<span class="card-arrow" aria-hidden="true">
+			<span
+				class="card-arrow"
+				aria-hidden="true"
+			>
 				<ArrowRight
-					size={featured ? 22 : 16}
-					strokeWidth={1.7}
+					size={18}
+					strokeWidth={1.6}
 				/>
 			</span>
 		</div>
-	</a>
-{/snippet}
 
-<!-- Organization Card -->
-{#snippet leadersCard(item: HeroBentoLeadersSlot)}
-	<a
-		href={item.target.href}
-		data-sveltekit-preload-data="hover"
-		class="editorial-card"
-	>
-		<div
-			class="leaders-media"
-			style:grid-template-columns={`repeat(${Math.max(
+		<!-- Leadership Directory -->
+
+		<ul
+			class="leaders-grid"
+			aria-label="Pimpinan Balmon Pekanbaru"
+			style:--leader-count={Math.max(
 				1,
-				Math.min(4, item.leaders.length)
-			)}, minmax(0, 1fr))`}
+				Math.min(item.leaders.length, 4)
+			)}
 		>
 			{#each item.leaders as leader (leader.id)}
-				<div class="leader-image">
-					{#if leader.photoUrl && !failedImages[leader.photoUrl]}
-						<img
-							src={leader.photoUrl}
-							alt={leader.photoAlt}
-							loading="lazy"
-							decoding="async"
-							onerror={() => markFailed(leader.photoUrl)}
-						/>
-					{:else}
-						<span>{leader.initials}</span>
-					{/if}
-				</div>
+				<li
+					class="leader-item"
+					title={`${leader.name} — ${leader.role}`}
+				>
+					<!-- Profile Photo -->
+
+					<div class="leader-avatar">
+						{#if leader.photoUrl && !failedImages[leader.photoUrl]}
+							<img
+								src={leader.photoUrl}
+								alt=""
+								width="64"
+								height="64"
+								loading="lazy"
+								decoding="async"
+								onerror={() =>
+									markFailed(leader.photoUrl)}
+							/>
+						{:else}
+							<span aria-hidden="true">
+								{leader.initials}
+							</span>
+						{/if}
+					</div>
+
+					<!-- Display Name -->
+
+					<span class="leader-name">
+						{getLeaderDisplayName(leader)}
+					</span>
+				</li>
 			{/each}
-		</div>
+		</ul>
 
-		<div class="card-content">
-			<div class="card-copy">
-				<p class="card-category">
-					{item.eyebrow}
-				</p>
+		<!-- Leadership Footer -->
 
-				<h3 class="card-title">
-					{item.title}
-				</h3>
+		<div class="leaders-footer">
+			<span>
+				Lihat profil lengkap pimpinan
+			</span>
 
-				<p class="card-meta">
-					{item.meta}
-				</p>
-			</div>
-
-			<ArrowRight
-				size={16}
+			<ArrowUpRight
+				size={14}
+				strokeWidth={1.7}
 				aria-hidden="true"
 			/>
 		</div>
 	</a>
 {/snippet}
 
-<!-- Video Card -->
+<!-- =========================================
+     04. OFFICIAL VIDEO
+========================================= -->
+
 {#snippet videoCard(item: HeroBentoVideoSlot)}
 	<a
 		href={item.target.href}
 		target="_blank"
 		rel="noopener noreferrer"
 		aria-label={`${item.ariaLabel} (buka di tab baru)`}
-		class="editorial-card"
+		class="editorial-card video-card"
 	>
-		<div class="card-media video-media">
-
+		<div class="video-media">
 			{@render media(
 				item.thumbnail.source.src,
 				item.thumbnail.alt
 			)}
 
-			<div class="video-overlay"></div>
+			<div
+				class="video-overlay"
+				aria-hidden="true"
+			></div>
 
-			<span class="video-play" aria-hidden="true">
+			<span
+				class="video-play"
+				aria-hidden="true"
+			>
 				<Play
-					size={23}
+					size={22}
+					strokeWidth={1.5}
 					fill="currentColor"
 				/>
 			</span>
 		</div>
 
-		<div class="card-content">
-			<div class="card-copy">
-				<p class="card-category">
-					{item.eyebrow}
-				</p>
+		<p class="video-category card-category">
+			{item.eyebrow}
+		</p>
 
-				<h3 class="card-title">
-					{item.title}
-				</h3>
+		<div class="video-content">
+			<h3 class="video-title">
+				{item.title}
+			</h3>
 
-				<p class="card-meta">
-					{item.meta}
-				</p>
+			<div class="card-footer">
+				{#if item.meta}
+					<p class="card-meta">
+						{item.meta}
+					</p>
+				{/if}
+
+				<span
+					class="card-arrow"
+					aria-hidden="true"
+				>
+					<ArrowUpRight
+						size={18}
+						strokeWidth={1.6}
+					/>
+				</span>
 			</div>
-
-			<ArrowUpRight
-				size={19}
-				aria-hidden="true"
-			/>
 		</div>
 	</a>
 {/snippet}
 
+<!-- =========================================
+     MAIN BENTO SLIDE
+========================================= -->
+
 <div class="bento-slide">
 
 	<!-- Editorial Header -->
+
 	<div class="bento-header">
 		<div class="bento-heading">
 
-			<p class="bento-eyebrow">
-				{data.eyebrow}
-			</p>
+			<div class="bento-eyebrow">
+				<span aria-hidden="true"></span>
 
-			<h2>
+				<p>{data.eyebrow}</p>
+			</div>
+
+			<h2 class="bento-title">
 				{data.title.first}
-
-				<span>
-					{data.title.second}
-				</span>
+				{data.title.second}
 			</h2>
+
+			<p class="bento-description">
+				{data.description}
+			</p>
 		</div>
 
-		<div class="bento-introduction">
+		<!-- Primary Actions -->
 
-			<p>{data.description}</p>
+		<div class="bento-actions">
+			{#each data.actions as action (action.label)}
+				<a
+					href={action.target.href}
+					data-sveltekit-preload-data="hover"
+					class="hero-action"
+					class:primary-action={action.kind === 'primary'}
+					class:secondary-action={action.kind !== 'primary'}
+				>
+					{#if action.kind !== 'primary'}
+						<RadioTower
+							size={16}
+							strokeWidth={1.7}
+							aria-hidden="true"
+						/>
+					{/if}
 
-			<div class="bento-actions">
-				{#each data.actions as action (action.label)}
-					<a
-						href={action.target.href}
-						data-sveltekit-preload-data="hover"
-						class="hero-action"
-						class:primary-action={action.kind === 'primary'}
-					>
-						{action.label}
+					{action.label}
 
-						{#if action.kind === 'primary'}
-							<ArrowRight
-								size={16}
-								aria-hidden="true"
-							/>
-						{/if}
-					</a>
-				{/each}
-			</div>
+					{#if action.kind === 'primary'}
+						<ArrowRight
+							size={16}
+							strokeWidth={1.7}
+							aria-hidden="true"
+						/>
+					{/if}
+				</a>
+			{/each}
 		</div>
 	</div>
 
-	<!-- Asymmetric Bento -->
+	<!-- Asymmetric Editorial Grid -->
+
 	<div class="editorial-grid">
 
+		<!-- Lead Story -->
+
 		<div class="lead-slot">
-			{@render articleCard(data.slots.lead, true)}
+			{@render featuredCard(data.slots.lead)}
 		</div>
 
+		<!-- Public Service Article -->
+
 		<div class="compact-top">
-			{@render articleCard(data.slots.compactTop)}
+			{@render compactCard(data.slots.compactTop)}
 		</div>
+
+		<!-- Leadership / Organization -->
 
 		<div class="compact-bottom">
 			{#if data.slots.compactBottom.variant === 'leaders'}
@@ -260,17 +405,23 @@
 					data.slots.compactBottom
 				)}
 			{:else}
-				{@render articleCard(
+				{@render compactCard(
 					data.slots.compactBottom
 				)}
 			{/if}
 		</div>
 
+		<!-- Video / Side Feature -->
+
 		<div class="side-slot">
 			{#if data.slots.sideFeature.variant === 'video'}
-				{@render videoCard(data.slots.sideFeature)}
+				{@render videoCard(
+					data.slots.sideFeature
+				)}
 			{:else}
-				{@render articleCard(data.slots.sideFeature)}
+				{@render featuredCard(
+					data.slots.sideFeature
+				)}
 			{/if}
 		</div>
 
@@ -278,65 +429,109 @@
 </div>
 
 <style>
+	/* =========================================
+	   01. DESIGN TOKENS
+	========================================= */
+
 	.bento-slide {
+		--ink: #0a0a0b;
+		--muted: #52525b;
+		--dark-muted: #b4b4bc;
+		--surface: #ffffff;
+		--border: #e2e2e7;
+		--signal-red: #9b0010;
+		--radius: 16px;
+
 		display: flex;
 		flex: 1;
 		flex-direction: column;
 
-		gap: clamp(20px, 2.5vw, 32px);
+		width: 100%;
+		min-width: 0;
 
-		padding-block: 26px 8px;
+		gap: 24px;
+		padding-block: 16px 4px;
+
+		font-family: inherit;
+		color: var(--ink);
 	}
 
+	/* =========================================
+	   02. EDITORIAL HEADER
+	========================================= */
+
 	.bento-header {
-		display: grid;
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
 
-		grid-template-columns:
-			minmax(0, 7fr)
-			minmax(0, 5fr);
+		gap: 24px;
+	}
 
-		gap: 40px;
-		align-items: end;
+	.bento-heading {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+
+		min-width: 0;
+		gap: 8px;
 	}
 
 	.bento-eyebrow {
-		margin-bottom: 12px;
+		display: flex;
+		align-items: center;
 
-		font-size: 0.72rem;
-		font-weight: 700;
-		letter-spacing: 0.14em;
+		gap: 12px;
+
+		font-family: inherit;
+		font-size: 0.75rem;
+		font-weight: 500;
 		text-transform: uppercase;
+		letter-spacing: 0.08em;
 
-		color: #d8aa43;
+		color: var(--muted);
 	}
 
-	.bento-heading h2 {
-		font-size: clamp(2rem, 3.4vw, 3.75rem);
-		font-weight: 650;
-		letter-spacing: -0.04em;
+	.bento-eyebrow > span {
+		flex-shrink: 0;
+
+		width: 24px;
+		height: 1px;
+
+		background: #a1a1aa;
+	}
+
+	.bento-title {
+		font-family: inherit;
+		font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+		font-weight: 800;
 		line-height: 1.08;
+		letter-spacing: -0.035em;
+
+		text-wrap: balance;
+		color: var(--ink);
 	}
 
-	.bento-heading h2 span {
-		display: block;
-		color: #58c7f4;
+	.bento-description {
+		max-width: 52ch;
+
+		font-size: 1rem;
+		line-height: 1.55;
+
+		text-wrap: pretty;
+		color: var(--muted);
 	}
 
-	.bento-introduction p {
-		max-width: 50ch;
-
-		font-size: 0.95rem;
-		line-height: 1.7;
-
-		color: #cbd5e1;
-	}
+	/* =========================================
+	   03. ACTION BUTTONS
+	========================================= */
 
 	.bento-actions {
 		display: flex;
 		flex-wrap: wrap;
+		flex-shrink: 0;
 
 		gap: 12px;
-		margin-top: 20px;
 	}
 
 	.hero-action {
@@ -345,111 +540,172 @@
 		justify-content: center;
 
 		min-height: 48px;
-		padding: 12px 18px;
+		padding: 12px 24px;
 
-		gap: 10px;
+		gap: 8px;
 
-		border-radius: 9px;
-		border: 1px solid rgba(255, 255, 255, 0.25);
+		border: 1px solid transparent;
+		border-radius: 9999px;
 
-		font-size: 0.85rem;
+		font-family: inherit;
+		font-size: 0.875rem;
 		font-weight: 600;
+		text-decoration: none;
 
-		color: #fff;
+		color: #ffffff;
 
 		transition:
-			background 180ms ease,
-			border-color 180ms ease;
-	}
-
-	.hero-action:hover {
-		background: rgba(255, 255, 255, 0.1);
-		border-color: #58c7f4;
+			background-color 150ms ease,
+			transform 150ms ease;
 	}
 
 	.primary-action {
-		background: #fff;
-		color: #041b35;
+		background: var(--ink);
 	}
 
 	.primary-action:hover {
-		background: #dff6ff;
+		background: #27272a;
 	}
+
+	.secondary-action {
+		background: var(--signal-red);
+	}
+
+	.secondary-action:hover {
+		background: #79000d;
+	}
+
+	.hero-action:active {
+		transform: scale(0.98);
+	}
+
+	/* =========================================
+	   04. BENTO GRID 5:4:3
+	========================================= */
 
 	.editorial-grid {
 		display: grid;
 		flex: 1;
 
 		grid-template-columns:
-			minmax(0, 6fr)
-			minmax(0, 3fr)
+			minmax(0, 5fr)
+			minmax(0, 4fr)
 			minmax(0, 3fr);
 
-		grid-template-rows: repeat(2, minmax(190px, 1fr));
+		grid-template-rows:
+			repeat(2, minmax(202px, auto));
 
-		gap: 14px;
+		grid-template-areas:
+			'lead compact-top    side'
+			'lead compact-bottom side';
 
+		gap: 16px;
 		min-height: 420px;
 	}
 
+	.editorial-grid > div {
+		min-width: 0;
+		min-height: 0;
+	}
+
 	.lead-slot {
-		grid-column: 1;
-		grid-row: 1 / 3;
+		grid-area: lead;
 	}
 
 	.compact-top {
-		grid-column: 2;
-		grid-row: 1;
+		grid-area: compact-top;
 	}
 
 	.compact-bottom {
-		grid-column: 2;
-		grid-row: 2;
+		grid-area: compact-bottom;
 	}
 
 	.side-slot {
-		grid-column: 3;
-		grid-row: 1 / 3;
+		grid-area: side;
 	}
 
+	/* =========================================
+	   05. CARD FOUNDATION
+	========================================= */
+
 	.editorial-card {
+		position: relative;
+		isolation: isolate;
+
 		display: flex;
 		flex-direction: column;
 
+		width: 100%;
 		height: 100%;
 		min-width: 0;
 
+		box-sizing: border-box;
 		overflow: hidden;
 
-		border: 1px solid rgba(255, 255, 255, 0.14);
-		border-radius: 14px;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
 
-		background: #082541;
-		color: #fff;
+		background: var(--surface);
+		color: var(--ink);
 
-		transition:
-			border-color 200ms ease,
-			background 200ms ease;
+		text-decoration: none;
+
+		transition: border-color 180ms ease;
 	}
 
 	.editorial-card:hover {
-		border-color: #58c7f4;
-		background: #0e3152;
+		border-color: #a1a1aa;
 	}
 
-	.card-media {
-		position: relative;
+	.card-category,
+	.card-meta {
+		font-family: inherit;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.4;
 
+		overflow-wrap: anywhere;
+		color: var(--muted);
+	}
+
+	.card-category {
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+	}
+
+	.card-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		gap: 10px;
+	}
+
+	.card-footer .card-meta {
 		flex: 1;
-		min-height: 110px;
-		overflow: hidden;
-
-		background: #0b2946;
+		min-width: 0;
 	}
+
+	.card-arrow {
+		display: inline-flex;
+		flex-shrink: 0;
+
+		transition: transform 150ms ease;
+	}
+
+	.editorial-card:hover .card-arrow {
+		transform: translateX(3px);
+	}
+
+	/* =========================================
+	   06. CARD MEDIA & FALLBACK
+	========================================= */
 
 	.media-image {
 		position: absolute;
 		inset: 0;
+
+		display: block;
 
 		width: 100%;
 		height: 100%;
@@ -457,7 +713,9 @@
 		object-fit: cover;
 		object-position: center;
 
-		transition: transform 500ms cubic-bezier(.2, 0, 0, 1);
+		transition:
+			transform 350ms
+			cubic-bezier(0.2, 0, 0, 1);
 	}
 
 	.top-focus {
@@ -472,100 +730,246 @@
 		position: absolute;
 		inset: 0;
 
-		display: grid;
-		place-items: center;
-
-		color: #9bbbd5;
-	}
-
-	.card-content {
 		display: flex;
-		align-items: flex-end;
-		justify-content: space-between;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
 
-		gap: 12px;
+		gap: 8px;
+		padding: 12px;
 
-		padding: 15px;
+		background: #e5e5ea;
+		color: var(--muted);
 	}
 
-	.card-copy {
-		min-width: 0;
+	.image-fallback span {
+		font-size: 0.75rem;
+		text-align: center;
 	}
 
-	.card-category {
-		font-size: 0.7rem;
-		font-weight: 650;
-		line-height: 1.5;
-
-		color: #6dd2fa;
+	.featured-card .image-fallback,
+	.video-card .image-fallback {
+		background: #27272a;
+		color: #b4b4bc;
 	}
 
-	.card-title {
-		margin-top: 5px;
+	/* =========================================
+	   07. FEATURED STORY
+	========================================= */
 
-		font-size: 0.94rem;
-		font-weight: 650;
-		line-height: 1.35;
+	.featured-card {
+		justify-content: flex-end;
+
+		min-height: 320px;
+
+		border-color: #27272a;
+		background: #0a0a0b;
+		color: #ffffff;
+	}
+
+	.featured-media,
+	.featured-overlay {
+		position: absolute;
+		inset: 0;
+	}
+
+	.featured-overlay {
+		pointer-events: none;
+
+		background: linear-gradient(
+			to top,
+			rgba(10, 10, 11, 0.98) 0%,
+			rgba(10, 10, 11, 0.78) 30%,
+			rgba(10, 10, 11, 0.15) 75%,
+			transparent 100%
+		);
+	}
+
+	.featured-content {
+		position: relative;
+		z-index: 1;
+
+		display: flex;
+		flex-direction: column;
+
+		gap: 10px;
+		padding: 24px;
+	}
+
+	.featured-title {
+		font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+		font-weight: 750;
+		line-height: 1.23;
+		letter-spacing: -0.02em;
+
+		text-wrap: balance;
 		overflow-wrap: anywhere;
 	}
 
-	.card-meta {
-		margin-top: 8px;
-
-		font-size: 0.7rem;
-		line-height: 1.5;
-
-		color: #b9ccdf;
+	.featured-card .card-category,
+	.featured-card .card-meta {
+		color: var(--dark-muted);
 	}
 
-	.card-arrow {
-		flex-shrink: 0;
-		color: #8cdcff;
+	/* =========================================
+	   08. HORIZONTAL COMPACT ARTICLE
+	========================================= */
 
-		transition: transform 180ms ease;
+	.compact-card {
+		display: grid;
+
+		grid-template-columns:
+			minmax(0, 2fr)
+			minmax(0, 1fr);
+
+		min-height: 150px;
 	}
 
-	.editorial-card:hover .card-arrow {
-		transform: translateX(3px);
+	.compact-content {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+
+		min-width: 0;
+
+		gap: 16px;
+		padding: 20px;
 	}
 
-	.featured .card-content {
-		padding: clamp(18px, 2vw, 28px);
+	.compact-copy {
+		display: flex;
+		flex-direction: column;
+
+		gap: 8px;
 	}
 
-	.featured .card-title {
-		font-size: clamp(1.25rem, 2.2vw, 2rem);
-		letter-spacing: -0.025em;
+	.compact-title {
+		font-size: 0.9375rem;
+		font-weight: 700;
+		line-height: 1.4;
+
+		overflow-wrap: anywhere;
+	}
+
+	.compact-media {
+		position: relative;
+
+		min-width: 0;
+		overflow: hidden;
+
+		background: #e5e5ea;
+	}
+
+	/* =========================================
+	   09. LEADERSHIP CARD — REDESIGNED
+	========================================= */
+
+	.leaders-card {
+		justify-content: space-between;
+
+		min-width: 0;
+
+		gap: 14px;
+		padding: 20px;
+
+		container-type: inline-size;
+	}
+
+	/* Leadership Header */
+
+	.leaders-header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+
+		gap: 12px;
+	}
+
+	.leaders-copy {
+		display: flex;
+		flex-direction: column;
+
+		min-width: 0;
+		gap: 6px;
+	}
+
+	.leaders-title {
+		font-family: inherit;
+		font-size: 1.25rem;
+		font-weight: 750;
 		line-height: 1.25;
+		letter-spacing: -0.015em;
+
+		color: var(--ink);
 	}
 
-	.featured .card-category {
-		font-size: 0.75rem;
-	}
+	/* Leadership Directory */
 
-	.leaders-media {
+	.leaders-grid {
 		display: grid;
 		flex: 1;
-		gap: 5px;
 
-		min-height: 100px;
-		padding: 8px;
+		grid-template-columns:
+			repeat(
+				var(--leader-count, 4),
+				minmax(0, 1fr)
+			);
 
-		background: #0a2c49;
+		align-content: center;
+		align-items: start;
+
+		width: 100%;
+		min-width: 0;
+
+		gap: 8px;
+		margin: 0;
+		padding: 4px 0;
+
+		list-style: none;
 	}
 
-	.leader-image {
+	/* Individual Leader */
+
+	.leader-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		min-width: 0;
+
+		gap: 8px;
+
+		text-align: center;
+	}
+
+	/* Profile Photo */
+
+	.leader-avatar {
+		position: relative;
+
 		display: grid;
+		flex-shrink: 0;
 		place-items: center;
 
-		min-height: 0;
-		overflow: hidden;
-		border-radius: 6px;
+		width: min(100%, 54px);
+		aspect-ratio: 1;
 
-		background: #143a5d;
+		overflow: hidden;
+
+		border: 1px solid var(--border);
+		border-radius: 50%;
+
+		background: #f0f0f3;
+		color: #27272a;
+
+		transition:
+			border-color 180ms ease,
+			background-color 180ms ease;
 	}
 
-	.leader-image img {
+	.leader-avatar img {
+		display: block;
+
 		width: 100%;
 		height: 100%;
 
@@ -573,11 +977,112 @@
 		object-position: 50% 20%;
 	}
 
+	.leader-avatar span {
+		font-family: inherit;
+		font-size: 0.8125rem;
+		font-weight: 700;
+	}
+
+	/* Leader Name */
+
+	.leader-name {
+		display: block;
+
+		width: 100%;
+		min-width: 0;
+
+		font-family: inherit;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		line-height: 1.4;
+
+		text-align: center;
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+
+		color: var(--ink);
+	}
+
+	/* Leadership Footer */
+
+	.leaders-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		gap: 8px;
+		padding-top: 12px;
+
+		border-top: 1px solid var(--border);
+
+		font-family: inherit;
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.4;
+
+		color: var(--muted);
+
+		transition: color 150ms ease;
+	}
+
+	.leaders-footer :global(svg) {
+		flex-shrink: 0;
+	}
+
+	.leaders-card:hover .leaders-footer {
+		color: var(--ink);
+	}
+
+	.leaders-card:hover .leader-avatar {
+		border-color: #a1a1aa;
+		background: #e5e5ea;
+	}
+
+	/* Adapt to actual card width */
+
+	@container (max-width: 260px) {
+		.leaders-grid {
+			grid-template-columns:
+				repeat(2, minmax(0, 1fr));
+
+			gap: 12px 8px;
+		}
+
+		.leader-avatar {
+			width: min(100%, 44px);
+		}
+	}
+
+	/* =========================================
+	   10. VIDEO FEATURE
+	========================================= */
+
+	.video-card {
+		justify-content: space-between;
+
+		min-height: 320px;
+		padding: 24px;
+
+		border-color: #27272a;
+		background: #0a0a0b;
+		color: #ffffff;
+	}
+
+	.video-media {
+		position: absolute;
+		inset: 0;
+	}
+
 	.video-overlay {
 		position: absolute;
 		inset: 0;
 
-		background: rgba(4, 27, 53, 0.2);
+		background: linear-gradient(
+			to top,
+			rgba(10, 10, 11, 0.98),
+			rgba(10, 10, 11, 0.45) 58%,
+			rgba(10, 10, 11, 0.35)
+		);
 	}
 
 	.video-play {
@@ -588,75 +1093,248 @@
 		display: grid;
 		place-items: center;
 
-		width: 54px;
-		height: 54px;
+		width: 56px;
+		height: 56px;
 
 		transform: translate(-50%, -50%);
 
+		border: 1px solid rgba(255, 255, 255, 0.3);
 		border-radius: 50%;
 
-		background: #fff;
-		color: #052747;
+		background: rgba(255, 255, 255, 0.15);
+		backdrop-filter: blur(12px);
+
+		color: #ffffff;
 	}
 
-	:global(.bento-slide a:focus-visible) {
-		outline: 3px solid #58c7f4;
+	.video-play :global(svg) {
+		margin-left: 3px;
+	}
+
+	.video-category,
+	.video-content {
+		position: relative;
+		z-index: 1;
+	}
+
+	.video-card .card-category,
+	.video-card .card-meta {
+		color: var(--dark-muted);
+	}
+
+	.video-content {
+		display: flex;
+		flex-direction: column;
+
+		gap: 12px;
+	}
+
+	.video-title {
+		font-size: 1.25rem;
+		font-weight: 750;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
+
+		overflow-wrap: anywhere;
+	}
+
+	/* =========================================
+	   11. ACCESSIBILITY
+	========================================= */
+
+	.editorial-card:focus-visible,
+	.hero-action:focus-visible {
+		outline: 3px solid var(--hero-focus, #0052cc);
 		outline-offset: 3px;
 	}
 
-	@media (max-width: 1023px) {
-		.bento-header {
-			grid-template-columns: 1fr;
-			gap: 18px;
-		}
+	/* =========================================
+	   12. TABLET
+	========================================= */
 
+	@media (max-width: 1100px) {
+		.bento-header {
+			flex-direction: column;
+			align-items: flex-start;
+
+			gap: 16px;
+		}
+	}
+
+	@media (max-width: 1023px) {
 		.editorial-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns:
+				repeat(2, minmax(0, 1fr));
+
 			grid-template-rows: auto;
+
+			grid-template-areas:
+				'lead lead'
+				'compact-top compact-bottom'
+				'side side';
+
 			min-height: auto;
 		}
 
-		.lead-slot {
-			grid-area: auto;
-			grid-column: 1 / -1;
-			min-height: 300px;
+		.featured-card {
+			min-height: 340px;
 		}
 
-		.compact-top,
-		.compact-bottom,
-		.side-slot {
-			grid-area: auto;
+		.compact-card,
+		.leaders-card {
 			min-height: 190px;
 		}
 
-		.side-slot {
-			grid-column: 1 / -1;
+		.leaders-card {
+			padding: 16px;
+		}
+
+		.leader-avatar {
+			width: min(100%, 48px);
+		}
+
+		.video-card {
+			min-height: 300px;
 		}
 	}
 
-	@media (max-width: 480px) {
+	/* =========================================
+	   13. MOBILE
+	========================================= */
+
+	@media (max-width: 640px) {
+		.bento-slide {
+			gap: 24px;
+			padding-block: 8px;
+		}
+
+		.bento-heading {
+			gap: 12px;
+		}
+
+		.bento-title {
+			font-size: 1.75rem;
+			line-height: 1.12;
+		}
+
+		.bento-description {
+			font-size: 0.875rem;
+		}
+
+		.bento-actions {
+			width: 100%;
+
+			flex-direction: column;
+
+			gap: 8px;
+		}
+
+		.hero-action {
+			width: 100%;
+			min-height: 48px;
+		}
+
 		.editorial-grid {
-			gap: 10px;
+			grid-template-columns: minmax(0, 1fr);
+
+			grid-template-areas:
+				'lead'
+				'compact-top'
+				'compact-bottom'
+				'side';
+
+			gap: 16px;
 		}
 
-		.card-content {
-			padding: 12px;
+		.featured-card {
+			min-height: 260px;
 		}
 
-		.card-title {
-			font-size: 0.85rem;
+		.featured-content {
+			padding: 16px;
+		}
+
+		.featured-title {
+			font-size: 1.25rem;
+		}
+
+		.compact-card {
+			min-height: 160px;
+		}
+
+		.compact-content,
+		.leaders-card {
+			padding: 16px;
+		}
+
+		.leaders-card {
+			min-height: 190px;
+			gap: 16px;
+		}
+
+		.leaders-title {
+			font-size: 1.125rem;
+		}
+
+		.leaders-grid {
+			gap: 8px;
+		}
+
+		.leader-avatar {
+			width: min(100%, 48px);
+		}
+
+		.leader-name {
+			font-size: 0.6875rem;
+		}
+
+		.video-card {
+			min-height: 0;
+			padding: 0;
+		}
+
+		.video-media {
+			position: relative;
+
+			width: 100%;
+			aspect-ratio: 16 / 9;
+		}
+
+		.video-category {
+			padding: 16px 16px 0;
+		}
+
+		.video-content {
+			padding: 8px 16px 16px;
+		}
+
+		.video-play {
+			width: 48px;
+			height: 48px;
+		}
+
+		.video-overlay {
+			background: rgba(10, 10, 11, 0.25);
 		}
 	}
+
+	/* =========================================
+	   14. REDUCED MOTION
+	========================================= */
 
 	@media (prefers-reduced-motion: reduce) {
+		.editorial-card,
 		.media-image,
 		.card-arrow,
-		.editorial-card,
-		.hero-action {
+		.hero-action,
+		.leader-avatar,
+		.leaders-footer {
 			transition: none;
 		}
 
-		.editorial-card:hover .media-image {
+		.editorial-card:hover .media-image,
+		.editorial-card:hover .card-arrow,
+		.hero-action:active {
 			transform: none;
 		}
 	}
