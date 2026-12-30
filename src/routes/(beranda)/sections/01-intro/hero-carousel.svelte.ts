@@ -40,7 +40,11 @@ export function createHeroCarousel(slideCount: number) {
 	);
 
 	function selectSlide(index: number, manual = true) {
-		activeIndex = ((index % slideCount) + slideCount) % slideCount;
+		if (!Number.isInteger(index)) return;
+
+		activeIndex =
+			((index % slideCount) + slideCount) % slideCount;
+
 		elapsed = 0;
 
 		if (manual) {
@@ -50,7 +54,8 @@ export function createHeroCarousel(slideCount: number) {
 				HERO_SLIDE_LABELS[activeIndex]?.label ??
 				`Slide ${activeIndex + 1}`;
 
-			announcement = `Menampilkan ${label}. Rotasi otomatis dijeda.`;
+			announcement =
+				`Menampilkan ${label}. Rotasi otomatis dijeda.`;
 		}
 	}
 
@@ -69,7 +74,7 @@ export function createHeroCarousel(slideCount: number) {
 
 		announcement = isUserPaused
 			? 'Rotasi otomatis hero dijeda.'
-			: 'Rotasi otomatis diaktifkan kembali.';
+			: 'Rotasi otomatis diizinkan kembali.';
 	}
 
 	function setHovered(value: boolean) {
@@ -110,7 +115,7 @@ export function createHeroCarousel(slideCount: number) {
 			syncVisibility
 		);
 
-		// Navigation and dialog overlay
+		// Pause when navigation or modal opens
 		const syncOverlay = () => {
 			isMenuOpen = Boolean(
 				document.querySelector(
@@ -118,7 +123,7 @@ export function createHeroCarousel(slideCount: number) {
 				) ||
 					document.querySelector('dialog[open]') ||
 					document.querySelector(
-						'[role="dialog"]:not([aria-hidden="true"])'
+						'[role="dialog"]:not([aria-hidden="true"]):not([hidden])'
 					)
 			);
 		};
@@ -134,18 +139,18 @@ export function createHeroCarousel(slideCount: number) {
 			attributeFilter: [
 				'data-state',
 				'open',
-				'aria-hidden'
+				'aria-hidden',
+				'hidden'
 			]
 		});
 
-		// Timer independen dari CSS animation
 		let previousTime = performance.now();
 
 		const timer = window.setInterval(() => {
 			const now = performance.now();
 
 			const delta = Math.min(
-				now - previousTime,
+				Math.max(now - previousTime, 0),
 				250
 			);
 
@@ -219,7 +224,9 @@ export function scheduleImagePreload(
 		return () => {};
 	}
 
-	const uniqueUrls = [...new Set(urls.filter(Boolean))];
+	const uniqueUrls = [
+		...new Set(urls.filter(Boolean))
+	];
 
 	const timer = window.setTimeout(() => {
 		for (const url of uniqueUrls) {
