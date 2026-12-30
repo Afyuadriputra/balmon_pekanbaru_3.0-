@@ -22,14 +22,17 @@
 
 {#if item.children}
 	<NavigationMenu.Content
-		class="absolute top-0 left-0 w-[min(680px,calc(100vw-2rem))] transition-opacity duration-150 ease-[cubic-bezier(.2,0,0,1)] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+		class="absolute top-0 left-0 w-[min(680px,calc(100vw-2rem))] transition-opacity duration-150 ease-[var(--ease-standard)] data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
 	>
-		<div class="grid bg-white lg:grid-cols-[4fr_7fr]">
+		<div class="grid bg-[var(--nav-menu-surface)] lg:grid-cols-[4fr_7fr]">
 			<!-- [A] Ringkasan Bagian -->
-			<div class="flex flex-col justify-between gap-5 border-b border-border-light p-6 lg:border-r lg:border-b-0">
+			<div
+				class="flex flex-col justify-between gap-5 border-b border-border-light p-6 lg:border-r lg:border-b-0"
+			>
 				<div>
-					<span class="block h-0.5 w-6 rounded-full bg-institutional-gold" aria-hidden="true"></span>
-					<p class="mt-4 text-xl leading-tight font-semibold tracking-[-.03em] text-ink-primary">
+					<span class="block h-0.5 w-6 rounded-full bg-institutional-gold" aria-hidden="true"
+					></span>
+					<p class="mt-4 text-xl leading-tight font-semibold tracking-[-.025em] text-ink-primary">
 						{item.label}
 					</p>
 					{#if descriptions[item.label]}
@@ -41,19 +44,19 @@
 
 				<NavigationMenu.Link
 					href={item.href}
-					class="group inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-border-subtle px-3.5 text-xs font-semibold text-komdigi-navy-mid transition-colors duration-150 hover:border-komdigi-royal/40 hover:bg-surface-ice focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none"
+					class="group inline-flex min-h-11 w-fit items-center gap-2 rounded-lg border border-border-subtle bg-section-bg px-3.5 text-xs font-semibold text-komdigi-navy-mid transition-colors duration-150 hover:border-komdigi-royal/40 hover:bg-surface-ice focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none"
 				>
 					<span>Semua {item.label}</span>
 					<ArrowRight
 						size={13}
-						class="transition-transform duration-150 ease-[cubic-bezier(.2,0,0,1)] group-hover:translate-x-0.5 motion-reduce:transition-none"
+						class="transition-transform duration-150 ease-[var(--ease-standard)] group-hover:translate-x-0.5 motion-reduce:transition-none"
 						aria-hidden="true"
 					/>
 				</NavigationMenu.Link>
 			</div>
 
 			<!-- [B] Daftar Submenu Ringkas -->
-			<div class="grid content-center gap-1 p-3 sm:grid-cols-2 sm:p-4">
+			<div class="grid content-center gap-1.5 p-4 sm:grid-cols-2 sm:p-5">
 				{#each item.children as child (`${child.href}-${child.label}`)}
 					{@const SubIcon = submenuIcons[child.icon]}
 					{@const active = isActive(child.href)}
@@ -63,8 +66,10 @@
 						{active}
 						aria-current={active ? 'page' : undefined}
 						class={[
-							'group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none focus-visible:ring-inset',
-							active ? 'bg-surface-ice text-komdigi-blue' : 'text-ink-secondary hover:bg-surface-soft'
+							'group flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-komdigi-royal/35 focus-visible:outline-none focus-visible:ring-inset',
+							active
+								? 'bg-surface-ice text-komdigi-blue ring-1 ring-komdigi-royal/15'
+								: 'text-ink-secondary hover:bg-surface-soft'
 						]}
 					>
 						{#if SubIcon}
@@ -88,7 +93,7 @@
 						<ArrowRight
 							size={13}
 							class={[
-								'shrink-0 transition-[opacity,transform,color] duration-150 ease-[cubic-bezier(.2,0,0,1)] motion-reduce:transition-none',
+								'shrink-0 transition-[opacity,transform,color] duration-150 ease-[var(--ease-standard)] motion-reduce:transition-none',
 								active
 									? 'translate-x-0 text-komdigi-royal opacity-100'
 									: '-translate-x-0.5 text-ink-muted opacity-40 group-hover:translate-x-0 group-hover:text-komdigi-royal group-hover:opacity-100 group-focus-visible:opacity-100'
