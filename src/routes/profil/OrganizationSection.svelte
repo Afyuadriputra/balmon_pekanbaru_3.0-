@@ -1,198 +1,203 @@
 <script lang="ts">
-	import type { LeaderCardView } from '$lib/types/institution';
+	// 01. TYPES, FOTO KEDUA & PEMETAAN TUGAS ASLI (functions.json)
+	import { X } from '@lucide/svelte';
+	import type {
+		LeaderCardView,
+		OperationalFunction
+	} from '$lib/types/institution';
 
-	// [1] Props, Foto Alternatif & State
 	interface Props {
 		title: string;
 		description: string;
 		leaders: readonly LeaderCardView[];
+		functions?: readonly OperationalFunction[];
 		eyebrow?: string;
 		sectionId?: string;
 		emptyMessage?: string;
 	}
 
-	const ALT_LEADER_PHOTOS: Partial<Record<string, { url: string; alt: string }>> = {
+	const ALT_PHOTOS: Partial<Record<string, { url: string; alt: string }>> = {
 		'wan-fachrurazi': {
 			url: '/images/leaders/wan-fachrurazi-2.png',
 			alt: 'Potret kedua Wan Fachrurazi, S.T., M.M.'
 		}
 	};
 
+	const TASK_MAP: Partial<Record<string, readonly string[]>> = {
+		'wan-fachrurazi': ['01', '03', '09'],
+		mulyadi: ['02', '03', '06'],
+		nofriadi: ['07', '08'],
+		'hatopan-panjaitan': ['04', '05']
+	};
+
 	let {
 		title,
 		description,
 		leaders,
+		functions = [],
 		eyebrow = '05 / Tata Kelola',
 		sectionId = 'struktur-organisasi',
 		emptyMessage = 'Data struktur pimpinan sedang dalam pembaruan.'
 	}: Props = $props();
 
-	let sectionEl = $state<HTMLElement | null>(null);
-	let loadedPhotos = $state<Record<string, boolean>>({});
-	let erroredPhotos = $state<Record<string, boolean>>({});
+	// 02. STATE & DERIVED ROSTER
+	let loaded = $state<Record<string, boolean>>({});
+	let failed = $state<Record<string, boolean>>({});
 	let altHovered = $state<Record<string, boolean>>({});
 	let altPinned = $state<Record<string, boolean>>({});
-	let altSuppressHover = $state<Record<string, boolean>>({});
-	let altInteracted = $state<Record<string, boolean>>({});
-	let revealReady = $state(false);
-	let revealedIds = $state<Record<string, boolean>>({});
+	let altSuppress = $state<Record<string, boolean>>({});
+	let altTouched = $state<Record<string, boolean>>({});
+	let activeDossier = $state<LeaderCardView | null>(null);
+	let dialogEl = $state<HTMLDialogElement>();
+	let lastTrigger: HTMLElement | null = null;
 
-	// [2] Hirarki Data & Helper Foto Alternatif
-	const isVacant = (l: LeaderCardView) => l.initials === '-' || /^[-–—\s]*$/.test(l.name);
+	const isVacant = (l: LeaderCardView) =>
+		l.initials === '-' || /^[-–—\s]*$/.test(l.name);
 	const lead = $derived(leaders.find((l) => l.isLead) ?? leaders[0] ?? null);
-	const team = $derived(lead ? leaders.filter((l) => l.id !== lead.id) : []);
+	const team = $derived(
+		lead ? leaders.filter((l) => l.id !== lead.id) : []
+	);
+	const filledCount = $derived(leaders.filter((l) => !isVacant(l)).length);
+	const vacantCount = $derived(leaders.length - filledCount);
+	const pad2 = (n: number) => String(n).padStart(2, '0');
 
-	const teamGridClass = $derived.by(() => {
+	const squadGrid = $derived.by(() => {
 		const n = team.length;
-		if (n === 1) return 'max-w-[180px] sm:max-w-[260px] grid-cols-1';
+		if (n === 1) return 'max-w-[260px] grid-cols-1';
 		if (n === 2) return 'max-w-2xl grid-cols-2';
 		if (n === 4) return 'grid-cols-2 lg:grid-cols-4';
-		if (n === 3 || n === 5 || n % 3 === 0) return 'grid-cols-2 sm:grid-cols-3';
-		return 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4';
+		return 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
 	});
 
-	function getAltPhoto(leader: LeaderCardView) {
-		const entry = ALT_LEADER_PHOTOS[leader.id];
-		if (!entry || isVacant(leader) || !leader.photoUrl) return null;
-		const key = `${leader.id}::alt::${entry.url}`;
-		return erroredPhotos[key] ? null : { url: entry.url, alt: entry.alt, key };
+	const dossierTasks = $derived.by(() => {
+		if (!activeDossier) return [];
+		const codes = TASK_MAP[activeDossier.id] ?? [];
+		return functions.filter((f) => codes.includes(f.code));
+	});
+
+	// 03. PHOTO SWAP, FALLBACK & MODAL HANDLERS
+	function getAlt(l: LeaderCardView) {
+		const entry = ALT_PHOTOS[l.id];
+		if (!entry || isVacant(l) || !l.photoUrl) return null;
+		const key = `${l.id}::alt::${entry.url}`;
+		return failed[key] ? null : { ...entry, key };
 	}
 
-	function isAltActive(leader: LeaderCardView) {
-		const alt = getAltPhoto(leader);
-		if (!alt || !loadedPhotos[alt.key]) return false;
-		return Boolean(altPinned[leader.id] || (altHovered[leader.id] && !altSuppressHover[leader.id]));
+	function isAltOn(l: LeaderCardView) {
+		const alt = getAlt(l);
+		if (!alt || !loaded[alt.key]) return false;
+		return Boolean(
+			altPinned[l.id] || (altHovered[l.id] && !altSuppress[l.id])
+		);
 	}
 
-	function setAltHover(id: string, active: boolean, pointerType: string) {
-		if (pointerType !== 'mouse') return;
-		if (active) {
-			altInteracted[id] = true;
+	function onAltHover(id: string, on: boolean, type: string) {
+		if (type !== 'mouse') return;
+		if (on) {
+			altTouched[id] = true;
 			altHovered[id] = true;
-			altSuppressHover[id] = false;
+			altSuppress[id] = false;
 		} else {
 			altHovered[id] = false;
-			altSuppressHover[id] = false;
+			altSuppress[id] = false;
 		}
 	}
 
 	function toggleAlt(id: string) {
-		altInteracted[id] = true;
+		altTouched[id] = true;
 		if (altPinned[id]) {
 			altPinned[id] = false;
-			if (altHovered[id]) altSuppressHover[id] = true;
+			if (altHovered[id]) altSuppress[id] = true;
 		} else {
 			altPinned[id] = true;
-			altSuppressHover[id] = false;
+			altSuppress[id] = false;
 		}
 	}
 
-	// [3] Image Load Tracker (cache-safe + fallback error)
-	function trackImageLoad(node: HTMLImageElement, key: string) {
-		let destroyed = false;
-		const onLoad = () => !destroyed && (loadedPhotos[key] = true);
-		const onError = () => !destroyed && (erroredPhotos[key] = true);
-
+	function trackImg(node: HTMLImageElement, key: string) {
+		let off = false;
+		const ok = () => !off && (loaded[key] = true);
+		const err = () => !off && (failed[key] = true);
 		if (node.complete) {
-			queueMicrotask(() => (destroyed ? null : node.naturalWidth > 0 ? onLoad() : onError()));
+			queueMicrotask(() => (off ? null : node.naturalWidth > 0 ? ok() : err()));
 		} else {
-			node.addEventListener('load', onLoad, { once: true });
-			node.addEventListener('error', onError, { once: true });
+			node.addEventListener('load', ok, { once: true });
+			node.addEventListener('error', err, { once: true });
 		}
-
 		return {
 			destroy() {
-				destroyed = true;
-				node.removeEventListener('load', onLoad);
-				node.removeEventListener('error', onError);
+				off = true;
+				node.removeEventListener('load', ok);
+				node.removeEventListener('error', err);
 			}
 		};
 	}
 
-	// [4] Scroll Reveal (sekali pakai + reduced-motion safe)
-	$effect(() => {
-		const root = sectionEl;
-		if (typeof window === 'undefined' || !root || leaders.length === 0) return;
+	function hoverPreview(node: HTMLElement, id: string) {
+	let current = id;
+	const enter = (e: PointerEvent) =>
+		current && onAltHover(current, true, e.pointerType);
+	const leave = (e: PointerEvent) =>
+		current && onAltHover(current, false, e.pointerType);
 
-		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-		if (mq.matches || typeof IntersectionObserver === 'undefined') {
-			revealReady = false;
-			return;
+	node.addEventListener('pointerenter', enter);
+	node.addEventListener('pointerleave', leave);
+	return {
+		update: (next: string) => (current = next),
+		destroy() {
+			node.removeEventListener('pointerenter', enter);
+			node.removeEventListener('pointerleave', leave);
 		}
+	};
+}
 
-		const targets = Array.from(root.querySelectorAll<HTMLElement>('[data-reveal]'));
-		const vh = window.innerHeight || 900;
-		for (const el of targets) {
-			const id = el.dataset.reveal;
-			if (id && el.getBoundingClientRect().top < vh * 0.96) revealedIds[id] = true;
-		}
+	function openDossier(l: LeaderCardView, trigger: HTMLElement) {
+		if (isVacant(l)) return;
+		activeDossier = l;
+		lastTrigger = trigger;
+		dialogEl?.showModal();
+	}
 
-		revealReady = true;
-		const io = new IntersectionObserver(
-			(entries) => {
-				for (const e of entries) {
-					if (!e.isIntersecting) continue;
-					const id = (e.target as HTMLElement).dataset.reveal;
-					if (id) revealedIds[id] = true;
-					io.unobserve(e.target);
-				}
-			},
-			{ threshold: 0.1, rootMargin: '0px 0px -28px 0px' }
-		);
-
-		for (const el of targets) {
-			if (el.dataset.reveal && !revealedIds[el.dataset.reveal]) io.observe(el);
-		}
-
-		const onMotion = (e: MediaQueryListEvent) => {
-			if (!e.matches) return;
-			revealReady = false;
-			io.disconnect();
-		};
-		mq.addEventListener('change', onMotion);
-
-		return () => {
-			mq.removeEventListener('change', onMotion);
-			io.disconnect();
-		};
-	});
+	function onBackdrop(e: MouseEvent) {
+		if (!dialogEl) return;
+		const r = dialogEl.getBoundingClientRect();
+		const out =
+			e.clientX < r.left ||
+			e.clientX > r.right ||
+			e.clientY < r.top ||
+			e.clientY > r.bottom;
+		if (out) dialogEl.close();
+	}
 </script>
 
-<!-- [A] Isi Bingkai Potret 4:5 (dipakai ulang oleh frame statis & interaktif) -->
-{#snippet portraitLayers(leader: LeaderCardView, featured: boolean)}
-	{@const vacant = isVacant(leader)}
-	{@const baseKey = !vacant && leader.photoUrl ? `${leader.id}::${leader.photoUrl}` : ''}
-	{@const showBase = Boolean(baseKey && !erroredPhotos[baseKey])}
-	{@const alt = getAltPhoto(leader)}
-	{@const altActive = isAltActive(leader)}
+{#snippet studioPortrait(l: LeaderCardView, isHero: boolean)}
+	{@const vacant = isVacant(l)}
+	{@const baseKey = !vacant && l.photoUrl ? `${l.id}::${l.photoUrl}` : ''}
+	{@const showBase = Boolean(baseKey && !failed[baseKey])}
+	{@const alt = getAlt(l)}
+	{@const altOn = isAltOn(l)}
 
-	<div class="leader-placeholder" aria-hidden="true">
-		<svg class="leader-arcs" viewBox="0 0 240 300" fill="none" preserveAspectRatio="xMidYMid slice">
-			<circle cx="120" cy="144" r="56" stroke="currentColor" stroke-width="0.9" />
-			<circle cx="120" cy="144" r="90" stroke="currentColor" stroke-width="0.75" />
-			<circle cx="120" cy="144" r="128" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 5" />
-			<line x1="120" y1="0" x2="120" y2="300" stroke="currentColor" stroke-width="0.5" />
-			<line x1="0" y1="144" x2="240" y2="144" stroke="currentColor" stroke-width="0.5" />
-		</svg>
-		<span class="leader-index">{leader.indexLabel}</span>
-		<span class={['leader-monogram', featured && 'leader-monogram--featured', vacant && 'is-vacant']}>
-			{vacant ? '—' : leader.initials}
+	<div class="placeholder-core" aria-hidden="true">
+		<span class="watermark tabular-nums" class:is-hero={isHero}>
+			{l.indexLabel}
 		</span>
-		<span class="leader-placeholder-label">{vacant ? 'Belum Terisi' : 'Foto Resmi'}</span>
+		<span class={['monogram', vacant && 'is-vacant', isHero && 'is-hero']}>
+			{vacant ? '—' : l.initials}
+		</span>
 	</div>
 
-	{#if showBase && leader.photoUrl}
+	{#if showBase && l.photoUrl}
 		{#key baseKey}
 			<img
-				src={leader.photoUrl}
-				alt={alt ? '' : leader.photoAlt}
+				src={l.photoUrl}
+				alt={l.photoAlt}
 				width="400"
 				height="500"
 				loading="lazy"
 				decoding="async"
-				use:trackImageLoad={baseKey}
-				data-loaded={Boolean(loadedPhotos[baseKey])}
-				class="leader-photo leader-photo--base"
+				use:trackImg={baseKey}
+				data-loaded={Boolean(loaded[baseKey])}
+				class="portrait-img is-base"
 			/>
 		{/key}
 	{/if}
@@ -206,255 +211,644 @@
 				height="500"
 				decoding="async"
 				aria-hidden="true"
-				use:trackImageLoad={alt.key}
-				data-alt-active={altActive}
-				class="leader-photo leader-photo--alt"
+				use:trackImg={alt.key}
+				data-active={altOn}
+				class="portrait-img is-alt"
 			/>
 		{/key}
-		<span class="leader-scanline" aria-hidden="true"></span>
-		<span class="leader-swap-badge" data-pinned={Boolean(altPinned[leader.id])} aria-hidden="true">
-			<span class="leader-swap-dots">
-				<span class={['leader-swap-dot', !altActive && 'is-on']}></span>
-				<span class={['leader-swap-dot', altActive && 'is-on is-alt']}></span>
-			</span>
-			<span class="tabular-nums">{altActive ? '02/02' : '01/02'}</span>
-			<svg
-				class="leader-swap-icon"
-				data-active={altActive}
-				width="11"
-				height="11"
-				viewBox="0 0 16 16"
-				fill="none"
-			>
-				<path
-					d="M2.5 5.5h9l-2.2-2.2M13.5 10.5h-9l2.2 2.2"
-					stroke="currentColor"
-					stroke-width="1.6"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-			</svg>
-		</span>
+		<span class="scanline" aria-hidden="true"></span>
 	{/if}
 
-	<span class="leader-corner leader-corner--tl" aria-hidden="true"></span>
-	<span class="leader-corner leader-corner--tr" aria-hidden="true"></span>
-	<span class="leader-corner leader-corner--bl" aria-hidden="true"></span>
-	<span class="leader-corner leader-corner--br" aria-hidden="true"></span>
-{/snippet}
-
-{#snippet portrait(leader: LeaderCardView, featured: boolean)}
-	{@const alt = getAltPhoto(leader)}
-	{@const altActive = isAltActive(leader)}
-	{@const altPhase = altInteracted[leader.id] ? (altActive ? 'in' : 'out') : 'idle'}
-
-	{#if alt}
-		<button
-			type="button"
-			class={['leader-frame leader-frame--interactive', featured && 'leader-frame--featured']}
-			data-alt-active={altActive}
-			data-alt-phase={altPhase}
-			aria-pressed={Boolean(altPinned[leader.id])}
-			aria-label={altPinned[leader.id]
-				? `Kembali ke foto utama ${leader.name}`
-				: `Tampilkan foto kedua ${leader.name}`}
-			onpointerenter={(e) => setAltHover(leader.id, true, e.pointerType)}
-			onpointerleave={(e) => setAltHover(leader.id, false, e.pointerType)}
-			onclick={() => toggleAlt(leader.id)}
-		>
-			{@render portraitLayers(leader, featured)}
-		</button>
-	{:else}
-		<div class={['leader-frame', featured && 'leader-frame--featured']}>
-			{@render portraitLayers(leader, featured)}
-		</div>
+	{#if !vacant}
+		<span class="corner tl" aria-hidden="true"></span>
+		<span class="corner tr" aria-hidden="true"></span>
+		<span class="corner bl" aria-hidden="true"></span>
+		<span class="corner br" aria-hidden="true"></span>
 	{/if}
 {/snippet}
 
-<!-- [B] Header Seksi -->
+<!-- 04. DARK HEROIC LEADERSHIP STAGE -->
 <section
-	bind:this={sectionEl}
 	id={sectionId}
-	class="leader-section border-b border-border-subtle bg-section-bg"
-	data-reveal-ready={revealReady}
+	aria-labelledby="struktur-title"
+	class="roster-stage text-white"
 >
-	<div class="page-width px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-		<header class="max-w-2xl pb-6 sm:pb-8 lg:pb-10">
-			<p class="section-index">{eyebrow}</p>
-			<h2 class="mt-2">{title}</h2>
-			<p class="meta mt-2.5 leading-relaxed">{description}</p>
+	<div
+		class="mx-auto max-w-[1280px] space-y-10 px-4 py-12 sm:px-6 sm:py-16 lg:space-y-14 lg:px-8 lg:py-24"
+	>
+		<header
+			class="flex flex-wrap items-end justify-between gap-5 border-b border-white/15 pb-7"
+		>
+			<div class="max-w-2xl space-y-3">
+				<p class="roster-kicker tabular-nums">{eyebrow}</p>
+				<h2 id="struktur-title" class="roster-title">{title}</h2>
+				<p class="roster-muted text-sm leading-relaxed sm:text-[0.9375rem]">
+					{description}
+				</p>
+			</div>
+			{#if leaders.length > 0}
+				<p
+					class="rounded-full border border-white/20 bg-white/[0.05] px-4 py-2 text-xs font-semibold text-[#F1C972] tabular-nums"
+				>
+					{pad2(leaders.length)} Kursi · {pad2(filledCount)} Terisi ·
+					{pad2(vacantCount)} Belum Terisi
+				</p>
+			{/if}
 		</header>
 
 		{#if lead}
 			{@const leadVacant = isVacant(lead)}
-			<!-- [C] Hirarki 1: Pimpinan Utama (Horizontal Mobile, Featured Desktop) -->
-			<article
-				class="leader-lead-card leader-reveal grid grid-cols-[112px_minmax(0,1fr)] items-center gap-4 border-t border-border-subtle pt-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-end sm:gap-10 sm:pt-8 lg:grid-cols-[268px_minmax(0,1fr)] lg:gap-14"
-				data-reveal={lead.id}
-				data-revealed={revealedIds[lead.id] ?? false}
-				data-alt-active={isAltActive(lead)}
-				style="--reveal-delay: 0ms"
-			>
-				{@render portrait(lead, true)}
+			{@const leadAlt = getAlt(lead)}
+			{@const leadAltOn = isAltOn(lead)}
+			{@const phase = altTouched[lead.id] ? (leadAltOn ? 'in' : 'out') : 'idle'}
 
-				<div class="min-w-0 sm:pb-2">
-					<span class="mb-2 block h-px w-6 bg-institutional-gold" aria-hidden="true"></span>
-					<p class="leader-role">{lead.role}</p>
-					<h3 class={['leader-name leader-name--lead mt-1.5 sm:mt-2', leadVacant && 'is-vacant']}>
+			<!-- TIER 1: COMMANDER PEDESTAL (01) -->
+			<article
+				class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-12"
+			>
+				<div class="lg:col-span-5">
+<div
+	class={[
+		'roster-frame is-lead mx-auto max-w-[340px] lg:max-w-none',
+		leadVacant && 'is-vacant'
+	]}
+	data-alt-active={leadAltOn}
+	data-phase={phase}
+	use:hoverPreview={leadAlt ? lead.id : ''}
+>
+						{@render studioPortrait(lead, true)}
+
+						{#if leadAlt}
+							<button
+								type="button"
+								aria-pressed={Boolean(altPinned[lead.id])}
+								aria-label={altPinned[lead.id]
+									? `Kembali ke foto utama ${lead.name}`
+									: `Tampilkan foto kedua ${lead.name}`}
+								onclick={() => toggleAlt(lead.id)}
+								class="swap-pill tabular-nums"
+							>
+								<span>{leadAltOn ? '02/02' : '01/02'}</span>
+								<span aria-hidden="true">⇄</span>
+							</button>
+							<span class="sr-only" aria-live="polite">
+								{leadAltOn ? 'Menampilkan foto kedua.' : 'Menampilkan foto utama.'}
+							</span>
+						{/if}
+					</div>
+				</div>
+
+				<div class="min-w-0 space-y-5 lg:col-span-7">
+					<span
+						class="inline-flex rounded-full border border-[#F1C972]/35 bg-[#F1C972]/15 px-3.5 py-1.5 text-xs font-semibold tracking-[0.06em] text-[#F1C972] uppercase tabular-nums"
+					>
+						{lead.indexLabel} · Pimpinan Utama
+					</span>
+					<h3 class={['lead-name', leadVacant && 'is-vacant']}>
 						{leadVacant ? 'Posisi Belum Terisi' : lead.name}
 					</h3>
+					<p class="roster-muted max-w-prose text-sm leading-relaxed sm:text-base">
+						{lead.role}
+					</p>
 					{#if !leadVacant && lead.grade.trim()}
-						<p class="leader-grade mt-1.5 tabular-nums sm:mt-2">{lead.grade}</p>
+						<p class="text-xs font-semibold text-[#F1C972] tabular-nums">
+							{lead.grade}
+						</p>
 					{/if}
-					<div class="leader-lead-rule mt-4 sm:mt-6" aria-hidden="true">
-						<span class="leader-baseline"></span>
+					<div class="h-0.5 w-20 rounded-full bg-institutional-gold" aria-hidden="true"></div>
+
+					<div class="flex flex-wrap gap-2">
+						<span class="scope-tag">Balmon Pekanbaru</span>
+						<span class="scope-tag">Ditjen Infrastruktur Digital</span>
+						<span class="scope-tag">Provinsi Riau</span>
+					</div>
+
+					<div class="flex flex-wrap items-center gap-3 pt-1">
+						<a
+							href="#tugas-fungsi"
+							class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 text-xs font-semibold text-white transition-colors hover:border-[#F1C972] hover:text-[#F1C972] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F1C972]"
+						>
+							Lihat Mandat {functions.length || 9} Tugas &amp; Fungsi ↓
+						</a>
+						{#if !leadVacant}
+							<button
+								type="button"
+								onclick={(e) => openDossier(lead, e.currentTarget)}
+								class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-white px-5 text-xs font-semibold text-primary-navy transition-colors hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F1C972]"
+							>
+								Buka Kartu Profil
+							</button>
+						{/if}
 					</div>
 				</div>
 			</article>
 
-			<!-- [D] Hirarki 2: Tim Kerja Strategis (Grid 2x2 Mobile -> 4 Kolom Desktop) -->
+			<!-- TIER 2: SQUAD ROSTER (02–05) -->
 			{#if team.length > 0}
-				<div
-					class={[
-						'mt-7 grid gap-x-3.5 gap-y-6 border-t border-border-light pt-7 sm:mt-12 sm:gap-x-7 sm:gap-y-10 sm:border-t-0 sm:pt-0 lg:mt-14 lg:gap-x-8 lg:gap-y-12',
-						teamGridClass
-					]}
-				>
-					{#each team as leader, idx (leader.id)}
-						{@const vacant = isVacant(leader)}
-						<article
-							class="leader-card leader-reveal min-w-0"
-							data-reveal={leader.id}
-							data-revealed={revealedIds[leader.id] ?? false}
-							data-alt-active={isAltActive(leader)}
-							style="--reveal-delay: {Math.min((idx + 1) * 55, 275)}ms"
-						>
-							{@render portrait(leader, false)}
-
-							<div class="leader-meta-block mt-2.5 border-t border-border-light pt-2.5 sm:mt-4 sm:pt-3.5">
-								<span class="leader-baseline" aria-hidden="true"></span>
-								<p class="leader-role">{leader.role}</p>
-								<h3 class={['leader-name mt-1 sm:mt-1.5', vacant && 'is-vacant']}>
-									{vacant ? 'Belum Terisi' : leader.name}
-								</h3>
-								{#if !vacant && leader.grade.trim()}
-									<p class="leader-grade mt-0.5 tabular-nums sm:mt-1">{leader.grade}</p>
-								{/if}
-							</div>
-						</article>
-					{/each}
+				<div class="space-y-5 border-t border-white/15 pt-8">
+					<p class="roster-muted text-xs font-semibold tracking-[0.08em] uppercase">
+						Jajaran Struktural &amp; Ketua Tim Kerja
+					</p>
+					<div class={['squad-grid grid gap-3.5 sm:gap-5', squadGrid]}>
+						{#each team as l (l.id)}
+							{@const vacant = isVacant(l)}
+							{#if vacant}
+								<div class="roster-frame is-vacant flex flex-col justify-between p-3.5 sm:p-4">
+									<div class="flex items-center justify-between gap-2">
+										<span class="roster-muted text-xs font-semibold tabular-nums">
+											{l.indexLabel}
+										</span>
+										<span
+											class="rounded-full border border-white/20 px-2 py-0.5 text-xs text-[#CBD8E3]"
+										>
+											Belum Terisi
+										</span>
+									</div>
+									<span
+										class="roster-muted m-auto text-2xl font-light"
+										aria-hidden="true"
+									>
+										—
+									</span>
+									<div class="space-y-1">
+										<p class="text-xs font-semibold text-[#F1C972]/85 uppercase">
+											{l.role}
+										</p>
+										<h3 class="squad-name is-vacant">Posisi Belum Terisi</h3>
+									</div>
+								</div>
+							{:else}
+								<button
+									type="button"
+									onclick={(e) => openDossier(l, e.currentTarget)}
+									aria-label={`Buka profil ${l.name}, ${l.role}`}
+									class="squad-card roster-frame cursor-pointer text-left"
+								>
+									{@render studioPortrait(l, false)}
+									<span class="squad-scrim" aria-hidden="true"></span>
+									<span class="squad-index tabular-nums">{l.indexLabel}</span>
+									<div class="squad-meta">
+										<p class="squad-role">{l.role}</p>
+										<h3 class="squad-name">{l.name}</h3>
+										<span class="gold-line" aria-hidden="true"></span>
+									</div>
+								</button>
+							{/if}
+						{/each}
+					</div>
 				</div>
 			{/if}
 		{:else}
-			<p class="border-t border-border-light pt-6 text-sm text-ink-muted">{emptyMessage}</p>
+			<p class="roster-muted border-t border-white/15 pt-6 text-sm">
+				{emptyMessage}
+			</p>
 		{/if}
 	</div>
 </section>
 
+<!-- 05. EXECUTIVE DOSSIER MODAL -->
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+<dialog
+	bind:this={dialogEl}
+	aria-labelledby="dossier-name"
+	onclick={onBackdrop}
+	onclose={() => lastTrigger?.focus()}
+	class="dossier-dialog m-auto w-[min(92vw,680px)] overflow-hidden rounded-2xl border border-[#F1C972]/40 bg-[#071F33] p-0 text-white shadow-2xl"
+>
+	{#if activeDossier}
+		<div class="grid grid-cols-1 sm:grid-cols-12">
+			<div
+				class="relative aspect-[4/3] bg-[#061826] sm:col-span-5 sm:aspect-auto sm:min-h-[340px]"
+			>
+				{#if activeDossier.photoUrl && !failed[`${activeDossier.id}::${activeDossier.photoUrl}`]}
+					<img
+						src={activeDossier.photoUrl}
+						alt={activeDossier.photoAlt}
+						width="400"
+						height="500"
+						class="size-full object-cover object-top"
+					/>
+				{:else}
+					<div class="grid size-full place-items-center text-3xl font-bold text-[#F1C972]">
+						{activeDossier.initials}
+					</div>
+				{/if}
+				<span
+					class="absolute top-3 left-3 rounded-full bg-[#071F33]/85 px-2.5 py-1 text-xs font-semibold text-[#F1C972] tabular-nums"
+				>
+					{activeDossier.indexLabel}
+				</span>
+			</div>
+
+			<div class="flex flex-col justify-between gap-5 p-5 sm:col-span-7 sm:p-6">
+				<div class="space-y-4">
+					<div
+						class="flex items-start justify-between gap-3 border-b border-white/15 pb-4"
+					>
+						<div class="min-w-0 space-y-1">
+							<p class="text-xs font-semibold tracking-[0.06em] text-[#F1C972] uppercase">
+								{activeDossier.isLead ? 'Pimpinan Utama' : 'Tim Kerja Strategis'}
+							</p>
+							<h3 id="dossier-name" class="text-lg font-bold text-white sm:text-xl">
+								{activeDossier.name}
+							</h3>
+							<p class="text-xs leading-relaxed text-[#CBD8E3]">
+								{activeDossier.role}
+							</p>
+						</div>
+						<button
+							type="button"
+							onclick={() => dialogEl?.close()}
+							aria-label="Tutup kartu profil"
+							class="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F1C972]"
+						>
+							<X size={18} strokeWidth={1.75} aria-hidden="true" />
+						</button>
+					</div>
+
+					{#if dossierTasks.length > 0}
+						<div class="space-y-2">
+							<p class="text-xs font-semibold tracking-[0.06em] text-[#F1C972] uppercase">
+								Tugas Terkait
+							</p>
+							<ul class="space-y-2">
+								{#each dossierTasks as t (t.code)}
+									<li
+										class="flex gap-3 rounded-lg border border-white/10 bg-white/[0.04] p-3 text-xs leading-relaxed"
+									>
+										<span class="font-bold text-[#F1C972] tabular-nums">
+											{t.code}
+										</span>
+										<span class="text-white">{t.title}</span>
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/if}
+				</div>
+
+				<div class="flex justify-end border-t border-white/15 pt-4">
+					<button
+						type="button"
+						onclick={() => dialogEl?.close()}
+						class="inline-flex min-h-11 cursor-pointer items-center rounded-full bg-white px-5 text-xs font-semibold text-primary-navy transition-colors hover:bg-surface-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F1C972]"
+					>
+						Tutup
+					</button>
+				</div>
+			</div>
+		</div>
+	{/if}
+</dialog>
+
 <style>
-	/* Layout & Tipografi (element selector mengalahkan rule unlayered internal.css) */
-	section.leader-section { scroll-margin-top: 9.25rem; }
-	p.section-index { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-gold-accessible); font-variant-numeric: tabular-nums; }
-	p.leader-role { font-size: 0.6875rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.055em; text-transform: uppercase; color: var(--color-gold-accessible); overflow-wrap: break-word; }
-	h3.leader-name { font-size: 0.875rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; color: var(--color-ink-primary); overflow-wrap: break-word; transition: color var(--duration-fast) var(--ease-standard); }
-	h3.leader-name--lead { font-size: clamp(1.125rem, 0.9rem + 1.1vw, 1.875rem); line-height: 1.25; letter-spacing: -0.025em; }
-	h3.leader-name.is-vacant { color: var(--color-ink-muted); font-weight: 500; }
-	p.leader-grade { font-size: 0.75rem; line-height: 1.45; color: var(--color-ink-muted); }
+	/* Override unlayered internal.css untuk panggung gelap */
+	section.roster-stage {
+		background: linear-gradient(180deg, #061826 0%, #0e2c45 100%);
+	}
+	section.roster-stage :is(h2, h3) {
+		color: #fff;
+	}
+	section.roster-stage .is-vacant {
+		color: #cbd8e3;
+	}
+	p.roster-kicker {
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: #f1c972;
+	}
+	h2.roster-title {
+		font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.03em;
+	}
+	p.roster-muted {
+		color: #cbd8e3;
+	}
+	h3.lead-name {
+		font-size: clamp(1.75rem, 3.6vw, 3rem);
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+	}
+	.scope-tag {
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		padding: 0.375rem 0.75rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #cbd8e3;
+	}
 
-	/* Frame & Placeholder Editorial */
-	.leader-frame { position: relative; display: block; aspect-ratio: 4 / 5; width: 100%; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--color-border-subtle); background: linear-gradient(160deg, var(--color-surface-ice) 0%, var(--color-surface-soft) 100%); transition: border-color var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard); }
-	button.leader-frame--interactive { padding: 0; text-align: left; cursor: pointer; appearance: none; -webkit-tap-highlight-color: transparent; }
-	button.leader-frame--interactive:focus-visible { outline: 2px solid var(--color-komdigi-royal); outline-offset: 3px; }
-	.leader-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--color-ink-primary); user-select: none; }
-	.leader-arcs { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-ink-primary); opacity: 0.08; transform-origin: center; transition: transform 600ms var(--ease-enter), opacity var(--duration-smooth) var(--ease-standard); }
-	.leader-index { position: absolute; top: 0.55rem; left: 0.6rem; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.14em; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
-	.leader-monogram { position: relative; font-size: clamp(1.625rem, 3vw, 2.75rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; opacity: 0.78; transition: transform var(--duration-smooth) var(--ease-enter), opacity var(--duration-base) var(--ease-standard); }
-	.leader-monogram--featured { font-size: 1.75rem; }
-	.leader-monogram.is-vacant { color: var(--color-ink-muted); opacity: 0.5; }
-	.leader-placeholder-label { position: absolute; bottom: 0.6rem; left: 0.6rem; font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-muted); }
+	/* Frame Potret 4:5 & Rim Spotlight */
+	.roster-frame {
+		position: relative;
+		aspect-ratio: 4 / 5;
+		width: 100%;
+		overflow: hidden;
+		border-radius: 1rem;
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		background:
+			radial-gradient(circle at 50% 34%, rgba(30, 91, 133, 0.48), transparent 72%),
+			#071f33;
+	}
+	.roster-frame.is-lead {
+		border-color: rgba(241, 201, 114, 0.38);
+	}
+	.roster-frame.is-vacant {
+		border-style: dashed;
+		border-color: rgba(255, 255, 255, 0.26);
+		background: rgba(7, 31, 51, 0.6);
+	}
+	.placeholder-core {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		pointer-events: none;
+	}
+	.watermark {
+		position: absolute;
+		top: 0.25rem;
+		right: 0.75rem;
+		font-size: clamp(3.5rem, 6vw, 5.5rem);
+		font-weight: 700;
+		line-height: 1;
+		color: rgba(255, 255, 255, 0.06);
+	}
+	.watermark.is-hero {
+		font-size: clamp(5rem, 9vw, 9rem);
+	}
+	.monogram {
+		display: grid;
+		size: 4.5rem;
+		width: 4.5rem;
+		height: 4.5rem;
+		place-items: center;
+		border-radius: 9999px;
+		border: 1px solid rgba(241, 201, 114, 0.45);
+		background: rgba(16, 47, 70, 0.85);
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: #f1c972;
+	}
+	.monogram.is-hero {
+		width: 6.5rem;
+		height: 6.5rem;
+		font-size: 2rem;
+	}
 
-	/* Foto Utama & Shutter Wipe Foto ke-2 */
-	.leader-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-	.leader-photo--base { z-index: 1; opacity: 0; filter: saturate(0.92) contrast(1.02); transition: opacity var(--duration-smooth) var(--ease-enter), transform 620ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms var(--ease-standard); }
-	.leader-photo--base[data-loaded='true'] { opacity: 1; }
-	.leader-frame[data-alt-active='true'] .leader-photo--base { transform: scale(0.965); filter: saturate(0.72) brightness(0.92); }
-	.leader-photo--alt { z-index: 2; opacity: 0; clip-path: inset(100% 0 0 0); transform: scale(1.06); filter: contrast(1.03); pointer-events: none; transition: clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms var(--ease-standard); }
-	.leader-photo--alt[data-alt-active='true'] { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); transition: clip-path 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms var(--ease-standard); }
+	/* Foto & RF Gold Shutter Wipe */
+	.portrait-img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center top;
+	}
+	.portrait-img.is-base {
+		z-index: 1;
+		opacity: 0;
+		transition:
+			opacity 360ms var(--ease-enter),
+			transform 520ms var(--ease-enter);
+	}
+	.portrait-img.is-base[data-loaded='true'] {
+		opacity: 1;
+	}
+	.portrait-img.is-alt {
+		z-index: 2;
+		opacity: 0;
+		clip-path: inset(100% 0 0 0);
+		pointer-events: none;
+		transition:
+			clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 240ms var(--ease-standard);
+	}
+	.portrait-img.is-alt[data-active='true'] {
+		opacity: 1;
+		clip-path: inset(0 0 0 0);
+	}
+	.scanline {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		opacity: 0;
+		pointer-events: none;
+		transform: translateY(100%);
+	}
+	.scanline::before {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		top: -1px;
+		height: 2px;
+		background: linear-gradient(90deg, transparent, #f1c972, transparent);
+	}
+	.roster-frame[data-phase='in'] .scanline {
+		animation: rf-in 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	}
+	.roster-frame[data-phase='out'] .scanline {
+		animation: rf-out 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	}
+	@keyframes rf-in {
+		0% {
+			transform: translateY(100%);
+			opacity: 0;
+		}
+		15% {
+			opacity: 0.95;
+		}
+		100% {
+			transform: translateY(0%);
+			opacity: 0;
+		}
+	}
+	@keyframes rf-out {
+		0% {
+			transform: translateY(0%);
+			opacity: 0.9;
+		}
+		100% {
+			transform: translateY(100%);
+			opacity: 0;
+		}
+	}
 
-	/* RF Gold Scanline (GPU translateY selaras dengan tepi clip-path) */
-	.leader-scanline { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; transform: translateY(100%); }
-	.leader-scanline::before { content: ''; position: absolute; inset-inline: 0; top: -1px; height: 2px; background: linear-gradient(90deg, transparent 0%, var(--color-institutional-gold) 22%, #f5d892 50%, var(--color-institutional-gold) 78%, transparent 100%); box-shadow: 0 0 10px color-mix(in srgb, var(--color-institutional-gold) 65%, transparent); }
-	.leader-frame[data-alt-phase='in'] .leader-scanline { animation: rf-sweep-in 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-	.leader-frame[data-alt-phase='out'] .leader-scanline { animation: rf-sweep-out 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-	@keyframes rf-sweep-in { 0% { transform: translateY(100%); opacity: 0; } 12% { opacity: 0.95; } 85% { opacity: 0.85; } 100% { transform: translateY(0%); opacity: 0; } }
-	@keyframes rf-sweep-out { 0% { transform: translateY(0%); opacity: 0.9; } 82% { opacity: 0.72; } 100% { transform: translateY(100%); opacity: 0; } }
+	/* Viewfinder Corners & Swap Pill */
+	.corner {
+		position: absolute;
+		z-index: 4;
+		width: 12px;
+		height: 12px;
+		border: 0 solid #f1c972;
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity 220ms var(--ease-standard),
+			transform 220ms var(--ease-enter);
+	}
+	.corner.tl {
+		top: 10px;
+		left: 10px;
+		border-top-width: 2px;
+		border-left-width: 2px;
+	}
+	.corner.tr {
+		top: 10px;
+		right: 10px;
+		border-top-width: 2px;
+		border-right-width: 2px;
+	}
+	.corner.bl {
+		bottom: 10px;
+		left: 10px;
+		border-bottom-width: 2px;
+		border-left-width: 2px;
+	}
+	.corner.br {
+		bottom: 10px;
+		right: 10px;
+		border-bottom-width: 2px;
+		border-right-width: 2px;
+	}
+	.roster-frame[data-alt-active='true'] .corner,
+	.roster-frame:hover .corner,
+	.roster-frame:focus-within .corner {
+		opacity: 1;
+	}
+	.swap-pill {
+		position: absolute;
+		bottom: 0.875rem;
+		left: 0.875rem;
+		z-index: 5;
+		display: inline-flex;
+		min-height: 2.75rem;
+		cursor: pointer;
+		align-items: center;
+		gap: 0.45rem;
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		background: rgba(6, 24, 38, 0.8);
+		padding: 0 0.875rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #fff;
+		backdrop-filter: blur(8px);
+	}
+	.swap-pill:hover {
+		border-color: #f1c972;
+	}
+	.swap-pill:focus-visible,
+	.squad-card:focus-visible {
+		outline: 2px solid #f1c972;
+		outline-offset: 2px;
+	}
 
-	/* Indikator Minimalis Swap Foto (01/02 ↔ 02/02) */
-	.leader-swap-badge { position: absolute; bottom: 0.45rem; left: 50%; z-index: 5; display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(16, 47, 70, 0.82); padding: 0.175rem 0.45rem; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em; line-height: 1.1; color: #ffffff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; transform: translateX(-50%); transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard); }
-	.leader-swap-badge[data-pinned='true'] { border-color: var(--color-institutional-gold); }
-	.leader-swap-dots { display: inline-flex; align-items: center; gap: 0.175rem; }
-	.leader-swap-dot { width: 4px; height: 4px; border-radius: 9999px; background: rgba(255, 255, 255, 0.38); transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-enter); }
-	.leader-swap-dot.is-on { background: #ffffff; transform: scale(1.2); }
-	.leader-swap-dot.is-on.is-alt { background: var(--color-institutional-gold); }
-	.leader-swap-icon { display: none; transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
-	.leader-swap-icon[data-active='true'] { transform: rotate(180deg); }
-
-	/* Viewfinder Corners & Baseline Accent */
-	.leader-corner { position: absolute; z-index: 4; width: 9px; height: 9px; border: 0 solid var(--color-institutional-gold); opacity: 0; pointer-events: none; transition: opacity var(--duration-base) var(--ease-standard), transform 260ms var(--ease-enter); }
-	.leader-corner--tl { top: 7px; left: 7px; border-top-width: 2px; border-left-width: 2px; transform: translate(-3px, -3px); }
-	.leader-corner--tr { top: 7px; right: 7px; border-top-width: 2px; border-right-width: 2px; transform: translate(3px, -3px); }
-	.leader-corner--bl { bottom: 7px; left: 7px; border-bottom-width: 2px; border-left-width: 2px; transform: translate(-3px, 3px); }
-	.leader-corner--br { bottom: 7px; right: 7px; border-bottom-width: 2px; border-right-width: 2px; transform: translate(3px, 3px); }
-	.leader-meta-block { position: relative; }
-	.leader-lead-rule { position: relative; height: 1px; max-width: 14rem; background: var(--color-border-light); }
-	.leader-baseline { position: absolute; top: -1px; left: 0; width: 100%; height: 2px; background: var(--color-institutional-gold); transform: scaleX(0); transform-origin: left center; transition: transform 280ms var(--ease-enter); }
-	.leader-lead-rule .leader-baseline { transform: scaleX(0.35); }
-
-	/* Breakpoints */
-	@media (max-width: 639px) { .leader-frame--featured .leader-placeholder-label { display: none; } }
+	/* Squad Overlay, Spotlight Dim & Modal Backdrop */
+	.squad-scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 3;
+		background: linear-gradient(
+			to top,
+			rgba(5, 20, 34, 0.96) 0%,
+			rgba(5, 20, 34, 0.56) 44%,
+			transparent 76%
+		);
+		pointer-events: none;
+	}
+	.squad-index {
+		position: absolute;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 5;
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: #f1c972;
+	}
+	.squad-meta {
+		position: absolute;
+		inset-inline: 0;
+		bottom: 0;
+		z-index: 5;
+		padding: 0.875rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+	p.squad-role {
+		font-size: 0.625rem;
+		font-weight: 700;
+		line-height: 1.35;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: #f1c972;
+	}
+	h3.squad-name {
+		font-size: 0.875rem;
+		font-weight: 700;
+		line-height: 1.28;
+		color: #fff;
+	}
 	@media (min-width: 640px) {
-		p.leader-role { font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.08em; }
-		h3.leader-name { font-size: 1rem; line-height: 1.4; }
-		p.leader-grade { font-size: 0.8125rem; line-height: 1.5; }
-		.leader-index { top: 0.875rem; left: 0.875rem; font-size: 0.75rem; }
-		.leader-monogram--featured { font-size: clamp(2.5rem, 4vw, 3.5rem); }
-		.leader-placeholder-label { bottom: 0.875rem; left: 0.875rem; font-size: 0.6875rem; letter-spacing: 0.14em; }
-		.leader-swap-badge { bottom: 0.75rem; left: 0.75rem; transform: none; gap: 0.4rem; padding: 0.25rem 0.6rem; font-size: 0.6875rem; }
-		.leader-swap-dot { width: 5px; height: 5px; }
-		.leader-swap-icon { display: block; }
-		.leader-lead-rule { max-width: 16rem; }
-		.leader-corner { width: 12px; height: 12px; }
-		.leader-corner--tl { top: 10px; left: 10px; }
-		.leader-corner--tr { top: 10px; right: 10px; }
-		.leader-corner--bl { bottom: 10px; left: 10px; }
-		.leader-corner--br { bottom: 10px; right: 10px; }
+		p.squad-role {
+			font-size: 0.6875rem;
+		}
+		h3.squad-name {
+			font-size: 1rem;
+		}
 	}
-	@media (min-width: 1280px) { section.leader-section { scroll-margin-top: 10rem; } }
-
-	/* Keadaan Aktif (tap mobile/pin) + Micro-Interaksi Hover Desktop */
-	:is(.leader-lead-card, .leader-card)[data-alt-active='true'] .leader-frame { border-color: var(--color-komdigi-royal); box-shadow: 0 12px 26px -16px rgba(16, 47, 70, 0.35); }
-	:is(.leader-lead-card, .leader-card)[data-alt-active='true'] .leader-corner { opacity: 1; transform: translate(0, 0); }
-	.leader-lead-card[data-alt-active='true'] .leader-lead-rule .leader-baseline,
-	.leader-card[data-alt-active='true'] .leader-meta-block .leader-baseline { transform: scaleX(1); }
-	:is(.leader-lead-card, .leader-card)[data-alt-active='true'] h3.leader-name:not(.is-vacant) { color: var(--color-komdigi-royal); }
-
+	.gold-line {
+		margin-top: 0.35rem;
+		height: 2px;
+		width: 100%;
+		border-radius: 9999px;
+		background: #f1c972;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 240ms var(--ease-enter);
+	}
+	.squad-card {
+		transition:
+			transform 240ms var(--ease-enter),
+			opacity 240ms var(--ease-standard),
+			border-color 240ms var(--ease-standard);
+	}
 	@media (hover: hover) {
-		:is(.leader-lead-card, .leader-card):hover .leader-frame { border-color: var(--color-komdigi-royal); }
-		:is(.leader-lead-card, .leader-card):hover .leader-frame:not(.leader-frame--interactive) .leader-photo--base { filter: saturate(1) contrast(1.03); transform: scale(1.035); }
-		:is(.leader-lead-card, .leader-card):hover .leader-arcs { opacity: 0.14; transform: scale(1.045); }
-		:is(.leader-lead-card, .leader-card):hover .leader-monogram:not(.is-vacant) { opacity: 1; transform: scale(1.04); }
-		:is(.leader-lead-card, .leader-card):hover .leader-corner { opacity: 1; transform: translate(0, 0); }
-		.leader-lead-card:hover .leader-lead-rule .leader-baseline,
-		.leader-card:hover .leader-meta-block .leader-baseline { transform: scaleX(1); }
-		:is(.leader-lead-card, .leader-card):hover h3.leader-name:not(.is-vacant) { color: var(--color-komdigi-royal); }
+		.squad-grid:hover .squad-card:not(:hover):not(:focus-within) {
+			opacity: 0.74;
+		}
+		.squad-card:hover,
+		.squad-card:focus-within {
+			transform: translateY(-4px);
+			border-color: rgba(241, 201, 114, 0.65);
+		}
+		.squad-card:hover .gold-line,
+		.squad-card:focus-within .gold-line {
+			transform: scaleX(1);
+		}
 	}
-
-	/* Scroll Reveal, Reduced Motion & Print */
-	section.leader-section[data-reveal-ready='true'] .leader-reveal { opacity: 0; transform: translateY(14px); transition: opacity 420ms var(--ease-enter) var(--reveal-delay, 0ms), transform 420ms var(--ease-enter) var(--reveal-delay, 0ms); }
-	section.leader-section[data-reveal-ready='true'] .leader-reveal[data-revealed='true'] { opacity: 1; transform: translateY(0); }
+	dialog.dossier-dialog::backdrop {
+		background: rgba(5, 13, 20, 0.72);
+		backdrop-filter: blur(4px);
+	}
 	@media (prefers-reduced-motion: reduce) {
-		.leader-photo--base, .leader-photo--alt { transition: opacity 180ms ease !important; clip-path: none !important; transform: none !important; }
-		.leader-scanline { display: none !important; }
+		.portrait-img.is-base,
+		.portrait-img.is-alt,
+		.squad-card,
+		.gold-line,
+		.corner {
+			transition: none !important;
+			clip-path: none !important;
+			transform: none !important;
+		}
+		.scanline {
+			display: none !important;
+		}
 	}
-	@media print { .leader-reveal { opacity: 1 !important; transform: none !important; } .leader-swap-badge, .leader-scanline { display: none !important; } }
 </style>
